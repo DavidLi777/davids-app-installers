@@ -12,3 +12,4 @@ android/.gradle/
 android/app/src/main/assets/
 android/app/src/main/res/mipmap-*/
 *.keystore
+web/*.b64

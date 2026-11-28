@@ -72,11 +72,31 @@
     return '<div class="row' + (rec ? " rec" : "") + '">' + svg("phone") + '<div class="t"><b class="os">iPhone · iPad · Chromebook' + (rec ? '<span class="tag">Your device</span>' : "") + "</b><small>" + how + "</small></div>" + btn + "</div>";
   }
 
+  // Which installer files exist right now (checked once per visit). Until the first build is published,
+  // only the install-from-browser option shows, so no one ever gets a broken download.
+  var assets = null, checking = null;
+  function checkAssets() {
+    if (assets) return Promise.resolve(assets);
+    try { var c = JSON.parse(sessionStorage.getItem("ddl-assets") || "null"); if (c && Date.now() - c.at < 36e5) { assets = c.names; return Promise.resolve(assets); } } catch (x) {}
+    if (!checking) checking = fetch("https://api.github.com/repos/DavidLi777/davids-app-installers/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : { assets: [] }; })
+      .then(function (j) { assets = (j.assets || []).map(function (a) { return a.name; }); try { sessionStorage.setItem("ddl-assets", JSON.stringify({ at: Date.now(), names: assets })); } catch (x) {} return assets; })
+      .catch(function () { assets = null; checking = null; return null; });
+    return checking;
+  }
+  checkAssets();
+
   function open() {
+    if (!assets) { checkAssets().then(function () { render(); }); return; }
+    render();
+  }
+  function render() {
     close();
     if (!document.getElementById("ddl-css")) { var st = document.createElement("style"); st.id = "ddl-css"; st.textContent = css; document.head.appendChild(st); }
     var recPwa = isIOS || isCrOS;
-    var rows = ROWS.slice().sort(function (a, b) { return (b.match ? 1 : 0) - (a.match ? 1 : 0); });
+    var have = assets || [];
+    var rows = ROWS.filter(function (r) { return have.indexOf(r.file) >= 0; }).sort(function (a, b) { return (b.match ? 1 : 0) - (a.match ? 1 : 0); });
+    var noFiles = !rows.length;
     var html = '<div id="ddl-back" role="dialog" aria-modal="true" aria-labelledby="ddl-h"><div id="ddl">' +
       '<h2 id="ddl-h">Download ' + NAME.replace(/</g, "&lt;") + "</h2>" +
       '<p class="sub">Install it as a real app. It opens with no internet; sign-in and purchases sync when you’re back online.</p>' +
@@ -87,7 +107,8 @@
         '<a class="get" href="' + BASE + r.file + '" download="' + r.file + '" data-k="' + r.k + '">Download</a></div>' +
         '<div class="tip" data-tip="' + r.k + '">' + r.tip + "</div>";
     });
-    if (!recPwa) html += pwaRow(false);
+    if (!recPwa) html += pwaRow(!rows.some(function (r) { return r.match; }));
+    if (noFiles) html += '<p class="sub" style="margin-top:12px">Installers for Windows, Mac, Linux and Android are on the way. Until then, install from your browser above.</p>';
     html += '<div class="foot"><span>Free · no account needed to install</span><button class="x" data-close>Close</button></div></div></div>';
     var back = el(html);
     document.body.appendChild(back);

@@ -93,9 +93,9 @@
       : (isLinux || isCrOS) ? { ext: ".desktop", name: APP + ".desktop", type: "application/x-desktop", body: "[Desktop Entry]\nType=Link\nName=" + NAME + "\nURL=" + SITE + "\nIcon=web-browser\n" }
       : { ext: ".url", name: APP + ".url", type: "application/internet-shortcut", body: "[InternetShortcut]\r\nURL=" + SITE + "\r\n" };
     shortcut = f;
-    var btn = (deferred && !standalone && !isIOS ? '<button class="get" data-pwa>Install</button> ' : "") + '<button class="get alt" data-shortcut>' + f.ext + "</button>";
+    var btn = (deferred && !standalone && !isIOS ? '<button class="get" data-pwa>Install</button> ' : "") + '<button class="get alt" data-shortcut>Shortcut</button>';
     return rowHtml({ k: "web", rec: rec, icon: "globe", os: "Browser app · Windows · Mac · Linux",
-      small: (deferred && !standalone ? "<b>Install</b> adds it in one click (Chrome, Edge). " : "") + f.ext + " shortcut file opens it from your desktop",
+      small: (deferred && !standalone ? "<b>Install</b> adds it in one click (Chrome, Edge). " : "") + f.ext + " shortcut file · opens the app from your desktop",
       btn: '<span class="btns">' + btn + "</span>",
       tip: "Double-click the downloaded <b>" + f.name + "</b> to open " + NAME.replace(/</g, "&lt;") + ". Keep it on your desktop or pin it to your taskbar or dock." });
   }

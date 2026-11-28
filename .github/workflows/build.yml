@@ -1,4 +1,5 @@
 name: Build installers
+# Builds start on push to main, every Monday, or from Actions → Build installers → Run workflow.
 
 # Builds the Windows, Mac, Linux and Android installers for every app in apps.json
 # and publishes them as the latest release. Download links on the websites point at

@@ -9,8 +9,9 @@ for (const a of apps) {
   const dir = path.join(root, "build", a.id);
   fs.mkdirSync(dir, { recursive: true });
   const src = path.join(dir, "icon-src");
-  const res = await fetch(a.icon);
-  if (!res.ok) throw new Error(`icon ${a.id}: HTTP ${res.status}`);
+  const res = await fetch(a.icon, { redirect: "follow" });
+  const type = res.headers.get("content-type") || "";
+  if (!res.ok || !type.startsWith("image/")) throw new Error(`icon ${a.id}: ${a.icon} gave HTTP ${res.status} ${type} (needs a picture)`);
   fs.writeFileSync(src, Buffer.from(await res.arrayBuffer()));
   for (const size of [1024, 512, 192, 144, 96, 72, 48]) {
     execFileSync("convert", [src + "[0]", "-background", "none", "-resize", `${size}x${size}`, "-gravity", "center", "-extent", `${size}x${size}`, path.join(dir, `icon-${size}.png`)]);

@@ -1,0 +1,14 @@
+{
+  "name": "davids-app",
+  "version": "1.0.0",
+  "description": "Desktop app for David's websites, works offline",
+  "author": { "name": "David Li", "email": "davidsapplicationstore@gmail.com" },
+  "homepage": "https://davidsapplicationstore.com",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "private": true,
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  }
+}

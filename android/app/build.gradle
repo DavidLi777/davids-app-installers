@@ -1,0 +1,34 @@
+plugins { id "com.android.application" }
+
+def cfg = new Properties()
+file("../app-config.properties").withInputStream { cfg.load(it) }
+
+android {
+    namespace "com.davidsapplicationstore.wrapper"
+    compileSdk 35
+    defaultConfig {
+        applicationId cfg.appId
+        minSdk 24
+        targetSdk 35
+        versionCode Integer.parseInt(cfg.versionCode)
+        versionName cfg.versionName
+        resValue "string", "app_name", cfg.appName.replace("'", "\\'")
+        buildConfigField "String", "START_URL", "\"${cfg.startUrl}\""
+        buildConfigField "String", "THEME_COLOR", "\"${cfg.themeColor}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("ANDROID_KEYSTORE_PATH") ?: "release.keystore")
+            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
+            keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: "davids-apps"
+            keyPassword System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress += ["bin"] }
+    lint { checkReleaseBuilds false; abortOnError false }
+}

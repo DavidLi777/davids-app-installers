@@ -1,0 +1,117 @@
+name: Build installers
+
+# Builds the Windows, Mac, Linux and Android installers for every app in apps.json
+# and publishes them as the latest release. Download links on the websites point at
+#   https://github.com/<owner>/<repo>/releases/latest/download/<app-id>-<platform>.<ext>
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["apps.json", "desktop/**", "android/**", "scripts/**", ".github/workflows/**"]
+  schedule:
+    - cron: "17 9 * * 1" # every Monday, so the offline copies stay fresh
+
+permissions:
+  contents: write
+
+env:
+  APP_VERSION: 1.0.${{ github.run_number }}
+  APP_VERSION_CODE: ${{ github.run_number }}
+  TAG: v1.0.${{ github.run_number }}
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y xvfb imagemagick
+      - run: npm ci --prefix desktop || npm install --prefix desktop
+      - run: node scripts/icons.mjs
+      - run: scripts/snapshot.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: prepared, path: "build/\nsnapshots/", retention-days: 3 }
+      - name: Create the release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "$TAG" --title "Installers $APP_VERSION" --notes "Windows, Mac, Linux and Android installers for every app. Unsigned for now; see each site's download menu for first-open steps." --draft
+
+  desktop:
+    needs: snapshot
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, flag: --win }
+          - { os: macos-latest, flag: --mac }
+          - { os: ubuntu-latest, flag: --linux }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: prepared, path: . }
+      - run: npm ci --prefix desktop || npm install --prefix desktop
+        shell: bash
+      - name: Build every app
+        shell: bash
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -e
+          for id in $(node -e 'for (const a of require("./apps.json")) console.log(a.id)'); do
+            node scripts/prepare.mjs "$id"
+            rm -rf desktop/snapshot && mkdir -p desktop/snapshot
+            if [ -d "snapshots/$id" ]; then cp -R "snapshots/$id/." desktop/snapshot/; fi
+            (cd desktop && npx electron-builder ${{ matrix.flag }} -c builder.json --publish never)
+            for f in dist/$id/$id-windows.exe dist/$id/$id-mac.dmg dist/$id/$id-linux.AppImage dist/$id/$id-linux.deb; do
+              if [ -f "$f" ]; then gh release upload "$TAG" "$f" --clobber; fi
+            done
+            rm -rf "dist/$id"
+          done
+
+  android:
+    needs: snapshot
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+      - uses: actions/download-artifact@v4
+        with: { name: prepared, path: . }
+      - name: Signing key
+        env: { KEYSTORE_B64: "${{ secrets.ANDROID_KEYSTORE_B64 }}" }
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore";
+          else echo "::warning::ANDROID_KEYSTORE_B64 secret not set: using a one-time key, so phones can't update this build in place later.";
+               keytool -genkeypair -keystore "$RUNNER_TEMP/release.keystore" -storepass davids-apps-store -keypass davids-apps-store -alias davids-apps -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=David Li, O=David's Application Store"; fi
+      - name: Build every app
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/release.keystore
+          ANDROID_KEYSTORE_PASSWORD: davids-apps-store
+          ANDROID_KEY_ALIAS: davids-apps
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          for id in $(node -e 'for (const a of require("./apps.json")) console.log(a.id)'); do
+            node scripts/prepare.mjs "$id"
+            rm -rf android/app/src/main/assets/snapshot && mkdir -p android/app/src/main/assets/snapshot
+            if [ -d "snapshots/$id" ]; then cp -R "snapshots/$id/." android/app/src/main/assets/snapshot/; fi
+            (cd android && gradle --no-daemon -q assembleRelease)
+            cp android/app/build/outputs/apk/release/app-release.apk "$id-android.apk"
+            gh release upload "$TAG" "$id-android.apk" --clobber
+            rm -f "$id-android.apk"; rm -rf android/app/build
+          done
+
+  publish:
+    needs: [desktop, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish as the latest release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release edit "$TAG" --draft=false --latest

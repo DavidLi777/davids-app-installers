@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+snapshots/
+desktop/snapshot/
+desktop/app-config.json
+desktop/builder.json
+desktop/icon.png
+android/app-config.properties
+android/app/build/
+android/.gradle/
+android/app/src/main/assets/
+android/app/src/main/res/mipmap-*/
+*.keystore

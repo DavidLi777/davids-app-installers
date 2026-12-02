@@ -130,7 +130,7 @@
           var r = el.getBoundingClientRect();
           if (r.width < 4 || r.height < 4) continue;
           if (r.right <= 0 || r.left >= W || r.bottom <= 0 || r.top >= H) continue;   // fully off screen = hidden on purpose
-          if (r.width >= W - 1 && r.left <= 1) { /* full-width bar */ } else {
+          if (r.left > -2 && r.left <= 1 && r.right >= W - 1 && r.right <= W + 2) { /* full-width bar */ } else if (r.left < -1 || r.right > W + 1) {
             if (r.width > W - 2 * M) { el.style.maxWidth = "calc(100vw - " + 2 * M + "px)"; el.style.boxSizing = "border-box"; r = el.getBoundingClientRect(); }
             var dx = 0;
             if (r.left < M && r.right < W) dx = Math.min(M - r.left, W - M - r.right);

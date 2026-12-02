@@ -131,5 +131,89 @@
     "url": "https://ultimavpn.base44.app/",
     "icon": "https://ultimavpn.base44.app/icons/icon-512.png",
     "color": "#0b1220"
+  },
+  {
+    "id": "dayform",
+    "name": "Dayform",
+    "url": "https://dayform-app.base44.app/",
+    "icon": "https://dayform-app.base44.app/icons/icon-512.png",
+    "color": "#2347c6"
+  },
+  {
+    "id": "sizewise",
+    "name": "Sizewise",
+    "url": "https://sizewise-225a4d80.base44.app/",
+    "icon": "https://sizewise-225a4d80.base44.app/icons/icon-512.png",
+    "color": "#b45309"
+  },
+  {
+    "id": "larder",
+    "name": "Larder",
+    "url": "https://larder-fa66f1f3.base44.app/",
+    "icon": "https://larder-fa66f1f3.base44.app/icons/icon-512.png",
+    "color": "#c2410c"
+  },
+  {
+    "id": "nib-vector",
+    "name": "Nib Vector",
+    "url": "https://nib-vector-02065bf4.base44.app/",
+    "icon": "https://nib-vector-02065bf4.base44.app/icons/icon-512.png",
+    "color": "#2a5be4"
+  },
+  {
+    "id": "lark-voice-studio",
+    "name": "Lark Voice Studio",
+    "url": "https://lark-voice-studio-f316623a.base44.app/",
+    "icon": "https://lark-voice-studio-f316623a.base44.app/icons/icon-512.png",
+    "color": "#7c3aed"
+  },
+  {
+    "id": "safelight",
+    "name": "Safelight Photo Editor",
+    "url": "https://safelight-photo-editor-80ff6ede.base44.app/",
+    "icon": "https://safelight-photo-editor-80ff6ede.base44.app/icons/icon-512.png",
+    "color": "#c2410c"
+  },
+  {
+    "id": "tactus-metronome",
+    "name": "Tactus Metronome",
+    "url": "https://tactus-metronome-1607a948.base44.app/",
+    "icon": "https://tactus-metronome-1607a948.base44.app/icons/icon-512.png",
+    "color": "#8f0c23"
+  },
+  {
+    "id": "omniwire",
+    "name": "Omniwire",
+    "url": "https://omniwire-da20170e.base44.app/",
+    "icon": "https://omniwire-da20170e.base44.app/icons/icon-512.png",
+    "color": "#b4232c"
+  },
+  {
+    "id": "sleep-clinic",
+    "name": "Sleep Clinic",
+    "url": "https://sleep-clinic-60f3f361.base44.app/",
+    "icon": "https://sleep-clinic-60f3f361.base44.app/icons/icon-512.png",
+    "color": "#0e1828"
+  },
+  {
+    "id": "volume-mixer",
+    "name": "Volume Mixer",
+    "url": "https://volume-mixer-59046828.base44.app/",
+    "icon": "https://volume-mixer-59046828.base44.app/icons/icon-512.png",
+    "color": "#0f172a"
+  },
+  {
+    "id": "all-zoom",
+    "name": "All Zoom",
+    "url": "https://all-zoom-5f02b5f7.base44.app/",
+    "icon": "https://all-zoom-5f02b5f7.base44.app/icons/icon-512.png",
+    "color": "#111111"
+  },
+  {
+    "id": "curbside-sf",
+    "name": "Curbside SF",
+    "url": "https://curbside-sf-3a809c25.base44.app/",
+    "icon": "https://curbside-sf-3a809c25.base44.app/icons/icon-512.png",
+    "color": "#0b6b3a"
   }
 ]

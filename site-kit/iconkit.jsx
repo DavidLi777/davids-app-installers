@@ -36,6 +36,9 @@ const hue = (h, deg) => {
   H = (H + deg / 360 + 1) % 1; const f = (n) => { const k = (n + H * 12) % 12; const a = S * Math.min(L, 1 - L); return L - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); };
   return toHex([f(0), f(8), f(4)].map((v) => v * 255));
 };
+const lum = (h) => { const [r, g, b] = hex(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+// Accent for dark backgrounds: the brand colour, lifted when the brand colour itself is near-black.
+const accent = (c) => (lum(c) < 0.03 ? (Math.abs(hex(c)[0] - hex(c)[2]) < 8 && Math.abs(hex(c)[1] - hex(c)[2]) < 8 ? "#9aa4b2" : mix(c, "#ffffff", 0.55)) : c);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // Symbol placed at (cx,cy) with size px; sw = stroke width in grid units.
@@ -44,29 +47,30 @@ const mark = (m, cx, cy, size, color, sw = 1.8, extra = "") => {
   return `<g transform="translate(${cx - size / 2} ${cy - size / 2}) scale(${s})" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"${extra}>${m}</g>`;
 };
 const FONT = `font-family="'Helvetica Neue',Helvetica,Arial,sans-serif"`;
-const text = (t, x, y, size, color, weight = 800, ls = -0.02) => `<text x="${x}" y="${y}" ${FONT} font-size="${size}" font-weight="${weight}" letter-spacing="${ls * size}" fill="${color}" text-anchor="middle" dominant-baseline="central">${esc(t)}</text>`;
+// Text centred on (x, y) without relying on dominant-baseline, which some renderers ignore.
+const text = (t, x, y, size, color, weight = 800, ls = -0.02) => `<text x="${x}" y="${Math.round(y + size * 0.355)}" ${FONT} font-size="${size}" font-weight="${weight}" letter-spacing="${ls * size}" fill="${color}" text-anchor="middle">${esc(t)}</text>`;
 
 // 20 designs. Each returns the inside of a 1024×1024 SVG.
 export const DESIGNS = [
   ["Solid", (o) => `<rect width="1024" height="1024" fill="${o.c}"/>${mark(o.m, 512, 512, 600, "#fff")}`],
   ["Gradient", (o) => `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${mix(o.c, "#fff", 0.25)}"/><stop offset="1" stop-color="${mix(o.c, "#000", 0.35)}"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#g)"/>${mark(o.m, 512, 512, 600, "#fff")}`],
   ["Paper", (o) => `<rect width="1024" height="1024" fill="#ffffff"/>${mark(o.m, 512, 512, 620, o.c)}`],
-  ["Night", (o) => `<rect width="1024" height="1024" fill="#0f1115"/>${mark(o.m, 512, 512, 600, mix(o.c, "#fff", 0.25))}`],
+  ["Night", (o) => `<rect width="1024" height="1024" fill="#0f1115"/>${mark(o.m, 512, 512, 600, mix(accent(o.c), "#fff", 0.25))}`],
   ["Badge", (o) => `<rect width="1024" height="1024" fill="#ffffff"/><circle cx="512" cy="512" r="380" fill="${o.c}"/>${mark(o.m, 512, 512, 440, "#fff")}`],
   ["Ring", (o) => `<rect width="1024" height="1024" fill="${o.c}"/><circle cx="512" cy="512" r="360" fill="none" stroke="#fff" stroke-width="28"/>${mark(o.m, 512, 512, 400, "#fff")}`],
   ["Tint", (o) => `<rect width="1024" height="1024" fill="${mix(o.c, "#fff", 0.86)}"/>${mark(o.m, 512, 512, 600, o.c)}`],
   ["Monogram", (o) => `<rect width="1024" height="1024" fill="${o.c}"/>${text(o.s, 512, 530, o.s.length > 1 ? 440 : 560, "#fff")}`],
   ["Monogram light", (o) => `<rect width="1024" height="1024" fill="#ffffff"/>${text(o.s, 512, 530, o.s.length > 1 ? 440 : 560, o.c)}`],
-  ["Monogram night", (o) => `<rect width="1024" height="1024" fill="#0f1115"/>${text(o.s, 512, 490, o.s.length > 1 ? 400 : 500, "#fff")}<rect x="352" y="760" width="320" height="34" rx="17" fill="${o.c}"/>`],
+  ["Monogram night", (o) => `<rect width="1024" height="1024" fill="#0f1115"/>${text(o.s, 512, 490, o.s.length > 1 ? 400 : 500, "#fff")}<rect x="352" y="760" width="320" height="34" rx="17" fill="${accent(o.c)}"/>`],
   ["Split", (o) => `<rect width="1024" height="1024" fill="${o.c}"/><path d="M1024 0V1024H0z" fill="${mix(o.c, "#000", 0.28)}"/>${mark(o.m, 512, 512, 580, "#fff")}`],
-  ["Accent dot", (o) => `<rect width="1024" height="1024" fill="#ffffff"/>${mark(o.m, 490, 534, 560, "#14161c")}<circle cx="790" cy="236" r="78" fill="${o.c}"/>`],
+  ["Accent dot", (o) => `<rect width="1024" height="1024" fill="#ffffff"/>${mark(o.m, 490, 534, 560, "#14161c")}<circle cx="790" cy="236" r="78" fill="${lum(o.c) < 0.03 ? "#ff5a4f" : o.c}"/>`],
   ["Tile", (o) => `<rect width="1024" height="1024" fill="#f2f3f5"/><rect x="172" y="172" width="680" height="680" rx="170" fill="${o.c}"/>${mark(o.m, 512, 512, 430, "#fff")}`],
   ["Band", (o) => `<rect width="1024" height="1024" fill="${o.c}"/><rect y="312" width="1024" height="400" fill="${mix(o.c, "#fff", 0.18)}"/>${mark(o.m, 512, 512, 520, "#fff")}`],
   ["Letter ring", (o) => `<rect width="1024" height="1024" fill="${o.c}"/><circle cx="512" cy="512" r="340" fill="none" stroke="#fff" stroke-width="26"/>${text(o.s[0], 512, 528, 400, "#fff")}`],
   ["Duotone", (o) => `<rect width="1024" height="1024" fill="${o.c}"/>${mark(o.m, 548, 548, 600, mix(o.c, "#000", 0.4), 2.2)}${mark(o.m, 512, 512, 600, "#fff", 1.8)}`],
-  ["Sunset", (o) => `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hue(o.c, 40)}"/><stop offset="1" stop-color="${hue(o.c, -30)}"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#g)"/>${mark(o.m, 512, 512, 600, "#fff")}`],
-  ["Glow", (o) => `<defs><radialGradient id="g" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="${mix(o.c, "#000", 0.55)}"/><stop offset="1" stop-color="#07080b"/></radialGradient><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="1024" height="1024" fill="url(#g)"/>${mark(o.m, 512, 512, 600, mix(o.c, "#fff", 0.35), 2.4, ' filter="url(#b)" opacity=".9"')}${mark(o.m, 512, 512, 600, "#fff", 1.6)}`],
-  ["Mark + name", (o) => `<rect width="1024" height="1024" fill="${o.c}"/>${mark(o.m, 512, 430, 440, "#fff")}${text(o.s, 512, 800, 120, "#fff", 700, 0.12)}`],
+  ["Sunset", (o) => `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hue(lum(o.c) < 0.03 ? mix(accent(o.c), "#000", 0.2) : o.c, 40)}"/><stop offset="1" stop-color="${hue(lum(o.c) < 0.03 ? mix(accent(o.c), "#000", 0.55) : o.c, -30)}"/></linearGradient></defs><rect width="1024" height="1024" fill="url(#g)"/>${mark(o.m, 512, 512, 600, "#fff")}`],
+  ["Glow", (o) => `<defs><radialGradient id="g" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="${mix(accent(o.c), "#000", 0.55)}"/><stop offset="1" stop-color="#07080b"/></radialGradient><filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="1024" height="1024" fill="url(#g)"/>${mark(o.m, 512, 512, 600, mix(accent(o.c), "#fff", 0.35), 2.4, ' filter="url(#b)" opacity=".9"')}${mark(o.m, 512, 512, 600, "#fff", 1.6)}`],
+  ["Mark + name", (o) => { const n = o.n && o.n.length <= 18 ? o.n : o.s; const fs = Math.min(120, Math.floor(1500 / Math.max(4, n.length))); return `<rect width="1024" height="1024" fill="${o.c}"/>${mark(o.m, 512, 420, 440, "#fff")}${text(n, 512, 800, fs, "#fff", 700, n.length > 3 ? 0.02 : 0.12)}`; }],
   ["Line art", (o) => `<rect width="1024" height="1024" fill="#fbf7ef"/>${mark(o.m, 512, 512, 640, "#1b1b1b", 1.2)}`],
 ];
 
@@ -105,7 +109,7 @@ export function IconPicker({ name, seal, color, siteKey }) {
   const [s, setS] = useState((seal || name || "A").slice(0, 2).toUpperCase());
   const [pick, setPick] = useState(() => { try { return +localStorage.getItem("kit-icon-pick-" + siteKey) || 0; } catch { return 0; } });
   const [busy, setBusy] = useState("");
-  const o = { c, s: s || "A", m: MARKS[siteKey] || FALLBACK };
+  const o = { c, s: s || "A", n: name, m: MARKS[siteKey] || FALLBACK };
   const previews = useMemo(() => DESIGNS.map((_, i) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg(i, o, 256))), [c, s, siteKey]);
   const choose = (i) => { setPick(i); try { localStorage.setItem("kit-icon-pick-" + siteKey, String(i)); } catch {} };
   const base = `${slug(name)}-icon-${pick + 1}-${slug(DESIGNS[pick][0])}`;

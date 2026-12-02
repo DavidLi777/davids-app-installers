@@ -215,5 +215,47 @@
     "url": "https://curbside-sf-3a809c25.base44.app/",
     "icon": "https://curbside-sf-3a809c25.base44.app/icons/icon-512.png",
     "color": "#0b6b3a"
+  },
+  {
+    "id": "harbor",
+    "name": "Harbor Mental Health",
+    "url": "https://harbor-mental-health-c2631f6f.base44.app/",
+    "icon": "https://harbor-mental-health-c2631f6f.base44.app/icons/icon-512.png",
+    "color": "#2f6f8f"
+  },
+  {
+    "id": "bigscreen-relay",
+    "name": "Bigscreen Relay",
+    "url": "https://bigscreen-relay-4642e5d5.base44.app/",
+    "icon": "https://bigscreen-relay-4642e5d5.base44.app/icons/icon-512.png",
+    "color": "#1d2b53"
+  },
+  {
+    "id": "evergreen",
+    "name": "Evergreen Ambient Tree",
+    "url": "https://evergreen-ambient-tree-72ea9397.base44.app/",
+    "icon": "https://evergreen-ambient-tree-72ea9397.base44.app/icons/icon-512.png",
+    "color": "#1f5f3a"
+  },
+  {
+    "id": "omnicalc",
+    "name": "OmniCalc",
+    "url": "https://omni-calc-5748cf5f.base44.app/",
+    "icon": "https://omni-calc-5748cf5f.base44.app/icons/icon-512.png",
+    "color": "#3a3f9f"
+  },
+  {
+    "id": "lumina",
+    "name": "Lumina",
+    "url": "https://lumina-6f22d09a.base44.app/",
+    "icon": "https://lumina-6f22d09a.base44.app/icons/icon-512.png",
+    "color": "#e8742a"
+  },
+  {
+    "id": "ultima-map",
+    "name": "Ultima Map",
+    "url": "https://ultimamap.davidsapplicationstore.com/",
+    "icon": "https://ultimamap.davidsapplicationstore.com/icons/icon-512.png",
+    "color": "#0e4f8a"
   }
 ]

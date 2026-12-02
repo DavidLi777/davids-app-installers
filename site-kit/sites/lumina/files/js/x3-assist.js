@@ -1,0 +1,28 @@
+'use strict';
+/* ===== Lumina v3: Ask AI — natural-language edits, auto look, description, captions, critique (Claude) ===== */
+const AS={sample:null,images:false,ctl:null,ready:false};
+(async()=>{try{if(window.claude&&claude.use){AS.sample=await claude.use('sample');if(AS.sample){const l=await AS.sample.limits().catch(()=>null);AS.images=!!(l&&l.images)}}}catch(e){}AS.ready=true;asAvail()})();
+function asAvail(){if(!AS.ready)return;if(!AS.sample){$('#asStatus').textContent='Ask AI works when Lumina is opened as a Claude artifact (it uses your Claude account). In a self-hosted copy this panel is unavailable.';['asEdit','asAuto','asDescribe','asCaption','asCritique'].forEach(id=>$('#'+id).disabled=true)}}
+async function photoBlob(){const s=Math.min(1,1024/Math.max(E.prev.width,E.prev.height)),c=mk(E.prev.width*s,E.prev.height*s);c.getContext('2d').drawImage(composite(E.prev,true),0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+function asErr(e){const c=e&&e.code;return{not_granted:'Claude access was not allowed for this page.',sampling_disabled:'Claude is not available for this account.',rate_limited:'Too many requests right now — try again in a moment.',refused:'Claude declined that request — try rephrasing.',cancelled:'Stopped.',images_unavailable:'This view cannot send images to Claude.',invalid_json:'The answer could not be applied — try again or rephrase.'}[c]||('Something went wrong ('+(c||e)+').')}
+function asBusy(on,msg){['asEdit','asAuto','asDescribe','asCaption','asCritique'].forEach(id=>$('#'+id).disabled=on);if(msg)$('#asOut').textContent=msg}
+const ADJ_SPEC=()=>ADJ.map(a=>`${a[1]} (${a[3]}..${a[4]})`).join(', ')+'; HSL per color: <color>_h/_s/_l (-100..100) for colors red, orange, yellow, green, aqua, blue, purple, magenta';
+function applyAiEdit(r){if(!r||typeof r!=='object')throw{code:'invalid_json'};let n=0;const A=r.adjust||{};for(const k in A){if(!(k in DEF))continue;const def=ADJ.find(a=>a[1]===k),v=Number(A[k]);if(!isFinite(v))continue;E.user[k]=Math.round(def?clamp(v,def[3],def[4]):clamp(v,-100,100));n++}
+ if(r.filter!=null){const i=PRESETS.findIndex(p=>p[0].toLowerCase()===String(r.filter).toLowerCase());if(i>=0){E.preset=i;E.presetAmt=clamp(Number(r.filterAmount)||100,0,150);n++}}
+ if(r.effect&&r.effect.type){const ok=[...$('#fxType').options].some(o=>o.value===r.effect.type);if(ok){E.fx.type=r.effect.type;E.fx.amt=clamp(Number(r.effect.amount)||50,0,100);n++}}
+ refreshUI();scheduleRender();pushHist('AI edit');return n}
+async function asRun(kind){if(!AS.sample||!E.base){toast(E.base?'Ask AI is unavailable here':'Open a photo first');return}AS.ctl=new AbortController();const out=$('#asOut');$('#asCopy').style.display='none';asBusy(true,'Thinking…');
+ const opts={signal:AS.ctl.signal};if(AS.images)opts.images=[await photoBlob()];const seeIt=AS.images?'The attached image is the photo as it currently looks.':'You cannot see the photo; work from the request.';
+ try{if(kind==='edit'||kind==='auto'){const req=kind==='auto'?'Choose the most flattering, professional look for this specific photo (fix exposure, white balance, contrast and color; add a fitting filter only if it helps).':$('#asPrompt').value.trim();
+   if(!req){asBusy(false,'Type what you would like to change first.');return}
+   const cur=Object.entries(E.user).filter(([k,v])=>v).map(([k,v])=>k+'='+v).join(', ')||'none';
+   const r=await AS.sample.json(`You are the editing engine of a photo editor. ${seeIt}\nUser request: "${req}"\nCurrent non-zero adjustments: ${cur}. Current filter: ${PRESETS[E.preset][0]}.\nAvailable adjustments with ranges: ${ADJ_SPEC()}.\nAvailable filters: ${PRESETS.map(p=>p[0]).join(', ')}.\nAvailable effects (type): ${[...$('#fxType').options].map(o=>o.value).join(', ')}.\nReturn ONLY JSON: {"adjust":{key:number,...} (absolute target values for any keys to set; omit keys to keep), "filter": name or null, "filterAmount": 0-150, "effect": {"type":string,"amount":0-100} or null, "explanation": one short sentence}. Prefer subtle, natural values unless the user asks for a strong look.`,{...opts,modelTier:'default'});
+   const n=applyAiEdit(r);out.textContent=(r.explanation?String(r.explanation):'Edit applied.')+` (${n} setting${n===1?'':'s'} changed — undo with Ctrl+Z)`}
+  else{const P={describe:`${seeIt} Describe this photo in 3–5 sentences: subject, setting, light, mood and notable details.`,caption:`${seeIt} Write 3 alternative social-media captions (one short, one witty, one heartfelt) and then 12 relevant hashtags on one line.`,critique:`${seeIt} Act as a friendly professional photo editor. Give a short critique (composition, exposure, color, sharpness) and 5 concrete editing steps using tools like crop, exposure, highlights/shadows, white balance, HSL, masks, retouch.`}[kind];
+   const r=await AS.sample(P,{...opts,onText:({text})=>{out.textContent=text}});out.textContent=r.text;$('#asCopy').style.display='inline-block'}}
+ catch(e){out.textContent=(e&&e.text?e.text+'\n\n':'')+asErr(e);if(e&&['not_granted','sampling_disabled'].includes(e.code)){AS.sample=null;asAvail()}}
+ finally{asBusy(false);AS.ctl=null;asAvail()}}
+$('#asEdit').onclick=()=>asRun('edit');$('#asAuto').onclick=()=>asRun('auto');$('#asDescribe').onclick=()=>asRun('describe');$('#asCaption').onclick=()=>asRun('caption');$('#asCritique').onclick=()=>asRun('critique');
+$('#asStop').onclick=()=>AS.ctl&&AS.ctl.abort();
+$('#asCopy').onclick=()=>{try{navigator.clipboard.writeText($('#asOut').textContent);toast('Copied')}catch(e){toast('Copy not available')}};
+$('#asPrompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))asRun('edit')});

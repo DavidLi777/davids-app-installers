@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumina — Developers</title>
+<link rel="icon" href="icon-192.png">
+<style>
+html[data-theme=white]{--bg:#fff;--panel:#f5f5f7;--panel2:#e9e9ee;--text:#16161a;--muted:#6b6b76;--border:#d8d8df}
+html[data-theme=gray]{--bg:#6e7176;--panel:#5f6267;--panel2:#53565b;--text:#f5f5f6;--muted:#d4d6d9;--border:#4a4d52}
+html[data-theme=black]{--bg:#0b0b0c;--panel:#141416;--panel2:#1f1f23;--text:#ececef;--muted:#9a9aa4;--border:#2a2a2f}
+:root{--accent:#3b82f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:10px clamp(12px,3vw,32px);background:var(--panel);border-bottom:1px solid var(--border);flex-wrap:wrap}
+header a{color:var(--text);text-decoration:none}
+.brand{font-weight:700;font-size:16px;display:flex;gap:8px;align-items:center}
+.brand i{width:22px;height:22px;border-radius:6px;background:conic-gradient(from 200deg,#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7,#f43f5e)}
+.back{margin-left:auto;padding:6px 12px;border:1px solid var(--border);border-radius:8px;white-space:nowrap}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);cursor:pointer;padding:0}
+.sw.on{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1500px;margin:0 auto;padding:clamp(14px,3vw,36px)}
+h1{font-size:clamp(22px,3.2vw,34px);margin:0 0 6px}
+h2{font-size:clamp(17px,2vw,22px);margin:36px 0 8px}
+p.lead{color:var(--muted);margin:0 0 18px;max-width:760px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 18px}
+button,.btn{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+button:hover{filter:brightness(1.12)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--border);border-radius:9px;padding:7px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:clamp(10px,1.6vw,18px)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.card.pick{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.art{aspect-ratio:1;width:100%;display:block;cursor:pointer}
+.art svg{width:100%;height:100%;display:block}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.meta b{font-size:14px}.meta span{color:var(--muted);font-size:12px}
+.dl{display:flex;gap:6px;flex-wrap:wrap}
+.dl button{padding:5px 9px;font-size:12px}
+.star{background:none;border:none;font-size:18px;padding:0 2px;color:var(--muted)}
+.card.pick .star{color:#f59e0b}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+pre{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.box h3{margin:0 0 6px;font-size:15px}
+.box p,.box li{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111;color:#fff;padding:9px 16px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><i></i>Lumina</a><span style="color:var(--muted)">/ Developers</span>
+ <span style="display:flex;gap:6px;margin-left:12px"><button class="sw" data-t="white" style="background:#fff" aria-label="White background"></button><button class="sw" data-t="gray" style="background:#6e7176" aria-label="Gray background"></button><button class="sw on" data-t="black" style="background:#0b0b0c" aria-label="Black background"></button></span>
+ <a class="back" href="index.html">← Back to the app</a>
+</header>
+<main>
+ <h1>App icons</h1>
+ <p class="lead">Twenty simple, minimal icons for Lumina. Tap ☆ to mark your favorites, then download any icon as a large square PNG (up to 4096 × 4096) or as an SVG that scales to any size.</p>
+ <div class="bar">
+  <label>Size <select id="size"><option value="1024">1024 × 1024</option><option value="2048" selected>2048 × 2048</option><option value="4096">4096 × 4096</option></select></label>
+  <label>Corners <select id="shape"><option value="square">Square (full bleed)</option><option value="rounded">Rounded square</option><option value="circle">Circle</option></select></label>
+  <button id="favOnly">Show favorites only</button>
+  <button class="pri" id="zipAll">Download all (ZIP)</button>
+ </div>
+ <div class="grid" id="grid"></div>
+
+ <h2>Use Lumina on your own site</h2>
+ <div class="cols">
+  <div class="box"><h3>Embed</h3><p>Put the whole app inside any page. Camera access needs the <code>allow</code> attribute and an HTTPS page.</p>
+   <pre id="embedCode"></pre><button id="copyEmbed">Copy</button></div>
+  <div class="box"><h3>Self-host</h3><p>Lumina is plain static files: no server code, no build step and no database. Upload the folder to any static host (Netlify, Vercel, GitHub Pages, S3, your own server).</p>
+   <ul><li>Serve over HTTPS (or localhost) so the camera and offline install work.</li><li>Opening <code>index.html</code> straight from disk (file://) won’t work; browsers block the AI models there.</li><li>Photos never leave the device: everything runs in the browser.</li></ul></div>
+  <div class="box"><h3>Project files (.lumina)</h3><p>An uncompressed ZIP containing:</p>
+   <ul><li><code>project.json</code>: every adjustment, mask, layer, grade, LUT and the title, caption and keywords</li><li><code>base.png</code>: the working image, <code>original.png</code>: the untouched original</li><li><code>layer-N.png</code>: image layers</li></ul></div>
+  <div class="box"><h3>Exported metadata</h3><p>JPEG exports carry EXIF (ImageDescription, Artist, Copyright, Rating, XPTitle, XPKeywords) and an XMP packet (dc:title, dc:description, dc:creator, dc:rights, dc:subject, xmp:Rating). PNG exports carry the same XMP in an iTXt chunk. GPS and camera details are never written.</p></div>
+ </div>
+</main>
+<div id="toast"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+/* ---------- the 20 icons (1024 × 1024 artboards) ---------- */
+const g=(id,a,b,x1=0,y1=0,x2=1,y2=1)=>`<linearGradient id="${id}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const aperture=(cx,cy,r,n,fill)=>{let s='';for(let i=0;i<n;i++){const a=i*2*Math.PI/n,b=a+2*Math.PI/n,ri=r*.42;const p=[[cx+Math.cos(a)*r,cy+Math.sin(a)*r],[cx+Math.cos(b)*r,cy+Math.sin(b)*r],[cx+Math.cos(b+.55)*ri,cy+Math.sin(b+.55)*ri],[cx+Math.cos(a+.55)*ri,cy+Math.sin(a+.55)*ri]];s+=`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')}Z" fill="${fill}" opacity="${(0.55+0.45*(i%2)).toFixed(2)}"/>`}return s};
+const ICONS=[
+ ['Aperture','Six blades, classic lens',`<defs>${g('a1','#1e293b','#0f172a')}</defs><rect width="1024" height="1024" fill="url(#a1)"/><circle cx="512" cy="512" r="330" fill="none" stroke="#f8fafc" stroke-width="28"/>${aperture(512,512,300,6,'#f8fafc')}`],
+ ['Lens rings','Concentric glass',`<rect width="1024" height="1024" fill="#2563eb"/><circle cx="512" cy="512" r="330" fill="none" stroke="#fff" stroke-width="34"/><circle cx="512" cy="512" r="225" fill="none" stroke="#fff" stroke-width="34" opacity=".75"/><circle cx="512" cy="512" r="120" fill="#fff"/><circle cx="452" cy="452" r="36" fill="#2563eb"/>`],
+ ['Sunset lake','The sun meets the horizon',`<defs>${g('a3','#fb923c','#7c3aed',0,0,0,1)}</defs><rect width="1024" height="1024" fill="url(#a3)"/><circle cx="512" cy="560" r="210" fill="#fff7ed"/><rect x="0" y="560" width="1024" height="464" fill="#312e81" opacity=".88"/><rect x="342" y="620" width="340" height="22" rx="11" fill="#fff7ed" opacity=".7"/><rect x="402" y="680" width="220" height="20" rx="10" fill="#fff7ed" opacity=".5"/><rect x="452" y="736" width="120" height="18" rx="9" fill="#fff7ed" opacity=".35"/>`],
+ ['Shutter','A ring and a dot',`<rect width="1024" height="1024" fill="#f43f5e"/><circle cx="512" cy="512" r="300" fill="none" stroke="#fff" stroke-width="44"/><circle cx="512" cy="512" r="210" fill="#fff"/>`],
+ ['Spectrum','Light sorted into bands',`<rect width="1024" height="1024" fill="#f8fafc"/><defs><clipPath id="a5"><rect x="232" y="232" width="560" height="560" rx="140"/></clipPath></defs><g clip-path="url(#a5)">${['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#8b5cf6'].map((c,k)=>`<rect x="232" y="${232+k*94}" width="560" height="96" fill="${c}"/>`).join('')}</g>`],
+ ['L monogram','The letter L with a spark',`<defs>${g('a6','#6366f1','#ec4899')}</defs><rect width="1024" height="1024" fill="url(#a6)"/><path d="M360 250 V720 H700" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/><path d="M690 260 L712 330 L782 352 L712 374 L690 444 L668 374 L598 352 L668 330 Z" fill="#fff"/>`],
+ ['Viewfinder','Frame corners and a focus point',`<rect width="1024" height="1024" fill="#111827"/><g fill="none" stroke="#f9fafb" stroke-width="40" stroke-linecap="round"><path d="M220 360 V220 H360"/><path d="M664 220 H804 V360"/><path d="M804 664 V804 H664"/><path d="M360 804 H220 V664"/></g><circle cx="512" cy="512" r="60" fill="#fbbf24"/>`],
+ ['Spark','Four-point light',`<defs>${g('a8','#0ea5e9','#22d3ee')}</defs><rect width="1024" height="1024" fill="url(#a8)"/><path d="M512 170 C540 420 604 484 854 512 C604 540 540 604 512 854 C484 604 420 540 170 512 C420 484 484 420 512 170 Z" fill="#fff"/>`],
+ ['Peak','Mountain and sun in a frame',`<rect width="1024" height="1024" fill="#ecfdf5"/><rect x="200" y="200" width="624" height="624" rx="70" fill="none" stroke="#065f46" stroke-width="40"/><circle cx="640" cy="380" r="62" fill="#f59e0b"/><path d="M240 760 L440 470 L560 640 L640 540 L790 760 Z" fill="#065f46"/>`],
+ ['Camera','The simplest camera shape',`<rect width="1024" height="1024" fill="#facc15"/><path d="M400 300 h224 l40 70 h120 a60 60 0 0 1 60 60 v270 a60 60 0 0 1 -60 60 H240 a60 60 0 0 1 -60 -60 V430 a60 60 0 0 1 60 -60 h120 Z" fill="#111"/><circle cx="512" cy="550" r="130" fill="#facc15"/><circle cx="512" cy="550" r="80" fill="#111"/>`],
+ ['Orb','A soft glowing sphere',`<defs><radialGradient id="a11" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#fef3c7"/><stop offset=".45" stop-color="#f97316"/><stop offset="1" stop-color="#7c2d12"/></radialGradient></defs><rect width="1024" height="1024" fill="#1c1917"/><circle cx="512" cy="512" r="320" fill="url(#a11)"/>`],
+ ['Exposure','Light half, dark half',`<rect width="1024" height="1024" fill="#e5e7eb"/><circle cx="512" cy="512" r="320" fill="#111827"/><path d="M512 192 A320 320 0 0 0 512 832 Z" fill="#fff"/><circle cx="512" cy="512" r="320" fill="none" stroke="#111827" stroke-width="20"/>`],
+ ['Color wheel','Six hues around a hole',`<rect width="1024" height="1024" fill="#fafafa"/>${['#ef4444','#f59e0b','#eab308','#22c55e','#3b82f6','#a855f7'].map((c,i)=>{const a=i*Math.PI/3-Math.PI/2,b=a+Math.PI/3,R=330,r=140,P=(ang,rad)=>`${(512+Math.cos(ang)*rad).toFixed(1)} ${(512+Math.sin(ang)*rad).toFixed(1)}`;return `<path d="M${P(a,R)} A${R} ${R} 0 0 1 ${P(b,R)} L${P(b,r)} A${r} ${r} 0 0 0 ${P(a,r)} Z" fill="${c}"/>`}).join('')}`],
+ ['Crop','Two crop marks',`<rect width="1024" height="1024" fill="#7c3aed"/><g fill="none" stroke="#fff" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"><path d="M360 180 V664 H844"/><path d="M180 360 H664 V844" opacity=".6"/></g>`],
+ ['Eye','A lens that sees',`<rect width="1024" height="1024" fill="#0f766e"/><path d="M150 512 C300 260 724 260 874 512 C724 764 300 764 150 512 Z" fill="#f0fdfa"/><circle cx="512" cy="512" r="150" fill="#0f766e"/><circle cx="512" cy="512" r="70" fill="#042f2e"/><circle cx="560" cy="466" r="26" fill="#f0fdfa"/>`],
+ ['RGB','Three lights overlapping',`<rect width="1024" height="1024" fill="#0b0b0c"/><g style="mix-blend-mode:screen"><circle cx="512" cy="390" r="215" fill="#ff2d55"/><circle cx="400" cy="590" r="215" fill="#30d158"/><circle cx="624" cy="590" r="215" fill="#0a84ff"/></g>`],
+ ['Sliders','Three edit controls',`<rect width="1024" height="1024" fill="#f1f5f9"/><g stroke="#334155" stroke-width="34" stroke-linecap="round"><path d="M230 320 H794"/><path d="M230 512 H794"/><path d="M230 704 H794"/></g><circle cx="620" cy="320" r="62" fill="#3b82f6"/><circle cx="400" cy="512" r="62" fill="#f43f5e"/><circle cx="700" cy="704" r="62" fill="#22c55e"/>`],
+ ['Instant photo','A print with a sun',`<rect width="1024" height="1024" fill="#fde68a"/><g transform="rotate(-6 512 512)"><rect x="262" y="200" width="500" height="600" rx="22" fill="#fff"/><rect x="302" y="240" width="420" height="420" rx="8" fill="#38bdf8"/><circle cx="512" cy="450" r="96" fill="#fff7ed"/><path d="M302 600 L430 520 L540 590 L620 540 L722 610 V660 H302 Z" fill="#0369a1"/></g>`],
+ ['Swirl','Three blades turning',`<defs>${g('a19','#14b8a6','#0ea5e9')}</defs><rect width="1024" height="1024" fill="url(#a19)"/>${[0,120,240].map(r=>`<path d="M512 512 C512 330 620 230 760 260 C700 360 640 440 512 512 Z" fill="#fff" opacity=".92" transform="rotate(${r} 512 512)"/>`).join('')}<circle cx="512" cy="512" r="56" fill="#fff"/>`],
+ ['Night','Moon and a star',`<defs>${g('a20','#1e1b4b','#312e81',0,0,0,1)}</defs><rect width="1024" height="1024" fill="url(#a20)"/><path d="M600 250 A270 270 0 1 0 760 690 A220 220 0 1 1 600 250 Z" fill="#fde68a"/><path d="M330 300 L346 352 L398 368 L346 384 L330 436 L314 384 L262 368 L314 352 Z" fill="#fff"/>`]
+];
+const svgFor=(i,shape)=>{const [, ,body]=ICONS[i];const clip=shape==='rounded'?'<clipPath id="cl"><rect width="1024" height="1024" rx="228"/></clipPath>':shape==='circle'?'<clipPath id="cl"><circle cx="512" cy="512" r="512"/></clipPath>':'';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">${clip?`<defs>${clip}</defs><g clip-path="url(#cl)">${body}</g>`:body}</svg>`};
+const slug=n=>'lumina-icon-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+/* ---------- downloads (works in the Claude preview and on any normal host) ---------- */
+let DL=null;try{window.claude?.use?.('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+const toast=(m,t=1800)=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),t)};
+async function save(blob,name){if(DL){try{await DL.save({filename:name,data:blob});toast('Saved '+name);return}catch(e){if(e&&e.code==='declined'){toast('Download cancelled');return}}}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Downloaded '+name)}
+async function pngOf(i,size,shape){const svg=svgFor(i,shape),img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,size,size);return new Promise(r=>c.toBlob(r,'image/png'))}
+/* tiny ZIP writer (stored) */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=a=>{let c=0xFFFFFFFF;for(let i=0;i<a.length;i++)c=CRC[(c^a[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;files.forEach(f=>{const nm=enc.encode(f.name),d=f.data,cr=crc32(d),h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,cr,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+ parts.push(new Uint8Array(h.buffer),nm,d);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,cr,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length});
+ const cs=cen.reduce((s,a)=>s+a.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'})}
+/* ---------- page ---------- */
+let FAV=new Set(JSON.parse(localStorage.getItem('luminaIconFavs')||'[]')),favOnly=false;
+const saveFav=()=>{try{localStorage.setItem('luminaIconFavs',JSON.stringify([...FAV]))}catch(e){}};
+function render(){const shape=$('#shape').value,G=$('#grid');G.innerHTML='';ICONS.forEach(([n,d],i)=>{if(favOnly&&!FAV.has(i))return;const c=document.createElement('div');c.className='card'+(FAV.has(i)?' pick':'');
+ c.innerHTML=`<div class="art" title="Mark as favorite">${svgFor(i,shape).replace(/id="(a\d+|cl)"/g,(m,k)=>`id="${k}-${i}"`).replace(/url\(#(a\d+|cl)\)/g,(m,k)=>`url(#${k}-${i})`)}</div><div class="meta"><div><b>${i+1}. ${n}</b><br><span>${d}</span></div><button class="star" aria-label="Favorite">${FAV.has(i)?'★':'☆'}</button></div><div class="dl"><button data-f="png">PNG</button><button data-f="svg">SVG</button></div>`;
+ const tog=()=>{FAV.has(i)?FAV.delete(i):FAV.add(i);saveFav();render()};c.querySelector('.star').onclick=tog;c.querySelector('.art').onclick=tog;
+ c.querySelector('[data-f=png]').onclick=async()=>{const s=+$('#size').value;save(await pngOf(i,s,shape),`${slug(n)}-${s}.png`)};
+ c.querySelector('[data-f=svg]').onclick=()=>save(new Blob([svgFor(i,shape)],{type:'image/svg+xml'}),`${slug(n)}.svg`);G.appendChild(c)});
+ if(favOnly&&!FAV.size)G.innerHTML='<p style="color:var(--muted)">No favorites yet. Tap ☆ on the icons you like.</p>';
+ $('#favOnly').textContent=favOnly?'Show all icons':'Show favorites only'}
+$('#shape').onchange=render;$('#favOnly').onclick=()=>{favOnly=!favOnly;render()};
+$('#zipAll').onclick=async()=>{const b=$('#zipAll'),s=+$('#size').value,shape=$('#shape').value,list=ICONS.map((x,i)=>i).filter(i=>!favOnly||FAV.has(i));if(!list.length){toast('No icons to download');return}b.disabled=true;const files=[];
+ for(const i of list){b.textContent=`Preparing ${files.length/2+1}/${list.length}…`;files.push({name:`png-${s}/${slug(ICONS[i][0])}-${s}.png`,data:new Uint8Array(await (await pngOf(i,s,shape)).arrayBuffer())},{name:`svg/${slug(ICONS[i][0])}.svg`,data:new TextEncoder().encode(svgFor(i,shape))})}
+ await save(zip(files),`lumina-icons-${favOnly?'favorites':'all'}-${s}.zip`);b.disabled=false;b.textContent='Download all (ZIP)'};
+/* embed snippet */
+$('#embedCode').textContent=`<iframe src="${location.href.replace(/developers\.html.*$/,'index.html')}"\n  style="width:100%;height:100vh;border:0"\n  allow="camera; microphone; clipboard-write; fullscreen; screen-wake-lock"\n  title="Lumina camera and photo editor"></iframe>`;
+$('#copyEmbed').onclick=()=>{try{navigator.clipboard.writeText($('#embedCode').textContent).then(()=>toast('Copied'),()=>toast('Select the code and copy it'))}catch(e){toast('Select the code and copy it')}};
+/* background, shared with the app */
+const setTheme=t=>{document.documentElement.dataset.theme=t;document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.dataset.t===t));try{localStorage.setItem('theme',JSON.stringify(t))}catch(e){}};
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>setTheme(s.dataset.t));
+try{const t=JSON.parse(localStorage.getItem('theme')||'"black"');if(['white','gray','black'].includes(t))setTheme(t)}catch(e){}
+render();
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@ mkdir -p public/kit
 curl -fsSL "$R/shell.js" -o public/kit/shell.js
 for f in public/index.html; do
   [ -f "$f" ] || continue
-  sed -i 's#/kit/shell.js?v=[0-9]*#/kit/shell.js?v=4#g' "$f"
+  sed -i 's#/kit/shell.js?v=[0-9]*#/kit/shell.js?v=5#g' "$f"
   # one permissive viewport: no zoom lock, safe areas, keyboard-aware
   sed -i -E 's#<meta name="viewport"[^>]*>#<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">#g' "$f"
   grep -q 'name="viewport"' "$f" || sed -i -E '0,/<head[^>]*>/s##&\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">#' "$f"

@@ -9,7 +9,8 @@ h1, h2, h3, .h1, .h2, .h3, p, li, a { overflow-wrap: break-word; }
 table { max-width: 100%; }
 pre { white-space: pre-wrap; word-break: break-word; }
 @media (max-width: 480px) {
-  .btn { white-space: normal; height: auto; text-align: center; line-height: 1.25; }
+  .btn { white-space: normal; height: auto; text-align: center; line-height: 1.25; flex-wrap: wrap; justify-content: center; row-gap: 2px; }
+  .btn > .muted, .btn > span { white-space: nowrap; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   .sect { padding-top: 20px; padding-bottom: 20px; }

@@ -69,6 +69,7 @@
     ".kit-menu .who{padding:8px 12px 10px;border-bottom:1px solid #eceef3;margin-bottom:4px;font-size:13px;color:#5b6070}",
     ".kit-menu hr{border:0;border-top:1px solid #eceef3;margin:4px 0}",
     ".kit-toast{position:fixed;z-index:2147483000;left:50%;bottom:80px;transform:translateX(-50%);background:#14161c;color:#fff;padding:10px 18px;border-radius:999px;font:600 14px system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}",
+    "@media (max-width:760px){.kit-fab{bottom:calc(78px + env(safe-area-inset-bottom));padding:5px;opacity:.92}.kit-fab span{display:none}.kit-fab img{width:30px;height:30px}.kit-menu{bottom:calc(126px + env(safe-area-inset-bottom))}}",
     "@media (max-width:520px){.kit-store{flex-direction:column;text-align:center}.kit-store img{width:132px;height:132px}}"
   ].join("\n");
   var st = document.createElement("style"); st.id = "kit-css"; st.textContent = css; document.head.appendChild(st);
@@ -359,8 +360,10 @@
     if (S.hostWelcome) {
       // The app has its own welcome screen: put the store QR block inside it instead of a second popup.
       var add = function () {
-        document.querySelectorAll(S.hostWelcome).forEach(function (el) {
+        var hw = typeof S.hostWelcome === "string" ? { sel: S.hostWelcome } : S.hostWelcome;
+        document.querySelectorAll(hw.sel).forEach(function (el) {
           if (el.querySelector(".kit-store")) return;
+          if (hw.text && (el.textContent || "").indexOf(hw.text) < 0) return;
           var b = storeBlock(); b.style.marginTop = "12px"; el.appendChild(b);
         });
       };

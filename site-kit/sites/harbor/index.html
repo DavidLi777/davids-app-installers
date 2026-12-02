@@ -182,5 +182,7 @@ nav.side .grp:first-of-type{padding-top:4px}
 <script src="grow.js"></script>
 <script src="flow.js"></script>
 <script>window.KIT_SITE={"name": "Harbor Mental Health", "key": "harbor", "tagline": "A calm harbor for your mind", "description": "Harbor offers calming exercises, mood check-ins and support for hard days. If you're in crisis, crisis help is always free and always one tap away.", "chips": ["🌊 Calming exercises", "📝 Mood check-ins", "🤝 Support", "🆘 Crisis help, always free"], "share": "Harbor is a calm, free mental health companion. Take a look:", "freeNote": "Crisis help and the core tools stay free for everyone."};</script><script src="/kit/shell.js?v=3"></script>
+<script>(function(){var map={plans:'/pricing',giftmake:'/gifts/new',donate:'/donate',developer:'/developer'};function go(){var h=location.hash.replace('#','').split('/')[0];if(map[h])location.replace(map[h]);}window.addEventListener('hashchange',go);go();
+function hook(){if(!window.H||!H.ent||!H.TIERS)return setTimeout(hook,200);if(H.ent.__kit)return;var orig=H.ent;H.ent=function(){var e=orig.apply(this,arguments)||{tier:'free'};if(window.KIT&&KIT.isMember()){var t=KIT.me.isAdmin?'premium':'plus';if(!H.TIERS[e.tier]||H.TIERS[e.tier].r<H.TIERS[t].r)e=Object.assign({},e,{tier:t,period:KIT.me.term||'',source:(KIT.me.planName||'Plus')+' membership',end:KIT.me.expireAt||''});}return e;};H.ent.__kit=1;window.addEventListener('kit:member',function(){window.dispatchEvent(new HashChangeEvent('hashchange'));});}hook();})();</script>
 </body>
 </html>

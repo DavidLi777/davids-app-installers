@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Lumina"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="Lumina turns your device into a beautiful camera with filters and a photo editor, so every shot looks its best."><meta property="og:title" content="Lumina — Camera and photo editor"><meta property="og:description" content="Lumina turns your device into a beautiful camera with filters and a photo editor, so every shot looks its best."><meta property="og:url" content="https://lumina.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://lumina.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lumina — Camera & Photo Editor</title>
+<link rel="stylesheet" href="css/app.css">
+<meta name="theme-color" content="#111111"></head>
+<body>
+<header>
+ <div class="brand"><i></i>Lumina</div>
+ <nav class="tabs">
+  <button class="tab on" data-v="cam">📷 Camera</button>
+  <button class="tab" data-v="edit">🎨 Editor</button>
+  <button class="tab" data-v="gal">🖼 Gallery</button>
+ </nav>
+ <div class="themes"><span>Background</span>
+  <button class="sw" data-t="white" title="White background" style="background:#fff"></button>
+  <button class="sw" data-t="gray" title="Gray background" style="background:#6e7176"></button>
+  <button class="sw" data-t="black" title="Black background" style="background:#0b0b0c"></button>
+ </div>
+</header>
+<main>
+<!-- ================= CAMERA ================= -->
+<section id="camView" class="view on">
+ <div class="camMain">
+  <div id="stageWrap">
+   <div id="stage">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="glCv" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none"></canvas><canvas id="liveCv"></canvas><canvas id="aidCv"></canvas><canvas id="arCv"></canvas><canvas id="gridCv"></canvas>
+    <canvas id="liveHist" width="264" height="112"></canvas>
+    <canvas id="needleCv" width="280" height="150" style="position:absolute;right:10px;bottom:48px;width:140px;height:75px;display:none;pointer-events:none"></canvas><div id="focusRing"></div><div id="bubble" style="position:absolute;left:12px;top:44px;width:54px;height:54px;border:1.5px solid rgba(255,255,255,.7);border-radius:50%;display:none;pointer-events:none"><div id="bubbleDot" style="position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fde047"></div></div><div id="sceneChip" style="position:absolute;top:44px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:4px 9px;border-radius:999px;display:none;cursor:pointer"></div><div id="levelLine"></div><div id="cd"></div>
+    <div id="recBadge">● REC <span id="recT">00:00</span></div><div id="camBadge"></div><div id="aiBusy"></div>
+    <div id="qrOut"></div>
+    <img id="ghostImg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;pointer-events:none;display:none">
+    <div id="proHud" style="position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font:600 11px ui-monospace,Menlo,monospace;padding:4px 10px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none"></div>
+    <canvas id="monCv" width="300" height="160" style="position:absolute;left:8px;bottom:8px;width:240px;height:128px;background:rgba(0,0,0,.85);border-radius:6px;pointer-events:none;display:none"></canvas>
+    <canvas id="loupeCv" width="320" height="320" style="position:absolute;right:8px;bottom:8px;width:150px;height:150px;border:2px solid #fde047;border-radius:8px;pointer-events:none;display:none;background:#000"></canvas>
+    <div id="meterRet" style="position:absolute;width:56px;height:56px;border:2px solid #fb923c;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;display:none"></div>
+    <div id="vuBar2" style="position:absolute;right:6px;top:40px;bottom:40px;width:18px;display:none;pointer-events:none;gap:2px"><div style="position:relative;flex:1;background:rgba(0,0,0,.5);border-radius:3px"><div id="vuL" style="position:absolute;bottom:0;left:0;right:0;height:0;border-radius:3px;background:linear-gradient(to top,#22c55e 60%,#eab308 82%,#ef4444)"></div></div><div style="position:relative;flex:1;background:rgba(0,0,0,.5);border-radius:3px"><div id="vuR" style="position:absolute;bottom:0;left:0;right:0;height:0;border-radius:3px;background:linear-gradient(to top,#22c55e 60%,#eab308 82%,#ef4444)"></div></div></div>
+    <div id="vuBar" style="position:absolute;right:6px;top:40px;bottom:40px;width:8px;background:rgba(0,0,0,.5);border-radius:4px;display:none;pointer-events:none"><div id="vuLvl" style="position:absolute;bottom:0;left:0;right:0;height:0;display:block;border-radius:4px;background:linear-gradient(to top,#22c55e 60%,#eab308 82%,#ef4444)"></div></div>
+    <div id="zoomPresets" style="position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:4px"></div>
+    <div id="reviewBox" style="position:absolute;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px"><img id="reviewImg" alt="" style="max-width:92%;max-height:78%;border-radius:6px"><div class="row"><button id="rvKeep" class="pri">Keep</button><button id="rvEdit">Edit</button><button id="rvDel" class="dan">Delete</button></div></div>
+    <div id="camMsg"><div>
+     <h2>Camera</h2>
+     <p>Photo, portrait blur, beauty, AR face effects, burst, night, photo booth, GIF/boomerang, time-lapse, stop-motion, video, document scan and QR, all in the browser.</p>
+     <button class="pri" id="camStartBtn">Start camera</button> <button onclick="nativeCam()">📸 Device camera app</button>
+     <p class="muted" style="margin-top:14px">or <a id="toEditor">open a photo in the editor</a></p>
+    </div></div>
+   </div>
+  </div>
+  <div id="filterStrip"></div>
+  <div class="modeStrip" id="camModes">
+   <button data-val="photo" class="on">Photo</button><button data-val="portrait">Portrait</button><button data-val="beauty">Beauty</button><button data-val="ar">AR face</button><button data-val="burst">Burst</button><button data-val="wbb">WB bracket</button><button data-val="bracket">Bracket</button><button data-val="interval">Intervalometer</button><button data-val="night">Night</button><button data-val="hdr">HDR</button><button data-val="pano">Panorama</button><button data-val="longexp">Long exposure</button><button data-val="live">Live Photo</button><button data-val="focus">Focus stack</button><button data-val="astro">Astro</button><button data-val="booth">Photo booth</button><button data-val="gif">GIF / Boomerang</button><button data-val="timelapse">Time-lapse</button><button data-val="stopmotion">Stop-motion</button><button data-val="video">Video</button><button data-val="doc">Document</button>
+  </div>
+  <div class="camBar">
+   <div class="camLeft"><img id="lastThumb" alt="Last shot" title="Open gallery"><span id="modeHint" class="muted"></span></div>
+   <button id="shutter" title="Shutter (Space)"></button>
+   <div class="camRight">
+    <button id="flipBtn" title="Switch front/back camera">⇄ Flip</button>
+    <button id="lockBtn" hidden></button><button id="aeBtn" title="Exposure lock (AE-L)">AE-L</button><button id="afBtn" title="Focus lock (AF-L)">AF-L</button><button id="macroBtn" title="Macro mode">🌼</button>
+    <button id="qrBtn" title="Scan QR / barcodes">QR</button>
+    <button onclick="nativeCam()" title="Take a photo with your device's camera app">📸</button>
+    
+    <button id="pauseBtn" title="Pause / resume recording" style="display:none">❚❚</button><button id="camStopBtn" title="Stop camera">■</button>
+    <input type="file" id="nativeIn" accept="image/*" capture="environment" hidden>
+   </div>
+  </div>
+ </div>
+ <aside class="panel camSide">
+  <div class="sec" data-cm="portrait"><h4>Portrait (AI background blur)</h4>
+   <label class="sl"><div class="top"><span>Background blur</span><span></span></div><input type="range" id="ptBlur" min="2" max="60" value="22"></label>
+   <div class="row"><label>Virtual aperture</label><select id="ptAperture"><option value="">Custom (slider)</option><option value="56">ƒ/1.4</option><option value="44">ƒ/2</option><option value="32">ƒ/2.8</option><option value="22">ƒ/4</option><option value="14">ƒ/5.6</option><option value="8">ƒ/8</option><option value="4">ƒ/16</option></select></div>
+   <div class="row"><label>Background</label><select id="ptBg"><option value="blur">Blur (bokeh)</option><option value="bw">Color pop (B&W background)</option><option value="color">Solid color</option></select><input type="color" id="ptColor" value="#1e293b"></div>
+  </div>
+  <div class="sec" data-cm="beauty"><h4>Beauty</h4>
+   <label class="sl"><div class="top"><span>Skin smoothing</span><span></span></div><input type="range" id="btSmooth" min="0" max="100" value="55"></label>
+   <label class="sl"><div class="top"><span>Brighten skin</span><span></span></div><input type="range" id="btBright" min="0" max="100" value="25"></label>
+   <label class="sl"><div class="top"><span>Bigger eyes</span><span></span></div><input type="range" id="btEyes" min="0" max="100" value="15"></label>
+   <label class="sl"><div class="top"><span>Slim face</span><span></span></div><input type="range" id="btSlim" min="0" max="100" value="15"></label>
+   <div class="hint">Applied with AI face landmarks when the photo is taken.</div>
+  </div>
+  <div class="sec" data-cm="ar"><h4>AR face effect</h4><div id="arGrid"></div><div class="hint">Tracks up to 4 faces live and draws the effect into the photo.</div></div>
+  <div class="sec" data-cm="booth"><h4>Photo booth</h4>
+   <div class="row"><label>Layout</label><select id="boothLayout"><option value="strip">4-shot strip</option><option value="grid">2×2 grid</option></select></div>
+   <div class="row"><label>Caption</label><input type="text" id="boothCap" value="Lumina photo booth" style="width:150px"></div>
+  </div>
+  <div class="sec" data-cm="gif"><h4>GIF / Boomerang</h4>
+   <div class="row"><label>Output</label><select id="gifOut"><option value="boomgif">Boomerang GIF</option><option value="gif">Looping GIF</option><option value="boomvid">Boomerang video</option></select></div>
+   <div class="row"><label>Frames</label><input type="number" id="gifN" value="16" min="4" max="60" style="width:64px"></div>
+   <div class="row"><label>Frame delay (ms)</label><input type="number" id="gifD" value="80" min="20" max="1000" style="width:72px"></div>
+   <div class="row"><label>Size (px)</label><select id="gifS"><option>320</option><option selected>480</option><option>640</option></select></div>
+  </div>
+  <div class="sec" data-cm="timelapse"><h4>Time-lapse</h4>
+   <label class="chk"><input type="checkbox" id="tlDeflicker" checked> Deflicker (even brightness)</label>
+   <label class="chk"><input type="checkbox" id="tlStab"> Stabilize (align frames)</label>
+   <div class="muted" id="tlCalc"></div><div class="row"><label>Record for (min)</label><input type="number" id="tlMin" value="10" min="1" max="600" style="width:64px"></div>
+   <div class="row"><label>Capture every (s)</label><input type="number" id="tlI" value="1" min="0.2" max="600" step="0.1" style="width:72px"></div>
+   <div class="row"><label>Playback fps</label><select id="tlF"><option>15</option><option selected>24</option><option>30</option></select></div>
+   <div class="hint">Shutter starts and stops. Frames become a video.</div>
+  </div>
+  <div class="sec" data-cm="stopmotion"><h4>Stop-motion</h4>
+   <div class="muted" id="smInfo">0 frames</div>
+   <label class="chk"><input type="checkbox" id="smOnion" checked> Onion skin (show last frame)</label>
+   <div class="row"><label>Playback fps</label><select id="smF"><option>6</option><option selected>10</option><option>12</option><option>15</option></select></div>
+   <div class="btnGrid"><button id="smUndo">Undo frame</button><button id="smClear">Clear</button><button class="pri" id="smVid">Export video</button><button id="smGif">Export GIF</button></div>
+  </div>
+  <div class="sec" data-cm="video"><h4>Video</h4>
+   <div class="row"><label>Project</label><input type="text" id="slProj" value="Lumina" style="width:110px"><label>Cam</label><input type="text" id="slCam" value="A" style="width:36px"></div>
+   <div class="row"><label>Reel</label><input type="number" id="slReel" value="1" min="1" style="width:52px"><label>Scene</label><input type="text" id="slScene" value="1" style="width:46px"><label>Shot</label><input type="text" id="slShot" value="A" style="width:40px"><label>Take</label><input type="number" id="slTake" value="1" min="1" style="width:52px"></div>
+   <label class="chk"><input type="checkbox" id="slBurn"> Burn a 2 s slate at the start of each clip</label>
+   <label class="chk"><input type="checkbox" id="slName" checked> Name clips Project_Scene-Shot-Take</label>
+   <div class="row"><label>Frame rate</label><select id="camFps"><option value="30">30 fps</option><option value="60">60 fps</option><option value="120">120 fps (slow-mo)</option><option value="240">240 fps</option></select></div>
+   <label class="chk"><input type="checkbox" id="vidFilter" checked> Record with live filter</label>
+   <label class="chk"><input type="checkbox" id="vidCine"> Cinematic (AI background blur)</label>
+   <div class="row"><label>Codec</label><select id="vidCodec"></select></div>
+   <div class="row"><label>Bitrate</label><select id="vidBr"><option value="2">2 Mbps</option><option value="5">5 Mbps</option><option value="10" selected>10 Mbps</option><option value="20">20 Mbps</option><option value="35">35 Mbps</option><option value="50">50 Mbps</option></select></div>
+   <div class="row"><label>Color profile</label><select id="vidProf"><option value="std">Standard</option><option value="flat">Flat</option><option value="log">Log (for grading)</option></select></div>
+   <label class="chk"><input type="checkbox" id="vidAssist" checked> Show normal preview while recording Flat/Log</label>
+   <label class="chk"><input type="checkbox" id="vidTC"> Burn in timecode</label>
+   <label class="chk"><input type="checkbox" id="tcTod"> Time-of-day timecode</label>
+   <div class="row"><label>Live contrast</label><input type="range" id="lvCon" min="-50" max="50" value="0" style="width:80px"><label>Saturation</label><input type="range" id="lvSat" min="-100" max="100" value="0" style="width:80px"></div>
+   <label class="chk"><input type="checkbox" id="angleMode"> Shutter as angle (°)</label>
+   <div class="row"><label>Max clip length (min)</label><input type="number" id="vidMax" value="0" min="0" max="240" style="width:60px"><label class="chk" style="margin:0"><input type="checkbox" id="vidSplit" checked> Auto-split</label></div>
+   <div class="row"><label>Microphone</label><select id="micDev" class="grow"><option value="">Default</option></select></div>
+   <label class="sl"><div class="top"><span>Audio gain</span><span></span></div><input type="range" id="micGain" min="0" max="300" value="100"></label>
+   <label class="chk"><input type="checkbox" id="vuOn" checked> Audio level meter</label>
+   <label class="chk"><input type="checkbox" id="camMic" checked> Record audio</label>
+   <label class="chk"><input type="checkbox" id="vidStab"> Digital stabilization (crops 10%)</label>
+   <label class="chk"><input type="checkbox" id="vidProxy"> Also record a 480p proxy</label>
+   <label class="chk"><input type="checkbox" id="vidSrt"> Subtitle file (.srt) with date, time & GPS</label>
+   <div class="row"><label>Audio mode</label><select id="audMode"><option value="2">Stereo</option><option value="1">Mono</option></select></div>
+   <label class="chk"><input type="checkbox" id="audLowcut"> Low-cut filter (80 Hz)</label>
+   <label class="chk"><input type="checkbox" id="audLimit" checked> Limiter</label>
+   <label class="chk"><input type="checkbox" id="audMon"> Headphone monitoring</label>
+   <div class="hint">High frame rates depend on your camera. Play them back slowed down in the Gallery.</div>
+  </div>
+  <div class="sec" data-cm="interval"><h4>Intervalometer (photos)</h4>
+   <div class="row"><label>Every (s)</label><input type="number" id="ivSec" value="5" min="0.5" max="3600" step="0.5" style="width:70px"><label>Shots</label><input type="number" id="ivCount" value="100" min="1" max="50000" style="width:80px"></div>
+   <label class="chk"><input type="checkbox" id="ivFolderOnly"> Save only to the chosen folder (for very long runs)</label>
+   <div class="hint">Tap the shutter to start and again to stop. Up to 50,000 photos.</div></div>
+  <div class="sec" data-cm="bracket"><h4>Bracketing</h4>
+   <div class="row"><label>Type</label><select id="brType"><option value="ev">Exposure (EV)</option><option value="iso">ISO</option><option value="shutter">Shutter speed</option><option value="focus">Focus distance</option><option value="wb">White balance</option></select></div>
+   <div class="row"><label>Frames</label><select id="brN"><option>3</option><option selected>5</option><option>7</option></select><label>Spacing</label><select id="brStep"><option value="0.5">small</option><option value="1" selected>normal</option><option value="2">wide</option></select></div>
+   <div class="hint">Saves every frame separately. ISO, shutter and focus use the camera's manual controls when the browser exposes them; EV and WB always work.</div></div>
+  <div class="sec" data-cm="wbb"><h4>White balance bracketing</h4><div class="row"><label>Steps (K)</label><select id="wbbStep"><option value="500">±500 K</option><option value="1000" selected>±1000 K</option><option value="1500">±1500 K</option></select></div><div class="hint">One shutter press saves warm, neutral and cool versions.</div></div>
+  <div class="sec" data-cm="burst"><h4>Burst</h4><label class="chk"><input type="checkbox" id="burstBest" checked> Pick the sharpest frame (★)</label><label class="chk"><input type="checkbox" id="burstOnly"> Keep only the best frame</label></div>
+  <div class="sec" data-cm="hdr"><h4>HDR</h4>
+   <div class="row"><label>Frames</label><select id="hdrN"><option value="3" selected>3 (bracket −2/0/+2)</option><option value="5">5 (bracket −2…+2)</option></select></div>
+   <label class="sl"><div class="top"><span>Tone mapping strength</span><span></span></div><input type="range" id="hdrStr" min="0" max="100" value="55"></label>
+   <label class="chk"><input type="checkbox" id="hdrKeep"> Also save each bracket (AEB)</label>
+   <div class="row"><label>Tone mapping</label><select id="hdrTone"><option value="fusion">Exposure fusion (natural)</option><option value="reinhard">Reinhard (HDR look)</option><option value="filmic">Filmic (ACES-style)</option></select></div>
+   <div class="hint" id="hdrHint">Brackets exposure where the camera allows it, then merges with exposure fusion. Otherwise it stacks frames and tone-maps them.</div></div>
+  <div class="sec" data-cm="pano"><h4>Panorama</h4><div class="hint">Tap the shutter, pan slowly left → right, keeping the phone level, then tap again to stitch.</div>
+   <div class="row"><label>Capture every (ms)</label><input type="number" id="panoI" value="350" min="150" max="2000" step="50" style="width:72px"></div></div>
+  <div class="sec" data-cm="longexp"><h4>Long exposure</h4>
+   <div class="row"><label>Effect</label><select id="leType"><option value="avg">Silky motion (water, crowds)</option><option value="trails">Light trails / light painting</option><option value="lowlight">Low light (brighten)</option></select></div>
+   <label class="chk"><input type="checkbox" id="leAlign"> Handheld: align frames (stabilized long exposure)</label>
+   <label class="chk"><input type="checkbox" id="leBulb"> Bulb mode (exposes while you hold the shutter)</label>
+   <label class="chk"><input type="checkbox" id="lePreview" checked> Live preview while exposing</label>
+   <div class="row"><label>Duration (s)</label><input type="number" id="leDur" value="3" min="0.5" max="30" step="0.5" style="width:64px"></div>
+   <div class="hint">Keep the camera still (tripod or leaning on something).</div></div>
+  <div class="sec" data-cm="live"><h4>Live Photo</h4><div class="hint">Saves the photo plus a short clip from 1.5 s before to 1.5 s after the shutter.</div></div>
+  <div class="sec" data-cm="focus"><h4>Focus bracketing & stacking</h4>
+   <div class="row"><label>Steps</label><input type="number" id="fbN" value="6" min="3" max="15" style="width:64px"></div>
+   <label class="chk"><input type="checkbox" id="fbKeep"> Also save each frame</label>
+   <div class="hint">Shoots near → far focus and merges the sharpest parts (macro, product, landscape). Needs a camera with manual focus control; otherwise stack photos in Gallery.</div></div>
+  <div class="sec" data-cm="astro"><h4>Astrophotography</h4>
+   <div class="row"><label>Duration (s)</label><input type="number" id="asDur" value="10" min="3" max="60" style="width:64px"></div>
+   <label class="sl"><div class="top"><span>Sky brightening</span><span></span></div><input type="range" id="asBoost" min="0" max="100" value="60"></label>
+   <div class="hint">Tripod required. Frames are aligned and averaged to pull out stars with low noise.</div></div>
+  <div class="sec" data-cm="doc"><h4>Document scan</h4><div class="hint">Shoot the page, then drag the 4 corners in the editor to flatten it. Tap “Enhance document” for crisp black-and-white.</div></div>
+  <div class="sec"><h4>Camera presets</h4>
+   <div class="row"><select id="presetSel" class="grow"><option value="">Saved presets…</option></select><button id="presetLoad">Load</button></div>
+   <div class="row"><input type="text" id="presetName" placeholder="Preset name" class="grow"><button id="presetSave">Save</button><button id="presetDel" class="dan">Delete</button></div>
+  </div>
+  <div class="sec"><h4>Live LUT & look</h4>
+   <div class="row"><button id="camLutBtn">Load .cube LUT</button><button id="camLutOff">Off</button><input type="file" id="camLutIn" accept=".cube" hidden></div>
+   <div class="muted" id="camLutName">No LUT — preview, photos and video use the selected filter.</div>
+   <label class="sl"><div class="top"><span>LUT strength</span><span></span></div><input type="range" id="camLutAmt" min="0" max="100" value="100"></label>
+   <label class="chk"><input type="checkbox" id="camLutPhoto" checked> Bake LUT into photos & video</label>
+  </div>
+  <div class="sec"><h4>Film recipe</h4>
+   <div class="row"><select id="rcSel" class="grow"><option value="">Recipes…</option></select><button id="rcLoad">Load</button><button id="rcOff">Off</button></div>
+   <div id="g_recipe"></div>
+   <div class="row"><label>Color Chrome</label><select id="rcCCE"><option value="0">Off</option><option value="1">Weak</option><option value="2">Strong</option></select><label>FX Blue</label><select id="rcCCB"><option value="0">Off</option><option value="1">Weak</option><option value="2">Strong</option></select></div>
+   <div class="row"><label>Dynamic range</label><select id="rcDR"><option value="100">DR100</option><option value="200">DR200</option><option value="400">DR400</option></select></div>
+   <div class="row"><input type="text" id="rcName" placeholder="Recipe name" class="grow"><button id="rcSave">Save</button></div>
+   <div class="row"><button id="rcShare">Copy recipe code</button><input type="text" id="rcCode" placeholder="Paste a recipe code" class="grow"><button id="rcImport">Import</button></div>
+   <label class="chk"><input type="checkbox" id="rcOn"> Apply recipe to photos & video</label>
+  </div>
+  <div class="sec"><h4>Pro exposure</h4>
+   <div class="seg" id="expMode"><button data-val="auto" class="on">Auto</button><button data-val="P">P</button><button data-val="S">S</button><button data-val="ISO">ISO</button><button data-val="M">M</button></div>
+   <div id="expHw" class="hint"></div>
+   <label class="sl" id="swEvRow"><div class="top"><span>Exposure (EV)</span><span id="swEvV">0.0</span></div><input type="range" id="swEv" min="-3" max="3" step="0.1" value="0"></label>
+   <label class="sl"><div class="top"><span>Kelvin</span><span id="wbKV">auto</span></div><input type="range" id="wbK" min="2000" max="10000" step="50" value="5600"></label><div class="row"><button id="wbPick">Custom WB from grey card…</button></div>
+   <div class="row"><label>White balance</label><select id="wbPreset"><option value="auto">Auto</option><option value="2700">Incandescent 2700 K</option><option value="3200">Tungsten 3200 K</option><option value="4000">Fluorescent 4000 K</option><option value="5000">Flash 5000 K</option><option value="5600">Daylight 5600 K</option><option value="6500">Cloudy 6500 K</option><option value="7500">Shade 7500 K</option></select></div>
+   <label class="sl"><div class="top"><span>WB tint</span><span></span></div><input type="range" id="wbTint" min="-50" max="50" value="0"></label>
+   <div class="row"><label>Auto ISO range</label><input type="number" id="isoMin" value="50" min="25" max="12800" style="width:64px"><span>–</span><input type="number" id="isoMax" value="3200" min="50" max="25600" style="width:70px"></div>
+   <div class="row"><label>Tap sets</label><div class="seg" id="tapMode"><button data-val="both" class="on">Focus + exposure</button><button data-val="focus">Focus</button><button data-val="expose">Exposure</button></div></div>
+   <div class="row"><label>Metering</label><select id="meterMode"><option value="matrix">Matrix (average)</option><option value="center">Center-weighted</option><option value="spot">Spot (tap point)</option></select></div>
+   <div class="row"><label>Flash</label><select id="flashMode"><option value="off">Off</option><option value="auto">Auto</option><option value="on">On</option><option value="torch">Torch (always)</option></select></div>
+   <div class="muted" id="meterOut"></div>
+  </div>
+  <div class="sec"><h4>Monitoring</h4>
+   <label class="chk"><input type="checkbox" id="needleOn" checked> Analog exposure meter (needle)</label>
+   <label class="chk"><input type="checkbox" id="hudOn" checked> Pro HUD (ISO, shutter, EV, WB, angle, battery, storage)</label>
+   <div class="row"><label>Scope</label><select id="scope"><option value="none">None</option><option value="rgb">RGB histogram</option><option value="wave">Waveform</option><option value="parade">RGB parade</option><option value="vector">Vectorscope</option></select></div>
+   <label class="chk"><input type="checkbox" id="falseColor"> False color (exposure)</label>
+   <label class="chk"><input type="checkbox" id="loupeOn"> Focus loupe (magnifier)</label>
+   <label class="chk"><input type="checkbox" id="shadowClip"> Shadow clipping warning (blue)</label>
+   <label class="chk"><input type="checkbox" id="bubbleOn"> Bubble level (tilt & roll)</label>
+   <label class="chk"><input type="checkbox" id="faceAF"> Face-priority focus & exposure</label>
+   <label class="chk"><input type="checkbox" id="sceneOn" checked> Scene suggestions (night, HDR, portrait)</label>
+   <label class="sl"><div class="top"><span>Zebra threshold (IRE)</span><span></span></div><input type="range" id="zebraT" min="70" max="100" value="95"></label>
+   <div class="row"><label>Peaking color</label><select id="peakC"><option value="255,40,210">Magenta</option><option value="255,40,40">Red</option><option value="40,255,80">Green</option><option value="255,230,0">Yellow</option><option value="60,160,255">Blue</option></select><label>Sensitivity</label><input type="range" id="peakS" min="1" max="100" value="50" style="width:70px"></div>
+   <div class="row"><label>Frame guide</label><select id="guide"><option value="none">None</option><option value="2.39">2.39:1 scope</option><option value="2">2:1</option><option value="1.85">1.85:1 flat</option><option value="1.66">1.66:1</option><option value="1.3333">4:3</option><option value="1">1:1</option><option value="0.8">4:5</option><option value="0.5625">9:16</option><option value="2.7083">65:24 (XPan)</option><option value="3">3:1</option><option value="custom">Custom…</option></select><input type="number" id="guideCustom" value="2.2" step="0.01" min="0.3" max="4" style="width:64px"></div>
+   <label class="chk"><input type="checkbox" id="safeOn"> Action & title safe areas</label>
+   <div class="row"><label>Guide color</label><input type="color" id="guideColor" value="#ffffff"><label>Mask</label><input type="range" id="guideOp" min="0" max="100" value="50" style="width:80px"></div>
+   <div class="row"><label>Anamorphic desqueeze</label><select id="anaF"><option value="1">Off</option><option value="1.33">1.33×</option><option value="1.5">1.5×</option><option value="1.8">1.8×</option><option value="2">2×</option></select></div>
+   <div class="row"><button id="ghostBtn">Ghost overlay…</button><button id="ghostLast">Last shot</button><button id="ghostOff">Off</button><input type="file" id="ghostIn" accept="image/*" hidden></div>
+   <label class="sl"><div class="top"><span>Ghost opacity</span><span></span></div><input type="range" id="ghostOp" min="5" max="90" value="35"></label>
+  </div>
+  <div class="sec"><h4>Focus & exposure pull</h4>
+   <div class="row"><button id="pullSetA">Set A</button><button id="pullSetB">Set B</button><button class="pri" id="pullGo">Pull A→B</button><button id="dollyGo" title="Zoom ramp while you move the camera">Dolly zoom</button></div>
+   <div class="row"><label>Duration (s)</label><input type="number" id="pullDur" value="3" min="0.5" max="30" step="0.5" style="width:64px"><label>Ease</label><select id="pullEase"><option value="ease">Ease in/out</option><option value="linear">Linear</option></select></div>
+   <label class="chk"><input type="checkbox" id="pullFocus" checked> Focus</label><label class="chk"><input type="checkbox" id="pullExp" checked> Exposure</label><label class="chk"><input type="checkbox" id="pullZoom"> Zoom</label>
+   <div class="muted" id="pullInfo">Set A and B from the current camera state, then pull while recording.</div>
+  </div>
+  <div class="sec"><h4>Triggers</h4>
+   <label class="chk"><input type="checkbox" id="trVoice"> Voice (“cheese”, “capture”, “shoot”)</label>
+   <label class="chk"><input type="checkbox" id="trClap"> Clap / loud sound</label>
+   <label class="chk"><input type="checkbox" id="trSmile"> Smile shutter</label>
+   <label class="chk"><input type="checkbox" id="trMotion"> Motion detection (wildlife, security)</label>
+   <label class="sl"><div class="top"><span>Motion / sound sensitivity</span><span></span></div><input type="range" id="trSens" min="1" max="100" value="50"></label>
+   <label class="chk"><input type="checkbox" id="trSteady"> Steady shot (wait until the camera is still)</label>
+   <label class="chk"><input type="checkbox" id="trRemote" checked> Bluetooth remote / selfie-stick / volume keys</label>
+   <div class="muted" id="trInfo"></div>
+  </div>
+  <div class="sec"><h4>Output</h4>
+   <div class="row"><label>Photo format</label><select id="outFmt"><option value="jpeg">JPEG</option><option value="png">PNG (lossless)</option><option value="webp">WebP</option><option value="tiff">TIFF (uncompressed)</option></select></div>
+   <label class="sl"><div class="top"><span>JPEG / WebP quality</span><span></span></div><input type="range" id="outQ" min="50" max="100" value="95"></label>
+   <div class="row"><label>Profile</label><select id="outProf"><option value="std">Standard (with live filter)</option><option value="natural">Natural — no processing (“Process Zero”)</option><option value="flat">Flat (for editing)</option></select></div>
+   <label class="chk"><input type="checkbox" id="outExif" checked> Write EXIF metadata</label>
+   <label class="chk"><input type="checkbox" id="outGps"> Geotag (location)</label>
+   <div class="row"><label>Date stamp</label><select id="outStamp"><option value="off">Off</option><option value="film">Film (orange)</option><option value="modern">Modern (date & time)</option><option value="custom">Custom text…</option></select></div>
+   <div class="row"><label>Stamp text</label><input type="text" id="stampText" value="{date} {time} {gps}" style="width:160px"></div>
+   <div class="row"><label>File names</label><input type="text" id="outName" value="IMG_{date}_{time}" style="width:150px"></div>
+   <div class="row"><label>Processing</label><select id="outProc"><option value="none">None</option><option value="dro">Dynamic range optimizer</option><option value="nr">Multi-frame noise reduction</option><option value="both">DRO + noise reduction</option></select></div>
+   <label class="chk"><input type="checkbox" id="outLevel"> Auto-level photos (phones)</label>
+   <label class="chk"><input type="checkbox" id="outAPC"> Auto perspective correction (straighten verticals)</label>
+   <div class="row"><button id="fsPick">Save copies to a folder…</button><span class="muted" id="fsName"></span></div>
+   <div class="row"><label>Film grain</label><input type="range" id="fgAmt" min="0" max="100" value="0" style="width:80px"><label>Size</label><select id="fgSize"><option value="1">Fine</option><option value="2" selected>Medium</option><option value="3">Coarse</option></select></div>
+   <label class="chk"><input type="checkbox" id="fgAdaptive"> ISO-adaptive grain (more grain in low light)</label>
+   <div class="row"><label>Halation</label><input type="range" id="fgHal" min="0" max="100" value="0" style="width:80px"><label>Vignette</label><input type="range" id="fgVig" min="0" max="100" value="0" style="width:80px"></div>
+   <div class="row"><label>Artist</label><input type="text" id="exArtist" style="width:150px" placeholder="Your name"></div>
+   <div class="row"><label>Copyright</label><input type="text" id="exCopy" style="width:150px" placeholder="© 2026 Your name"></div>
+   <div class="row"><label>Review after capture</label><select id="outReview"><option value="0">Off</option><option value="1500">1.5 s</option><option value="3000">3 s</option><option value="hold">Until dismissed</option></select></div>
+  </div>
+  <div class="sec"><h4>Camera</h4>
+   <div class="row"><label>Device</label><select id="camDev" class="grow"><option value="">Default</option></select></div>
+   <div class="row"><label>Resolution</label><select id="camRes">
+    <option value="640x480">640×480</option><option value="1280x720">HD 720p</option><option value="1920x1080" selected>Full HD 1080p</option><option value="2560x1440">QHD 1440p</option><option value="3840x2160">4K UHD</option><option value="4096x3072">Max (12 MP)</option></select></div>
+   <div class="row"><label>Aspect ratio</label><select id="camAR">
+    <option value="full">Full sensor</option><option value="4:3">4:3</option><option value="3:4">3:4</option><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1 square</option><option value="3:2">3:2</option><option value="4:5">4:5 portrait</option><option value="21:9">21:9 cinema</option></select></div>
+   <div class="muted" id="camInfo"></div>
+   <div class="row"><label>Lens profile</label><select id="lensProf"><option value="none">None (phone lens)</option><option value="fisheye">Fisheye add-on (correct)</option><option value="wide">Wide 18 mm add-on</option><option value="tele">Tele 58 mm add-on</option><option value="ana133">Anamorphic 1.33×</option><option value="ana155">Anamorphic 1.55×</option><option value="macro">Macro 10× add-on</option></select></div>
+   <label class="chk"><input type="checkbox" id="wakeOn" checked> Keep screen awake while the camera is on</label>
+   <label class="chk"><input type="checkbox" id="voiceCd"> Spoken self-timer countdown</label>
+  </div>
+  <div class="sec"><h4>Shooting</h4>
+   <div class="row"><label>Self-timer</label><select id="camTimer"><option value="0">Off</option><option value="2">2 s</option><option value="3">3 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="20">20 s</option></select></div>
+   <div class="row"><label>Burst / interval shots</label><input type="number" id="burstN" value="5" min="2" max="60" style="width:64px"></div>
+   <div class="row"><label>Interval (ms)</label><input type="number" id="burstI" value="250" min="0" max="60000" step="50" style="width:84px"></div>
+   <div class="row"><label>Night: frames to stack</label><input type="number" id="nightN" value="8" min="2" max="32" style="width:64px"><label class="chk" style="margin:0"><input type="checkbox" id="nightAuto" checked> Auto</label></div>
+   <label class="sl"><div class="top"><span>Digital zoom</span><span id="dzV">1.0×</span></div><input type="range" id="dz" min="1" max="8" step="0.1" value="1"></label>
+   <label class="chk"><input type="checkbox" id="camMirror"> Mirror (selfie)</label>
+   <label class="chk"><input type="checkbox" id="screenFlash"> Screen flash (front camera)</label>
+   <label class="chk"><input type="checkbox" id="camSound" checked> Shutter sound</label>
+   <label class="chk"><input type="checkbox" id="autoEdit"> Open each photo in editor</label>
+   <label class="chk"><input type="checkbox" id="halfPress"> Two-stage shutter (hold = lock focus & exposure, release = shoot)</label>
+   <label class="chk"><input type="checkbox" id="prevShots"> Preview shots (save a 1.5 s clip from before each photo)</label>
+   <label class="chk"><input type="checkbox" id="haptic" checked> Haptic feedback</label>
+   <div class="row"><label>Double-tap preview</label><select id="dblTap"><option value="flip">Switch camera</option><option value="reset">Cancel focus/metering area</option><option value="off">Do nothing</option></select></div>
+  </div>
+  <div class="sec"><h4>Composition & assists</h4>
+   <div class="row"><label>Grid</label><select id="camGrid"><option value="none">None</option><option value="thirds" selected>Rule of thirds</option><option value="golden">Golden ratio</option><option value="spiral">Golden spiral</option><option value="square">4×4 grid</option><option value="diag">Diagonals</option><option value="center">Center cross</option></select></div>
+   <label class="chk"><input type="checkbox" id="camLevel" checked> Horizon level (on phones)</label>
+   <label class="chk"><input type="checkbox" id="aidHist"> Live histogram</label>
+   <label class="chk"><input type="checkbox" id="aidZebra"> Zebra stripes (overexposure)</label>
+   <label class="chk"><input type="checkbox" id="aidPeak"> Focus peaking</label>
+   <div class="hint">Tap the preview to focus and expose there (on cameras that support it).</div>
+  </div>
+  <div class="sec"><h4>Pro controls</h4><div id="pro" class="muted">Start the camera to see the manual controls your device supports (ISO, shutter, focus, white balance, exposure, torch, zoom…).</div></div>
+ </aside>
+</section>
+<!-- ================= EDITOR ================= -->
+<section id="editView" class="view">
+ <nav class="rail" id="rail">
+  <button data-t="adjust" class="on"><b>☀</b>Adjust</button>
+  <button data-t="filters"><b>◐</b>Filters</button>
+  <button data-t="curves"><b>〜</b>Curves</button>
+  <button data-t="hsl"><b>◉</b>Color mix</button>
+  <button data-t="fx"><b>✦</b>Effects</button>
+  <button data-t="masks"><b>◎</b>Masks</button>
+  <button data-t="ai"><b>✧</b>AI</button>
+  <button data-t="assist"><b>✦</b>Ask AI</button>
+  <button data-t="face"><b>☻</b>Face</button>
+  <button data-t="crop"><b>⛶</b>Crop</button>
+  <button data-t="geo"><b>⟁</b>Geometry</button>
+  <button data-t="resize"><b>⤢</b>Resize</button>
+  <button data-t="liquify"><b>≋</b>Liquify</button>
+  <button data-t="draw"><b>✎</b>Draw</button>
+  <button data-t="text"><b>T</b>Text</button>
+  <button data-t="stickers"><b>☺</b>Stickers</button>
+  <button data-t="shapes"><b>▭</b>Shapes</button>
+  <button data-t="layers"><b>☰</b>Layers</button>
+  <button data-t="retouch"><b>✚</b>Retouch</button>
+  <button data-t="bg"><b>⌫</b>Cutout</button>
+  <button data-t="frame"><b>▢</b>Frames</button>
+  <button data-t="history"><b>↺</b>History</button>
+  <button data-t="grade"><b>◐</b>Grade</button><button data-t="studio"><b>✦</b>Studio</button><button data-t="info"><b>ⓘ</b>Info</button>
+ </nav>
+ <div class="edCenter">
+  <div class="topbar">
+   <button id="openBtn">📂 Open</button><input type="file" id="fileIn" accept="image/*,.heic,.heif,.dng,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.3fr,.iiq,.kdc,.dcr,.mrw,.x3f,.erf,.mef,.mos,.rwl" hidden>
+   <span class="sep"></span>
+   <button id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶</button><button id="redoBtn" title="Redo (Ctrl+Shift+Z)" disabled>↷</button>
+   <button id="cmpBtn" title="Hold to see the original (\)">◧ Compare</button>
+   <button id="splitBtn" title="Before/after split view">⇹ Split</button>
+   <span id="splitWrap"><input type="range" id="splitPos" min="0" max="100" value="50" style="width:90px"></span>
+   <button id="autoBtn" title="One-tap auto enhance">✨ Auto</button>
+   <button id="copyBtn" title="Copy edit settings">Copy edits</button><button id="pasteBtn" title="Paste edit settings">Paste</button>
+   <button id="bakeBtn" title="Merge all edits into the pixels">⤓ Bake</button>
+   <button id="resetBtn" title="Reset all adjustments">Reset</button><button id="revertBtn" title="Back to the original photo">Revert</button>
+   <button id="projSave" title="Save everything (layers, masks, edits) as a .lumina project you can reopen later">💾 Save project</button><input type="file" id="projIn" accept=".lumina,application/zip" hidden>
+   <span class="sep"></span>
+   <button id="zOut">−</button><span id="zoomLbl">–</span><button id="zIn">+</button><button id="zFit">Fit</button><button id="z100">1:1</button>
+   <span class="grow"></span>
+   <button id="moreBtn" class="mOnly" aria-expanded="false" title="More tools">⋯</button><button class="pri" id="exportBtn">Export ⤓</button>
+  </div>
+  <div id="canvasArea">
+   <div id="empty">
+    <h2>Open a photo</h2>
+    <p class="muted">Drag & drop, paste (Ctrl/⌘+V), choose a file (JPEG, PNG, WebP, GIF, AVIF, HEIC), or take a picture with the camera.</p>
+    <div class="row" style="justify-content:center"><button class="pri" id="emptyOpen">Choose photo</button><button id="emptyCam">Use camera</button><button id="emptyBlank">Blank canvas</button></div>
+    <div class="row" style="justify-content:center"><button id="emptySample">🏞 Try a sample photo</button><button id="emptyProj">📁 Open a project</button></div>
+    <div id="resumeBox" class="resume" hidden></div>
+   </div>
+   <div id="holder"><canvas id="display"></canvas><canvas id="overlay"></canvas></div>
+  </div>
+ </div>
+ <aside class="panel edSide" id="edPanel">
+  <div class="sec"><canvas id="histo" width="276" height="80"></canvas><div class="muted" id="imgInfo" style="margin-top:6px">No image</div></div>
+
+  <div data-p="adjust" class="on">
+   <div class="sec"><h4>Light <button data-reset="light">reset</button></h4><div id="g_light"></div></div>
+   <div class="sec"><h4>Color <button data-reset="color">reset</button></h4><div id="g_color"></div></div>
+   <div class="sec"><h4>Detail <button data-reset="detail">reset</button></h4><div id="g_detail"></div></div>
+   <div class="sec"><h4>Finish <button data-reset="effects">reset</button></h4><div id="g_effects"></div></div>
+   <div class="sec hint">Double-click a slider to reset it. Adjustments stay editable until you Bake or Export.</div>
+  </div>
+
+  <div data-p="filters">
+   <div class="sec"><h4>Filter strength</h4>
+    <label class="sl"><div class="top"><span>Amount</span><span id="presetAmtV">100</span></div><input type="range" id="presetAmt" min="0" max="150" value="100"></label>
+    <div class="row"><button id="savePreset">★ Save my preset</button><button id="lutBtn">Import .cube LUT</button><input type="file" id="lutIn" accept=".cube" hidden></div>
+    <div id="lutRow" style="display:none"><label class="sl"><div class="top"><span id="lutName">LUT</span><span></span></div><input type="range" id="lutAmt" min="0" max="100" value="100"></label><button id="lutDel">Remove LUT</button></div>
+    <div id="userPresets" class="seg" style="margin:6px 0"></div>
+    <div id="presetGrid"></div>
+   </div>
+  </div>
+
+  <div data-p="curves">
+   <div class="sec"><h4>Tone curve <button id="curveReset">reset</button></h4>
+    <div class="seg" id="curveCh" style="margin-bottom:8px"><button data-val="rgb" class="on">RGB</button><button data-val="r">Red</button><button data-val="g">Green</button><button data-val="b">Blue</button></div>
+    <canvas id="curveCv" width="260" height="260"></canvas>
+    <div class="row"><label>Preset</label><select id="curvePreset"><option value="">Choose…</option><option value="linear">Linear</option><option value="s">Medium contrast (S)</option><option value="strong">Strong contrast</option><option value="fade">Matte fade</option><option value="bright">Brighten</option><option value="dark">Darken</option><option value="invert">Negative</option><option value="cross">Cross process</option></select></div>
+    <div class="hint">Click to add a point, drag to move, double-click to remove.</div>
+   </div>
+   <div class="sec"><h4>Levels <button id="levelsReset">reset</button></h4><div id="g_levels"></div></div>
+  </div>
+
+  <div data-p="hsl">
+   <div class="sec"><h4>HSL / Color mixer</h4><div class="chips" id="hslChips"></div><div id="g_hsl" style="margin-top:8px"></div></div>
+   <div class="sec"><h4>Color grading <button data-reset="split">reset</button></h4><div id="g_split"></div></div>
+  </div>
+
+  <div data-p="fx">
+   <div class="sec"><h4>Creative effects</h4>
+    <div class="row"><label>Effect</label><select id="fxType">
+     <option value="none">None</option>
+     <optgroup label="Lens"><option value="tiltshift">Tilt-shift (miniature)</option><option value="lens">Lens blur (focus center)</option><option value="glow">Glow / Orton</option><option value="lightleak">Light leak</option><option value="bokeh">Bokeh overlay</option></optgroup>
+     <optgroup label="Art"><option value="oil">Oil painting</option><option value="watercolor">Watercolor</option><option value="cartoon">Cartoon</option><option value="sketch">Pencil sketch</option><option value="halftone">Halftone</option><option value="posterize">Posterize</option><option value="pixelate">Pixelate</option></optgroup>
+     <optgroup label="Color"><option value="colorsplash">Color splash (keep one color)</option><option value="duotone">Duotone</option><option value="infrared">Infrared</option><option value="thermal">Thermal camera</option><option value="threshold">Threshold (B/W)</option><option value="solarize">Solarize</option></optgroup>
+     <optgroup label="Retro & glitch"><option value="vhs">VHS</option><option value="glitch">Glitch</option><option value="rgbshift">RGB split</option><option value="scanlines">Scanlines</option><option value="dust">Dust & scratches</option></optgroup>
+     <optgroup label="Other"><option value="neon">Neon edges</option><option value="edges">Edge detect</option><option value="emboss">Emboss</option><option value="mirror">Mirror</option><option value="mirror4">Kaleidoscope</option></optgroup>
+    </select></div>
+    <label class="sl"><div class="top"><span>Amount</span><span id="fxAmtV">50</span></div><input type="range" id="fxAmt" min="0" max="100" value="50"></label>
+    <div class="row" id="duoRow"><label id="duoLbl">Colors</label><input type="color" id="fxC1" value="#1b1f5a"><input type="color" id="fxC2" value="#ffcc66"></div>
+   </div>
+  </div>
+
+  <div data-p="masks">
+   <div class="sec"><h4>Local adjustments</h4>
+    <div class="row"><button id="mkRadial">+ Radial</button><button id="mkLinear">+ Linear gradient</button><button id="mkBrush">+ Brush</button></div>
+    <div class="list" id="maskList"></div>
+    <label class="chk"><input type="checkbox" id="mkShow"> Show mask overlay</label>
+   </div>
+   <div class="sec" id="maskProps" style="display:none"><h4>Selected mask <button id="mkDel" class="dan">delete</button></h4>
+    <div id="g_mask"></div>
+    <label class="sl"><div class="top"><span>Feather</span><span></span></div><input type="range" id="mkFeather" min="1" max="100" value="50"></label>
+    <label class="chk"><input type="checkbox" id="mkInv"> Invert mask</label>
+    <div id="mkBrushRow"><label class="sl"><div class="top"><span>Brush size</span><span></span></div><input type="range" id="mkSize" min="2" max="300" value="60"></label><label class="chk"><input type="checkbox" id="mkErase"> Erase from mask</label></div>
+    <div class="hint" id="mkHint"></div>
+   </div>
+  </div>
+
+  <div data-p="ai">
+   <div class="sec"><h4>AI subject & background <span class="badge">on-device</span></h4>
+    <div class="hint" id="aiStatus">AI runs privately in your browser. The model loads the first time (a few MB).</div>
+    <label class="sl"><div class="top"><span>Edge softness</span><span></span></div><input type="range" id="aiFeather" min="0" max="40" value="6"></label>
+    <div class="btnGrid"><button class="pri" id="aiCut">Remove background</button><button id="aiPortrait">Portrait blur</button><button id="aiPop">Color pop</button><button id="aiStudio">Studio backdrop</button></div>
+    <label class="sl"><div class="top"><span>Portrait blur strength</span><span></span></div><input type="range" id="aiBlur" min="2" max="80" value="28"></label>
+    <div class="row"><label>New background</label><input type="color" id="aiColor" value="#e2e8f0"><input type="color" id="aiColor2" value="#64748b"></div>
+    <div class="btnGrid"><button id="aiBgColor">Solid color</button><button id="aiBgGrad">Gradient</button><button id="aiBgImg">Photo…</button><input type="file" id="aiBgIn" accept="image/*" hidden><button id="aiBgBlurFill">Blurred photo</button></div>
+   </div>
+   <div class="sec"><h4>Lens blur & bokeh studio</h4>
+    <label class="sl"><div class="top"><span>Aperture (blur)</span><span></span></div><input type="range" id="bkAmt" min="2" max="80" value="30"></label>
+    <div class="row"><label>Bokeh shape</label><select id="bkShape"><option value="circle">Circle</option><option value="hex">Hexagon (6 blades)</option><option value="oct">Octagon</option><option value="heart">Heart</option><option value="star">Star</option><option value="cateye">Cat-eye (vintage)</option></select></div>
+    <div class="row"><label>Lens character</label><select id="bkLens"><option value="clean">Clean modern</option><option value="swirl">Swirly (Helios-style)</option><option value="soap">Soap-bubble (Trioplan-style)</option></select></div>
+    <label class="sl"><div class="top"><span>Highlight bloom</span><span></span></div><input type="range" id="bkBloom" min="0" max="100" value="55"></label>
+    <label class="chk"><input type="checkbox" id="bkAI" checked> Keep people sharp (AI depth)</label>
+    <div class="row"><button class="pri grow" id="bkPick">Tap focus point & apply</button></div>
+    <div class="hint">Post-capture refocus: after pressing, click where focus should be. Blur grows with distance from that point.</div>
+   </div>
+   <div class="sec"><h4>Relight</h4>
+    <div class="row"><label>Light color</label><input type="color" id="rlColor" value="#ffd7a1"><label>Ambient</label><input type="range" id="rlAmb" min="-100" max="0" value="-30" style="width:80px"></div>
+    <label class="sl"><div class="top"><span>Intensity</span><span></span></div><input type="range" id="rlInt" min="5" max="100" value="55"></label>
+    <label class="sl"><div class="top"><span>Light size</span><span></span></div><input type="range" id="rlSize" min="5" max="100" value="40"></label>
+    <label class="chk"><input type="checkbox" id="rlSubj" checked> Light the subject only (AI)</label>
+    <button class="pri" id="rlPick" style="width:100%">Click to place the light</button>
+   </div>
+   <div class="sec"><h4>Sky replacement</h4>
+    <div class="row"><label>Sky</label><select id="skyType"><option value="blue">Clear blue</option><option value="clouds">Blue with clouds</option><option value="sunset">Sunset</option><option value="golden">Golden hour</option><option value="dusk">Dusk / blue hour</option><option value="night">Starry night</option><option value="storm">Stormy</option><option value="pastel">Pastel</option></select></div>
+    <label class="sl"><div class="top"><span>Detection sensitivity</span><span></span></div><input type="range" id="skyTol" min="5" max="100" value="45"></label>
+    <label class="sl"><div class="top"><span>Match foreground light</span><span></span></div><input type="range" id="skyHarm" min="0" max="100" value="35"></label>
+    <button class="pri" id="skyGo">Replace sky</button>
+    <div class="hint">Works best when the sky touches the top edge of the photo.</div>
+   </div>
+  </div>
+
+  <div data-p="assist">
+   <div class="sec"><h4>Ask AI <span class="badge">Claude</span></h4>
+    <div class="hint" id="asStatus">Describe the edit you want in plain words. Claude looks at the photo and sets the sliders, filter and effect for you.</div>
+    <textarea id="asPrompt" rows="3" placeholder="e.g. make it warm and moody like a film photo, brighten the face, soften the background"></textarea>
+    <div class="row"><button class="pri grow" id="asEdit">Apply AI edit</button><button id="asStop">Stop</button></div>
+    <div class="btnGrid"><button id="asAuto">Best look for this photo</button><button id="asDescribe">Describe photo</button><button id="asCaption">Caption & hashtags</button><button id="asCritique">Critique & tips</button></div>
+    <div id="asOut" class="hint" style="white-space:pre-wrap;color:var(--text);margin-top:10px"></div>
+    <button id="asCopy" style="display:none">Copy text</button>
+   </div>
+  </div>
+
+  <div data-p="face">
+   <div class="sec"><h4>Face retouch <span class="badge">AI landmarks</span></h4>
+    <div class="hint" id="faceStatus">Open this panel on a photo with faces.</div>
+    <div id="g_face"></div>
+    <div class="row"><label>Lip color</label><input type="color" id="fcLipC" value="#c2185b"><label>Blush</label><input type="color" id="fcBlushC" value="#f06292"></div>
+    <div class="row"><button class="pri grow" id="faceApply">Apply</button><button id="faceReset">Reset</button><button id="faceDetect">Re-detect</button></div>
+   </div>
+   <div class="sec"><h4>Face swap</h4>
+    <div class="btnGrid"><button id="fsSwap">Swap the 2 faces</button><button id="fsFrom">Face from another photo…</button></div><input type="file" id="fsIn" accept="image/*,.heic,.heif" hidden>
+    <label class="sl"><div class="top"><span>Blend softness</span><span></span></div><input type="range" id="fsFeather" min="0" max="100" value="45"></label>
+    <div class="hint">Uses 468 facial landmarks to warp and color-match the face.</div>
+   </div>
+   <div class="sec"><h4>Passport / ID photo</h4>
+    <div class="row"><label>Format</label><select id="ppFmt"><option value="us">USA 2×2 in</option><option value="eu" selected>EU / UK / Schengen 35×45 mm</option><option value="ca">Canada 50×70 mm</option><option value="in">India 35×45 mm</option><option value="cn">China 33×48 mm</option><option value="jp">Japan 35×45 mm</option><option value="au">Australia 35×45 mm</option></select></div>
+    <label class="chk"><input type="checkbox" id="ppWhite" checked> White background (AI)</label>
+    <div class="btnGrid"><button class="pri" id="ppMake">Make ID photo</button><button id="ppSheet">4×6 in print sheet</button></div>
+    <div class="hint">Check your country’s current rules before submitting; this follows the common size and head-height guidelines.</div>
+   </div>
+  </div>
+
+  <div data-p="crop">
+   <div class="sec"><h4>Aspect ratio</h4>
+    <div class="seg" id="cropAR">
+     <button data-val="free" class="on">Free</button><button data-val="orig">Original</button><button data-val="1">1:1</button><button data-val="1.3333">4:3</button><button data-val="0.75">3:4</button><button data-val="1.7778">16:9</button><button data-val="0.5625">9:16</button><button data-val="1.5">3:2</button><button data-val="0.6667">2:3</button><button data-val="0.8">4:5 IG</button><button data-val="1.91">1.91:1</button><button data-val="2.3333">21:9</button><button data-val="3">3:1 banner</button><button data-val="0.7071">A4</button>
+    </div>
+   </div>
+   <div class="sec"><h4>Straighten</h4>
+    <label class="sl"><div class="top"><span>Angle</span><span id="strV">0°</span></div><input type="range" id="straighten" min="-45" max="45" step="0.1" value="0"></label>
+    <div class="row"><button id="rotL">⟲ 90°</button><button id="rotR">⟳ 90°</button><button id="flipH">⇋ Flip H</button><button id="flipV">⇵ Flip V</button></div>
+   </div>
+   <div class="sec"><div class="row"><button class="pri grow" id="cropApply">Apply crop</button><button id="cropReset">Reset</button></div><div class="hint">Drag the box or its corners. Enter applies.</div></div>
+  </div>
+
+  <div data-p="geo">
+   <div class="sec"><h4>Perspective & lens</h4><div id="g_geo"></div>
+    <div class="row"><button class="pri grow" id="geoApply">Apply</button><button id="geoReset">Reset</button></div></div>
+   <div class="sec"><button class="pri" id="autoUpright" style="width:100%">✨ Auto perspective (straighten verticals)</button><div class="hint" id="uprightInfo">Detects converging vertical lines and tilt, then sets the sliders above.</div></div>
+   <div class="sec"><h4>4-point transform / document</h4>
+    <label class="chk"><input type="checkbox" id="quadOn"> Edit corners on the photo</label>
+    <div class="row"><button class="pri grow" id="quadApply">Flatten selection</button><button id="quadReset">Reset corners</button></div>
+    <button id="docEnhance" style="width:100%">Enhance document (crisp B&W)</button>
+    <div class="hint">Drag the 4 corners onto the edges of a page, screen, sign or painting, then Flatten.</div>
+   </div>
+  </div>
+
+  <div data-p="resize">
+   <div class="sec"><h4>Image size</h4>
+    <div class="row"><label>Width</label><input type="number" id="rsW" style="width:90px"></div>
+    <div class="row"><label>Height</label><input type="number" id="rsH" style="width:90px"></div>
+    <label class="chk"><input type="checkbox" id="rsLock" checked> Keep proportions</label>
+    <div class="seg"><button data-pct="25">25%</button><button data-pct="50">50%</button><button data-pct="75">75%</button><button data-pct="200">200%</button><button data-long="1080">Instagram 1080</button><button data-long="1920">Full HD</button><button data-long="3840">4K</button></div>
+    <div class="row" style="margin-top:10px"><button class="pri grow" id="rsApply">Apply resize</button></div>
+   </div>
+   <div class="sec"><h4>Enhance & upscale</h4>
+    <div class="btnGrid"><button id="upX2">Upscale 2×</button><button id="upX4">Upscale 4×</button></div>
+    <label class="sl"><div class="top"><span>Detail recovery</span><span></span></div><input type="range" id="upDet" min="0" max="100" value="60"></label>
+    <div class="hint">High-quality resampling with edge-aware sharpening and noise cleanup (max 12,000 px).</div>
+   </div>
+  </div>
+
+  <div data-p="liquify">
+   <div class="sec"><h4>Liquify</h4>
+    <div class="seg" id="lqMode"><button data-val="push" class="on">Push</button><button data-val="bloat">Bloat</button><button data-val="pinch">Pinch</button><button data-val="twirlR">Twirl ⟳</button><button data-val="twirlL">Twirl ⟲</button><button data-val="restore">Restore</button></div>
+    <label class="sl"><div class="top"><span>Brush size</span><span></span></div><input type="range" id="lqSize" min="5" max="400" value="90"></label>
+    <label class="sl"><div class="top"><span>Strength</span><span></span></div><input type="range" id="lqStr" min="1" max="100" value="45"></label>
+    <div class="hint">Drag to reshape. Restore paints the photo back to how it was when you opened Liquify.</div>
+   </div>
+  </div>
+
+  <div data-p="draw">
+   <div class="sec"><h4>Brush</h4>
+    <div class="seg" id="drType"><button data-val="pen" class="on">Pen</button><button data-val="marker">Marker</button><button data-val="highlighter">Highlighter</button><button data-val="neon">Neon</button><button data-val="spray">Spray</button><button data-val="eraser">Eraser</button></div>
+    <label class="sl"><div class="top"><span>Size</span><span></span></div><input type="range" id="drSize" min="1" max="200" value="12"></label>
+    <label class="sl"><div class="top"><span>Opacity</span><span></span></div><input type="range" id="drOp" min="5" max="100" value="100"></label>
+    <label class="sl"><div class="top"><span>Softness</span><span></span></div><input type="range" id="drSoft" min="0" max="100" value="0"></label>
+    <div class="row"><label>Color</label><input type="color" id="drColor" value="#ff3b30"></div>
+    <div class="swatches" data-for="drColor"></div>
+   </div>
+  </div>
+
+  <div data-p="text">
+   <div class="sec"><h4>Text <button id="txtAdd">+ Add</button></h4>
+    <textarea id="txt" rows="2">Your text</textarea>
+    <div class="row"><label>Font</label><select id="txtFont" class="grow">
+     <option value="system-ui,sans-serif">Sans</option><option value="Georgia,serif">Serif</option><option value="'Courier New',monospace">Mono</option><option value="Impact,'Arial Black',sans-serif">Impact (meme)</option><option value="'Brush Script MT','Segoe Script',cursive">Script</option><option value="'Trebuchet MS',sans-serif">Trebuchet</option><option value="'Times New Roman',serif">Times</option><option value="'Comic Sans MS','Comic Neue',cursive">Comic</option><option value="'Arial Black',sans-serif">Black</option><option value="Didot,'Bodoni MT',serif">Didot</option></select></div>
+    <div class="row"><button id="fontUp">＋ Add font file</button><button id="fontLocal">Use installed fonts</button><input type="file" id="fontIn" accept=".ttf,.otf,.woff,.woff2,font/*" multiple hidden></div>
+    <label class="sl"><div class="top"><span>Size</span><span></span></div><input type="range" id="txtSize" min="10" max="300" value="70"></label>
+    <label class="sl"><div class="top"><span>Rotation</span><span></span></div><input type="range" id="txtRot" min="-180" max="180" value="0"></label>
+    <label class="sl"><div class="top"><span>Letter spacing</span><span></span></div><input type="range" id="txtLs" min="-10" max="80" value="0"></label>
+    <label class="sl"><div class="top"><span>Curve</span><span></span></div><input type="range" id="txtArc" min="-300" max="300" value="0"></label>
+    <div class="row"><label>Color</label><input type="color" id="txtColor" value="#ffffff"></div>
+    <div class="swatches" data-for="txtColor"></div>
+    <div class="row"><label>Outline</label><input type="color" id="txtStroke" value="#000000"></div>
+    <label class="sl"><div class="top"><span>Outline width</span><span></span></div><input type="range" id="txtSW" min="0" max="30" value="0"></label>
+    <div class="seg" id="txtAlign"><button data-val="left">Left</button><button data-val="center" class="on">Center</button><button data-val="right">Right</button></div>
+    <label class="chk"><input type="checkbox" id="txtBold" checked> Bold</label>
+    <label class="chk"><input type="checkbox" id="txtItalic"> Italic</label>
+    <label class="chk"><input type="checkbox" id="txtShadow" checked> Drop shadow</label>
+    <div class="row"><label class="chk"><input type="checkbox" id="txtBg"> Background box</label><input type="color" id="txtBgC" value="#000000"></div>
+    <div class="row"><button id="memeTop">Meme top</button><button id="memeBot">Meme bottom</button><button id="wmAdd">Watermark</button></div>
+    <div class="hint">Click the photo to place text. Click existing text to select it, then drag to move, use the corner to scale and the top dot to rotate.</div>
+   </div>
+  </div>
+
+  <div data-p="stickers">
+   <div class="sec"><h4>Stickers</h4>
+    <label class="sl"><div class="top"><span>Size</span><span></span></div><input type="range" id="stSize" min="20" max="600" value="140"></label>
+    <label class="sl"><div class="top"><span>Rotation</span><span></span></div><input type="range" id="stRot" min="-180" max="180" value="0"></label>
+    <div id="stickerGrid"></div>
+    <div class="hint">Pick a sticker, then click the photo. Stickers stay movable in Layers.</div>
+   </div>
+  </div>
+
+  <div data-p="shapes">
+   <div class="sec"><h4>Shape</h4>
+    <div class="seg" id="shType"><button data-val="rect" class="on">Rectangle</button><button data-val="round">Rounded</button><button data-val="ellipse">Ellipse</button><button data-val="line">Line</button><button data-val="arrow">Arrow</button><button data-val="star">Star</button><button data-val="heart">Heart</button><button data-val="triangle">Triangle</button><button data-val="bubble">Speech bubble</button></div>
+    <label class="sl"><div class="top"><span>Stroke width</span><span></span></div><input type="range" id="shW" min="0" max="60" value="6"></label>
+    <label class="sl"><div class="top"><span>Opacity</span><span></span></div><input type="range" id="shOp" min="5" max="100" value="100"></label>
+    <div class="row"><label>Stroke</label><input type="color" id="shStroke" value="#ffffff"></div>
+    <div class="row"><label class="chk"><input type="checkbox" id="shFillOn"> Fill</label><input type="color" id="shFill" value="#3b82f6"></div>
+    <div class="hint">Drag on the photo to draw. Hold Shift for a square or circle.</div>
+   </div>
+  </div>
+
+  <div data-p="layers">
+   <div class="sec"><h4>Layers <button id="lyFlatten">Flatten</button></h4>
+    <div class="list" id="layerList"></div>
+    <div class="row"><button id="lyAddImg">+ Image layer</button><button id="lyDouble">Double exposure</button><input type="file" id="lyImgIn" accept="image/*" hidden></div>
+   </div>
+   <div class="sec" id="lyProps" style="display:none"><h4>Selected layer</h4>
+    <label class="sl"><div class="top"><span>Opacity</span><span></span></div><input type="range" id="lyOp" min="0" max="100" value="100"></label>
+    <label class="sl"><div class="top"><span>Scale %</span><span></span></div><input type="range" id="lyScale" min="5" max="400" value="100"></label>
+    <label class="sl"><div class="top"><span>Rotation</span><span></span></div><input type="range" id="lyRot" min="-180" max="180" value="0"></label>
+    <div class="row"><label>Blend mode</label><select id="lyBlend"><option value="source-over">Normal</option><option>multiply</option><option>screen</option><option>overlay</option><option>darken</option><option>lighten</option><option>color-dodge</option><option>color-burn</option><option>hard-light</option><option>soft-light</option><option>difference</option><option>exclusion</option><option>hue</option><option>saturation</option><option>color</option><option>luminosity</option></select></div>
+    <div class="row"><button id="lyUp">▲ Forward</button><button id="lyDown">▼ Back</button><button id="lyDup">Duplicate</button><button id="lyDel" class="dan">Delete</button></div>
+   </div>
+  </div>
+
+  <div data-p="retouch">
+   <div class="sec"><h4>Retouch tool</h4>
+    <div class="seg" id="rtMode"><button data-val="heal" class="on">Spot heal</button><button data-val="remove">Object remover</button><button data-val="clone">Clone stamp</button><button data-val="blur">Blur brush</button><button data-val="sharpenb">Sharpen brush</button><button data-val="pixelate">Pixelate / censor</button><button data-val="redeye">Red-eye</button><button data-val="dodge">Dodge</button><button data-val="burn">Burn</button><button data-val="desat">Desaturate</button><button data-val="sat">Saturate</button></div>
+    <label class="sl"><div class="top"><span>Brush size</span><span></span></div><input type="range" id="rtSize" min="2" max="200" value="30"></label>
+    <label class="sl"><div class="top"><span>Strength</span><span></span></div><input type="range" id="rtStr" min="1" max="100" value="50"></label>
+    <button id="cloneSrcBtn" style="display:none">Set clone source</button>
+    <div class="hint" id="rtHint"></div>
+   </div>
+  </div>
+
+  <div data-p="bg">
+   <div class="sec"><h4>Manual cutout</h4>
+    <div class="seg" id="bgMode"><button data-val="magic" class="on">Magic wand</button><button data-val="global">Remove color</button><button data-val="restore">Restore brush</button><button data-val="erase">Eraser brush</button><button data-val="pick">Eyedropper</button></div>
+    <label class="sl"><div class="top"><span>Tolerance</span><span></span></div><input type="range" id="bgTol" min="1" max="100" value="18"></label>
+    <label class="sl"><div class="top"><span>Brush size</span><span></span></div><input type="range" id="bgSize" min="2" max="200" value="40"></label>
+    <div class="row"><button id="keyGreen">Green screen</button><button id="keyBlue">Blue screen</button><button id="keyWhite">Remove white</button></div>
+    <div class="row"><label>Fill transparent with</label><input type="color" id="bgFillC" value="#ffffff"><button id="bgFill">Fill</button></div>
+    <div class="row" id="pickOut"></div>
+    <div class="hint" id="bgHint"></div>
+    <div class="hint">For automatic people cutouts, use the AI panel.</div>
+   </div>
+  </div>
+
+  <div data-p="frame">
+   <div class="sec"><h4>Frames & borders</h4>
+    <div class="row"><label>Style</label><select id="frStyle"><option value="solid">Solid border</option><option value="line">Border + inner line</option><option value="polaroid">Polaroid</option><option value="film">Film strip</option><option value="shadow">Drop shadow</option><option value="blurfill">Blurred fill to ratio (no crop)</option><option value="padfill">Color fill to ratio (no crop)</option><option value="none">Rounded corners only</option></select></div>
+    <div class="row" id="frRatioRow"><label>Ratio</label><select id="frRatio"><option value="1">1:1</option><option value="0.8">4:5</option><option value="0.5625">9:16 story</option><option value="1.7778">16:9</option><option value="1.5">3:2</option></select></div>
+    <label class="sl"><div class="top"><span>Border size %</span><span></span></div><input type="range" id="frSize" min="0" max="20" step="0.5" value="4"></label>
+    <label class="sl"><div class="top"><span>Corner radius %</span><span></span></div><input type="range" id="frRad" min="0" max="50" value="0"></label>
+    <div class="row"><label>Color</label><input type="color" id="frColor" value="#ffffff"></div>
+    <div class="swatches" data-for="frColor"></div>
+    <div class="row" style="margin-top:10px"><button class="pri grow" id="frApply">Apply frame</button></div>
+   </div>
+  </div>
+
+  <div data-p="history"><div class="sec"><h4>History</h4><div class="list" id="histList" style="max-height:none"></div><div class="hint">Click a step to jump back to it.</div></div></div>
+
+  <div data-p="grade">
+   <div class="sec"><h4>Scopes</h4><div class="seg" id="scTypeEd"><button data-val="wave" class="on">Waveform</button><button data-val="parade">RGB parade</button><button data-val="vector">Vectorscope</button></div>
+    <canvas id="edScope" width="560" height="300" style="width:100%;background:#000;border-radius:8px;margin-top:6px"></canvas><div class="hint" id="edScopeHint">Waveform: brightness across the frame, left to right. Top = white, bottom = black.</div></div>
+   <div class="sec"><h4>Proof &amp; view</h4>
+    <div class="row"><label>View as</label><select id="pfView"><option value="">Normal</option><option value="gamut">Print gamut warning</option><option value="value">Values only (grayscale)</option><option value="protan">Protanopia (red-blind)</option><option value="deutan">Deuteranopia (green-blind)</option><option value="tritan">Tritanopia (blue-blind)</option></select></div>
+    <label class="chk"><input type="checkbox" id="pfPaper"> Simulate matte paper (softer blacks, duller whites)</label>
+    <div class="hint">Preview only; exports are not changed. The gamut warning shades colors too saturated for typical CMYK printing (an approximation, not an ICC soft proof).</div></div>
+   <div class="sec"><h4>Point color</h4><div class="row"><button id="pcPick">⌖ Pick a color</button><span id="pcSw" style="width:28px;height:28px;border-radius:6px;border:1px solid var(--border);display:inline-block"></span><button id="pcOff">Clear</button></div>
+    <div class="row"><label>Hue shift</label><input type="range" id="pcH" min="-60" max="60" value="0"><span id="pcHV">0</span></div>
+    <div class="row"><label>Saturation</label><input type="range" id="pcS" min="-100" max="100" value="0"><span id="pcSV">0</span></div>
+    <div class="row"><label>Luminance</label><input type="range" id="pcL" min="-100" max="100" value="0"><span id="pcLV">0</span></div>
+    <div class="row"><label>Range</label><input type="range" id="pcR" min="5" max="90" value="25"><span id="pcRV">25</span></div>
+    <label class="chk"><input type="checkbox" id="pcShow"> Show affected area</label><div class="hint">Pick any color in the photo (a jacket, the sky, skin) and change just that color.</div></div>
+   <div class="sec"><h4>Color grading <button class="mini" id="grReset" style="float:right">Reset</button></h4>
+    <div class="hint">Drag in a wheel to tint that tonal range; the slider under it brightens or darkens it.</div>
+    <div class="grWheels" id="grWheels"></div>
+    <div class="row"><label>Blending</label><input type="range" id="grBlend" min="0" max="100" value="50"><span id="grBlendV">50</span></div>
+    <div class="row"><label>Balance</label><input type="range" id="grBal" min="-100" max="100" value="0"><span id="grBalV">0</span></div></div>
+   <div class="sec"><h4>Detail &amp; lens</h4>
+    <div class="row"><label>Texture</label><input type="range" id="grTex" min="-100" max="100" value="0"><span id="grTexV">0</span></div>
+    <div class="row"><label>Chromatic aberration fix</label><input type="range" id="grCA" min="-100" max="100" value="0"><span id="grCAV">0</span></div>
+    <div class="row"><label>Defringe purple</label><input type="range" id="grDfP" min="0" max="100" value="0"><span id="grDfPV">0</span></div>
+    <div class="row"><label>Defringe green</label><input type="range" id="grDfG" min="0" max="100" value="0"><span id="grDfGV">0</span></div>
+    <label class="chk"><input type="checkbox" id="clipWarn"> Show clipping (J): red = blown highlights, blue = crushed shadows</label></div>
+  </div>
+  <div data-p="studio">
+   <div class="sec"><h4>Match color to a reference</h4>
+    <div class="row"><select id="mcSrc" class="grow"></select><button id="mcFile">Choose file…</button></div>
+    <div class="row"><label>Amount</label><input type="range" id="mcAmt" min="0" max="100" value="80"><span id="mcAmtV">80</span></div>
+    <label class="chk"><input type="checkbox" id="mcLum" checked> Match brightness &amp; contrast too</label>
+    <button class="pri" id="mcGo">Match colors</button><input type="file" id="mcIn" accept="image/*" hidden></div>
+   <div class="sec"><h4>Privacy redaction</h4>
+    <div class="row"><label>Style</label><select id="rdStyle"><option value="pixel">Pixelate</option><option value="blur">Blur</option><option value="bar">Solid block</option></select></div>
+    <button id="rdGo">Redact all faces</button><div class="hint">Finds every face and hides it. Use the Retouch tool’s pixelate brush for number plates or text.</div></div>
+   <div class="sec"><h4>Smart crop for social media</h4>
+    <div id="scList" class="scList"></div>
+    <div class="row"><button class="pri" id="scZip">Export checked as ZIP</button><button id="scApply">Crop photo to first checked</button></div>
+    <div class="hint">Crops are centred on faces when found, otherwise on the most detailed part of the photo.</div></div>
+   <div class="sec"><h4>Color palette</h4><div class="row"><button id="palGo">Extract palette</button><button id="palPng">Save palette image</button><button id="palCss">Copy as CSS</button></div>
+    <div id="palOut" class="palOut"></div><textarea id="palTxt" rows="3" style="width:100%;display:none" readonly></textarea></div>
+   <div class="sec"><h4>Snapshots</h4><div class="row"><input id="snName" placeholder="Snapshot name" class="grow"><button id="snAdd">Save</button></div><div class="list" id="snList"></div>
+    <div class="hint">Snapshots keep a complete version of your edit to return to, separate from undo history.</div></div>
+   <div class="sec"><h4>Dust &amp; spots</h4>
+    <div class="row"><label>Sensitivity</label><input type="range" id="dsSens" min="1" max="100" value="50"><span id="dsSensV">50</span></div>
+    <div class="row"><label>Max spot size</label><input type="range" id="dsSize" min="1" max="100" value="35"><span id="dsSizeV">35</span></div>
+    <label class="chk"><input type="checkbox" id="dsVis"> Visualize spots (shows dust as white dots on black)</label>
+    <div class="row"><button id="dsFind">Find spots</button><button class="pri" id="dsGo">Remove spots</button></div><div class="hint" id="dsHint">Finds sensor dust and small specks in smooth areas such as skies and backdrops, and heals them.</div></div>
+   <div class="sec"><h4>Mockup</h4>
+    <div class="row"><label>Style</label><select id="mkStyle"><option value="frame">Framed print on a wall</option><option value="phone">Phone</option><option value="laptop">Laptop</option><option value="tablet">Tablet</option><option value="polaroid">Instant photo</option><option value="postcards">Stack of prints</option></select></div>
+    <div class="row"><label>Background</label><input type="color" id="mkBg" value="#e9e4dc"><select id="mkFrame"><option value="#1b1b1b">Black frame</option><option value="#f4f4f2">White frame</option><option value="#8a6240">Wood frame</option></select></div>
+    <div class="row"><button class="pri" id="mkGo">Make mockup</button><button id="mkOpen">Open mockup in editor</button></div></div>
+   <div class="sec"><h4>Expand canvas</h4>
+    <div class="row"><label>Target shape</label><select id="exAr"><option value="pct">Add border (%)</option><option value="1">1:1</option><option value="0.8">4:5</option><option value="0.5625">9:16</option><option value="1.7778">16:9</option><option value="1.5">3:2</option><option value="2.3333">21:9</option></select></div>
+    <div class="row"><label>Border</label><input type="range" id="exPct" min="2" max="50" value="15"><span id="exPctV">15</span></div>
+    <div class="row"><label>Fill</label><select id="exFill"><option value="smart">Smart extend (continues the edges)</option><option value="smooth">Smooth fill</option><option value="blur">Blurred photo</option><option value="color">Solid color</option></select><input type="color" id="exCol" value="#ffffff"></div>
+    <button class="pri" id="exGo">Expand</button><div class="hint">Extends the scene beyond its edges to fit a new shape. Works best with skies, walls, water and other simple backgrounds.</div></div>
+   <div class="sec"><h4>Before / after</h4><div class="row"><select id="baLay"><option value="h">Side by side</option><option value="v">Stacked</option><option value="split">Split frame</option></select><button id="baGo">Export comparison</button></div></div>
+   <div class="sec"><h4>Layered export</h4><button id="psdGo">Export layered PSD</button><div class="hint">Opens in Photoshop, Photopea, GIMP and Affinity. The edited photo is the background; every text, sticker, shape and image layer stays a separate layer.</div></div>
+  </div>
+  <div data-p="info"><div class="sec"><h4>Photo info (EXIF)</h4><div id="exifBox" class="kv"></div><div class="hint">Camera details are never exported, and neither is GPS location.</div></div>
+   <div class="sec"><h4>Title, caption &amp; credits</h4>
+    <div class="row"><label>Title</label><input type="text" id="mdTitle" class="grow"></div>
+    <div class="row"><label>Caption</label></div><textarea id="mdCaption" rows="3" style="width:100%"></textarea>
+    <div class="row"><label>Keywords</label><input type="text" id="mdKw" class="grow" placeholder="beach, sunset, family"></div>
+    <div class="row"><label>Creator</label><input type="text" id="mdBy" class="grow"></div>
+    <div class="row"><label>Copyright</label><input type="text" id="mdCopy" class="grow" placeholder="© 2026 Your Name"></div>
+    <div class="row"><label>Rating</label><div class="seg" id="mdRate"><button data-r="0">–</button><button data-r="1">★</button><button data-r="2">★★</button><button data-r="3">★★★</button><button data-r="4">★★★★</button><button data-r="5">★★★★★</button></div></div>
+    <div class="hint">Written into exported JPEG and PNG files (EXIF + XMP, read by Lightroom, Photoshop, Windows and macOS) and searchable in the Gallery. Creator and copyright are remembered for your next photo.</div></div></div>
+ </aside>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="galView" class="view">
+ <div class="galBar">
+  <b id="galCount">0 items</b>
+  <button id="galImport">＋ Import</button><input type="file" id="galFile" accept="image/*,video/*,.heic,.heif,.dng,.cr2,.cr3,.nef,.nrw,.arw,.srf,.sr2,.raf,.orf,.rw2,.pef,.srw,.3fr,.iiq,.kdc,.dcr,.mrw,.x3f,.erf,.mef,.mos,.rwl" multiple hidden>
+  <span class="muted">Collage:</span>
+  <select id="colLayout"><option value="2h">2 side-by-side</option><option value="2v">2 stacked</option><option value="3a">3 (1 + 2)</option><option value="3h">3 columns</option><option value="4">2×2 grid</option><option value="5">5 mosaic</option><option value="6">3×2 grid</option><option value="9">3×3 grid</option></select>
+  <select id="colRatio"><option value="1">1:1</option><option value="0.8">4:5</option><option value="1.7778">16:9</option><option value="0.5625">9:16 story</option><option value="1.5">3:2</option></select>
+  <label class="muted">Gap <input type="range" id="colGap" min="0" max="60" value="12" style="width:70px;vertical-align:middle"></label>
+  <label class="muted">Round <input type="range" id="colRad" min="0" max="50" value="0" style="width:60px;vertical-align:middle"></label>
+  <input type="color" id="colBg" value="#ffffff" title="Collage background">
+  <button class="pri" id="colMake">Collage</button>
+  <button id="galSlide">Slideshow video</button>
+  <button id="galGif">GIF</button>
+  <button id="galBatch">Apply current edits</button>
+  <button id="galHdr">Merge HDR</button>
+  <button id="galPano">Panorama</button>
+  <button id="galCloud" style="display:none">☁ Cloud sync: off</button>
+  <span class="grow"></span>
+  <select id="galFilter" title="Filter"><option value="all">All</option><option value="image">Photos</option><option value="video">Videos</option><option value="flag">Flagged</option><option value="3">★★★+</option><option value="5">★★★★★</option><option value="good">Good takes</option></select>
+  <button id="galCompare">Compare 2</button><button id="galCull" title="Score sharpness, find duplicates and suggest rejects">🧹 Cull</button><button id="galPrint">🖨 Print / contact sheet</button><button id="galWeb">🌐 Web gallery</button><button id="galKb">🎬 Slideshow video</button><select id="galColor" title="Find by color"><option value="">Any color</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="cyan">Cyan / teal</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="pink">Pink</option><option value="bw">Black &amp; white</option><option value="dark">Dark</option><option value="bright">Bright</option></select><select id="galSort" title="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="rating">Highest rated</option><option value="sharp">Sharpest (after Cull)</option><option value="hue">By color</option><option value="size">Largest file</option></select>
+  <select id="albumSel" title="Album"><option value="">All albums</option></select><input type="text" id="albumName" placeholder="New album" style="width:100px"><button id="albumAdd">Add selected to album</button>
+  <input type="text" id="galSearch" placeholder="Search notes, clips…" style="width:140px">
+  <select id="exSelFmt" title="Export format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select><select id="exSelMax" title="Export size"><option value="0">Original size</option><option value="4096">4096 px</option><option value="2048">2048 px</option><option value="1080">1080 px</option></select><button id="exSel" title="Resized, converted, metadata & geotags removed">Export selected (.zip)</button>
+  <input type="password" id="pinIn" placeholder="PIN" style="width:64px" inputmode="numeric"><button id="privMove">🔒 Move to Private</button><button id="privUnlock">Unlock Private</button><button id="privLock" style="display:none">Lock</button>
+  <button id="galSelAll">Select all</button>
+  <button id="galDelSel" class="dan">Delete selected</button>
+ </div>
+ <div id="galGrid"></div>
+</section>
+</main>
+
+<div class="modal" id="cmpModal"><div style="width:min(1100px,96vw)"><h3>Compare</h3><div style="display:flex;gap:8px"><img id="cmpA" style="width:50%;object-fit:contain;max-height:70vh;background:#000"><img id="cmpB" style="width:50%;object-fit:contain;max-height:70vh;background:#000"></div><div class="row" style="margin-top:10px"><button id="cmpKeepA">★ Rate left 5</button><button id="cmpKeepB">★ Rate right 5</button><span class="grow"></span><button id="cmpClose">Close</button></div></div></div>
+<div class="modal" id="vidModal"><div><h3>Video tools</h3><video id="vmVid" controls playsinline style="width:100%;max-height:50vh;background:#000"></video>
+ <div class="row"><label>Trim start (s)</label><input type="number" id="vmIn" value="0" step="0.1" min="0" style="width:70px"><label>End (s)</label><input type="number" id="vmOut" step="0.1" min="0" style="width:70px"><button id="vmSetIn">Set in</button><button id="vmSetOut">Set out</button></div>
+ <div class="row"><label>Speed / conform</label><select id="vmSpeed"><option value="1">1× (trim only)</option><option value="0.5">0.5× slow motion</option><option value="0.25">0.25× slow motion</option><option value="2">2× fast</option></select></div>
+ <div class="row"><button class="pri" id="vmGo">Export new clip</button><span class="grow"></span><button id="vmClose">Close</button></div><div class="muted" id="vmInfo"></div></div></div>
+<div class="modal" id="exportModal"><div>
+ <h3>Export</h3>
+ <div class="row"><label>Preset</label><select id="exPreset"></select><button id="exPresetSave" title="Save these settings as a preset">＋</button><button id="exPresetDel" title="Delete this preset">−</button></div>
+ <div class="row"><label>File name</label><input type="text" id="exName" value="lumina-edit" style="width:170px"></div>
+ <div class="row"><label>Format</label><select id="exFmt"><option value="image/jpeg">JPEG</option><option value="image/png">PNG (keeps transparency)</option><option value="image/webp">WebP</option><option value="image/tiff">TIFF (lossless, for print)</option></select></div>
+ <label class="sl" id="exQRow"><div class="top"><span>Quality</span><span></span></div><input type="range" id="exQ" min="10" max="100" value="92"></label>
+ <div class="row"><label>Size</label><select id="exScale"><option value="1">100% (full resolution)</option><option value="0.75">75%</option><option value="0.5">50%</option><option value="0.25">25%</option><option value="2">200%</option></select></div>
+<div class="row"><label>Long edge</label><select id="exSizeMode"><option value="scale">Use size above</option><option value="long">Fit long edge to…</option><option value="short">Fit short edge to…</option></select><input type="number" id="exLong" value="2048" min="64" max="20000" style="width:84px"><span class="muted">px</span></div>
+ <div class="row"><label>Output sharpening</label><select id="exSharp"><option value="none">None</option><option value="screen">For screen</option><option value="matte">For matte paper</option><option value="glossy">For glossy paper</option></select></div>
+ <div class="row"><label>Color profile</label><select id="exProf"><option value="srgb">sRGB (web & most printers)</option></select></div>
+ <label class="chk"><input type="checkbox" id="exMeta" checked> Include title, caption, keywords, rating &amp; credits (from Info)</label>
+ <label class="chk"><input type="checkbox" id="exReedit" checked> Saving to Gallery keeps all edits, so you can re-edit it later</label>
+ <div class="muted" id="exInfo"></div>
+ <div class="row" style="margin-top:14px">
+  <button class="pri" id="exDl">Download</button><button id="exCopyImg">Copy</button><button id="exShare">Share</button><button id="exGal">Save to Gallery</button>
+  <span class="grow"></span><button id="exClose">Close</button>
+ </div>
+</div></div>
+
+<div id="flash"></div>
+<div id="toast"></div>
+<div class="modal" id="cmdk"><div class="cmdBox"><input id="cmdIn" placeholder="Search tools, adjustments, presets, settings…  (Ctrl/⌘ K)" autocomplete="off"><div id="cmdList" class="cmdList"></div><div class="hint">↑ ↓ to choose · Enter to run · Esc to close · ? for all shortcuts</div></div></div>
+<div class="modal" id="keysModal"><div><h3>Keyboard shortcuts</h3><div class="kv" id="keysList"></div><div class="row" style="justify-content:flex-end"><button id="keysClose">Close</button></div></div></div>
+<div class="modal" id="prModal"><div><h3>Print layout (PDF)</h3>
+ <div class="row"><label>Paper</label><select id="prPaper"><option value="612x792">Letter 8.5×11 in</option><option value="595x842">A4</option><option value="842x1191">A3</option><option value="288x432">4×6 in</option><option value="360x504">5×7 in</option><option value="576x720">8×10 in</option><option value="792x1224">Tabloid 11×17 in</option></select></div>
+ <div class="row"><label>Orientation</label><select id="prOri"><option value="auto">Auto</option><option value="p">Portrait</option><option value="l">Landscape</option></select></div>
+ <div class="row"><label>Photos per page</label><select id="prN"><option value="1">1 (full page print)</option><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="9">9</option><option value="12">12</option><option value="20" selected>20 (contact sheet)</option><option value="35">35</option></select></div>
+ <div class="row"><label>Margin</label><select id="prMar"><option value="18">0.25 in</option><option value="36" selected>0.5 in</option><option value="72">1 in</option><option value="0">Borderless</option></select></div>
+ <label class="chk"><input type="checkbox" id="prCap" checked> Captions (name, date, rating)</label><label class="chk"><input type="checkbox" id="prFill"> Fill each cell (crop)</label>
+ <div class="row"><input id="prTitle" placeholder="Page title (optional)" class="grow"></div>
+ <div class="row" style="justify-content:flex-end"><button id="prCancel">Cancel</button><button class="pri" id="prGo">Make PDF</button></div></div></div>
+<div class="modal" id="wgModal"><div><h3>Web gallery</h3><div class="row"><input id="wgTitle" placeholder="Gallery title" class="grow"></div>
+ <div class="row"><label>Style</label><select id="wgTheme"><option value="black">Black</option><option value="gray">Gray</option><option value="white">White</option></select></div>
+ <div class="row"><label>Image size</label><select id="wgSize"><option value="1600">1600 px</option><option value="2048" selected>2048 px</option><option value="3000">3000 px</option></select></div>
+ <label class="chk"><input type="checkbox" id="wgDl" checked> Let visitors download photos</label><div class="hint">Makes a ZIP with a ready-to-upload website: a thumbnail grid and a full-screen viewer with arrow keys and swipe.</div>
+ <div class="row" style="justify-content:flex-end"><button id="wgCancel">Cancel</button><button class="pri" id="wgGo">Make web gallery</button></div></div></div>
+<div class="modal" id="kbModal"><div><h3>Slideshow video</h3>
+ <div class="row"><label>Shape</label><select id="kbAr"><option value="1920x1080">16:9 landscape (1080p)</option><option value="1080x1920">9:16 vertical (Reels, TikTok)</option><option value="1080x1080">1:1 square</option><option value="1280x720">16:9 (720p, smaller file)</option></select></div>
+ <div class="row"><label>Seconds per photo</label><input type="number" id="kbSec" value="3" min="1" max="15" step="0.5" style="width:70px"></div>
+ <div class="row"><label>Transition</label><select id="kbTr"><option value="fade">Crossfade</option><option value="black">Fade through black</option><option value="slide">Slide</option><option value="cut">Cut</option></select></div>
+ <label class="chk"><input type="checkbox" id="kbMove" checked> Slow pan &amp; zoom (Ken Burns)</label><label class="chk"><input type="checkbox" id="kbFace" checked> Keep faces in frame</label>
+ <div class="row"><input id="kbTitle" placeholder="Opening title (optional)" class="grow"></div>
+ <div class="row"><label>Music</label><button id="kbMusicBtn">Choose audio file…</button><span id="kbMusicNm" class="muted"></span><input type="file" id="kbMusic" accept="audio/*" hidden></div>
+ <div class="hint">Uses the ticked photos, or all photos if none are ticked. The video records in real time, so a 20-photo slideshow takes about a minute.</div>
+ <div class="row" style="justify-content:flex-end"><button id="kbCancel">Cancel</button><button class="pri" id="kbGo">Make video</button></div></div></div>
+<div class="modal" id="welcome"><div style="width:min(560px,94vw)"><h3>Welcome to Lumina</h3>
+ <p class="muted" style="margin-top:0">A camera, a photo editor and a photo library in one page. Nothing is uploaded: your photos stay on this device.</p>
+ <div class="wGrid"><div><b>📷 Shoot</b><span>Pro controls, RAW-style looks, night, HDR, panorama, video and 20 more modes.</span></div><div><b>🎨 Edit</b><span>Light, color grading, masks, retouch, AI cutout, layers and export to PSD.</span></div><div><b>🖼 Organize</b><span>Rate, cull, albums, color search, prints, web galleries and slideshow videos.</span></div></div>
+ <div class="hint">Tip: press <b>Ctrl/⌘ K</b> or <b>/</b> to search every tool, and <b>?</b> for shortcuts. Pick a white, gray or black background at the top right.</div>
+ <div class="row" style="justify-content:flex-end"><button id="wCam">Start the camera</button><button id="wSample">Try a sample photo</button><button class="pri" id="wClose">Get started</button></div></div></div>
+<script src="js/core.js"></script>
+<script src="js/x-core.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/x-edit.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/x-tools.js"></script>
+<script src="js/x-tools2.js"></script>
+<script src="js/objects.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/x-gallery.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/x-media.js"></script>
+<script src="js/x-camera.js"></script>
+
+<script src="js/x3-raw.js"></script>
+<script src="js/x3-merge.js"></script>
+<script src="js/x3-face.js"></script>
+<script src="js/x3-assist.js"></script>
+<script src="js/x3-camera.js"></script>
+<script src="js/x3-cloud.js"></script><script src="js/x4-pro.js"></script>
+<script src="js/x4-capture.js"></script>
+<script src="js/x4-video.js"></script>
+<script src="js/x5-gl.js"></script>
+<script src="js/x5-pro.js"></script>
+<script src="js/x5-capture.js"></script>
+<script src="js/x5-gallery.js"></script>
+<script src="js/x6.js"></script>
+<script src="js/x7.js"></script>
+<script src="js/x8.js"></script>
+<script src="js/x9.js"></script>
+<script src="js/x10.js"></script>
+<script src="js/x11.js"></script>
+<script src="js/x12.js"></script>
+<script src="js/x13.js"></script>
+<script src="js/x14.js"></script>
+<script src="js/x15.js"></script>
+<script src="js/boot.js"></script>
+<script>window.KIT_SITE={"name": "Lumina", "key": "lumina", "tagline": "Camera and photo editor", "description": "Lumina turns your device into a beautiful camera with filters and a photo editor, so every shot looks its best.", "chips": ["📷 Camera", "🎨 Filters", "🛠️ Editor", "💾 Save & share"], "share": "Lumina is a free camera and photo editor. Try it:", "freeNote": "The camera and filters stay free for everyone."};</script><script src="/kit/shell.js?v=2"></script>
+</body>
+</html>

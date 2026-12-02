@@ -356,7 +356,17 @@
     var params = new URLSearchParams(location.search);
     var off = false; try { off = localStorage.getItem(WKEY) === "off" || sessionStorage.getItem(WKEY); sessionStorage.setItem(WKEY, "1"); } catch (x) { /* ignore */ }
     if (params.has("source") || params.has("embed")) off = true;
-    if (!off && S.welcome !== false) setTimeout(welcome, 600);
+    if (S.hostWelcome) {
+      // The app has its own welcome screen: put the store QR block inside it instead of a second popup.
+      var add = function () {
+        document.querySelectorAll(S.hostWelcome).forEach(function (el) {
+          if (el.querySelector(".kit-store")) return;
+          var b = storeBlock(); b.style.marginTop = "12px"; el.appendChild(b);
+        });
+      };
+      add();
+      var pend = 0; new MutationObserver(function () { if (pend) return; pend = setTimeout(function () { pend = 0; add(); }, 250); }).observe(document.body, { childList: true, subtree: true });
+    } else if (!off && S.welcome !== false) setTimeout(welcome, 600);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

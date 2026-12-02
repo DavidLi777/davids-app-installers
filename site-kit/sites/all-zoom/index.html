@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="All Zoom"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="All Zoom is a screen magnifier and reader that makes text, pictures and anything on screen easy to see."><meta property="og:title" content="All Zoom — Magnify anything, read everything"><meta property="og:description" content="All Zoom is a screen magnifier and reader that makes text, pictures and anything on screen easy to see."><meta property="og:url" content="https://all-zoom.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://all-zoom.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>All Zoom</title>
+<meta name="theme-color" content="#ffd400">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, warm, high-contrast; written for people who find small things hard to see
+   IDEA: a reading loupe on a desk — a big lens window you steer, plus a sound desk for every app
+   PICTURE: the live magnifier stage and the live mixer themselves
+   COLOUR and TYPE: low-vision yellow #ffd400 + black + white; Atkinson Hyperlegible (built for low vision)
+   LAYOUT: yellow header, connection strip, whole-screen zoom, magnifier, reader, volume, comparison, device steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f4f4f4);--soft:light-dark(#f2f2ee,#1e1e1e);--line:light-dark(#111111,#f4f4f4);--y:#ffd400;--muted:light-dark(#444,#c4c4c4);--ok:light-dark(#0a7d3b,#3ddc84);font-size:var(--fs,18px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=yb]{color-scheme:dark;--bg:#000;--ink:#ffeb00;--soft:#1c1a00;--line:#ffeb00;--muted:#ffe766;--ok:#ffeb00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--y);color:#111;padding:12px max(5vw,16px);position:relative}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.logo{font-weight:700;font-size:1.6rem;display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1}
+nav a{color:#111;font-weight:700;text-decoration:none;padding:8px 2px;border-bottom:3px solid transparent}
+nav a:hover{border-color:#111}
+.hdr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+header select,header button{background:#fff;color:#111;border-color:#111}
+h1{font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+h3,h2.ph{font-size:1.2rem;line-height:1.3;margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+p{max-width:68ch;margin:0 0 12px}
+.lede{font-size:1.1rem;color:var(--muted)}
+button,select,input[type=file]::file-selector-button,input[type=search],input[type=text]{font:inherit;font-weight:700;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+input[type=search],input[type=text]{font-weight:400;cursor:text}
+button.big{background:var(--y);color:#111;border-color:#111;font-size:1.1rem;padding:10px 22px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.big[aria-pressed=true]{background:var(--y);color:#111}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=color]{width:56px;height:48px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:4px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--y);vertical-align:middle}
+:focus-visible{outline:4px solid #0a5cff;outline-offset:3px}
+label.chk{display:inline-flex;gap:10px;align-items:center;font-weight:700;min-height:48px;cursor:pointer}
+.panel{border:3px solid var(--line);border-radius:22px;padding:18px 20px;margin-top:18px;background:var(--bg)}
+.pill{font-size:.85rem;background:var(--y);color:#111;border-radius:999px;padding:2px 10px;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.zoomctl{display:flex;align-items:center;gap:10px;flex:1 1 320px}
+.zoomctl output,.lvl{font-weight:700;font-size:1.4rem;min-width:4ch;text-align:right;white-space:nowrap}
+.lvl{font-size:clamp(2.2rem,6vw,3.2rem);line-height:1}
+input[type=range]{flex:1;accent-color:#111;height:44px;min-width:80px}
+:root[data-theme=dark] input[type=range],:root[data-theme=yb] input[type=range]{accent-color:var(--y)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=range]{accent-color:var(--y)}}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 22px;margin-top:8px}
+.qgrid label{display:flex;flex-direction:column;gap:4px;font-weight:700}
+.qgrid output{font-weight:400;color:var(--muted)}
+.qgrid select{width:100%}
+select{max-width:100%}
+.bar>label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
+.bar>label select{flex:1 1 200px;min-width:0}
+.stage{position:relative;height:clamp(320px,60vh,660px);border:3px solid var(--line);border-radius:22px;overflow:hidden;background:#000;touch-action:none;cursor:grab;margin-top:14px}
+.stage.drag{cursor:grabbing}.stage.lens{cursor:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.badge{position:absolute;left:14px;top:14px;background:var(--y);color:#111;font-weight:700;padding:6px 12px;border-radius:10px;font-size:1rem;pointer-events:none}
+.mini{position:absolute;right:14px;bottom:14px;width:min(180px,32%);aspect-ratio:16/10;border:2px solid #fff;border-radius:8px;background:#222;box-shadow:0 4px 16px #0008;pointer-events:none}
+.mini canvas{border-radius:6px}
+.bubble{position:absolute;max-width:min(90%,900px);background:#000;color:#ffeb00;border:3px solid #ffeb00;border-radius:14px;padding:10px 16px;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.2;font-weight:700;pointer-events:none;display:none;z-index:3}
+.msg{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--soft);border-left:6px solid var(--y);display:none}
+.msg.on{display:block}
+.keys{color:var(--muted);font-size:.95rem;margin-top:10px}
+kbd{font:inherit;font-weight:700;border:2px solid var(--line);border-bottom-width:4px;border-radius:7px;padding:0 6px;white-space:nowrap;background:var(--bg);color:var(--ink)}
+.alt{background:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button[aria-selected=true]{background:var(--y);color:#111;border-color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.card ol,.card ul{margin:0;padding-left:1.2em}.card li{margin:4px 0}
+.cat{display:inline-block;background:var(--y);color:#111;font-weight:700;border-radius:8px;padding:0 8px;font-size:.9rem;margin-bottom:6px}
+.easy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:18px}
+.easy-grid button{min-height:150px;font-size:clamp(1.5rem,3vw,2rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-width:4px;border-radius:24px;background:var(--y);color:#111;border-color:#111}
+.easy-grid button span{font-size:2.4em;line-height:1}
+.easy-out{font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:700;min-height:1.4em;margin-top:18px}
+body.easy main>section:not(#easy),body.easy #scenes,body.easy footer{display:none!important}
+.chk-list{list-style:none;margin:10px 0;padding:0}.chk-list li{display:grid;grid-template-columns:2.2em 1fr;gap:4px 10px;padding:10px 0;border-top:2px solid var(--soft)}
+.chk-list .ic{font-size:1.4rem;font-weight:700;text-align:center}.chk-list .fix{grid-column:2;color:var(--muted)}
+.caps{margin-top:14px;border:3px solid var(--line);border-radius:18px;padding:16px 20px;min-height:140px;max-height:360px;overflow:auto;font-size:var(--rfs,28px);line-height:1.4;font-weight:700;background:#000;color:#ffeb00}
+.caps i{font-style:normal;opacity:.75}
+.cmdbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:4px solid var(--y);padding:14px max(5vw,16px);box-shadow:0 8px 24px #0004}
+#cmdList{list-style:none;margin:8px 0 0;padding:0}
+#cmdList li{padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+#cmdList li[aria-selected=true],#cmdList li:hover{background:var(--y);color:#111}
+.scenes{background:var(--soft);padding:10px max(5vw,16px);border-bottom:2px solid var(--line)}
+.scenes .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scenes .sc{display:inline-flex;gap:2px}.scenes .sc button+button{padding:8px 10px}
+#sceneBtns{display:contents}
+.conn{background:#111;color:#fff;padding:12px max(5vw,16px)}
+.conn .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.conn b,.conn a{color:var(--y)}
+.dot{width:14px;height:14px;border-radius:50%;background:#888;flex:none}.dot.on{background:#3ddc84}
+.setup ol{margin:6px 0 0;padding-left:1.3em}.setup li{margin:4px 0}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.mixtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.mixtools input[type=search]{flex:1 1 220px}
+.lrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 4.6em 8.2em minmax(3.4em,max-content);gap:6px 10px;align-items:center;padding:10px 0;border-top:2px solid var(--soft)}
+.lrow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lrow .nm small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.lrow>button{width:100%;padding-inline:8px}.lrow output{min-width:4.5ch;text-align:right;font-weight:700;white-space:nowrap}
+.lrow.muted .nm{text-decoration:line-through 3px}.lrow.muted .nm small{text-decoration:none}
+.meter{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .12s linear}
+.more{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 0 4px}
+.more label{display:flex;align-items:center;gap:8px;font-weight:700;flex:1 1 260px}
+.lgrp{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700;font-size:1.1rem;flex-wrap:wrap}
+.lgrp button{min-height:40px;padding:4px 12px;font-size:.9rem}
+.lgrp span{flex:1}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,2fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:2px solid var(--soft)}
+.row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row output{min-width:4.5ch;text-align:right;font-weight:700;white-space:nowrap}
+.grp{font-weight:700;margin-top:12px;color:var(--muted)}
+.empty{color:var(--muted);padding:12px 0}
+.eq{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;margin-top:10px}
+.eq label{display:flex;flex-direction:column;align-items:center;font-size:.8rem;gap:4px}
+.eq input{writing-mode:vertical-lr;direction:rtl;height:130px;width:36px;min-width:0;flex:none}
+.rtext{margin-top:14px;border:3px solid var(--line);border-radius:18px;padding:18px 22px;max-height:420px;overflow:auto;font-size:var(--rfs,28px);line-height:var(--rlh,1.6);background:var(--bg)}
+.rtext .w.on{background:var(--y);color:#111;border-radius:4px;box-shadow:0 0 0 3px var(--y)}
+.rtext .w.hit{outline:3px solid #0a5cff;border-radius:4px}
+.prog{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:10px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--y)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:2px solid var(--soft)}
+th{background:var(--soft)}
+td.st{font-weight:700;white-space:nowrap}
+.yes{color:var(--ok)}.part{color:var(--muted)}.no{opacity:.75}
+tr.sect td{background:var(--y);color:#111;font-weight:700;font-size:1.05rem}
+dialog{border:3px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);max-width:min(640px,94vw);padding:22px 24px}
+dialog::backdrop{background:#000a}
+.pt-prof{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 22px}
+.pt-f{display:flex;flex-direction:column;gap:4px;font-weight:700}.pt-f output{font-weight:400;color:var(--muted)}.pt-f select{width:100%}
+.pt-checks{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px}
+.pt-c{display:inline-flex;gap:10px;align-items:center;font-weight:700;min-height:48px;cursor:pointer}
+.pt-c input{width:24px;height:24px;accent-color:var(--y)}
+.pt-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#000;color:#ffeb00;padding:10px 16px;border-radius:10px;font-weight:700}.skip:focus{left:12px}
+header .hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 22px}
+.logo{color:#111;text-decoration:none}
+.tsz{display:inline-flex;gap:4px}
+nav.pages{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+nav.pages a{color:#111;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;border:2px solid transparent;border-bottom:0;min-height:44px;display:inline-flex;align-items:center}
+nav.pages a:hover{background:#fff6}
+nav.pages a[aria-current=page]{background:var(--bg);color:var(--ink);border-color:#111}
+header{padding-bottom:0}
+main>section[data-tab]:not(.on){display:none}
+body.easy main>section[data-tab]{display:none!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:18px 0 8px}
+a.card.go{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);border-width:3px;min-height:130px;justify-content:center;transition:transform .15s}
+a.card.go b{font-size:1.3rem;line-height:1.25}a.card.go span{color:var(--muted)}
+a.card.go:hover{background:var(--y);color:#111;border-color:#111}a.card.go:hover span{color:#111}
+details.opts{margin-top:14px;border-top:2px solid var(--soft);padding-top:4px}
+details.opts>summary,#lmHiddenBox>summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px;list-style-position:inside}
+details.opts>summary:hover{text-decoration:underline}
+details.panel>summary{padding:0}
+.panel.need{border-style:dashed}
+.panel.tip{background:var(--soft)}
+#scenes .sc{display:inline-flex;gap:2px;margin:0 6px 6px 0}
+#scenes:not(.editing) [data-del]{display:none}
+#scenes.editing [data-del]{background:#b00020;color:#fff;border-color:#b00020}
+.btnlink{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);font-weight:700;color:var(--ink);text-decoration:none}
+label.rng{display:flex;gap:8px;align-items:center;flex:1 1 220px}
+.bar>label,.qgrid label{font-weight:700}
+input.tm{font:inherit;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:6px;background:var(--bg);color:var(--ink)}
+#suText{width:100%;font:14px/1.4 monospace;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--bg);color:var(--ink);margin-top:8px}
+.keylist,.steps{margin:6px 0;padding-left:1.3em}.keylist li,.steps li{margin:6px 0}
+.cmpg{border:2px solid var(--line);border-radius:14px;margin:10px 0;background:var(--bg)}
+.cmpg>summary{cursor:pointer;font-weight:700;padding:14px 16px;min-height:48px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cmpg>summary span{font-weight:400;color:var(--muted)}
+.cmpg table{margin:0 0 6px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;max-width:min(680px,92vw);background:#111;color:#ffeb00;border:3px solid #ffeb00;border-radius:14px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px #0006}
+@media(max-width:700px){
+ header{padding:8px 12px 0}
+ .logo{font-size:1.25rem}.logo svg{width:26px;height:26px}
+ header .hrow{gap:6px}
+ .hdr{gap:4px;flex-wrap:wrap}
+ .hdr button{flex:none;min-height:44px;padding:4px 10px;font-size:.88rem;white-space:nowrap}
+ nav.pages{flex-wrap:nowrap;overflow-x:auto;margin-top:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ nav.pages::-webkit-scrollbar{display:none}
+ nav.pages a{flex:none;padding:8px 12px;font-size:.95rem}
+ .conn{padding:8px 12px;font-size:.88rem}.conn .wrap{flex-wrap:nowrap;align-items:flex-start}
+ .band{padding:22px 14px}
+ h1{font-size:1.8rem}
+}
+/* ---- every size and orientation ---- */
+main h1[tabindex="-1"]:focus{outline:none}
+.logo{white-space:nowrap}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+header,.conn,.band,footer,.cmdbar{padding-left:max(var(--px,5vw),16px,env(safe-area-inset-left));padding-right:max(var(--px,5vw),16px,env(safe-area-inset-right))}
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+#toast{bottom:max(18px,env(safe-area-inset-bottom))}
+.stage{height:clamp(220px,62vh,960px);height:clamp(220px,62dvh,960px)}
+dialog{max-height:min(92vh,92dvh);overflow:auto}
+img,svg,canvas,video{max-width:100%}
+/* small widths */
+@media(max-width:360px){:root{--px:10px}button,select{padding:6px 10px}.easy-grid{gap:10px}.easy-grid button{min-height:110px}h1{font-size:1.55rem}.lvl{font-size:2rem}}
+/* short screens: landscape phones, small laptops, split-screen */
+@media(max-height:560px) and (orientation:landscape){
+ header{padding-top:6px}
+ header .hrow{flex-wrap:nowrap}
+ .logo{font-size:1.15rem;flex:none;white-space:nowrap}.logo svg{width:24px;height:24px}
+ .hdr{flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:auto}.hdr .tsz{flex:none}.hdr button{flex:none;min-height:40px;padding:2px 8px;font-size:.8rem}.tsz button{min-width:36px}
+ nav.pages{margin-top:4px;flex-wrap:nowrap;overflow-x:auto}nav.pages a{flex:none;min-height:40px;padding:6px 12px}
+ .conn{padding-top:4px;padding-bottom:4px;font-size:.85rem}
+ .band{padding-top:14px;padding-bottom:18px}
+ h1{font-size:1.5rem;margin-bottom:4px}
+ main section .lede{display:none}
+ #home .lede{display:block}
+ .stage{height:calc(100vh - 40px);height:calc(100dvh - 40px);min-height:200px}
+ .easy-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.easy-grid button{min-height:96px;font-size:1.1rem}
+ .easy-out{font-size:1.3rem}
+ a.card.go{min-height:96px}
+}
+@media(max-height:560px) and (orientation:landscape) and (max-width:640px){.logo .lt{display:none}}
+/* big screens: scale everything up so it stays comfortable */
+@media(min-width:1800px){:root{font-size:calc(var(--fs,18px)*1.12)}.wrap{max-width:1500px}}
+@media(min-width:2400px){:root{font-size:calc(var(--fs,18px)*1.3)}.wrap{max-width:1840px}}
+@media(min-width:3200px){:root{font-size:calc(var(--fs,18px)*1.6)}.wrap{max-width:2300px}}
+@media(min-width:1800px) and (min-height:1100px){.stage{height:clamp(220px,64dvh,1500px)}}
+/* very wide but short (ultra-wide monitors) */
+@media(min-aspect-ratio:21/9) and (min-width:1800px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.icgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px;margin-top:16px}
+.ic{border:2px solid var(--line);border-radius:18px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.ic .pv{aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px #0003}.ic .pv svg{display:block;width:100%;height:100%}
+.ic b{font-size:1rem}.ic .bar{margin-top:0;gap:6px}.ic button{flex:1;min-height:44px;padding:6px 8px}
+footer{padding:28px max(5vw,16px);border-top:3px solid var(--line);color:var(--muted)}
+.scroll{overflow-x:auto}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media(max-width:700px){.lrow{grid-template-columns:1fr auto auto}.lrow .nm{grid-column:1/-1}.lrow input[type=range]{grid-column:1/-1}
+ .row{grid-template-columns:1fr auto auto}.row .nm{grid-column:1/-1}.row input[type=range]{grid-column:1/-1;order:5}.mini{display:none}.eq input{height:100px;width:28px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;white-space:normal}.stack td:empty{display:none}.stack tr.sect td{padding-inline-start:8px}.stack tr.sect td::before{content:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>window.AZ_TOKEN='__ALLZOOM_TOKEN__'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header>
+  <div class="wrap hrow">
+    <a class="logo" href="#home" aria-label="All Zoom home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="#fff" stroke="#111" stroke-width="4"/><path d="M26 26l10 10" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M11 17h12M17 11v12" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></svg><span class="lt">All Zoom</span></a>
+    <div class="hdr">
+      <span class="tsz" role="group" aria-label="Text size"><button id="txtDown" aria-label="Smaller text">A−</button><button id="txtUp" aria-label="Bigger text">A+</button></span>
+      <button id="easyBtn" aria-pressed="false" title="Just ten big buttons">Easy mode</button>
+      <button id="cmdBtn" title="Type what you want (Ctrl+K)">Commands</button>
+      <button id="micBtn" aria-pressed="false" title="Control All Zoom by voice">Voice</button>
+      <button id="settingsBtn" aria-haspopup="dialog">Settings</button>
+    </div>
+  </div>
+  <nav class="wrap pages" aria-label="Pages">
+    <a href="#home" data-go="home">Home</a><a href="#zoom" data-go="zoom">Whole screen</a><a href="#magnifier" data-go="magnifier">Magnifier</a><a href="#reader" data-go="reader">Reader</a><a href="#page-tools" data-go="page-tools">Page tools</a><a href="#all-volume" data-go="all-volume">Sound</a><a href="#help" data-go="help">Help</a><a href="#developers" data-go="developers">Developers</a>
+  </nav>
+</header>
+
+<div class="conn" id="conn" role="region" aria-label="All Zoom app connection"><div class="wrap">
+  <span class="dot" id="connDot"></span>
+  <span id="connText"><b>All Zoom app not connected.</b> Whole-screen zoom and every app's volume need the free All Zoom app running on this computer. <a href="#get-app">How to start it</a></span>
+</div></div>
+
+<div class="cmdbar" id="cmdBar" hidden role="dialog" aria-label="Commands">
+  <div class="wrap">
+    <div class="bar" style="margin:0"><input type="text" id="cmdIn" autocomplete="off" placeholder="Type what you want, e.g. “zoom 3”, “mute Spotify”, “yellow on black”, “read”" aria-label="Command" aria-controls="cmdList" style="flex:1 1 320px">
+      <button class="big" id="cmdGo">Do it</button><button id="cmdMic" aria-pressed="false">Speak</button><button id="cmdClose">Close</button></div>
+    <ul id="cmdList" role="listbox" aria-label="Suggestions"></ul>
+    <p class="keys" id="cmdOut" role="status" aria-live="polite">Say or type “help” to hear what you can ask. Voice works in Chrome and Edge; those browsers send your speech to their own service to turn it into text.</p>
+    <label class="chk"><input type="checkbox" id="cmdSpeak"> Speak the answers out loud</label>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<!-- ============ EASY MODE ============ -->
+<section class="band" id="easy" hidden aria-labelledby="easyH"><div class="wrap">
+  <h1 id="easyH">All Zoom</h1>
+  <p class="lede">Press a big button. Press “All options” to see everything.</p>
+  <div class="easy-grid">
+    <button data-e="zoom in"><span aria-hidden="true">＋</span>Bigger</button>
+    <button data-e="zoom out"><span aria-hidden="true">－</span>Smaller</button>
+    <button data-e="zoom off"><span aria-hidden="true">◻</span>Normal size</button>
+    <button data-e="colours"><span aria-hidden="true">◐</span>Easier colours</button>
+    <button data-e="louder"><span><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/></svg></span>Louder</button>
+    <button data-e="quieter"><span><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/></svg></span>Quieter</button>
+    <button data-e="mute"><span><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6"/></svg></span>Sound off / on</button>
+    <button data-e="read"><span aria-hidden="true">▶</span>Read to me</button>
+    <button data-e="voice"><span><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Ask by voice</button>
+    <button data-e="exit"><span aria-hidden="true">☰</span>All options</button>
+  </div>
+  <p class="easy-out" id="easyOut" role="status" aria-live="polite"></p>
+</div></section>
+
+<!-- ============ HOME ============ -->
+<section class="band" id="home" data-tab="home" aria-labelledby="homeH"><div class="wrap">
+  <h1 id="homeH">What would you like to do?</h1>
+  <p class="lede">Pick one. You can come back here any time with Home at the top.</p>
+  <div class="cards">
+    <a class="card go" href="#zoom"><b>Make my whole screen bigger</b><span>Zoom everything and keep working as normal.</span></a>
+    <a class="card go" href="#magnifier"><b>Magnify part of the screen, paper or a photo</b><span>A zoom window for your screen, a camera or a picture.</span></a>
+    <a class="card go" href="#reader"><b>Read text out loud</b><span>Hear the words on screen, find a word, or see live captions.</span></a>
+    <a class="card go" href="#page-tools"><b>Make websites easier to read</b><span>Bigger text, spacing, calmer colours, a reading guide.</span></a>
+    <a class="card go" href="#all-volume"><b>Control the sound of every app</b><span>Turn apps up, down, on or off, one by one or all at once.</span></a>
+    <a class="card go" href="#help"><b>Get help</b><span>Setup, built-in zoom on every device, and what All Zoom can do.</span></a>
+  </div>
+
+  <div class="panel" id="scenes" role="region" aria-labelledby="scenesH">
+    <h2 class="ph" id="scenesH">Scenes</h2>
+    <p class="keys" style="margin-top:0">One press sets zoom, colours, reading tools and sound together. Shortcut: Alt+1 to Alt+9.</p>
+    <div class="bar" style="margin-top:6px"><span id="sceneBtns"></span></div>
+    <div class="bar">
+      <button id="sceneSave">Save what I have now as a scene</button>
+      <button id="sceneEdit" aria-pressed="false">Remove scenes</button>
+      <span id="sceneNameBox" hidden><input type="text" id="sceneName" placeholder="Name for this scene" aria-label="Scene name"><button id="sceneOk">Save</button></span>
+    </div>
+  </div>
+
+  <div class="panel tip">
+    <h2 class="ph">Quickest way: just ask</h2>
+    <p style="margin:0">Press <kbd>Ctrl</kbd>+<kbd>K</kbd> or <b>Commands</b> and type, or press <b>Voice</b> and say, things like “zoom 3”, “yellow on black”, “mute Spotify” or “read”. Prefer fewer buttons? Try <b>Easy mode</b>.</p>
+    <div class="bar"><button id="homeCmd">Open commands</button><button id="homeEasy">Try Easy mode</button></div>
+  </div>
+
+  <div class="panel setup" id="get-app">
+    <h2 class="ph">Get the All Zoom app (free, runs on your computer)</h2>
+    <p>The app does what a website isn't allowed to do: zoom your whole screen while you keep using it, recolour the whole screen, and change the volume of every app. Once it's running, this page becomes its control panel.</p>
+    <div class="grid">
+      <div><b>Windows</b><ol><li>Open the All Zoom folder and double-click <code>Start All Zoom (Windows).bat</code>.</li><li>If Python isn’t installed, it installs it for you, one time only.</li></ol></div>
+      <div><b>Mac</b><ol><li>Double-click <code>Start All Zoom (Mac).command</code> in the All Zoom folder.</li><li>Allow Terminal in System Settings → Privacy &amp; Security → Accessibility.</li></ol></div>
+      <div><b>Linux</b><ol><li>Run <code>./start-all-zoom-linux.sh</code> in the All Zoom folder.</li><li>Works with GNOME or KDE, and PulseAudio or PipeWire.</li></ol></div>
+    </div>
+    <p class="keys">Phones, tablets and Chromebooks don't allow apps like this; use their <a href="#device-zoom">built-in zoom</a>. The Magnifier, Reader and Page tools work without the app.</p>
+  </div>
+</div></section>
+
+<!-- ============ WHOLE-SCREEN ZOOM ============ -->
+<section class="band" id="zoom" data-tab="zoom" aria-labelledby="zoomH"><div class="wrap">
+  <h1 id="zoomH">Make my whole screen bigger</h1>
+  <p class="lede">Everything gets bigger and you keep clicking, typing and scrolling as normal. The zoom follows your mouse and the text you type.</p>
+
+  <div class="panel need" id="zoomNeedsApp">
+    <h2 class="ph">This needs the free All Zoom app</h2>
+    <p style="margin:0">Websites aren't allowed to zoom your whole screen. <a href="#get-app">Start the All Zoom app</a> and these controls appear here. No app? Every device has <a href="#device-zoom">built-in zoom</a>, or use the <a href="#magnifier">Magnifier</a>.</p>
+  </div>
+
+  <div class="panel" id="realZoom" hidden>
+    <h2 class="ph">Whole-screen zoom <span class="pill" id="rzKind"></span></h2>
+    <div class="bar">
+      <button class="big" id="rzOn" aria-pressed="false">Zoom is off</button>
+      <div class="zoomctl">
+        <button id="rzOut" aria-label="Zoom out">−</button>
+        <input type="range" id="rzLevel" min="1" max="64" step="0.25" value="2" aria-label="Whole-screen zoom level">
+        <button id="rzIn" aria-label="Zoom in">+</button>
+        <span class="lvl" id="rzVal">2×</span>
+      </div>
+      <button id="rz1x" title="Jump to 1× and back to your level">1× / back</button>
+    </div>
+    <div class="bar"><label>Colours <select id="rzScheme" data-scheme-select></select></label></div>
+    <details class="opts">
+      <summary>How the zoom follows and moves</summary>
+      <div class="qgrid">
+        <label id="rzFollowL">Follow<select id="rzFollow"><option value="all">Mouse, focus and typing</option><option value="mouse">Only the mouse</option><option value="text">Only typing</option></select></label>
+        <label id="rzMoveL">How the view moves<select id="rzMove"><option value="center">Keep mouse centred</option><option value="edge">Move at the edges</option><option value="proportional">Move with the mouse</option></select></label>
+        <label>Zoom steps<select id="rzInc"><option value="preset">Standard</option><option value="0.25">0.25× at a time</option><option value="0.5">0.5× at a time</option><option value="1">1× at a time</option><option value="2">2× at a time</option></select></label>
+        <label class="chk" id="rzPerAppL" style="flex-direction:row"><input type="checkbox" id="rzPerApp"> Remember zoom for each app</label>
+      </div>
+    </details>
+    <details class="opts">
+      <summary>Pointer, screen reader and other views</summary>
+      <div class="bar" id="rzPointer">
+        <label class="chk" id="ptLocL"><input type="checkbox" id="ptLoc"> Show where my pointer is when I press Ctrl</label>
+        <label id="ptTrailL">Pointer trails <select id="ptTrail"><option value="0">Off</option><option value="3">Short</option><option value="5">Medium</option><option value="7">Long</option></select></label>
+        <label id="ptSizeL" class="rng">Pointer size <input type="range" id="ptSize" min="16" max="128" step="8" value="24"></label>
+        <button id="ptSettings">Pointer size and colour settings</button>
+        <button id="readerToggle">Turn the screen reader on or off</button>
+        <button id="colourSettings" hidden>Colour filter settings</button>
+      </div>
+      <div class="bar" id="rzViews" hidden>
+        <b>Other views (Windows Magnifier):</b>
+        <button data-view="lens">Lens that follows the mouse</button><button data-view="docked">Docked strip at the top</button><button data-view="off">Close Windows Magnifier</button>
+      </div>
+    </details>
+    <details class="opts" id="rzHotkeys" hidden>
+      <summary>Keyboard shortcuts</summary>
+      <ul class="keylist"><li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>=</kbd> zoom in, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>−</kbd> zoom out</li><li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> 1× and back</li><li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd> invert colours</li><li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+arrows move the view</li><li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd> volume, <kbd>M</kbd> mute, <kbd>K</kbd> microphone on/off</li></ul>
+    </details>
+    <p class="keys" id="rzNote"></p>
+    <p class="keys">Sharpest zoom: set your display to its recommended resolution, such as 3840 × 2160 on a 4K screen.</p>
+  </div>
+</div></section>
+
+<!-- ============ MAGNIFIER WINDOW ============ -->
+<section class="band" id="magnifier" data-tab="magnifier" aria-labelledby="magH"><div class="wrap">
+  <h1 id="magH">Magnifier</h1>
+  <p class="lede">A zoom window for your screen, a camera (paper, labels, the board) or a photo of a document. Try it now on the sample page: drag to move, scroll to zoom.</p>
+  <div class="bar">
+    <label>Show <select id="srcSel"><option value="screen">My screen</option><option value="camera">A camera</option><option value="picture">A picture or document photo</option><option value="sample">The sample page</option></select></label>
+    <button class="big" id="startBtn">Start</button>
+    <button id="stopBtn" hidden>Stop</button>
+    <button id="freezeBtn" aria-pressed="false" hidden>Freeze picture</button>
+    <input type="file" id="picFile" accept="image/*" hidden>
+  </div>
+  <div class="bar" id="camBar" hidden>
+    <label>Camera <select id="camSel" aria-label="Which camera"></select></label>
+    <button id="torchBtn" aria-pressed="false" hidden>Light</button>
+    <label class="chk" id="autoLightL" hidden><input type="checkbox" id="autoLight"> Light on automatically when dark</label>
+    <label id="camZoomL" class="rng" hidden>Camera zoom <input type="range" id="camZoom"></label>
+    <label id="camFocusL" hidden>Focus <select id="camFocus"><option value="continuous">Automatic</option><option value="manual">Locked where it is</option></select></label>
+    <label id="camExpL" class="rng" hidden>Camera brightness <input type="range" id="camExp"></label>
+  </div>
+  <div class="stage" id="stage" tabindex="0" aria-label="Magnified view. Drag or use arrow keys to move, plus and minus to zoom. Double-click a word to read from there.">
+    <canvas id="view"></canvas><canvas id="ov"></canvas>
+    <span class="badge" id="srcBadge">Sample page</span>
+    <div class="mini" aria-hidden="true"><canvas id="mini"></canvas></div>
+    <div class="bubble" id="bubble"></div>
+  </div>
+  <div class="bar">
+    <div class="zoomctl">
+      <button id="zOut" aria-label="Zoom out">−</button>
+      <input type="range" id="mZoom" min="1" max="64" step="0.25" value="3" aria-label="Zoom level">
+      <button id="zIn" aria-label="Zoom in">+</button>
+      <output id="zOutV">3×</output>
+    </div>
+    <label>View <select id="viewSel"><option value="full">Full window</option><option value="lens">Lens you move</option><option value="split">Split: overview and zoom</option><option value="docked">Docked strip</option><option value="line">One line</option></select></label>
+  </div>
+  <div class="bar" id="lensBar">
+    <label id="lensL" class="rng">Lens size <input type="range" id="lensSize" min="120" max="700" value="320"></label>
+    <label id="lensShapeL">Shape <select id="lensShape"><option value="circle">Round</option><option value="rect">Rectangle</option></select></label>
+  </div>
+  <div class="bar">
+    <button id="fsBtn">Full screen</button>
+    <button id="pipBtn">Pop out (stays on top)</button>
+    <button id="invBtn" aria-pressed="false">Invert colours</button>
+    <button id="colBtn" aria-expanded="false" aria-controls="colours">Colours</button>
+    <button id="qBtn" aria-expanded="false" aria-controls="quality">Picture quality</button>
+  </div>
+  <div class="msg" id="msg" role="status"></div>
+
+  <div class="panel" id="colours" hidden>
+    <h2 class="ph">Colours</h2>
+    <div class="qgrid">
+      <label>Colour scheme<select id="scheme" data-scheme-select></select></label>
+      <label>Contrast <output id="qConV">100%</output><input type="range" id="qCon" min="50" max="250" value="100"></label>
+      <label>Brightness <output id="qBriV">100%</output><input type="range" id="qBri" min="40" max="160" value="100"></label>
+      <label>Colour strength <output id="qSatV">100%</output><input type="range" id="qSat" min="0" max="200" value="100"></label>
+      <label>Tint colour <input type="color" id="tint" value="#ffb000"></label>
+      <label>Tint strength <output id="tintV">0%</output><input type="range" id="tintS" min="0" max="100" value="0"></label>
+      <label>Replace this colour <input type="color" id="repFrom" value="#d62828"></label>
+      <label>…with this colour <input type="color" id="repTo" value="#ffeb00"></label>
+      <label>How close a match <output id="repTolV">Off</output><input type="range" id="repTol" min="0" max="60" value="0"></label>
+    </div>
+    <div class="bar"><label class="chk"><input type="checkbox" id="colWhole"> Also use these colours on my whole screen</label><span class="keys" id="colWholeNote"></span></div>
+    <div class="bar"><button id="colReset">Reset colours</button></div>
+  </div>
+
+  <div class="panel" id="quality" hidden>
+    <h2 class="ph">Picture quality <span class="pill" id="qEngine">GPU</span></h2>
+    <div class="qgrid">
+      <label>Enlarging method<select id="qMode">
+        <option value="3">Enhanced — sharp edges, no halos (recommended)</option><option value="2">Bicubic with sharpening</option>
+        <option value="1">Smooth</option><option value="0">Pixel-exact (no blending)</option></select></label>
+      <label>Sharpness <output id="qSharpV">60</output><input type="range" id="qSharp" min="0" max="100" value="60"></label>
+      <label>Capture resolution<select id="qRes">
+        <option value="auto">Full resolution (best)</option><option value="1280x720">1280 × 720 (HD)</option>
+        <option value="1920x1080">1920 × 1080 (Full HD)</option><option value="2560x1440">2560 × 1440 (QHD)</option>
+        <option value="3840x2160">3840 × 2160 (4K)</option><option value="5120x2880">5120 × 2880 (5K)</option>
+        <option value="7680x4320">7680 × 4320 (8K)</option></select></label>
+      <label>Frame rate<select id="qFps"><option value="30">30 per second</option><option value="60">60 per second (smoother)</option></select></label>
+      <label>Optimise capture for<select id="qHint"><option value="text">Sharp text and detail</option><option value="motion">Smooth video and motion</option></select></label>
+      <label>Drawing resolution<select id="qScale"><option value="1">Native — 1 screen pixel each (sharpest)</option><option value="1.5">High — 1.5× supersampled</option><option value="2">Ultra — 2× supersampled</option></select></label>
+    </div>
+    <div class="bar"><button id="qText">Preset: clearest text</button><button id="qPhoto">Preset: photos &amp; video</button><button id="qReset">Reset</button></div>
+    <p class="keys" id="qInfo" role="status">Showing the sample page.</p>
+    <p class="keys">Capture can't go above the screen's or camera's own resolution: a 4K screen gives 4K, an 8K screen gives 8K.</p>
+  </div>
+
+  <details class="opts" id="magMore">
+    <summary>More magnifier tools</summary>
+    <div class="bar">
+      <button id="centerBtn">Re-centre</button>
+      <button id="rotBtn">Rotate</button>
+      <button id="mirBtn" aria-pressed="false">Mirror</button>
+      <button id="shotBtn">Save picture</button>
+      <button id="recBtn" aria-pressed="false">Record video</button>
+      <button id="qrBtn">Read QR code or barcode</button>
+    </div>
+    <div class="bar">
+      <label class="chk"><input type="checkbox" id="readLine"> Reading line</label>
+      <label class="chk"><input type="checkbox" id="wake"> Keep the screen on</label>
+      <label class="chk" id="followMouseL" hidden><input type="checkbox" id="followMouse"> Follow my real mouse (screen sharing)</label>
+      <label>Zoom steps <select id="mInc"><option value="preset">Standard</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label>
+      <label>Arrow-key speed <select id="panSpeed"><option value="0.04">Slow</option><option value="0.1" selected>Normal</option><option value="0.25">Fast</option></select></label>
+    </div>
+  </details>
+  <p class="keys">Move: drag, or <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>. Zoom: mouse wheel, pinch, or <kbd>+</kbd> <kbd>−</kbd>. Re-centre: <kbd>0</kbd>. Freeze a live picture: <kbd>F</kbd>. Read from a word: double-click it.</p>
+</div></section>
+
+<!-- ============ READER ============ -->
+<section class="band" id="reader" data-tab="reader" aria-labelledby="readerH"><div class="wrap">
+  <h1 id="readerH">Read text out loud</h1>
+  <p class="lede">Reads the text in the Magnifier (your screen, a camera picture or a photo), highlights each word, and shows it in large print.</p>
+  <div class="bar">
+    <button class="big" id="rdView">Read what's in view</button>
+    <button id="rdAll">Read everything</button>
+    <button id="rdPause" disabled>Pause</button>
+    <button id="rdStop" disabled>Stop</button>
+    <button id="rdPrev" disabled>Previous sentence</button>
+    <button id="rdNext" disabled>Next sentence</button>
+  </div>
+  <div class="bar">
+    <input type="search" id="findQ" placeholder="Find a word on the screen" aria-label="Find a word" style="flex:1 1 260px">
+    <button id="findBtn">Find</button><button id="findNext" disabled>Next</button>
+  </div>
+  <div class="prog" id="prog"><i></i></div>
+  <p class="keys" id="rdStatus" role="status">Text recognition runs on this computer. Nothing is sent anywhere.</p>
+  <div class="rtext" id="rText" aria-live="off"><span class="keys">Recognised text appears here.</span></div>
+  <details class="opts">
+    <summary>Voice, text size and more</summary>
+    <div class="qgrid">
+      <label>Voice<select id="voice"></select></label>
+      <label>Speed <output id="rateV">1.0×</output><input type="range" id="rate" min="0.5" max="3" step="0.1" value="1"></label>
+      <label>Pitch <output id="pitchV">1.0</output><input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1"></label>
+      <label>Reading volume <output id="rvolV">100%</output><input type="range" id="rvol" min="0" max="100" value="100"></label>
+      <label>Text size <output id="rfsV">28px</output><input type="range" id="rfs" min="16" max="80" value="28"></label>
+      <label>Line spacing <output id="rlhV">1.6</output><input type="range" id="rlh" min="1.1" max="2.6" step="0.1" value="1.6"></label>
+    </div>
+    <div class="bar">
+      <label class="chk"><input type="checkbox" id="follow" checked> Move the magnifier along with the words</label>
+      <label class="chk"><input type="checkbox" id="hover"> Hover text: show the line under my pointer in large print</label>
+      <button id="rdClip">Read copied text</button><button id="rdCopy">Copy text</button>
+    </div>
+  </details>
+
+  <h2 style="margin-top:32px">Live captions</h2>
+  <p class="keys" style="margin-top:0">Shows what people around you say, in large print, using your microphone. Works in Chrome and Edge, which send the sound to their own service to turn it into text.</p>
+  <div class="bar"><button class="big" id="capBtn" aria-pressed="false">Start live captions</button>
+    <label>Language <select id="capLang"><option value="">Same as my browser</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="zh-CN">中文 (普通话)</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="hi-IN">हिन्दी</option><option value="ar-SA">العربية</option><option value="ru-RU">Русский</option><option value="vi-VN">Tiếng Việt</option><option value="tl-PH">Filipino</option></select></label>
+    <button id="capCopy">Copy captions</button><button id="capClear">Clear</button></div>
+  <div class="caps" id="caps" aria-live="polite"></div>
+</div></section>
+
+<!-- ============ PAGE TOOLS ============ -->
+<section class="band" id="page-tools" data-tab="page-tools" aria-labelledby="ptH"><div class="wrap">
+  <h1 id="ptH">Make websites easier to read</h1>
+  <p class="lede">Start with a profile, then change anything you like. These change this page; the All Zoom browser extension brings them to every website.</p>
+  <div class="panel" id="ptBox"></div>
+  <p class="keys">For every website: add the All Zoom extension from the <code>extension</code> folder of the download (Chrome and Edge). Steps are in Help.</p>
+</div></section>
+
+<!-- ============ SOUND ============ -->
+<section class="band" id="all-volume" data-tab="all-volume" aria-labelledby="soundH"><div class="wrap">
+  <h1 id="soundH">Control the sound of every app</h1>
+  <p class="lede">Turn each app up, down, on or off, or change them all at once. Apps are grouped so you can find them quickly.</p>
+
+  <div class="panel need" id="soundNeedsApp">
+    <h2 class="ph">This needs the free All Zoom app</h2>
+    <p style="margin:0">Websites aren't allowed to change other apps' volume. <a href="#get-app">Start the All Zoom app</a> and every app on your computer appears here. Without the app you can still use the <a href="#filemix">mixer for files</a> below.</p>
+  </div>
+
+  <div class="panel" id="liveMix" hidden>
+    <h2 class="ph">Your device's sound <span class="pill" id="lmKind"></span></h2>
+    <div id="lmMain"></div>
+    <div class="mixtools">
+      <input type="search" id="lmSearch" placeholder="Find an app" aria-label="Find an app">
+      <button id="lmMuteAll">Mute all apps</button><button id="lmUnmuteAll">Unmute all apps</button>
+      <button id="lmUndo" disabled>Undo last change</button>
+    </div>
+    <div id="lmApps"></div>
+    <details id="lmHiddenBox" hidden><summary>Hidden apps</summary><div id="lmHidden"></div></details>
+    <details id="lmDevBox" class="opts" hidden><summary>Every speaker and microphone</summary><div id="lmDevs"></div></details>
+    <details class="opts">
+      <summary>More sound options</summary>
+      <div class="lrow" style="border-top:0"><span class="nm">Set every app to<small>Moves all app sliders together</small></span>
+        <input type="range" id="lmAll" min="0" max="100" value="50" aria-label="Set every app to the same volume"><output id="lmAllOut">50%</output>
+        <button id="lmAllApply">Apply</button><span></span></div>
+      <div class="mixtools">
+        <button id="lmSave">Save this mix</button><button id="lmRestore">Restore saved mix</button>
+        <button id="lmSettings" hidden>Open Windows sound settings</button>
+        <button id="lmMonoBtn" hidden>Mono sound settings</button>
+      </div>
+      <div class="mixtools">
+        <label class="chk"><input type="checkbox" id="lmRemember"> Remember each app's volume</label>
+        <label class="chk" id="lmActiveL" hidden><input type="checkbox" id="lmActive"> Only show apps making sound now</label>
+        <label class="chk" id="lmDuckL" hidden><input type="checkbox" id="lmDuck"> Lower music and video during calls</label>
+        <label class="chk" id="lmLevelL" hidden><input type="checkbox" id="lmLevel"> Even out loudness between apps</label>
+        <label class="chk" id="lmMonoL" hidden><input type="checkbox" id="lmMono"> Mono sound (both ears hear everything)</label>
+        <label class="chk" id="lmCombineL" hidden><input type="checkbox" id="lmCombine"> Play on all speakers at once</label>
+        <label id="lmStepL" hidden>Volume keys change by <select id="lmStep"><option>1</option><option>2</option><option selected>5</option><option>10</option></select>%</label>
+      </div>
+    </details>
+    <p class="keys" id="lmNote"></p>
+  </div>
+
+  <div class="panel" id="nightPanel" hidden>
+    <h2 class="ph">Night and hearing safety</h2>
+    <div class="qgrid">
+      <label class="chk" style="flex-direction:row"><input type="checkbox" id="ngOn"> Night mode on a schedule</label>
+      <label>From <input type="time" id="ngStart" value="21:00" class="tm"></label>
+      <label>Until <input type="time" id="ngEnd" value="07:00" class="tm"></label>
+      <label class="chk" style="flex-direction:row" id="ngWarmL"><input type="checkbox" id="ngWarm" checked> Warm colours at night (whole screen)</label>
+      <label>Loudest volume at night<select id="ngMax"><option value="0">No limit</option><option value="20">20%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option><option value="60">60%</option></select></label>
+      <label>Loudest volume at any time (protects hearing)<select id="volLimit"><option value="0">No limit</option><option value="50">50%</option><option value="60">60%</option><option value="70">70%</option><option value="80">80%</option><option value="90">90%</option></select></label>
+    </div>
+    <p class="keys" id="ngNote"></p>
+  </div>
+
+  <details class="opts panel" id="filemix">
+    <summary>Mixer and equaliser for music and video files</summary>
+    <p class="keys">Open music or video files, set each one's volume and balance, or boost quiet ones up to 300%. The equaliser and loudness levelling apply to all of them.</p>
+    <input type="file" id="files" accept="audio/*,video/*" multiple aria-label="Open sound or video files">
+    <div class="row" style="border-top:0;font-weight:700">
+      <span class="nm">All files</span><button id="playAll">Play all</button>
+      <input type="range" id="masterVol" min="0" max="300" value="100" aria-label="Volume for all files"><output id="masterOut">100%</output>
+      <button id="masterMute" aria-pressed="false">Mute all</button>
+    </div>
+    <div id="tracks"><p class="empty">No files open yet.</p></div>
+    <div class="bar"><label>Equaliser <select id="eqPreset"></select></label>
+      <label class="chk"><input type="checkbox" id="comp"> Even out loud and quiet parts</label></div>
+    <div class="eq" id="eq"></div>
+  </details>
+</div></section>
+
+<!-- ============ HELP ============ -->
+<section class="band" id="help" data-tab="help" aria-labelledby="helpH"><div class="wrap">
+  <h1 id="helpH">Help</h1>
+  <p class="lede">Setup, the built-in zoom and sound settings on every device, shortcuts, and what All Zoom can do.</p>
+  <div class="bar"><button class="big" id="helpCheck">Check my setup</button><button id="helpSetup">Quick setup</button><a class="btnlink" href="#get-app">Get the All Zoom app</a></div>
+
+  <h2 style="margin-top:28px" id="device-zoom">Built-in zoom on every device</h2>
+  <p class="keys" style="margin-top:0">Every computer, tablet and phone has free zoom built in. Your device is selected for you.</p>
+  <div class="tabs" role="tablist" id="zoomTabs"></div>
+  <div class="grid" id="zoomCards"></div>
+
+  <h2 style="margin-top:28px">Built-in sound settings on every device</h2>
+  <div class="tabs" role="tablist" id="volTabs"></div>
+  <div class="grid" id="volCards"></div>
+
+  <h2 style="margin-top:28px">Browser extension for Chrome and Edge</h2>
+  <ol class="steps"><li>Open <code>chrome://extensions</code> (or <code>edge://extensions</code>).</li><li>Turn on <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and choose the <code>extension</code> folder from the download.</li><li>Pin All Zoom to the toolbar. It controls each tab's sound (up to 600%), page zoom, and Page tools on every website.</li></ol>
+
+  <h2 style="margin-top:28px">Handy shortcuts</h2>
+  <ul class="keylist"><li><kbd>Ctrl</kbd>+<kbd>K</kbd> commands · <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd> scenes</li><li>Magnifier: <kbd>+</kbd> <kbd>−</kbd> zoom, arrows move, <kbd>0</kbd> re-centre, <kbd>F</kbd> freeze</li><li>Reader: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> / <kbd>K</kbd> previous / next sentence, <kbd>Esc</kbd> stop</li><li>Sound: <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo in the mixer</li></ul>
+
+  <h2 style="margin-top:28px" id="compare">What All Zoom can do, compared with the leading tools</h2>
+  <p class="keys" style="margin-top:0" id="cmpSummary">Compared with ZoomText, SuperNova, MAGic, Windows Magnifier, macOS Zoom, EarTrumpet, SoundSource, the Windows 11 volume mixer, Background Music, eqMac, the UserWay, accessiBe, EqualWeb and Recite Me toolbars, camera magnifiers, and the Volume Master, Volume Booster and page-zoom extensions. Open a group to see the details.</p>
+  <div id="cmpBox"></div>
+</div></section>
+
+<!-- ============ DEVELOPERS ============ -->
+<section class="band" id="developers" data-tab="developers" aria-labelledby="devH"><div class="wrap">
+  <h1 id="devH">Developers</h1>
+  <p class="lede">Icons for All Zoom, and how to build on it.</p>
+
+  <h2 style="margin-top:24px">Choose an icon</h2>
+  <p class="keys" style="margin-top:0">Twenty simple square icons. Pick a size, then download the one you like as a PNG, or as an SVG that stays sharp at any size.</p>
+  <div class="bar">
+    <label>Size <select id="icSize"><option value="1024">1024 × 1024 px</option><option value="2048" selected>2048 × 2048 px</option><option value="4096">4096 × 4096 px</option></select></label>
+    <button class="big" id="icAll">Download all 20 (zip)</button>
+  </div>
+  <div class="icgrid" id="icGrid"></div>
+
+  <h2 style="margin-top:32px">Scripting the All Zoom app</h2>
+  <p>When the All Zoom app runs, it listens only on <code>http://localhost:7788</code>. Every change is a POST with JSON and the header <code>X-AllZoom-Token</code> (shown in the page the app opens as <code>AZ_TOKEN</code>).</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody>
+    <tr><td data-l="Call"><code>GET /api/status</code></td><td data-l="What it does">System, zoom state and abilities, pointer settings</td></tr>
+    <tr><td data-l="Call"><code>POST /api/zoom</code></td><td data-l="What it does"><code>enabled</code>, <code>level</code>, <code>invert</code>, <code>follow</code>, <code>move</code>, <code>scheme</code>, <code>matrix</code> (12 numbers), <code>inc</code></td></tr>
+    <tr><td data-l="Call"><code>POST /api/zoom/step</code>, <code>/toggle1x</code>, <code>/center</code>, <code>/view</code></td><td data-l="What it does">Zoom in or out a step, 1× and back, move the view, Windows Magnifier views</td></tr>
+    <tr><td data-l="Call"><code>GET /api/volume</code>, <code>GET /api/peaks</code></td><td data-l="What it does">Everything about sound; live levels</td></tr>
+    <tr><td data-l="Call"><code>POST /api/volume/master</code>, <code>/mic</code>, <code>/app</code>, <code>/apps</code>, <code>/device</code></td><td data-l="What it does"><code>volume</code>, <code>mute</code>, and <code>device</code> for an app</td></tr>
+    <tr><td data-l="Call"><code>POST /api/volume/balance</code>, <code>/output</code>, <code>/mono</code>, <code>/combine</code></td><td data-l="What it does">Balance, speakers, mono sound, play on all speakers</td></tr>
+    <tr><td data-l="Call"><code>GET/POST /api/settings</code></td><td data-l="What it does">Volume limit, loudness levelling, night schedule</td></tr>
+    <tr><td data-l="Call"><code>GET /api/diagnose</code>, <code>GET /api/cursor</code></td><td data-l="What it does">Self-check results; mouse position</td></tr>
+  </tbody></table></div>
+  <h2 style="margin-top:28px">Files in the download</h2>
+  <ul class="keylist"><li><code>allzoom.py</code> — the app (Python 3, no install needed except <code>pycaw</code> on Windows)</li><li><code>web/</code> — this page: <code>index.html</code>, <code>az.js</code>, <code>pagetools.js</code>, <code>icons.js</code>, bundled text recognition in <code>vendor/</code></li><li><code>extension/</code> — the Chrome and Edge extension (Manifest V3)</li><li>Settings are saved in <code>~/.allzoom.json</code>. Text recognition: Tesseract (Apache 2.0).</li></ul>
+</div></section>
+</main>
+
+<dialog id="settingsDlg" aria-labelledby="settingsH">
+  <h2 id="settingsH">Settings</h2>
+  <div class="qgrid">
+    <label>Page colours<select id="theme"><option value="">Like my device</option><option value="light">Light</option><option value="dark">Dark</option><option value="yb">Yellow on black</option></select></label>
+  </div>
+  <div class="bar"><label class="chk" id="autoStartL" hidden><input type="checkbox" id="autoStart"> Start All Zoom when the computer starts</label></div>
+  <div class="bar">
+    <button id="setupBtn">Quick setup</button>
+    <button id="checkBtn">Check my setup</button>
+    <button id="floatBtn" title="A small control window that stays on top of your other apps">Floating controls</button>
+    <button id="installBtn" hidden>Install as an app</button>
+  </div>
+  <h3 style="margin-top:18px">Move my settings to another computer</h3>
+  <div class="bar"><button id="suExport">Show my settings</button><button id="suImport">Use the settings below</button></div>
+  <textarea id="suText" rows="3" aria-label="Settings text"></textarea>
+  <div class="bar"><button class="big" id="settingsClose">Close</button></div>
+</dialog>
+
+<dialog id="checkDlg" aria-labelledby="checkH">
+  <h2 id="checkH">Check my setup</h2>
+  <p>What works on this computer and browser, and how to fix anything that doesn’t.</p>
+  <ul class="chk-list" id="checkList"></ul>
+  <div class="bar"><button id="checkOcr">Test text reading</button><button id="checkCopy">Copy this report</button><button class="big" id="checkClose">Close</button></div>
+</dialog>
+
+<dialog id="setupDlg" aria-labelledby="setupH">
+  <h2 id="setupH">Welcome to All Zoom</h2>
+  <p>Three quick choices so it's comfortable to use. You can change them any time in Settings.</p>
+  <h3>1. Text size</h3>
+  <div class="bar" id="suSize"><button data-fs="18">Normal</button><button data-fs="22">Large</button><button data-fs="26">Larger</button><button data-fs="32">Largest</button></div>
+  <h3 style="margin-top:16px">2. Page colours</h3>
+  <div class="bar" id="suTheme"><button data-t="light">Light</button><button data-t="dark">Dark</button><button data-t="yb">Yellow on black</button></div>
+  <h3 style="margin-top:16px">3. How much on screen</h3>
+  <div class="bar" id="suMode"><button data-m="full">Show all options</button><button data-m="easy">Just ten big buttons (Easy mode)</button></div>
+  <div class="bar"><button class="big" id="suDone">Start</button></div>
+</dialog>
+
+<footer><div class="wrap"><a href="#developers">Developers</a> · <a href="#help">Help</a> · All Zoom. Steps are for current versions of each system; menu names can differ slightly on older versions. Text recognition by Tesseract (Apache 2.0).</div></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<video id="src" playsinline muted hidden></video>
+<video id="pipVid" playsinline muted hidden></video>
+<script src="pagetools.js"></script>
+<script src="icons.js"></script>
+<script src="az.js"></script>
+<script>window.KIT_SITE={"name": "All Zoom", "key": "all-zoom", "tagline": "Magnify anything, read everything", "description": "All Zoom is a screen magnifier and reader that makes text, pictures and anything on screen easy to see.", "chips": ["🔍 Magnifier", "🔊 Read aloud", "🌓 High contrast", "♿ Accessible"], "share": "All Zoom magnifies anything on screen and reads it aloud. Try it free:", "freeNote": "Basic magnification stays free for everyone."};</script><script src="/kit/shell.js?v=2"></script>
+</body>
+</html>

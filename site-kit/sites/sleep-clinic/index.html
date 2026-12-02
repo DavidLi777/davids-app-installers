@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Sleep Clinic"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="Sleep Clinic helps you understand and improve your sleep with a sleep diary, wind-down routines and practical, evidence-based programs."><meta property="og:title" content="Sleep Clinic — Sleep better, starting tonight"><meta property="og:description" content="Sleep Clinic helps you understand and improve your sleep with a sleep diary, wind-down routines and practical, evidence-based programs."><meta property="og:url" content="https://sleep-clinic.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://sleep-clinic.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1828">
+<title>SleepClinic</title>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications", "menu-bar"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and nocturnal; a clinic that feels like a quiet bedroom at night
+   IDEA a sleep lab's overnight hypnogram: the night drawn as stages, stepping down and back up
+   PICTURE the live hypnogram on the home screen, driven by the bedtime calculator
+   COLOUR midnight blue ground, moon cream, dusk coral accent, REM sky blue; one night palette in both themes
+   TYPE Fraunces display + Nunito Sans text
+   LAYOUT title and calculator across the top, the hypnogram full width beneath; one column on phones */
+:root{color-scheme:dark;--bg:#0e1828;--bg2:#13203a;--panel:#18273f;--line:#2b3d5c;--ink:#eef1f8;--mut:#aab5ca;--moon:#f6e7c1;--acc:#ff9f80;--sky:#8fb3ff;--n1:#7f93ba;--n2:#5b74a3;--n3:#c7d4f0;--ok:#8fd6b4;--warn:#ffcf70}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:20px;font-weight:500}
+p{margin:0 0 1em;max-width:70ch}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--moon);text-decoration:none;font:700 22px Fraunces,Georgia,serif}
+.srch{position:relative;flex:1 1 220px;max-width:420px;margin-left:auto}
+.srch input{width:100%}
+#res{position:absolute;top:100%;left:0;right:0;margin-top:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:none;box-shadow:0 12px 30px #0008}
+#res a{display:block;padding:10px 14px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+#res a:hover,#res a:focus{background:var(--bg2)}
+#res small{color:var(--mut);display:block}
+nav.scroll{display:flex;gap:4px;padding:0 max(5vw,16px) 8px;overflow-x:auto;scrollbar-width:thin}
+nav.scroll a{flex:none;padding:8px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px}
+nav.scroll a:hover{color:var(--ink)}
+nav.scroll a.on{background:var(--moon);color:#1a2236}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.view{display:none}
+.view.show{display:block}
+.lede{font-size:18px;color:var(--mut);max-width:62ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g2{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin-bottom:.35em}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.mut{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+ul.clean{padding-left:1.1em;margin:0 0 1em}
+ul.clean li{margin:.25em 0}
+label{font-weight:600;font-size:15px}
+input,select,textarea,button{font:inherit;font-size:16px}
+input,select,textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{width:100%;min-height:120px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button,.btn{background:var(--moon);color:#1a2236;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.ghost:hover{border-color:var(--mut)}
+button:active{transform:translateY(1px)}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.seg button{background:transparent;color:var(--mut);min-height:38px;padding:6px 14px}
+.seg button.on{background:var(--moon);color:#1a2236}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.field{display:flex;flex-direction:column;gap:6px}
+input[type=range]{accent-color:var(--acc);padding:0;border:0;background:transparent;width:100%}
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}
+.times{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:16px}
+.time{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;color:var(--ink);display:block;min-height:auto;font-weight:400}
+.time b{display:block;font:700 26px Fraunces,Georgia,serif;white-space:nowrap}
+.time span{color:var(--mut);font-size:14px}
+.time.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.time.best::after{content:"Recommended";display:inline-block;margin-top:4px;font-size:13px;color:var(--acc);font-weight:800}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.short{min-height:240px}
+svg text{font:14px "Nunito Sans",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.stat b{display:block;font:700 clamp(30px,4vw,42px) Fraunces,Georgia,serif;color:var(--moon);white-space:nowrap}
+.stat span{color:var(--mut);font-size:15px}
+.tiles a{display:block;text-decoration:none;color:var(--ink)}
+.tiles a:hover .card{border-color:var(--mut)}
+.tiles svg{width:36px;height:36px;margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:12px 0;min-height:44px}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.meter{height:14px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-weight:400;cursor:pointer}
+.check input{min-height:auto;width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sched b{font:700 22px Fraunces,Georgia,serif;color:var(--moon);white-space:nowrap;min-width:5.2em}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}
+.q p{margin-bottom:8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{font-weight:400;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.opts input{min-height:auto;accent-color:var(--acc)}
+.opts label:has(input:checked){border-color:var(--acc);color:var(--moon)}
+.result{margin-top:16px;padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.result b.big{font:700 34px Fraunces,Georgia,serif;color:var(--moon)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.night{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em 2.4em;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.track{position:relative;height:22px;background:var(--bg);border-radius:6px}
+.track i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--n2)}
+.track i.s{background:var(--sky)}
+.axis{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.6em 2.4em;gap:10px;font-size:13px;color:var(--mut)}
+.axis div{display:flex;justify-content:space-between}
+.x{background:transparent;color:var(--mut);border:1px solid var(--line);min-height:36px;width:36px;padding:0;justify-content:center}
+.dform{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.orbbox{display:grid;place-items:center;min-height:300px;position:relative}
+.orb{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--moon),#c9b78f 55%,#7d7058);transform:scale(.55);transition-property:transform;transition-timing-function:ease-in-out;box-shadow:0 0 60px #f6e7c133}
+.orbtxt{position:absolute;font:700 24px Fraunces,Georgia,serif;color:#1a2236}
+.mix{display:grid;gap:14px}
+.mix .row{align-items:center}
+.mix label{width:7em}
+.mix input{flex:1}
+.weeks{counter-reset:w;list-style:none;padding:0;margin:0}
+.weeks li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:5em minmax(0,1fr);gap:16px}
+.weeks li b{font:700 20px Fraunces,Georgia,serif;color:var(--acc);white-space:nowrap}
+.tf{display:flex;gap:8px;margin-top:8px}
+.ans{margin-top:10px;display:none}
+.ans.show{display:block}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 32px}
+.dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.dl b{color:var(--moon)}
+.note{border-left:3px solid var(--acc);padding:10px 16px;background:var(--panel);border-radius:0 12px 12px 0;margin:16px 0}
+footer{border-top:1px solid var(--line);background:#0a1220}
+footer .grid a{display:block;color:var(--mut);text-decoration:none;padding:3px 0}
+footer .grid a:hover{color:var(--ink)}
+nav.sub{padding-bottom:10px}
+nav.sub a{font-size:14px;padding:6px 12px}
+nav.sub a.on{background:var(--panel);color:var(--moon);box-shadow:inset 0 0 0 1px var(--line)}
+.hbtns{display:flex;gap:6px}
+button.sm{min-height:40px;padding:6px 12px;font-size:14px}
+html.big{font-size:18px}html.big body{font-size:18px}
+#nightf{position:fixed;inset:0;pointer-events:none;background:#ff7a1a;mix-blend-mode:multiply;opacity:0;transition:opacity .4s;z-index:90}
+html.warm #nightf{opacity:.28}
+html.hc{--ink:#fff;--mut:#e3e8f2;--line:#7f93ba;--bg:#000;--bg2:#05070c;--panel:#0b0f18}
+html.rm *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+#pal{position:fixed;inset:0;z-index:120;background:#000a;display:grid;place-items:start center;padding-top:12vh}
+#pal[hidden]{display:none}
+#pal .box{width:min(560px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #000c}
+#pal input{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:18px;padding:16px}
+#pal ul{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
+#pal li{padding:10px 12px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+#pal li.on,#pal li:hover{background:var(--bg2)}
+.hm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.hm div{aspect-ratio:1;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:12px;display:grid;place-items:center;color:#0e1828;font-weight:800}
+#overlay{position:fixed;inset:0;z-index:100;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:grid;place-items:center;text-align:center;color:#1a1208;cursor:pointer}
+#overlay[hidden]{display:none}
+#overlay .ov{display:grid;gap:14px;justify-items:center;padding:24px}
+#overlay .ov.card{color:var(--ink);justify-items:stretch;width:min(560px,92vw);max-height:90vh;max-height:90dvh;overflow:auto}
+#overlay .ov.card [data-o]{width:100%}
+#overlay .ovt{font:700 clamp(48px,12vw,120px)/1 Fraunces,Georgia,serif}
+.chatlog{display:grid;gap:10px;max-height:460px;overflow-y:auto;padding:4px 2px}
+.msg{padding:12px 14px;border-radius:14px;max-width:92%;white-space:pre-wrap}
+.msg.u{background:var(--moon);color:#1a2236;justify-self:end;border-bottom-right-radius:4px}
+.msg.a{background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:14px;min-height:38px}
+.prose{white-space:pre-wrap}
+.reader{margin-bottom:24px;border-color:var(--moon)}
+.reader p{font-size:17px;line-height:1.7}
+.reader p.now{color:var(--moon)}
+.acard{cursor:pointer;text-align:left;color:var(--ink);font-weight:400;display:block;width:100%;border-radius:16px;padding:20px;background:var(--panel);border:1px solid var(--line)}
+.acard:hover{border-color:var(--mut)}
+.acard h3{margin:.3em 0}
+.cgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cgrid button{aspect-ratio:1;min-height:0;padding:0;border-radius:12px;background:var(--line);color:var(--ink);font:700 16px Fraunces,Georgia,serif;justify-content:center}
+.cgrid button.d{background:var(--acc);color:#1a1208}
+.cgrid button.t{box-shadow:0 0 0 3px var(--moon)}
+.band24{position:relative;height:56px;border-radius:12px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}
+.band24 i{position:absolute;top:0;bottom:0}
+.band24 span{position:absolute;bottom:2px;font-size:12px;color:var(--mut);transform:translateX(-50%)}
+.star{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:14px;width:100%;justify-content:flex-start;font-weight:600;margin-bottom:8px;min-height:52px}
+.star b{font-size:24px;color:var(--line);line-height:1}
+.star.on{border-color:var(--moon);color:var(--ink)}
+.star.on b{color:var(--moon)}
+.post{padding:12px 0;border-bottom:1px solid var(--line)}
+.post p{margin:6px 0 0;white-space:pre-wrap}
+.bars{display:grid;gap:6px}
+.bars div{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bars i{display:block;height:16px;border-radius:6px;background:var(--sky)}
+.mix label{width:8.5em}
+.popg{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.popg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* adaptive layout: all sizes and orientations */
+.bar{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-top:max(10px,env(safe-area-inset-top,0px))}
+nav.scroll{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+img,svg,canvas,video{max-width:100%}
+table{max-width:100%}
+input,select,textarea{max-width:100%}
+.row>*{min-width:0}
+@media(max-height:560px){.top{position:static}html{scroll-padding-top:16px}.fig{min-height:220px}.orbbox{min-height:220px}.orb{width:160px;height:160px}#pal{padding-top:4vh}}
+@media(max-height:560px) and (orientation:landscape){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}h1{font-size:clamp(26px,4vw,40px)}}
+@media(min-width:1700px){.wrap{max-width:1440px}body{font-size:17px}}
+@media(min-width:2200px){.wrap{max-width:1680px}body{font-size:18px}h1{font-size:60px}}
+@media(max-width:360px){.band{padding-left:12px;padding-right:12px}.bar{padding-left:12px;padding-right:12px}h1{font-size:30px}.seg button{padding:6px 10px;font-size:14px}.times{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:28px}.cgrid{gap:5px}.night,.axis{grid-template-columns:4.8em minmax(0,1fr) 3.4em 2.2em}}
+@media(hover:none){button:active{opacity:.85}}
+.result b.big{font-size:clamp(24px,7.5vw,34px)}
+.times{grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr))}
+.card a,.card .small,.dl,.post p{overflow-wrap:anywhere}
+@media(max-width:420px){.big.nw,.time b{white-space:normal}#etimes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+  .cgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.hbtns{order:2}.bars div{grid-template-columns:5.5em minmax(0,1fr) 2.6em}
+  table{font-size:13px}th,td{padding:6px 4px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}
+  .stack td::before{content:attr(data-l);color:var(--mut);text-align:left;flex:none;max-width:40%}
+  .night,.axis{grid-template-columns:5.6em minmax(0,1fr) 3.8em 2.4em;gap:6px;font-size:13px}
+  .sched b{font-size:18px;min-width:4.6em}
+  .weeks li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .srch{order:3;max-width:none;flex-basis:100%}
+  .top{position:static}.hbtns{display:none}.bar{padding-block:8px;gap:8px}nav.scroll a{padding:6px 10px}
+  #tiles .card svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){.orb,.meter i{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#home" aria-label="SleepClinic home">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M19 3a12 12 0 1 0 8 19A10 10 0 0 1 19 3z" fill="#f6e7c1"/><circle cx="24" cy="7" r="1.4" fill="#8fb3ff"/></svg>
+      SleepClinic
+    </a>
+    <div class="srch">
+      <input id="q" type="search" placeholder="Search: apnea, melatonin, naps, REM…" aria-label="Search SleepClinic" autocomplete="off">
+      <div id="res" role="listbox"></div>
+    </div>
+    <div class="hbtns"><button class="ghost sm" id="cmdk" title="Quick actions (Ctrl or Cmd + K)">Quick actions</button><button class="ghost sm" id="tsz" aria-label="Change text size" title="Text size">A+</button><button class="ghost sm" id="nfil" aria-pressed="false" title="Warm night filter">Night filter</button></div>
+  </div>
+  <nav class="scroll" id="nav" aria-label="Sections"></nav>
+  <nav class="scroll sub" id="nav2" aria-label="Pages in this section"></nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="band"><div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Plan tonight's sleep around your cycles</h1>
+        <p class="lede">Everything you need to sleep better: understand your sleep, track it, and build the habits that fix it. Start with tonight: pick a wake time and see when to go to bed.</p>
+        <div class="seg" role="group" aria-label="Calculator mode">
+          <button data-m="wake" class="on">I want to wake at</button>
+          <button data-m="bed">I'm going to bed at</button>
+          <button data-m="now">Bed now</button>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <div class="field"><label for="ct">Time</label><input id="ct" type="time" value="07:00"></div>
+          <div class="field"><label for="cl">Minutes to fall asleep</label><input id="cl" type="number" min="0" max="90" value="15" style="width:9em"></div>
+        </div>
+        <div class="times" id="times"></div>
+        <p class="small" style="margin-top:12px">Cycles average about 90 minutes but range from roughly 70 to 120, so treat these as starting points. Waking at the end of a cycle usually feels less groggy than waking from deep sleep.</p>
+      </div>
+      <div class="card">
+        <h3 id="hypt">Your night, stage by stage</h3>
+        <div class="fig" id="hyp"><svg></svg></div>
+        <div class="legend"><span><i style="background:var(--acc)"></i>Awake</span><span><i style="background:var(--sky)"></i>REM (dreaming)</span><span><i style="background:var(--n1)"></i>N1 light</span><span><i style="background:var(--n2)"></i>N2 light</span><span><i style="background:var(--n3)"></i>N3 deep</span></div>
+        <p class="small" style="margin-top:8px">A typical adult night: most deep sleep falls in the first cycles and REM gets longer toward morning. Choose a time on the left to redraw it.</p>
+      </div>
+    </div>
+  </div></div>
+    <div class="band"><div class="wrap">
+    <h2>Tonight</h2>
+    <div class="grid" id="tonight"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>7+ hours</b><span>Sleep most adults need each night (AASM and Sleep Research Society)</span></div>
+      <div class="stat"><b>About 1 in 3</b><span>US adults who usually sleep less than that (CDC)</span></div>
+      <div class="stat"><b>~90 min</b><span>Length of one full sleep cycle, repeated 4 to 6 times a night</span></div>
+      <div class="stat"><b class="nw">60–67°F</b><span>Bedroom temperature most people sleep best in (15.5–19.5°C)</span></div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Popular right now</h2>
+    <div class="tiles" id="tiles" style="display:grid"></div>
+  </div></div>
+</section>
+
+<!-- SCIENCE -->
+<section class="view" id="v-science">
+  <div class="band"><div class="wrap">
+    <h1>How sleep works</h1>
+    <p class="lede">Sleep is an active, organised state. Your brain cycles through distinct stages, and two biological systems decide when you feel sleepy.</p>
+    <div class="g2">
+      <div>
+        <h2>Why sleep matters</h2>
+        <div class="dl" style="grid-template-columns:1fr">
+          <div><b>Memory and learning.</b> Deep sleep replays and strengthens new memories; REM sleep helps with emotional memory and creative links.</div>
+          <div><b>Brain cleaning.</b> During deep sleep the space between brain cells widens and fluid flushes out waste, including beta-amyloid (the glymphatic system).</div>
+          <div><b>Immunity.</b> Short sleepers catch colds more often and respond less well to vaccines.</div>
+          <div><b>Heart and metabolism.</b> Regular short sleep is linked to high blood pressure, heart disease, type 2 diabetes and weight gain.</div>
+          <div><b>Mood.</b> Poor sleep raises the risk of depression and anxiety and makes the brain's threat centre more reactive.</div>
+          <div><b>Safety.</b> Being awake 18 hours impairs driving about as much as a 0.05% blood alcohol level; 24 hours is like 0.10%.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>The two-process model: why you get sleepy at night</h3>
+        <div class="fig short" id="twop"><svg></svg></div>
+        <div class="legend"><span><i style="background:var(--acc)"></i>Sleep pressure (Process S, adenosine)</span><span><i style="background:var(--sky)"></i>Circadian alerting signal (Process C)</span></div>
+        <p class="small" style="margin-top:8px">Schematic for someone who wakes at 7 am. Sleep pressure builds all day; the body clock pushes back until late evening, then lets go. Sleep comes most easily when pressure is high and the alerting signal falls.</p>
+      </div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>The stages of sleep</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Stage</th><th>Share of night</th><th>What happens</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td><b>N1</b> light</td><td class="nw">~5%</td><td>Drifting off; muscles relax, hypnic jerks may occur; easy to wake.</td><td>The doorway into sleep.</td></tr>
+        <tr><td><b>N2</b> light</td><td class="nw">45–55%</td><td>Heart rate and temperature drop; sleep spindles and K-complexes appear.</td><td>Motor learning and memory; shields sleep from noise.</td></tr>
+        <tr><td><b>N3</b> deep</td><td class="nw">15–25%</td><td>Slow delta waves; hardest to wake; growth hormone released.</td><td>Physical recovery, immunity, memory consolidation, waste clearance. Declines with age.</td></tr>
+        <tr><td><b>REM</b></td><td class="nw">20–25%</td><td>Rapid eye movements, vivid dreams, brain nearly as active as awake; body muscles paralysed.</td><td>Emotional processing, creativity, brain development in infants.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><h3>Sleep cycles</h3><p>Stages repeat in cycles of about 90 minutes. Early cycles are rich in deep N3 sleep; later cycles are dominated by REM. Cutting your night short mostly costs you REM.</p></div>
+      <div class="card"><h3>Your body clock</h3><p>A master clock in the hypothalamus, the suprachiasmatic nucleus, runs on a roughly 24-hour cycle. Morning light resets it each day; evening light pushes it later.</p></div>
+      <div class="card"><h3>Hormones of the night</h3><p><b>Melatonin</b> rises 2–3 hours before habitual bedtime in dim light. <b>Cortisol</b> peaks soon after waking. <b>Growth hormone</b> pulses in deep sleep. Short sleep raises hunger hormone <b>ghrelin</b> and lowers <b>leptin</b>.</p></div>
+      <div class="card"><h3>Adenosine and caffeine</h3><p>Adenosine builds in the brain the longer you are awake and creates sleep pressure. Caffeine blocks its receptors, masking tiredness without removing it.</p></div>
+      <div class="card"><h3>Dreams</h3><p>Everyone dreams several times a night, mostly in REM. You remember dreams mainly when you wake during or just after them.</p></div>
+      <div class="card"><h3>Sleep changes with age</h3><p>Newborns spend about half their sleep in REM. Teens' body clocks shift later. Older adults get less deep sleep and wake more often, but still need 7–8 hours.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- HABITS -->
+<section class="view" id="v-habits">
+  <div class="band"><div class="wrap">
+    <h1>Habits and routines</h1>
+    <p class="lede">The habits with the strongest evidence: keep a regular schedule, get bright light in the morning and dim light at night, keep your bedroom cool and dark, and give yourself time to wind down.</p>
+    <div class="g2">
+      <div class="card">
+        <h3>Build your evening routine</h3>
+        <div class="row">
+          <div class="field"><label for="wb">Target bedtime</label><input id="wb" type="time" value="22:30"></div>
+          <div class="field"><label for="wn">Sleep you need</label><select id="wn"><option value="420">7 h</option><option value="450">7½ h</option><option value="480" selected>8 h</option><option value="510">8½ h</option><option value="540">9 h</option></select></div>
+        </div>
+        <ul class="sched" id="sched" style="margin-top:12px"></ul>
+      </div>
+      <div class="card">
+        <h3>Sleep hygiene checklist</h3>
+        <p class="small">Tick what you already do. Your score is saved in this browser.</p>
+        <div class="meter" aria-hidden="true"><i id="hm" style="width:0"></i></div>
+        <p id="hs" style="margin:8px 0 0;font-weight:800"></p>
+        <div id="hyg"></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Your bedroom</h2>
+    <div class="grid">
+      <div class="card"><h3>Cool</h3><p>Aim for 60–67°F (15.5–19.5°C). Your core temperature has to drop to start sleep. Breathable bedding helps, and a warm bath 1–2 hours before bed speeds the drop afterwards.</p></div>
+      <div class="card"><h3>Dark</h3><p>Even dim light can suppress melatonin. Use blackout curtains or an eye mask, cover LEDs and keep any night-light dim, warm and low.</p></div>
+      <div class="card"><h3>Quiet</h3><p>Try earplugs, or steady sound such as pink or brown noise (see Relax) to cover sudden noises. Keep the volume low, under about 50 dB.</p></div>
+      <div class="card"><h3>For sleep only</h3><p>Keep work, scrolling and TV out of bed so your brain links the bed with sleep and intimacy. Turn the clock to face away from you.</p></div>
+      <div class="card"><h3>Air</h3><p>Fresh air and lower CO₂ are linked to better sleep. Crack a window or run ventilation if it's safe and quiet. Use a humidifier if dry air bothers you.</p></div>
+      <div class="card"><h3>Pets and partners</h3><p>If a pet, a snoring partner or different schedules wake you, try separate blankets, a dog bed, or sleeping apart. Loud snoring is worth getting checked.</p></div>
+    </div>
+    <h3 style="margin-top:28px">Mattress and pillow by sleep position</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Position</th><th>Mattress feel</th><th>Pillow</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><b>Side</b></td><td>Medium-soft to medium</td><td>Higher loft, firm, to fill the gap between shoulder and ear</td><td>A pillow between the knees aligns the hips. Recommended in later pregnancy.</td></tr>
+        <tr><td><b>Back</b></td><td>Medium to medium-firm</td><td>Medium loft, supports the curve of the neck</td><td>A pillow under the knees eases the lower back. Can worsen snoring and apnea.</td></tr>
+        <tr><td><b>Stomach</b></td><td>Medium-firm to firm, so hips don't sink</td><td>Thin or none</td><td>Hardest on the neck and lower back; a thin pillow under the hips can help.</td></tr>
+        <tr><td><b>Combination</b></td><td>Medium, responsive</td><td>Adjustable fill</td><td>Choose materials that let you turn easily.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin-top:8px">No single mattress is best. Use long home-trial periods and replace a mattress roughly every 7–10 years, or sooner if it sags.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Food, drink and substances</h2>
+    <div class="grid" id="subs"></div>
+    <h2 style="margin-top:36px">Light, exercise and technology</h2>
+    <div class="grid">
+      <div class="card"><h3>Morning light</h3><p>Get outdoor light within an hour of waking, 10–30 minutes, longer on cloudy days. This is the strongest signal for setting your body clock and makes it easier to fall asleep that night.</p></div>
+      <div class="card"><h3>Evening light</h3><p>Dim household lighting 1–2 hours before bed and use warm lamps. Night modes on screens help a little, but the content keeping you alert matters more than the blue light.</p></div>
+      <div class="card"><h3>Exercise</h3><p>Regular activity deepens sleep and shortens the time it takes to fall asleep. Moderate evening exercise is fine for most people; finish vigorous sessions at least an hour before bed.</p></div>
+      <div class="card"><h3>Sleep trackers</h3><p>Wearables are good at total sleep time and timing, but rough at telling stages apart. Use trends, not single nights, and don't let scores make you anxious. Worrying about tracker data is known as orthosomnia.</p></div>
+      <div class="card"><h3>Naps</h3><p>Short naps of 10–20 minutes in the early afternoon boost alertness without grogginess. If you have insomnia, avoid naps so sleep pressure builds for the night.</p></div>
+      <div class="card"><h3>Consistency</h3><p>Getting up at the same time every day, weekends included, within about an hour, is the single most useful habit. Bedtime follows from it.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- TOOLS -->
+<section class="view" id="v-tools">
+  <div class="band"><div class="wrap">
+    <h1>Sleep tools</h1>
+    <p class="lede">Quick calculators for caffeine, naps, sleep debt and how much sleep each age needs. The bedtime calculator is on the <a href="#home">home page</a>.</p>
+    <div class="g2">
+      <div class="card">
+        <h3>Caffeine cutoff</h3>
+        <p class="small">Caffeine's half-life is about 5 hours (2–10 in different people). Add today's drinks to see how much is still in your body at bedtime.</p>
+        <div class="row">
+          <div class="field"><label for="cd">Drink</label><select id="cd"></select></div>
+          <div class="field"><label for="ctm">Time</label><input id="ctm" type="time" value="15:00"></div>
+          <button id="cadd">Add</button>
+        </div>
+        <div class="row" style="margin-top:10px"><div class="field"><label for="cbed">Bedtime</label><input id="cbed" type="time" value="22:30"></div></div>
+        <div id="clist" style="margin-top:10px"></div>
+        <div class="fig short" id="cfig" style="margin-top:8px"><svg></svg></div>
+        <div class="result" id="cres"></div>
+      </div>
+      <div style="display:grid;gap:24px">
+        <div class="card">
+          <h3>How much sleep do I need?</h3>
+          <div class="field"><label for="age">Age group</label><select id="age"></select></div>
+          <div class="result"><b class="big" id="ager"></b><div class="mut" id="agen"></div></div>
+          <p class="small" style="margin-top:8px">Ranges from the National Sleep Foundation; times for babies and young children include naps.</p>
+        </div>
+        <div class="card">
+          <h3>Nap planner</h3>
+          <div class="row"><div class="field"><label for="nw">Wake-up time</label><input id="nw" type="time" value="07:00"></div><div class="field"><label for="nb">Bedtime</label><input id="nb" type="time" value="23:00"></div></div>
+          <div class="result" id="nres"></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="g2">
+      <div class="card">
+        <h3>Sleep debt and social jetlag</h3>
+        <p class="small">Enter hours slept for each of the last 7 nights.</p>
+        <div class="row" id="debtin"></div>
+        <div class="row" style="margin-top:10px">
+          <div class="field"><label for="dneed">Your need (hours)</label><input id="dneed" type="number" step="0.5" min="5" max="11" value="8" style="width:8em"></div>
+        </div>
+        <div class="result" id="dres"></div>
+        <h3 style="margin-top:20px">Social jetlag</h3>
+        <div class="row">
+          <div class="field"><label for="wkb">Workday bedtime</label><input id="wkb" type="time" value="23:00"></div>
+          <div class="field"><label for="wkw">Workday wake</label><input id="wkw" type="time" value="06:30"></div>
+          <div class="field"><label for="feb">Free-day bedtime</label><input id="feb" type="time" value="00:30"></div>
+          <div class="field"><label for="few">Free-day wake</label><input id="few" type="time" value="09:30"></div>
+        </div>
+        <div class="result" id="sjres"></div>
+      </div>
+      <div class="card">
+        <h3>More planners</h3>
+        <p class="small">Bigger planning tools live in the Plan section.</p>
+        <div style="display:grid;gap:8px">
+          <a class="btn ghost" href="#travel" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Travel and jet lag: day-by-day plan between two time zones</a>
+          <a class="btn ghost" href="#week" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Week planner: bedtimes around your real week</a>
+          <a class="btn ghost" href="#shift" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Shift work: sleep, naps, light and caffeine</a>
+          <a class="btn ghost" href="#today" style="background:transparent;color:var(--ink);border:1px solid var(--line)">Today plan: your day timed to your body clock</a>
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">Recommended sleep by age</h3>
+    <div class="scroll"><table><thead><tr><th>Age</th><th class="n">Recommended</th><th class="n">May be appropriate</th></tr></thead><tbody id="agetab"></tbody></table></div>
+  </div></div>
+</section>
+
+<!-- TESTS -->
+<section class="view" id="v-tests">
+  <div class="band"><div class="wrap">
+    <h1>Self-checks</h1>
+    <p class="lede">These screeners help you understand your sleep and decide whether to talk to a clinician. They can't diagnose anything.</p>
+    <div class="g2">
+      <div class="card"><h3>Insomnia severity</h3><p class="small">Based on the 7-item Insomnia Severity Index (Morin). Think about the last two weeks.</p><div id="isi"></div><div class="result" id="isir"></div></div>
+      <div class="card"><h3>Chronotype: lark, owl or in between?</h3><p class="small">A short quiz on your natural timing. It's informal, not a validated questionnaire.</p><div id="chr"></div><div class="result" id="chrr"></div></div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="g2">
+      <div class="card"><h3>Sleep apnea risk (STOP-Bang)</h3><p class="small">A widely used screening tool. Tick each that applies.</p><div id="sb"></div><div class="result" id="sbr"></div></div>
+      <div class="card"><h3>Restless legs check</h3><p class="small">The four core features from international diagnostic criteria.</p><div id="rls"></div><div class="result" id="rlsr"></div>
+        <h3 style="margin-top:24px">See a doctor promptly if</h3>
+        <ul class="clean">
+          <li>You or a partner notice loud snoring with gasping, choking or pauses in breathing</li>
+          <li>You fall asleep while driving, or nod off in meetings or conversations</li>
+          <li>You act out dreams by punching, kicking or falling out of bed</li>
+          <li>Your muscles suddenly go weak when you laugh or feel strong emotion</li>
+          <li>Insomnia lasts more than 3 months or affects your work or mood</li>
+          <li>Poor sleep comes with low mood, hopelessness or thoughts of self-harm. In the US, call or text 988 any time.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- DIARY -->
+<section class="view" id="v-diary">
+  <div class="band"><div class="wrap">
+    <h1>Sleep diary</h1>
+    <p class="lede">Keep a diary for 1–2 weeks to see your real patterns. It's the main record doctors and the insomnia program use. Entries stay in this browser.</p>
+    <div class="card">
+      <div class="stats" id="dstats"></div>
+      <div style="margin-top:20px">
+        <div class="axis"><span></span><div><span>6pm</span><span>10pm</span><span>2am</span><span>6am</span><span>10am</span><span>2pm</span></div><span class="n">Eff.</span><span></span></div>
+        <div id="nights"></div>
+        <div class="legend"><span><i style="background:var(--n2)"></i>In bed, awake</span><span><i style="background:var(--sky)"></i>Estimated asleep</span></div>
+      </div>
+      <p class="small" id="dsample" style="margin-top:10px"></p>
+    </div>
+    <div class="card" style="margin-top:24px">
+      <h3>Log a night</h3>
+      <form id="dform" class="dform">
+        <div class="field"><label for="d_date">Night of</label><input id="d_date" type="date" required></div>
+        <div class="field"><label for="d_bed">Got into bed</label><input id="d_bed" type="time" value="23:00" required></div>
+        <div class="field"><label for="d_lat">Minutes to fall asleep</label><input id="d_lat" type="number" min="0" value="20"></div>
+        <div class="field"><label for="d_waso">Minutes awake in the night</label><input id="d_waso" type="number" min="0" value="20"></div>
+        <div class="field"><label for="d_wake">Final wake-up</label><input id="d_wake" type="time" value="06:45" required></div>
+        <div class="field"><label for="d_out">Got out of bed</label><input id="d_out" type="time" value="07:00" required></div>
+        <div class="field"><label for="d_q">Sleep quality</label><select id="d_q"><option value="1">1 Very poor</option><option value="2">2 Poor</option><option value="3" selected>3 Fair</option><option value="4">4 Good</option><option value="5">5 Very good</option></select></div>
+        <div class="field"><label for="d_caf">Caffeine drinks</label><input id="d_caf" type="number" min="0" value="1"></div>
+        <div class="field"><label for="d_alc">Alcohol drinks</label><input id="d_alc" type="number" min="0" value="0"></div>
+        <div class="field"><label for="d_nap">Nap minutes</label><input id="d_nap" type="number" min="0" value="0"></div>
+        <div class="field" style="grid-column:1/-1"><label for="d_note">Notes</label><input id="d_note" type="text" placeholder="Stress, exercise, medicines, late meal…"></div>
+        <div class="row" style="grid-column:1/-1"><button type="submit">Save night</button><button type="button" class="ghost" id="dcopy">Copy as CSV</button><button type="button" class="ghost" id="dsampleb">Load sample week</button><button type="button" class="ghost" id="dclear">Clear all</button><span id="dmsg" class="small" aria-live="polite"></span></div>
+      </form>
+    </div>
+    <div class="card" id="diaryx" style="margin-top:24px"></div>
+  </div></div>
+</section>
+
+<!-- PROGRAM -->
+<section class="view" id="v-program">
+  <div class="band"><div class="wrap">
+    <h1>Six-week insomnia program</h1>
+    <p class="lede">Cognitive behavioral therapy for insomnia (CBT-I) is the first-line treatment for chronic insomnia recommended by the American College of Physicians and the AASM. It works for most people and the benefits last longer than sleeping pills. This is a self-guided version of the standard steps.</p>
+    <div class="g2">
+      <ol class="weeks">
+        <li><b>Week 1</b><div><h3>Track and learn</h3><p>Keep the <a href="#diary">sleep diary</a> every morning. Read how sleep pressure and the body clock work. Change nothing else yet.</p></div></li>
+        <li><b>Week 2</b><div><h3>Sleep window (sleep restriction)</h3><p>Limit your time in bed to your average actual sleep, with at least 5½ hours. Fix your wake time 7 days a week. This builds strong sleep pressure. Expect to feel sleepier for a week or two.</p></div></li>
+        <li><b>Week 3</b><div><h3>Stimulus control</h3><p>Go to bed only when sleepy. If you can't sleep after about 20 minutes, get up, do something calm in dim light, and come back when sleepy. Use the bed only for sleep and sex. No napping.</p></div></li>
+        <li><b>Week 4</b><div><h3>Quiet the racing mind</h3><p>Schedule a "worry time" early in the evening, write tomorrow's to-do list, and challenge unhelpful thoughts like "If I don't sleep 8 hours tomorrow is ruined." Practise relaxation (see <a href="#relax">Relax</a>).</p></div></li>
+        <li><b>Week 5</b><div><h3>Adjust the window</h3><p>Each week: if sleep efficiency is 90% or more, add 15 minutes to your window; 85–89%, keep it; under 85%, take 15 minutes off (never below 5½ hours).</p></div></li>
+        <li><b>Week 6</b><div><h3>Stabilise and prevent relapse</h3><p>Keep the habits that worked. If a bad patch returns, go back to the diary and a tighter window for a week rather than spending longer in bed.</p></div></li>
+      </ol>
+      <div class="card" style="position:sticky;top:130px">
+        <h3>Your sleep window</h3>
+        <p class="small">Uses the averages from your diary. Change them if you're working from memory.</p>
+        <div class="row">
+          <div class="field"><label for="pt">Average sleep (hours)</label><input id="pt" type="number" step="0.25" min="3" max="10" style="width:8em"></div>
+          <div class="field"><label for="pe">Sleep efficiency %</label><input id="pe" type="number" min="30" max="100" style="width:8em"></div>
+          <div class="field"><label for="pw">Fixed wake time</label><input id="pw" type="time" value="06:45"></div>
+        </div>
+        <div class="result" id="pres"></div>
+        <div class="note small">Talk to your doctor before sleep restriction if you have bipolar disorder, epilepsy, sleep apnea or a job where drowsiness is dangerous, or if you're pregnant. Don't drive drowsy. For help from a person, look for a CBT-I provider (see <a href="#help">Get help</a>) or try the free CBT-i Coach app from the US VA.</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- RELAX -->
+<section class="view" id="v-relax">
+  <div class="band"><div class="wrap">
+    <h1>Relax and drift off</h1>
+    <p class="lede">Slow breathing, background sound and calming scripts to settle your mind and body at bedtime.</p>
+    <div class="g2">
+      <div class="card">
+        <h3>Guided breathing</h3>
+        <div class="seg" id="bpat" role="group" aria-label="Breathing pattern">
+          <button data-p="478" class="on">4-7-8</button><button data-p="box">Box 4-4-4-4</button><button data-p="slow">Slow 4-6</button>
+        </div>
+        <div class="orbbox"><div class="orb" id="orb"></div><div class="orbtxt" id="orbt">Ready</div></div>
+        <div class="row" style="justify-content:space-between;align-items:center"><button id="bgo">Start</button><span class="small" id="bcount">0 breaths</span></div>
+        <p class="small" style="margin-top:10px">Long, slow out-breaths activate the parasympathetic "rest and digest" system. Try 4–8 rounds. Stop if you feel light-headed.</p>
+      </div>
+      <div class="card">
+        <h3>Sleep sounds</h3>
+        <p class="small">Mix steady sounds to cover noise. Move a slider to start.</p>
+        <div class="mix" id="mix"></div>
+        <div class="row" style="margin-top:14px;align-items:center">
+          <div class="field"><label for="stimer">Fade out after</label><select id="stimer"><option value="0">Keep playing</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option></select></div>
+          <button class="ghost" id="sstop">Stop all</button>
+        </div>
+        <div class="row" id="presets" style="margin-top:12px"></div>
+        <p class="small" id="smsg" style="margin-top:8px">White noise is bright and hissy, pink noise is softer, and brown noise is deep like a distant waterfall.</p>
+      </div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="grid">
+      <details class="card" open><summary>Progressive muscle relaxation</summary>
+        <ol class="clean">
+          <li>Lie down and breathe slowly. Curl your toes tightly for 5 seconds, then release for 10 and notice the difference.</li>
+          <li>Flex your feet upward toward your shins. Hold, then let go.</li>
+          <li>Tighten your calves, then your thighs. Release each one.</li>
+          <li>Squeeze your buttocks, then relax.</li>
+          <li>Tense your stomach, then let it soften.</li>
+          <li>Make fists, then let your hands go loose. Bend your arms to tense your biceps, then release.</li>
+          <li>Lift your shoulders toward your ears, then drop them.</li>
+          <li>Scrunch your face: eyes, nose, jaw. Release and let your jaw hang slightly open.</li>
+          <li>Scan your body for leftover tension and breathe into it.</li>
+        </ol></details>
+      <details class="card" open><summary>Body scan</summary>
+        <p>Bring attention to the soles of your feet. Notice warmth, weight and contact with the bed, without trying to change anything. Move slowly up: ankles, calves, knees, thighs, hips, belly, chest, back, hands, arms, shoulders, neck, face, scalp. When your mind wanders, and it will, gently come back to the last place you remember. Falling asleep before you finish is fine.</p>
+      </details>
+      <details class="card" open><summary>Cognitive shuffle</summary>
+        <p>Pick a calm word, such as "BEDTIME". For each letter, picture as many unrelated things as you can that start with it: B for balloon, banana, bicycle… then E. Random, neutral images imitate the drifting thoughts of falling asleep and crowd out worry.</p>
+      </details>
+      <div class="card">
+        <h3>Worry list</h3>
+        <p class="small">Write down what's on your mind and one next step for each. Then it can wait until tomorrow. Saved in this browser only.</p>
+        <textarea id="worry" aria-label="Worry list" placeholder="Call the dentist: do it at 9am.&#10;Report due Friday: outline it after lunch."></textarea>
+      </div>
+      <details class="card"><summary>A short bedtime story: The Lighthouse Keeper's Last Round</summary>
+        <p>The keeper climbed the spiral stairs one last time that evening, counting each step as he always did. At the top, the great lamp turned slowly, sweeping a pale arm across a sea gone smooth as slate. He wiped the glass, wound the clock and checked the oil, each task done in its own slow time.</p>
+        <p>Below, the tide drew back with a long, soft breath and came in again. Gulls had settled on the rocks, heads tucked under wings. A single fishing boat slipped home, its little light rocking.</p>
+        <p>He sat in the worn chair by the window and let his shoulders fall. The lamp turned. The sea breathed. Somewhere far off a bell buoy rang once and went quiet. His eyes grew heavy, and the light kept turning on its own, steady and patient, keeping watch so he didn't have to.</p>
+      </details>
+    </div>
+  </div></div>
+</section>
+
+<!-- LIFE -->
+<section class="view" id="v-life">
+  <div class="band"><div class="wrap">
+    <h1>Sleep through life</h1>
+    <p class="lede">Sleep needs and common problems change from the first weeks of life to older age, and with pregnancy, shift work, sport and travel.</p>
+    <div class="grid" id="lifeg"></div>
+  </div></div>
+</section>
+
+<!-- DISORDERS -->
+<section class="view" id="v-disorders">
+  <div class="band"><div class="wrap">
+    <h1>Sleep disorders A to Z</h1>
+    <p class="lede">There are more than 80 recognised sleep disorders. These are the most common and important. Most are very treatable once diagnosed.</p>
+    <input id="dq" type="search" placeholder="Filter disorders" aria-label="Filter disorders" style="width:min(100%,360px);margin-bottom:18px">
+    <div class="grid" id="disg"></div>
+  </div></div>
+</section>
+
+<!-- MYTHS -->
+<section class="view" id="v-myths">
+  <div class="band"><div class="wrap">
+    <h1>Sleep myths: true or false?</h1>
+    <p class="lede">Test yourself on common beliefs about sleep. <span id="mscore"></span></p>
+    <div class="grid" id="mythg"></div>
+  </div></div>
+</section>
+
+<!-- GLOSSARY -->
+<section class="view" id="v-glossary">
+  <div class="band"><div class="wrap">
+    <h1>Glossary</h1>
+    <p class="lede">Terms you'll meet in sleep reports, research and on this site.</p>
+    <div class="dl" id="glo"></div>
+  </div></div>
+</section>
+
+<!-- FAQ -->
+<section class="view" id="v-faq">
+  <div class="band"><div class="wrap">
+    <h1>Frequently asked questions</h1>
+    <div id="faqs" style="max-width:900px"></div>
+  </div></div>
+</section>
+
+<!-- HELP -->
+<section class="view" id="v-help">
+  <div class="band"><div class="wrap">
+    <h1>Getting professional help</h1>
+    <p class="lede">If sleep problems persist for more than a few weeks, affect your days, or come with snoring, gasping or extreme sleepiness, see your doctor. Many sleep disorders are under-diagnosed and highly treatable.</p>
+    <div class="g2">
+      <div>
+        <h2>Sleep tests explained</h2>
+        <div class="dl" style="grid-template-columns:1fr">
+          <div><b>Home sleep apnea test.</b> A small device worn overnight at home records breathing, oxygen and pulse. Used to diagnose obstructive sleep apnea in otherwise healthy adults.</div>
+          <div><b>In-lab polysomnography (PSG).</b> An overnight study in a sleep center that records brain waves, eye movements, muscle tone, breathing, oxygen, heart rhythm and leg movements.</div>
+          <div><b>Multiple sleep latency test (MSLT).</b> Five scheduled naps the day after a PSG to measure how fast you fall asleep and whether you enter REM. Used for narcolepsy and hypersomnia.</div>
+          <div><b>Actigraphy.</b> A wrist device worn for 1–2 weeks to measure rest and activity patterns, useful for insomnia and body clock disorders.</div>
+          <div><b>CPAP titration.</b> A lab night to find the right air pressure for CPAP treatment.</div>
+        </div>
+      </div>
+      <div>
+        <h2>Before your appointment</h2>
+        <ul class="clean">
+          <li>Keep a two-week <a href="#diary">sleep diary</a> and use Copy as CSV to share it</li>
+          <li>Bring your <a href="#tests">self-check</a> scores</li>
+          <li>Ask a bed partner what they notice: snoring, gasping, kicking, talking</li>
+          <li>List medicines, supplements, caffeine and alcohol use</li>
+          <li>Note your work schedule and any shift work</li>
+        </ul>
+        <h2 style="margin-top:24px">Who can help</h2>
+        <ul class="clean">
+          <li><b>Primary care doctor</b>: first stop; can order home apnea tests and refer you</li>
+          <li><b>Board-certified sleep medicine physician</b>: diagnosis and treatment of all sleep disorders</li>
+          <li><b>Behavioral sleep medicine specialist or CBT-I provider</b>: insomnia therapy without medication</li>
+          <li><b>Dentist trained in sleep medicine</b>: oral appliances for snoring and apnea</li>
+        </ul>
+        <h2 style="margin-top:24px">Trusted resources</h2>
+        <ul class="clean">
+          <li><a href="https://sleepeducation.org">SleepEducation.org</a> (American Academy of Sleep Medicine): accredited sleep center finder</li>
+          <li><a href="https://www.behavioralsleep.org">Society of Behavioral Sleep Medicine</a>: CBT-I provider directory</li>
+          <li><a href="https://www.cdc.gov/sleep/">CDC: Sleep</a></li>
+          <li><a href="https://www.nhlbi.nih.gov/health/sleep">NIH NHLBI: Sleep health</a></li>
+          <li><a href="https://www.nhs.uk/live-well/sleep-and-tiredness/">NHS: Sleep and tiredness</a></li>
+          <li><a href="https://mobile.va.gov/app/cbt-i-coach">CBT-i Coach app</a> (free, US Department of Veterans Affairs)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">If you're in crisis or thinking about harming yourself, call or text 988 (US), or contact your local emergency number.</div>
+  </div></div>
+</section>
+<!-- COACH -->
+<section class="view" id="v-coach">
+  <div class="band"><div class="wrap">
+    <h1>AI sleep coach</h1>
+    <p class="lede">Ask anything about sleep, or answer a few questions to get a personal plan. Answers are written by Claude following SleepClinic's evidence-based guidance. They're for education only and can't diagnose you.</p>
+    <div class="g2">
+      <div class="card">
+        <h3>Ask a question</h3>
+        <div id="chatlog" class="chatlog" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form id="chatf" class="row" style="margin-top:12px"><input id="chatin" type="text" placeholder="Why do I wake up at 3 am?" aria-label="Your question" style="flex:1 1 220px"><button type="submit" id="chatgo">Ask</button><button type="button" class="ghost" id="chatclr">New chat</button></form>
+        <label class="check" style="border:0"><input type="checkbox" id="chatdiary">Include a summary of my sleep diary and self-check answers</label>
+        <p class="small" id="chatmsg"></p>
+      </div>
+      <div class="card">
+        <h3>Your personal sleep plan</h3>
+        <form id="planf" class="dform">
+          <div class="field"><label for="pl_age">Age group</label><select id="pl_age"><option>Teen (14–17)</option><option>Young adult (18–25)</option><option selected>Adult (26–64)</option><option>Older adult (65+)</option></select></div>
+          <div class="field"><label for="pl_wake">Time you need to be up</label><input id="pl_wake" type="time" value="07:00"></div>
+          <div class="field"><label for="pl_type">Natural timing</label><select id="pl_type"><option>Morning type</option><option selected>In between</option><option>Evening type</option></select></div>
+          <div class="field"><label for="pl_goal">Main goal</label><select id="pl_goal"><option>Fall asleep faster</option><option>Stay asleep through the night</option><option>Wake up feeling rested</option><option>Fix an irregular schedule</option><option>Cope with shift work</option><option>Less daytime sleepiness</option></select></div>
+          <div class="field" style="grid-column:1/-1"><span style="font-weight:600;font-size:15px">Anything that applies</span><div class="opts" id="pl_iss"></div></div>
+          <div class="field" style="grid-column:1/-1"><label for="pl_note">Anything else? (optional)</label><input id="pl_note" type="text" placeholder="New baby, night shifts on weekends, I run at 7 pm…"></div>
+          <div class="row" style="grid-column:1/-1"><button type="submit" id="plgo">Create my plan</button><button type="button" class="ghost" id="pldl" hidden>Download plan</button><button type="button" class="ghost" id="plcp" hidden>Copy</button></div>
+        </form>
+        <div id="planout" class="result prose" hidden></div>
+      </div>
+    </div>
+    <p class="small" id="coachna" hidden>The AI coach works when SleepClinic is opened in Claude. Everything else on the site works anywhere.</p>
+  </div></div>
+</section>
+
+<!-- ARTICLES -->
+<section class="view" id="v-articles">
+  <div class="band"><div class="wrap">
+    <h1>Articles and guides</h1>
+    <p class="lede">In-depth, plain-language guides to sleep and health, based on current research and guidance from sleep medicine organisations.</p>
+    <div class="row" style="margin-bottom:18px"><div class="seg" id="acats" role="group" aria-label="Article topics"></div><input id="aq" type="search" placeholder="Search articles" aria-label="Search articles" style="flex:1 1 200px;max-width:340px"></div>
+    <article id="reader" class="card reader" hidden></article>
+    <div class="grid" id="alist"></div>
+  </div></div>
+</section>
+
+<!-- DREAMS -->
+<section class="view" id="v-dreams">
+  <div class="band"><div class="wrap">
+    <h1>Dreams</h1>
+    <p class="lede">Everyone dreams for about two hours a night, mostly during REM sleep. Here's what science knows about dreams, how to have lucid dreams, how to tame nightmares, and a private journal to record yours.</p>
+    <div class="grid" id="dreamg"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="g2">
+      <div class="card">
+        <h3>Dream journal</h3>
+        <p class="small">Write as soon as you wake, before details fade. Saved in this browser (and synced to your account when signed in).</p>
+        <form id="djf" class="dform">
+          <div class="field"><label for="dj_date">Date</label><input id="dj_date" type="date"></div>
+          <div class="field"><label for="dj_title">Title</label><input id="dj_title" type="text" placeholder="Flying over the harbour"></div>
+          <div class="field" style="grid-column:1/-1"><label for="dj_text">What happened</label><textarea id="dj_text" placeholder="Describe people, places, feelings, colours…"></textarea></div>
+          <div class="field"><label for="dj_mood">Feeling</label><select id="dj_mood"><option>Pleasant</option><option selected>Neutral</option><option>Unsettling</option><option>Nightmare</option></select></div>
+          <div class="field"><label for="dj_tags">Tags</label><input id="dj_tags" type="text" placeholder="water, school, family"></div>
+          <label class="check" style="border:0;align-self:end"><input type="checkbox" id="dj_lucid">I knew I was dreaming</label>
+          <div class="row" style="grid-column:1/-1"><button type="submit">Save dream</button><span class="small" id="djmsg" aria-live="polite"></span></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Your dreams</h3><input id="djq" type="search" placeholder="Search dreams" aria-label="Search dreams" style="max-width:220px"></div>
+        <div class="stats" id="djstats" style="margin:14px 0"></div>
+        <div id="djlist"></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- KIDS -->
+<section class="view" id="v-kids">
+  <div class="band"><div class="wrap">
+    <h1>Babies and kids</h1>
+    <p class="lede">Nap schedules, wake windows, bedtime routines and safe sleep, from newborns to school age.</p>
+    <div class="g2">
+      <div class="card">
+        <h3>Baby nap planner</h3>
+        <div class="row">
+          <div class="field"><label for="kage">Baby's age</label><select id="kage"></select></div>
+          <div class="field"><label for="kwake">Morning wake-up</label><input id="kwake" type="time" value="07:00"></div>
+        </div>
+        <ul class="sched" id="ksched" style="margin-top:12px"></ul>
+        <p class="small" style="margin-top:8px">Wake windows are typical ranges used by pediatric sleep consultants, not medical rules. Follow your baby's sleepy cues (rubbing eyes, staring, fussing) and talk to your pediatrician about concerns.</p>
+      </div>
+      <div class="card">
+        <h3>Bedtime routine chart</h3>
+        <p class="small">Tap each star as your child finishes a step. Edit the steps to fit your family.</p>
+        <div id="kchart"></div>
+        <form id="kaddf" class="row" style="margin-top:12px"><input id="kadd" type="text" placeholder="Add a step, e.g. Feed the fish" aria-label="New routine step" style="flex:1 1 200px"><button type="submit">Add</button><button type="button" class="ghost" id="kreset">New night</button></form>
+        <p id="kdone" class="small" aria-live="polite"></p>
+      </div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Safe sleep for babies</h2>
+    <div class="grid">
+      <div class="card"><h3>Back to sleep</h3><p>Place babies on their back for every sleep, naps included, until age 1. Once they can roll both ways on their own, you don't need to turn them back.</p></div>
+      <div class="card"><h3>Clear, flat, firm</h3><p>A firm, flat mattress with a fitted sheet in a safety-approved crib, bassinet or play yard. No pillows, bumpers, blankets or soft toys. Inclined sleepers are not safe.</p></div>
+      <div class="card"><h3>Same room, own bed</h3><p>The AAP recommends room-sharing without bed-sharing, ideally for at least the first 6 months. Never sleep with a baby on a sofa or armchair.</p></div>
+      <div class="card"><h3>Lower the risk</h3><p>Breastfeeding, a pacifier at sleep time, routine vaccines, and a smoke-free home all lower the risk of SIDS. Avoid overheating; a wearable blanket is safer than loose bedding.</p></div>
+    </div>
+    <h2 style="margin-top:32px">Kids' sleep by age</h2>
+    <div class="grid" id="kidtips"></div>
+  </div></div>
+</section>
+
+<!-- STATS -->
+<section class="view" id="v-stats">
+  <div class="band"><div class="wrap">
+    <h1>Sleep by the numbers</h1>
+    <p class="lede">Key figures on how much we sleep, how common sleep disorders are, and what it costs. Each figure lists its source.</p>
+    <div class="grid" id="statg"></div>
+  </div></div>
+</section>
+
+<!-- CHALLENGE -->
+<section class="view" id="v-challenge">
+  <div class="band"><div class="wrap">
+    <h1>30-day sleep reset</h1>
+    <p class="lede">One small, proven step a day. Each builds on the last, so by day 30 you have a complete routine. Your progress is saved.</p>
+    <div class="g2">
+      <div class="card">
+        <div class="cgrid" id="cgrid" role="list"></div>
+        <div class="legend" style="margin-top:12px"><span><i style="background:var(--acc)"></i>Done</span><span><i style="background:var(--line)"></i>To do</span><span><i style="background:transparent;border:2px solid var(--moon)"></i>Today</span></div>
+      </div>
+      <div class="card">
+        <div class="stats" id="cstats"></div>
+        <div class="result" id="ctoday" style="margin-top:16px"></div>
+        <div class="row" style="margin-top:12px"><button class="ghost" id="crestart">Restart challenge</button></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- SHIFT -->
+<section class="view" id="v-shift">
+  <div class="band"><div class="wrap">
+    <h1>Shift work sleep planner</h1>
+    <p class="lede">Enter your shift to get a sleep, nap, caffeine and light plan. Based on the strategies sleep medicine recommends for night, evening and early-morning shifts.</p>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label for="shs">Shift starts</label><input id="shs" type="time" value="19:00"></div>
+        <div class="field"><label for="she">Shift ends</label><input id="she" type="time" value="07:00"></div>
+        <div class="field"><label for="shc">Commute (minutes)</label><input id="shc" type="number" min="0" max="180" value="30" style="width:8em"></div>
+        <div class="field"><label for="shn">Sleep you need</label><select id="shn"><option value="420">7 h</option><option value="450">7½ h</option><option value="480" selected>8 h</option></select></div>
+      </div>
+      <div class="band24" id="sh24" style="margin-top:20px"></div>
+      <div class="legend" id="shleg"></div>
+      <ul class="sched" id="shplan" style="margin-top:14px"></ul>
+    </div>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><h3>Days off</h3><p>Night workers do best keeping a partly shifted schedule, for example sleeping 3 am to 11 am on days off, rather than flipping fully back to days. Others prefer a short nap on the morning after the last shift and an early bedtime that night.</p></div>
+      <div class="card"><h3>Rotating shifts</h3><p>Forward rotation (days, then evenings, then nights) is easier on the body clock than backward. If you have any say in your roster, ask for it.</p></div>
+      <div class="card"><h3>Drive safely</h3><p>The drive home after a night shift is high risk. Nap before driving if drowsy, share rides, or use public transport. Caffeine can't make up for missed sleep.</p></div>
+      <div class="card"><h3>When to see a doctor</h3><p>Persistent insomnia or sleepiness with shift work can be shift work disorder. Treatments include timed light, melatonin and, in some cases, wake-promoting medicine.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- GEAR -->
+<section class="view" id="v-gear">
+  <div class="band"><div class="wrap">
+    <h1>Bedroom and sleep gear</h1>
+    <p class="lede">Independent, brand-free buying guides. Answer the mattress finder to see which type suits you, then compare materials, pillows, sheets and gadgets.</p>
+    <div class="g2">
+      <div class="card"><h3>Mattress finder</h3><div id="mfind"></div><div class="result" id="mres"></div></div>
+      <div><h2>Mattress types</h2><div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Feel</th><th>Good for</th><th>Watch for</th></tr></thead><tbody id="mtypes"></tbody></table></div></div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <div class="g2">
+      <div><h2>Pillow fills</h2><div class="scroll"><table class="stack"><thead><tr><th>Fill</th><th>Feel</th><th>Best for</th></tr></thead><tbody id="ptypes"></tbody></table></div></div>
+      <div><h2>Sheets and fabrics</h2><div class="scroll"><table class="stack"><thead><tr><th>Fabric</th><th>Feel</th><th>Best for</th></tr></thead><tbody id="stypes"></tbody></table></div></div>
+    </div>
+    <h2 style="margin-top:32px">Sleep gadgets and products: what the evidence says</h2>
+    <div class="grid" id="gadg"></div>
+    <h2 style="margin-top:32px">Before you buy a mattress</h2>
+    <ul class="clean" id="buyl" style="columns:2 320px;column-gap:32px"></ul>
+  </div></div>
+</section>
+
+<!-- ENERGY -->
+<section class="view" id="v-energy">
+  <div class="band"><div class="wrap">
+    <h1>Your energy forecast</h1>
+    <p class="lede">Your body clock creates predictable highs and lows. Plan focused work for your peaks and rest for your dips.</p>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label for="ew">Woke up at</label><input id="ew" type="time" value="07:00"></div>
+        <div class="field"><label for="es">Slept last night (hours)</label><input id="es" type="number" step="0.25" min="2" max="12" value="7" style="width:8em"></div>
+        <div class="field"><label for="en">Usual need (hours)</label><input id="en" type="number" step="0.5" min="5" max="11" value="8" style="width:8em"></div>
+      </div>
+      <h3 id="etitle" style="margin-top:18px"></h3>
+      <div class="fig" id="efig"><svg></svg></div>
+      <div class="times" id="etimes"></div>
+      <p class="small" style="margin-top:12px">A model based on the two-process theory: sleep pressure, the circadian rhythm and morning grogginess (sleep inertia). It shows typical timing for your wake time, not a measurement of you. Sleep debt flattens the peaks and deepens the dips.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- ALARM -->
+<section class="view" id="v-alarm">
+  <div class="band"><div class="wrap">
+    <h1>Gentle alarm and light</h1>
+    <p class="lede">A cycle-aware wake-up with a simulated sunrise, a sunset that dims your screen as you wind down, and a red night light that won't disturb your body clock.</p>
+    <div class="g2">
+      <div class="card">
+        <h3>Smart wake alarm</h3>
+        <div class="row">
+          <div class="field"><label for="alo">Lights out at</label><input id="alo" type="time" value="23:00"></div>
+          <div class="field"><label for="ala">Wake me by</label><input id="ala" type="time" value="07:00"></div>
+          <div class="field"><label for="alw">Wake window</label><select id="alw"><option value="0">Exact time</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option></select></div>
+          <div class="field"><label for="als">Sound</label><select id="als"><option value="chime">Soft chimes</option><option value="birds">Morning birds</option><option value="tone">Rising tone</option></select></div>
+        </div>
+        <label class="check" style="border:0"><input type="checkbox" id="alsun" checked>Sunrise: brighten the screen over 20 minutes before waking</label>
+        <div class="result" id="alres"></div>
+        <div class="row" style="margin-top:12px"><button id="algo">Set alarm</button><button class="ghost" id="altest">Preview sound</button></div>
+        <p class="small" style="margin-top:10px">Without movement sensors, the alarm picks the end of a 90-minute sleep cycle inside your window, counted from lights out. Keep this tab open, the device plugged in, the screen awake and the volume up. Use your phone's alarm as a backup.</p>
+      </div>
+      <div style="display:grid;gap:24px">
+        <div class="card">
+          <h3>Sunset wind-down</h3>
+          <p class="small">The screen glows warm amber and slowly fades to black, a cue to put devices down.</p>
+          <div class="row"><div class="field"><label for="ssd">Fade over</label><select id="ssd"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option></select></div><button id="ssgo">Start sunset</button></div>
+        </div>
+        <div class="card">
+          <h3>Red night light</h3>
+          <p class="small">Dim red light has the least effect on melatonin. Use it for night feeds or bathroom trips. Tap the screen to turn it off.</p>
+          <div class="row"><div class="field"><label for="nlb">Brightness</label><input id="nlb" type="range" min="5" max="60" value="25"></div><button id="nlgo">Turn on night light</button></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- STORIES -->
+<section class="view" id="v-stories">
+  <div class="band"><div class="wrap">
+    <h1>Sleep stories and meditations</h1>
+    <p class="lede">Slow, gentle stories and guided meditations to quiet a busy mind. Read them, or have them read aloud in a calm voice.</p>
+    <div class="row" style="margin-bottom:18px"><div class="seg" id="scats" role="group" aria-label="Story type"></div></div>
+    <article id="sreader" class="card reader" hidden></article>
+    <div class="grid" id="slist"></div>
+  </div></div>
+</section>
+
+<!-- STRETCH -->
+<section class="view" id="v-stretch">
+  <div class="band"><div class="wrap">
+    <h1>Bedtime stretches</h1>
+    <p class="lede">A 10-minute guided routine of gentle stretches you can do on the floor or in bed. Move slowly, breathe out as you ease into each stretch, and never push into pain.</p>
+    <div class="g2">
+      <div class="card">
+        <div class="fig short" id="stfig"><svg></svg></div>
+        <h2 id="stname" style="margin-top:12px"></h2>
+        <p id="stdesc"></p>
+        <div class="row" style="align-items:center"><button id="stgo">Start routine</button><button class="ghost" id="stskip">Next stretch</button><span class="small" id="stnext"></span></div>
+      </div>
+      <div class="card"><h3>The routine</h3><ol class="clean" id="stlist"></ol><p class="small">Check with your doctor first if you're pregnant, recovering from injury or have back problems.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="view" id="v-community">
+  <div class="band"><div class="wrap">
+    <h1>Community</h1>
+    <p class="lede">Share what helped you sleep, and read tips from other SleepClinic members. Be kind, keep it practical, and don't share medical details you'd want kept private.</p>
+    <div class="g2">
+      <div class="card">
+        <h3>Share a tip</h3>
+        <form id="cmf" class="dform">
+          <div class="field"><label for="cm_name">Display name</label><input id="cm_name" type="text" maxlength="40" placeholder="First name or nickname"></div>
+          <div class="field"><label for="cm_cat">Topic</label><select id="cm_cat"></select></div>
+          <div class="field" style="grid-column:1/-1"><label for="cm_text">Your tip or question</label><textarea id="cm_text" maxlength="500" placeholder="What changed things for me was…"></textarea></div>
+          <div class="row" style="grid-column:1/-1"><button type="submit" id="cmgo">Post</button><span class="small" id="cmmsg" aria-live="polite"></span></div>
+        </form>
+        <p class="small">Posts show your display name and are visible to everyone who can open SleepClinic. The site owner can remove posts.</p>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">Latest posts</h3><select id="cmfilter" aria-label="Filter by topic"></select></div>
+        <div id="cmlist" style="margin-top:12px"><p class="mut">Loading posts…</p></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+  <div class="band"><div class="wrap">
+    <h1>About SleepClinic</h1>
+    <p class="lede">SleepClinic brings together sleep science, practical habits and interactive tools in one free place. Here's how we make it and how your data is handled.</p>
+    <div class="grid">
+      <div class="card"><h3>Our sources</h3><p>Content follows guidance from the American Academy of Sleep Medicine, the Sleep Research Society, the National Sleep Foundation, the American Academy of Pediatrics, the CDC, the NIH, the NHS and peer-reviewed research. Figures name their source.</p></div>
+      <div class="card"><h3>Editorial standards</h3><p>We describe evidence honestly, including where it's weak or mixed. We don't sell products or take commissions, so buying guides name types of products, not brands. Content was last reviewed in November 2026.</p></div>
+      <div class="card"><h3>Not medical advice</h3><p>SleepClinic is educational. Self-checks are screeners, not diagnoses. If you have symptoms of a sleep disorder or a health concern, see a qualified clinician.</p></div>
+      <div class="card"><h3>Your data</h3><p>Your diary, checklists, dream journal and other entries are saved in your browser. When you're signed in through Claude, they're also synced privately to your account so they follow you between devices; no one else, including the site owner, can read them. Community posts are public to the site's visitors. AI coach questions are sent to Claude to generate answers.</p></div>
+      <div class="card"><h3>Accessibility</h3><p>Use the header buttons to enlarge text or add a warm night filter. All tools work with a keyboard, and stories can be read aloud.</p></div>
+      <div class="card"><h3>Feedback</h3><p>Spotted an error or want a new feature? Post it on the <a href="#community">community board</a> under "Site feedback".</p></div>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<div id="nightf" aria-hidden="true"></div><div id="overlay" hidden></div>
+<footer class="band"><div class="wrap">
+  <div class="grid">
+    <div><div class="logo" style="margin-bottom:8px">SleepClinic</div><p class="small">An educational guide to sleep, habits and routines. It doesn't replace advice from your doctor. Your entries stay in your browser and, when you're signed in to Claude, sync privately to your account.</p></div>
+    <div id="fnav1"></div><div id="fnav2"></div>
+    <div><p class="small">Content draws on guidance from the American Academy of Sleep Medicine, the National Sleep Foundation, the CDC, the NIH and the NHS. Reviewed November 2026.</p></div>
+  </div>
+</div></footer>
+
+<script src="app.js"></script>
+<script src="content.js"></script>
+<script src="more.js"></script>
+<script src="content2.js"></script>
+<script src="more2.js"></script>
+<script src="content3.js"></script>
+<script src="more3.js"></script>
+<script src="more4.js"></script>
+<script src="more5.js"></script>
+<script src="more6.js"></script>
+<script src="more7.js"></script>
+<script src="more9.js"></script>
+<script src="more8.js"></script>
+<script>window.KIT_SITE={"name": "Sleep Clinic", "key": "sleep-clinic", "tagline": "Sleep better, starting tonight", "description": "Sleep Clinic helps you understand and improve your sleep with a sleep diary, wind-down routines and practical, evidence-based programs.", "chips": ["🌙 Sleep diary", "🧘 Wind-down", "📊 Sleep insights", "🛏️ Programs"], "share": "Sleep Clinic helps you sleep better, starting tonight. Try it free:", "freeNote": "The sleep diary stays free for everyone."};</script><script src="/kit/shell.js?v=2"></script>
+</body>
+</html>

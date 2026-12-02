@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Sizewise"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="description" content="Sizewise converts clothing, shoe, ring and hat sizes between countries and brands in seconds, so you order the right size the first time."><meta property="og:title" content="Sizewise — Clothing and shoe sizes for every country"><meta property="og:description" content="Sizewise converts clothing, shoe, ring and hat sizes between countries and brands in seconds, so you order the right size the first time."><meta property="og:url" content="https://sizewise.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://sizewise.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6c945">
+<title>Sizewise Size Converter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Archivo+Narrow:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical and exact, like a good fitting-room assistant
+   IDEA: a tailor's measuring tape crossed with a Brannock foot gauge
+   PICTURE: the live converter result set large on a yellow tape field, a drawn tape running edge to edge
+   COLOUR and TYPE: white / charcoal ground, tape-yellow dominant field, tape-red accent; Archivo + Archivo Narrow numerals
+   LAYOUT: sticky bar with a category rail; each category = tools first, full charts beneath */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131313);--ink:light-dark(#18181b,#f1efe9);--mute:light-dark(#5a5a62,#a9a7a1);--line:light-dark(#e3e0d8,#2d2d30);--panel:light-dark(#f6f4ef,#1c1c1e);--tape:#f6c945;--tink:#1b1a17;--red:light-dark(#c4301c,#ff6f5a);--hl:light-dark(#fff1bd,#3b3215);--on:light-dark(#fff8dc,#2c2610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+/* ---- adaptive layout: any width, height, orientation ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.bar,.rail{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
+.foot{padding-bottom:max(clamp(28px,4vw,56px),env(safe-area-inset-bottom))}
+img,svg,canvas,video{max-width:100%}
+table{max-width:none}
+.cells{grid-template-columns:repeat(auto-fill,minmax(min(132px,100%),1fr))}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+.steps{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.pcards{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.big{overflow-wrap:anywhere}
+@media(min-width:1600px){body{font-size:17px}.wrap{max-width:1440px}}
+@media(min-width:2200px){body{font-size:18px}.wrap{max-width:1680px}h1{font-size:60px}}
+@media(max-width:420px){.pf,.row2{grid-template-columns:1fr}.seg button{padding:8px 10px;font-size:13px}.brand{font-size:18px}.cell b{font-size:19px}.item{padding:12px}}
+@media(max-width:340px){body{font-size:15px}h1{font-size:30px}.cells{grid-template-columns:1fr 1fr}.cell{padding:8px}.cell b{font-size:17px}.btn{padding:0 12px}}
+@media(max-height:520px) and (orientation:landscape){.top{position:static}html{scroll-padding-top:8px}.band{padding-top:20px;padding-bottom:20px}.hero .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.hero h1{font-size:clamp(26px,4vw,38px)}.tape{margin-top:16px;height:44px}.sres{max-height:80vh}#phC{max-height:85vh!important}.fig{min-height:200px}.big{font-size:clamp(32px,5vw,48px)}}
+@media(orientation:landscape) and (max-width:900px) and (min-width:560px){.cv,.calc{grid-template-columns:minmax(0,240px) minmax(0,1fr)}.pgrid{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
+@media(hover:none){.btn,select,input,.rail a{min-height:44px}}
+@media print{.top,.rail,.jump,.btn,.foot{display:none!important}.view{display:block!important}.view:not(.on){display:none!important}details.full{display:block}.card{break-inside:avoid}}
+/* developers / icons */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:14px}
+.ico{border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px;background:var(--bg)}
+.ico .sq{aspect-ratio:1/1;width:100%;border-radius:4px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.ico .sq svg{display:block;width:100%;height:100%}
+.ico b{font-size:15px}.ico .row{display:flex;gap:6px;flex-wrap:wrap}.ico .btn{min-height:38px;padding:0 12px;font-size:13px}
+
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.num,.cell b,.big,td{font-family:"Archivo Narrow",Archivo,sans-serif}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.brand i{width:30px;height:30px;border-radius:7px;background:var(--tape);display:block;position:relative;overflow:hidden}
+.brand i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--tink) 0 1.5px,transparent 1.5px 6px);height:9px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);font:600 14px Archivo,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.search{display:flex;gap:6px}.search input{width:min(320px,50vw)}
+.rail{display:flex;gap:6px;overflow-x:auto;padding:0 max(4vw,16px) 10px;scrollbar-width:thin}
+.rail a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.rail a.act{background:var(--tape);color:var(--tink);border-color:var(--tape)}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px}.lead{font-size:17px;max-width:64ch}.mute{color:var(--mute)}
+.hero{background:var(--tape);color:var(--tink);padding-bottom:0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.hero .lead{color:#3a3628}
+.tape{height:64px;overflow:hidden;margin-top:clamp(24px,4vw,40px);border-top:2px solid var(--tink);background:#f9d35f}
+.tape svg{display:block}
+.qc{background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(16px,2.4vw,26px);box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.qc select{margin-bottom:4px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pick a{background:var(--tink);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+select,input{display:block;width:100%;margin-top:5px;font:16px Archivo,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:0 12px;min-height:46px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{font:600 14px Archivo,sans-serif;border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:999px;padding:0 16px;min-height:42px;cursor:pointer;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.view{display:none}.view.on{display:block}
+.sec{display:grid;gap:clamp(24px,3vw,40px)}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px);background:var(--bg)}
+.card>h2+p{color:var(--mute)}
+.cv{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;margin-top:14px}
+.cvin{display:grid;gap:12px;align-content:start}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(132px,100%),1fr));gap:8px}
+.cell{background:var(--panel);border-radius:12px;padding:10px 12px}
+.cell span{display:block;font-size:13px;color:var(--mute);line-height:1.25}
+.cell b{display:block;font-size:24px;line-height:1.15;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell.on{background:var(--tape);color:var(--tink)}.cell.on span{color:#4a4433}
+.res+.res{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.res .btn{margin-top:10px}
+.tag{font-size:13px;font-weight:700;color:var(--red);margin:0 0 6px}
+.empty{color:var(--mute);background:var(--panel);border-radius:12px;padding:18px}
+.tblbar{display:flex;gap:10px;margin:14px 0 10px;align-items:end}
+details.full{border:0;padding:0;margin-top:16px}details.full>summary{display:inline-flex;align-items:center;gap:8px;font:600 14px Archivo,sans-serif;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:42px;cursor:pointer;list-style:none}details.full>summary::-webkit-details-marker{display:none}details.full>summary::before{content:'+';font-size:18px;line-height:1}details.full[open]>summary::before{content:'−'}details.full[open]>summary{background:var(--panel)}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:14px}.jump span{flex:none;font-size:13px;color:var(--mute);align-self:center}.jump button{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px Archivo,sans-serif;border-radius:999px;padding:0 12px;min-height:36px;cursor:pointer;white-space:nowrap}.jump button:hover{border-color:var(--ink)}
+input[type=file]{padding:9px 10px}.tblbar input{margin:0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:600 13px Archivo,sans-serif;color:var(--mute);text-align:right;padding:10px 12px;background:var(--panel);white-space:nowrap;position:sticky;top:0}
+th small{font-weight:400}
+td{padding:8px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;cursor:pointer;font-size:16px}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+tr.hl td{background:var(--hl)}td.mt{box-shadow:inset 0 -3px 0 var(--red);font-weight:700}tbody tr:hover td{background:var(--panel)}tr.hl:hover td{background:var(--hl)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0;max-width:90ch}
+.calc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;margin-top:14px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1;margin:4px 0 8px}
+.out{background:var(--panel);border-radius:14px;padding:16px}
+.out h4{margin:14px 0 6px;font-size:14px;color:var(--mute)}.out h4:first-child{margin-top:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}
+.cat{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.cat:hover{border-color:var(--ink)}.cat b{display:block;font-size:18px}.cat span{color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;padding:0;list-style:none;margin:0}
+.steps li{background:var(--panel);border-radius:14px;padding:16px}
+details{border-top:1px solid var(--line);padding:12px 0}details summary{font-weight:700;cursor:pointer;min-height:30px}
+details p{margin:8px 0 0;color:var(--mute)}
+.mine{display:grid;gap:10px}.item{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--panel);border-radius:14px;padding:14px}
+.item input{margin:0;min-height:40px}.item p{margin:0;font-size:14px}.item b{display:block}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.fig2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:center}
+.fig2 svg{width:100%;height:auto;max-height:340px}#ppFig{max-height:520px!important}
+.cardbox{border:2px dashed var(--red);border-radius:12px;margin-top:12px;display:grid;place-items:center;max-width:100%;color:var(--mute);font-size:13px;text-align:center}
+#ruler{display:block;color:var(--ink)}
+td.wrapc{white-space:normal;text-align:left;min-width:260px;cursor:default}td.nw{font-weight:700}
+.pbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:18px}.pbar label{min-width:200px}
+.pgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px}.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.psec{background:var(--panel);border-radius:14px;padding:14px 16px}.psec h3{font-size:16px;margin:0 0 8px;color:var(--red)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.pi{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}.pi:first-of-type{border-top:0}.pi span{color:var(--mute);font-size:13px}.pi b{font-family:"Archivo Narrow",sans-serif;font-size:17px}
+.meter{margin:0 0 12px}.meter>span{font-size:13px;color:var(--mute)}.mtrack{position:relative;display:flex;background:var(--panel);border-radius:8px;padding:8px 0;margin-top:4px}.mtrack i{flex:1;text-align:center;font:500 12px "Archivo Narrow",sans-serif;font-style:normal;color:var(--mute)}.mtrack b{position:absolute;top:-5px;bottom:-5px;width:4px;border-radius:2px;background:var(--red);transform:translateX(-50%)}
+.sres{position:absolute;top:calc(100% + 6px);right:0;width:min(460px,92vw);z-index:40;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);max-height:65vh;overflow:auto;padding:6px}
+.sres button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;color:var(--ink);font:15px Archivo,sans-serif;cursor:pointer;min-height:44px}.sres button small{display:block;color:var(--mute);font-size:13px}.sres button:hover,.sres button.act{background:var(--panel)}.sres p{margin:10px 12px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+.rt{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);min-height:34px}.rt>span{font-size:13px;color:var(--mute)}
+.rtk{position:relative;height:34px;overflow:hidden}.rtk i{position:absolute;top:50%;transform:translate(-50%,-50%);font:500 12px "Archivo Narrow",sans-serif;font-style:normal;white-space:nowrap}.rtk em{position:absolute;top:0;bottom:0;width:2px;background:var(--red);margin-left:-1px}
+#ppFig>g:not(#mzs){pointer-events:none}.mz{cursor:pointer}.mz line.hit{stroke:transparent;stroke-width:20;stroke-dasharray:none}.mz text{pointer-events:all}.mz:focus-visible{outline:none}.mz:focus-visible text{text-decoration:underline}.mz line{stroke:var(--red);stroke-width:2.5;stroke-dasharray:5 3}.mz text{fill:var(--ink)}.mz:hover text,.mz.on text{fill:var(--red)}.mz.on line{stroke-dasharray:none;stroke-width:3.5}
+.hlf{outline:3px solid var(--tape);outline-offset:2px}
+.fdl{display:grid;gap:6px;margin-top:10px}.fdl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:6px;font-size:14px}
+@media(max-width:900px){.hero .grid,.fig2{grid-template-columns:1fr}}
+@media(max-width:700px){html{scroll-padding-top:12px}.top{position:static}.rail{padding-bottom:8px}.cv,.calc{grid-template-columns:1fr}.item{grid-template-columns:1fr}.search{order:3;width:100%}.search input{width:100%}.cell b{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.cell.on{animation:pop .35s ease}@keyframes pop{from{transform:scale(.96)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#home"><i></i>Sizewise</a>
+    <form class="search" id="sf" role="search" style="position:relative"><div class="sres" id="sres" hidden role="listbox"></div><input id="sq" type="search" autocomplete="off" aria-controls="sres" placeholder="Search sizes: EU 42, 34C, ring 7" aria-label="Search size charts"><datalist id="sqd"></datalist></form>
+    <div class="seg" role="group" aria-label="Measurement units"><button id="uIn" type="button">in · lb</button><button id="uCm" type="button">cm · kg</button></div>
+  </div>
+  <nav class="rail" id="rail" aria-label="Categories"></nav>
+</header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="band hero">
+    <div class="wrap grid">
+      <div>
+        <h1>Every shoe and clothing size, in every country's system</h1>
+        <p class="lead">Convert US, UK, EU, Japanese, Korean, Chinese, Australian, Brazilian and Mondopoint sizes for shoes, clothes, bras, rings, hats, gloves, socks and belts, or work out your size from a tape measure.</p>
+        <label for="qcat" style="color:#3a3628">What are you converting?</label>
+        <select id="qcat"></select>
+        <div class="pick" id="pick"></div>
+        <p style="margin:18px 0 0"><a class="btn solid" href="#passport" style="display:inline-flex;align-items:center;text-decoration:none;background:var(--tink);color:#fff;border-color:var(--tink)">Make your size passport</a></p>
+      </div>
+      <div class="qc"><div id="qbox"></div><p class="note" id="qlink"></p></div>
+    </div>
+    <div class="tape" aria-hidden="true"><svg id="tape" width="2600" height="64"></svg></div>
+  </div>
+  <div class="band"><div class="wrap sec">
+    <div id="recentBox" hidden><h2>Recent conversions</h2><div class="pick" id="recent" style="margin-top:8px"></div></div>
+    <div><h2>All tools</h2><p class="mute" id="count"></p></div>
+    <div class="cards" id="cats"></div>
+    <div class="card fig2">
+      <div><h2>Sizes are labels, measurements are facts</h2><p>Every chart here links each label to the body or foot measurement behind it. When a brand's chart disagrees, trust the brand: lasts and patterns vary. Use these tables to get within half a size, then check the brand's own guide.</p><p class="mute">Switch between inches and centimetres at the top of any page. Your choice, recent conversions and saved sizes stay in this browser.</p></div>
+      <ul class="steps">
+        <li><h3>Convert</h3><p class="mute">Choose any system and size; every other system shows at once.</p></li>
+        <li><h3>Measure</h3><p class="mute">Enter a measurement in any chart (choose "by measurement") to find the closest size.</p></li>
+        <li><h3>Save</h3><p class="mute">Keep sizes for you and your family in My sizes, ready to copy into a gift list.</p></li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-passport"><div class="band"><div class="wrap sec">
+  <div><h1>Size passport</h1><p class="lead">Enter measurements once and get every size you need in every system: shoes, widths, brand sizes, clothes, bras, underwear, tights, rings, hats, gloves, helmets, skis and bikes. Keep a passport for each person in the family.</p></div>
+  <div class="card">
+    <div class="pbar"><label>Passport<select id="ppSel"></select></label><button class="btn" id="ppNew" type="button">New passport</button><button class="btn" id="ppDel" type="button">Delete</button><button class="btn solid" id="ppCopy" type="button">Copy all sizes</button><button class="btn" id="ppQRb" type="button">QR code</button></div>
+    <div class="pgrid"><div class="cvin"><div class="row2"><label>Name<input id="ppName" autocomplete="off"></label><label>Who<select id="ppWho"><option value="w">Woman</option><option value="m">Man</option><option value="k">Child</option></select></label></div>
+      <div id="ppFields" class="pf"></div><p class="note">Fill in what you know; every field is optional. With only height and weight you'll get a rough letter-size estimate. Measurements stay in this browser.</p></div>
+      <div id="ppOut"></div></div></div>
+  <div class="card" id="ppQRBox" hidden><h2>Share this passport</h2><p>Scan with a phone camera to get these sizes as text, for a partner, grandparent or gift shopper.</p><div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center"><div id="ppQR" style="background:#fff;padding:12px;border-radius:12px;width:max-content"></div><p class="note" id="ppQRn" style="max-width:40ch"></p></div></div>
+  <div class="card"><h2>Family overview</h2><p>Everyone's key sizes side by side.</p><div class="scroll" style="margin-top:12px"><table id="famT"></table></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="famCopy" type="button">Copy table</button><button class="btn" id="ppExp" type="button">Copy backup of all passports</button><button class="btn" id="ppImpB" type="button">Restore from backup</button></div>
+    <div id="ppImpBox" hidden style="margin-top:12px"><label>Paste a backup<textarea id="ppImpT" rows="4" style="display:block;width:100%;margin-top:5px;font:14px monospace;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)"></textarea></label><button class="btn solid" id="ppImpGo" type="button" style="margin-top:8px">Add these passports</button> <span class="note" id="ppImpMsg"></span></div>
+    <p class="note">Passports live only in this browser. Use the backup to move them to another device or browser.</p></div>
+  <div class="card fig2"><svg viewBox="0 0 345 530" id="ppFig" role="img" aria-label="Body diagram showing where to measure; select a measurement for instructions">
+    <g fill="var(--panel)" stroke="var(--mute)" stroke-width="1.5"><circle cx="150" cy="52" r="30"/><path d="M120 100Q150 92 180 100L205 120 198 230Q205 255 200 290L180 300 150 306 120 300 100 290Q95 255 102 230L95 120Z"/></g>
+    <g fill="none" stroke="var(--panel)" stroke-width="22" stroke-linecap="round"><path d="M101 126L79 206 71 284M199 126L221 206 229 284"/></g><g fill="none" stroke="var(--panel)" stroke-width="30" stroke-linecap="round"><path d="M130 300L124 476M170 300L176 476"/></g>
+    <g fill="var(--panel)" stroke="var(--mute)" stroke-width="1.5"><circle cx="70" cy="304" r="12"/><circle cx="230" cy="304" r="12"/><ellipse cx="112" cy="496" rx="24" ry="9"/><ellipse cx="188" cy="496" rx="24" ry="9"/></g>
+    <g id="mzs" font-family="Archivo, sans-serif" font-size="15" font-weight="600"></g></svg>
+    <div><h2>Where to measure</h2><p class="mute">Select a line on the figure for instructions; the matching passport field is highlighted.</p><div id="ppHow" class="out"></div></div></div>
+  <div class="card"><h2>Fit diary</h2><p>Log how things you bought actually fit. Sizewise learns how each brand fits you and tells you whether to size up or down next time.</p>
+    <div class="calc"><div class="cvin"><label>Brand<input id="fdB" list="fdBL" autocomplete="off"><datalist id="fdBL"></datalist></label><div class="row2"><label>Item<select id="fdT"><option>Shoes</option><option>Tops</option><option>Bottoms</option><option>Dress</option><option>Bra</option><option>Outerwear</option><option>Other</option></select></label><label>Size bought<input id="fdS" autocomplete="off"></label></div><label>How did it fit?<select id="fdF"><option value="-1">Too small</option><option value="0" selected>Just right</option><option value="1">Too big</option></select></label><button class="btn solid" id="fdAdd" type="button">Add to diary</button></div><div class="out" id="fdOut"></div></div></div>
+  <div class="card"><h2>Measurement history</h2><p>Save today's measurements to track change over time, especially for growing children or during training, pregnancy or weight change.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><button class="btn solid" id="hiLog" type="button">Save today's measurements</button><label style="min-width:220px">Chart<select id="hiK"></select></label></div>
+    <div class="fig" style="min-height:240px;margin-top:14px"><svg id="hiSvg"></svg></div><div id="hiList" class="note"></div></div>
+</div></div></section>
+
+<section class="view" id="v-shoes"><div class="band"><div class="wrap sec">
+  <div><h1>Shoe sizes</h1><p class="lead">Adult shoe sizes across 9 systems, plus foot-length sizing, width letters and men's ↔ women's conversion.</p></div>
+  <div class="card"><h2>Find your shoe size from foot length</h2><p>Stand on paper, mark heel and longest toe, measure the gap. Measure both feet late in the day and use the longer one.</p>
+    <div class="calc"><div class="cvin"><label>Foot length (<span class="u-in"></span>)<input id="fl" type="number" inputmode="decimal" step="0.1" data-t="in"></label><p class="note">Uses the Brannock formula (US men = 3 × length in inches − 22; women's = men's + 1.5). Between sizes, round up.</p></div><div class="out" id="flOut"></div></div></div>
+  <div class="card"><h2>Size ruler</h2><p>Every shoe system on one foot-length scale. Drag the slider to read across all of them, from baby shoes to US men's 18.</p>
+    <div id="rul" style="margin-top:10px"></div><label style="margin-top:14px">Foot length<input id="rulR" type="range" min="89" max="343" step="1" value="260"></label><div class="out" id="rulOut" style="margin-top:10px"></div><p class="note">Uses the Brannock scale found in US shoe shops. Some brand charts list a slightly longer foot for the same size, so they can read ½–1 size smaller; the cross-brand converter below uses each brand's own chart.</p></div>
+  <div class="card"><h2>Size difference</h2><p>How far apart are two shoe sizes, in any systems?</p>
+    <div class="calc"><div class="cvin"><div class="row2"><label>System A<select id="sdA1"></select></label><label>Size A<select id="sdA2"></select></label></div><div class="row2"><label>System B<select id="sdB1"></select></label><label>Size B<select id="sdB2"></select></label></div></div><div class="out" id="sdOut"></div></div></div>
+  <div class="card"><h2>Men's shoe sizes</h2><p>Includes the women's equivalent for unisex and sneaker sizing.</p><div data-conv="shoeM"></div></div>
+  <div class="card"><h2>Women's shoe sizes</h2><p>Women's US = men's US + 1.5. EU sizes are unisex.</p><div data-conv="shoeW"></div></div>
+  <div class="card"><h2>Shoe widths</h2><p>US letter widths are gender-specific: a women's D is a men's medium-to-narrow.</p><div data-conv="width"></div></div>
+  <div class="card"><h2>Cross-brand shoe converter</h2><p>Brands size the same foot differently. Pick a brand and size that fits you; see the matching size in other brands, based on each brand's foot-length chart.</p>
+    <div class="calc"><div class="cvin"><label>Brand that fits<select id="xbB"></select></label><label>Sizes<select id="xbG"><option value="m">Men's</option><option value="w">Women's</option></select></label><label>Size<select id="xbS"></select></label></div><div class="out" id="xbOut"></div></div>
+    <p class="note">Foot lengths from brand charts compiled by RunRepeat; Birkenstock follows its own rule (women's US + 31, men's US + 33 = EU). In-between lengths round up. Shoes within one brand vary by model, so treat this as a starting point.</p></div>
+  <div class="card"><h2>Shoe width calculator</h2><p>Measure across the widest part of your forefoot while standing. Width is judged against length: the same width is wide on a small shoe and narrow on a big one.</p>
+    <div class="calc"><div class="cvin"><label>Sizes<select id="wdG"><option value="m">Men's</option><option value="w">Women's</option></select></label><label>US size<select id="wdS"></select></label><label>Foot width (<span class="u-in"></span>)<input id="wdW" type="number" step="0.01" inputmode="decimal" data-t="in"></label></div><div class="out" id="wdOut"></div></div>
+    <p class="note">Width measurements from New Balance's men's and women's width guides; other brands are within a few millimetres.</p></div>
+  <div class="card"><h2>Brand fit tips: whole sizes and unisex labels</h2><p>Enter the size you wear in most sneakers (Nike, Vans and similar). Some brands only make whole sizes or use their own scale.</p>
+    <div class="calc"><div class="cvin"><label>I wear<select id="brG"><option value="m">Men's sizes</option><option value="w">Women's sizes</option></select></label><label>Usual US size<select id="brS"></select></label></div><div class="out" id="brOut"></div></div>
+    <p class="note">Sources: brand fit guides from Converse, Birkenstock, Crocs and Dr. Martens. Brand advice changes by model, so check the product page before ordering.</p></div>
+</div></div></section>
+
+<section class="view" id="v-kids-shoes"><div class="band"><div class="wrap sec">
+  <div><h1>Kids' shoe sizes</h1><p class="lead">Baby, toddler (C), little-kid and big-kid (Y) sizes in US, UK, EU and Japanese centimetres, with typical ages. Convert by age to shop for a gift.</p></div>
+  <div class="card"><h2>Baby, toddler and youth shoes</h2><p>Choose "Typical age" to see every size that usually fits a given age. Leave about 1–1.5 cm (½ in) of growing room.</p><div data-conv="shoeK"></div></div>
+  <div class="card"><h2>When will they need the next size?</h2><p>Children's feet grow fastest in the first three years. Use this to plan when to check the fit again.</p>
+    <div class="calc"><div class="cvin"><label>Child's age (months)<input id="grA" type="number" min="0" max="180" step="1" inputmode="numeric"></label><label>Current size<select id="grS"></select></label><label>Forecast for a date (months from now)<input id="grM" type="number" min="1" max="36" step="1" value="6" inputmode="numeric"></label></div><div class="out" id="grOut"></div></div></div>
+</div></div></section>
+
+<section class="view" id="v-women"><div class="band"><div class="wrap sec">
+  <div><h1>Women's clothing</h1><p class="lead">Dresses, tops, skirts, plus sizes and jeans across US, UK, EU, French, Italian, Japanese, Korean and Chinese labels.</p></div>
+  <div class="card"><h2>Dresses, tops and skirts</h2><p>Pick a size, or convert "by measurement" from your bust, waist or hips.</p><div data-conv="womenDress"></div></div>
+  <div class="card"><h2>Plus sizes</h2><p>US "W" sizes are cut with more room through bust and hips than the same number in misses' sizing.</p><div data-conv="womenPlus"></div></div>
+  <div class="card"><h2>Jeans and trousers</h2><p>Jean sizes are a waist number; the US column is the misses' equivalent.</p><div data-conv="womenJeans"></div></div>
+  <div class="card"><h2>Juniors (teen) sizes</h2><p>Juniors are odd numbers, cut straighter and shorter-waisted than misses' sizes.</p><div data-conv="juniors"></div></div>
+  <div class="card"><h2>Underwear</h2><div data-conv="womenUnder"></div></div>
+  <div class="card"><h2>Tights and hosiery</h2><p>Hosiery is sized on a height and weight grid. Enter yours, or browse the chart.</p>
+    <div class="calc"><div class="cvin"><label>Height (<span class="u-in"></span>)<input id="hoH" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Weight (<span class="u-lb"></span>)<input id="hoW" type="number" step="0.1" inputmode="decimal" data-t="lb"></label></div><div class="out" id="hoOut"></div></div>
+    <div data-conv="hosiery" style="margin-top:20px"></div></div>
+  <div class="card"><h2>Petite, regular and tall fittings</h2><div data-conv="fitLen"></div></div>
+  <div class="card"><h2>Swimwear, maternity and bridal</h2><ul class="steps">
+    <li><h3>Swimwear</h3><p class="mute">One-pieces use your dress size; check torso length if you are tall. Bikini and underwire tops are often sold by bra size (34C) or by letter matched to bust.</p></li>
+    <li><h3>Maternity</h3><p class="mute">Buy your pre-pregnancy size: maternity clothes add room at bust and belly but keep shoulders and length the same.</p></li>
+    <li><h3>Bridal and evening</h3><p class="mute">Bridal sizing is often one to two sizes smaller than everyday labels. Order by bust, waist and hip measurements and allow for alterations.</p></li></ul></div>
+</div></div></section>
+
+<section class="view" id="v-men"><div class="band"><div class="wrap sec">
+  <div><h1>Men's clothing</h1><p class="lead">T-shirts and sweaters, suits and blazers, dress shirts, trousers and inseam length.</p></div>
+  <div class="card"><h2>Tops, T-shirts, knitwear and coats</h2><p>Japanese and Korean labels usually run one size smaller than US letters.</p><div data-conv="menTops"></div></div>
+  <div class="card"><h2>Suits, blazers and sport coats</h2><p>Jacket size ≈ chest measurement in inches. Length: Short under 5′8″, Regular 5′8″–6′0″, Long 6′0″–6′3″, Extra long above.</p><div data-conv="menSuits"></div></div>
+  <div class="card"><h2>Dress shirts</h2><p>Collar sizes are neck circumference plus about ½ in of room.</p><div data-conv="menShirts"></div></div>
+  <div class="card"><h2>Trousers and jeans (waist)</h2><div data-conv="menPants"></div></div>
+  <div class="card"><h2>Inseam length</h2><p>Inseam runs from crotch to the bottom of the ankle bone.</p><div data-conv="inseam"></div></div>
+  <div class="card"><h2>Underwear</h2><div data-conv="menUnder"></div></div>
+  <div class="card"><h2>Big and tall</h2><p>B sizes add width at the same length; T sizes add about 2 in to body and sleeve length.</p><div data-conv="bigTall"></div></div>
+  <div class="card"><h2>Short, regular and long fittings</h2><div data-conv="fitLen"></div></div>
+</div></div></section>
+
+<section class="view" id="v-kids"><div class="band"><div class="wrap sec">
+  <div><h1>Baby and kids' clothing</h1><p class="lead">European kids' sizes are the child's height in centimetres; UK sizes are age ranges; US uses months, T sizes and numbers. When a child is between sizes, go by height, not age.</p></div>
+  <div class="card"><h2>Baby (preemie to 24 months)</h2><div data-conv="baby"></div></div>
+  <div class="card"><h2>Toddler (2T–5T)</h2><div data-conv="toddler"></div></div>
+  <div class="card"><h2>Kids (4–18)</h2><div data-conv="kidsCl"></div></div>
+  <div class="card"><h2>Baby gift planner</h2><p>Buying clothes for a baby? Enter the birth or due date and when the gift will be worn, and get the size to buy.</p>
+    <div class="calc"><div class="cvin"><label>Birth or due date<input id="bgB" type="date"></label><label>Worn from (date)<input id="bgW" type="date"></label></div><div class="out" id="bgOut"></div></div></div>
+  <div class="card"><h2>Diaper sizes</h2><p>Diapers are sized by weight; ranges overlap so you can size up when you see leaks or red marks.</p><div data-conv="diapers"></div></div>
+</div></div></section>
+
+<section class="view" id="v-bras"><div class="band"><div class="wrap sec">
+  <div><h1>Bra sizes</h1><p class="lead">Calculate your size from two measurements, convert band and cup letters between countries, and find sister sizes.</p></div>
+  <div class="card"><h2>Bra size calculator</h2><p>Underbust: snug, level, just below the bust. Bust: loose, across the fullest point, wearing an unpadded bra.</p>
+    <div class="calc"><div class="cvin"><label>Underbust (<span class="u-in"></span>)<input id="bu" type="number" inputmode="decimal" step="0.1" data-t="in"></label><label>Bust (<span class="u-in"></span>)<input id="bb" type="number" inputmode="decimal" step="0.1" data-t="in"></label><p class="note">Modern method: band = underbust rounded to the nearest even inch; each inch of difference adds a cup. Some older US charts add 4 in to the band.</p></div><div class="out" id="braOut"></div></div></div>
+  <div class="card"><h2>Band sizes</h2><div data-conv="braBand"></div></div>
+  <div class="card"><h2>Cup sizes</h2><p>US and UK cup letters split after D. EU, French and Japanese cups follow the alphabet.</p><div data-conv="braCup"></div></div>
+</div></div></section>
+
+<section class="view" id="v-rings"><div class="band"><div class="wrap sec">
+  <div><h1>Rings and jewellery</h1><p class="lead">Ring sizes in US/Canada, UK/Australia, EU/ISO, Japanese and Swiss systems, plus bracelets, Indian bangle sizes and necklace lengths. For an on-screen ring sizer, see Tools.</p></div>
+  <div class="card"><h2>Ring size from a measurement</h2><p>Wrap paper around the base of the finger and mark the overlap, or measure the inside of a ring that fits.</p>
+    <div class="calc"><div class="cvin"><label>I measured<select id="rm"><option value="c">Finger circumference (mm)</option><option value="d">Ring inside diameter (mm)</option><option value="ci">Finger circumference (in)</option></select></label><label>Value<input id="rv" type="number" inputmode="decimal" step="0.1"></label><p class="note">Knuckles bigger than the base? Measure both and pick a size in between. Wide bands (6 mm+) need about ½ size larger.</p></div><div class="out" id="ringOut"></div></div></div>
+  <div class="card"><h2>Ring size chart</h2><div data-conv="rings"></div></div>
+  <div class="card"><h2>Bracelets and bangles</h2><p>Measure your wrist just above the wrist bone, then add ½ in for a snug fit, 1 in for comfort, 1½ in for a loose fit. Bangles must pass over the hand: measure the widest part of the knuckles with fingers together.</p><div data-conv="bracelets"></div></div>
+  <div class="card"><h2>Necklace lengths</h2><p>Where a chain sits on an average adult. Men usually wear 20–24 in; children 12–14 in.</p><div data-conv="necklaces"></div></div>
+</div></div></section>
+
+<section class="view" id="v-accessories"><div class="band"><div class="wrap sec">
+  <div><h1>Hats, gloves, socks and belts</h1></div>
+  <div class="card"><h2>Hat sizes</h2><p>Measure around the head about 1 cm above the ears and eyebrows. US fitted sizes are head circumference ÷ π.</p><div data-conv="hats"></div></div>
+  <div class="card"><h2>Baby and kids' head sizes</h2><div data-conv="hatKids"></div></div>
+  <div class="card"><h2>Glove sizes</h2><p>Measure around the palm of your dominant hand, below the knuckles, thumb excluded.</p><div data-conv="gloves"></div></div>
+  <div class="card"><h2>Sock sizes</h2><div data-conv="socks"></div></div>
+  <div class="card"><h2>Belt sizes</h2><p>Belt size = trouser waist + 2 in, measured from the buckle fold to the middle hole.</p><div data-conv="belts"></div></div>
+</div></div></section>
+
+<section class="view" id="v-sports"><div class="band"><div class="wrap sec">
+  <div><h1>Sports gear sizing</h1><p class="lead">Boots, skates, skis, snowboards, bikes and helmets, with the fit advice that differs from everyday shoes.</p></div>
+  <div class="card"><h2>Ski and snowboard boots</h2><div data-conv="shoeSki"></div></div>
+  <div class="card"><h2>Ice, hockey and inline skates</h2><div data-conv="skates"></div></div>
+  <div class="card"><h2>Ski and snowboard length</h2><p>Rules of thumb used by ski shops. Weight, terrain and the board's flex matter as much as height.</p>
+    <div class="calc"><div class="cvin"><label>Height (<span class="u-in"></span>)<input id="skH" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Weight (<span class="u-lb"></span>)<input id="skW" type="number" step="0.1" inputmode="decimal" data-t="lb"></label><label>Level<select id="skL"><option value="b">Beginner</option><option value="i" selected>Intermediate</option><option value="a">Advanced / expert</option></select></label><label>Riding style<select id="skS"><option value="all">All-mountain</option><option value="park">Park / freestyle</option><option value="pow">Powder / freeride</option></select></label></div><div class="out" id="skOut"></div></div></div>
+  <div class="card"><h2>Bike frame size</h2><p>Measure inseam barefoot: stand against a wall with a book pressed up between your legs and measure to the floor.</p>
+    <div class="calc"><div class="cvin"><label>Inseam (<span class="u-in"></span>)<input id="bkI" type="number" step="0.1" inputmode="decimal" data-t="in"></label></div><div class="out" id="bkOut"></div></div>
+    <div data-conv="bikeAdult" style="margin-top:20px"></div></div>
+  <div class="card"><h2>Kids' bikes</h2><p>Kids' bikes are sized by wheel diameter. The child should touch the ground with the balls of both feet while seated.</p><div data-conv="bikeKids"></div></div>
+  <div class="card"><h2>Helmets</h2><p>Measure 2.5 cm (1 in) above the eyebrows. A helmet should not move more than about 2.5 cm when you push it.</p><div data-conv="helmets"></div></div>
+    <div class="card"><h2>Boxing and fitness gloves</h2><p>Glove weight in ounces depends on body weight and use; heavier gloves protect sparring partners.</p><div data-conv="boxing"></div></div>
+  <div class="card"><h2>Baseball and softball gloves</h2><p>Glove size is measured from the top of the index finger down to the heel of the palm.</p><div data-conv="baseball"></div></div>
+  <div class="card"><h2>Sport shoe fit</h2><ul class="steps">
+    <li><h3>Running</h3><p class="mute">Many runners take ½ size up from casual shoes: feet swell over distance. Leave a thumb's width in front of the longest toe.</p></li>
+    <li><h3>Hiking boots</h3><p class="mute">Try on with hiking socks. Your toes should not touch the front when walking downhill; ½ size up is common.</p></li>
+    <li><h3>Football and soccer boots</h3><p class="mute">A close fit with about 0.5 cm of room; leather stretches, synthetic uppers do not.</p></li>
+    <li><h3>Cycling shoes</h3><p class="mute">Sold in EU sizes, often in half sizes. Fit snugly at the heel; use the EU size from the shoe charts.</p></li>
+    <li><h3>Climbing shoes</h3><p class="mute">Comfort shoes match street size; performance shoes are often 1–2 sizes smaller, with toes curled. Leather stretches up to a half size.</p></li>
+    <li><h3>Ski boots</h3><p class="mute">Choose your Mondopoint length; boots should feel snug and toes may brush the front until you flex forward.</p></li></ul></div>
+</div></div></section>
+
+<section class="view" id="v-pets"><div class="band"><div class="wrap sec">
+  <div><h1>Pet sizes</h1><p class="lead">Collars, harnesses and dog coats are sold by letter size, but each brand defines letters by measurement. Measure, then check the brand's chart.</p></div>
+  <div class="card"><h2>Dog collars, harnesses and coats</h2><p>Neck: where the collar sits, plus two fingers. Chest: widest part behind the front legs. Back: base of the neck to the base of the tail.</p><div data-conv="dogs"></div></div>
+  <div class="card"><h2>Cats</h2><p>Most adult cats take a collar for an 8–12 in (20–30 cm) neck. Always use a breakaway collar, and allow two fingers of room.</p></div>
+</div></div></section>
+
+<section class="view" id="v-tools"><div class="band"><div class="wrap sec">
+  <div><h1>Size tools</h1><p class="lead">Decode any size label, measure with your screen, and work out gift sizes for children.</p></div>
+  <div class="card"><h2>Size label decoder</h2><p>Type what's on the label, for example 32x30, 40R, 34C, 155/80A, 9AR, M7/W9, 2T, 6X, 10.5C, EU 42, Gr. 38, 1X, GG or LL.</p>
+    <div class="calc"><div class="cvin"><label>Label<input id="dec" type="text" autocomplete="off" spellcheck="false"></label></div><div class="out" id="decOut"></div></div></div>
+  <div class="card"><h2>Measure from a photo</h2><p>No tape measure? Photograph from directly above: your foot on a sheet of A4 or US Letter paper (heel against a wall), or a ring beside a bank card or coin. Then tap the two ends of the reference object, followed by the two ends of what you are measuring. Your photo never leaves this device.</p>
+    <div class="calc"><div class="cvin"><label>Photo<input id="phF" type="file" accept="image/*"></label><label>Reference in the photo<select id="phR"><option value="297">A4 paper, long edge (297 mm)</option><option value="210">A4 paper, short edge (210 mm)</option><option value="279.4">US Letter, long edge (11 in)</option><option value="215.9">US Letter, short edge (8.5 in)</option><option value="85.6">Bank or ID card, long edge (85.6 mm)</option><option value="24.26">US quarter, diameter (24.26 mm)</option><option value="23.25">1 euro coin, diameter (23.25 mm)</option><option value="23.43">UK £1 coin, diameter (23.43 mm)</option></select></label><label>Measuring<select id="phT"><option value="foot">Foot length</option><option value="footw">Foot width</option><option value="ring">Ring inside diameter</option><option value="any">Anything else</option></select></label><button class="btn" id="phReset" type="button">Clear points</button><p class="note" id="phStep">Choose a photo to begin.</p></div>
+    <div class="out"><canvas id="phC" width="800" height="200" style="max-width:100%;max-height:70vh;width:auto;height:auto;margin:0 auto;touch-action:none;cursor:crosshair;border-radius:10px;display:block"></canvas><div id="phOut" style="margin-top:12px"></div></div></div></div>
+  <div class="card"><h2>On-screen ruler and ring sizer</h2><p>Calibrate once: hold a bank or ID card (85.60 mm wide) against the screen and move the slider until the dashed outline matches the card exactly. Your setting is saved for this device.</p>
+    <label>Calibration<input id="cal" type="range" min="2" max="12" step="0.01"></label>
+    <div class="cardbox" id="cardbox"><span>Card outline: 85.60 × 53.98 mm</span></div>
+    <div class="scroll" style="margin-top:16px"><svg id="ruler" height="74" role="img" aria-label="On-screen ruler"></svg></div>
+    <div class="calc" style="margin-top:20px"><div class="cvin"><label>Ring sizer: drag until the circle matches the inside of your ring<input id="rsz" type="range" min="3" max="13.5" step="0.25" value="7"></label><p class="note">Screen measurements are a guide, not a substitute for a jeweller's ring sizer.</p></div><div class="out" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center"><svg id="ringSvg"></svg><div id="rsOut"></div></div></div></div>
+  <div class="card"><h2>Batch converter</h2><p>Paste a list of sizes, one per line or separated by commas, to convert them all at once. Handy for a family shopping list or a wholesale order.</p>
+    <div class="calc"><div class="cvin"><label>Chart<select id="bcC"></select></label><label>Sizes are in<select id="bcF"></select></label><label>Sizes<textarea id="bcT" rows="5" style="display:block;width:100%;margin-top:5px;font:16px Archivo,sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)">8
+9.5
+10
+11</textarea></label><button class="btn" id="bcCopy" type="button">Copy results</button></div><div class="out" id="bcOut"></div></div></div>
+  <div class="card"><h2>Gift size helper</h2><p>Shopping for a child and don't know their size? Pick an age for typical sizes. When unsure, buy one size up and include a gift receipt.</p>
+    <div class="calc"><div class="cvin"><label>Child's age<select id="gfA"></select></label></div><div class="out" id="gfOut"></div></div></div>
+</div></div></section>
+
+<section class="view" id="v-fit-help"><div class="band"><div class="wrap sec">
+  <div><h1>Fit help</h1><p class="lead">Something doesn't feel right? Pick the problem and get the fix: which size or width to change to, or whether a tailor can solve it.</p></div>
+  <div class="card"><h2>Bra fit problems</h2><div class="calc"><div class="cvin"><label>Current size (optional)<input id="tbS" placeholder="e.g. 34C" autocomplete="off"></label><label>Problem<select id="tbP"></select></label></div><div class="out" id="tbOut"></div></div></div>
+  <div class="card"><h2>Shoe fit problems</h2><div class="calc"><div class="cvin"><label>Problem<select id="tsP"></select></label></div><div class="out" id="tsOut"></div></div></div>
+  <div class="card"><h2>Clothing fit problems</h2><div class="calc"><div class="cvin"><label>Problem<select id="tcP"></select></label></div><div class="out" id="tcOut"></div></div></div>
+  <div class="card"><h2>What a tailor can change</h2><p>Buy to fit the hardest part to alter (shoulders for jackets, bust for dresses, hips and seat for trousers) and have the rest adjusted.</p><div data-conv="alter"></div></div>
+  <div class="card"><h2>Fabric, shrinkage and stretch</h2><p>Some fabrics change size in the wash or with wear, which affects which size to buy.</p><div data-conv="fabric"></div></div>
+</div></div></section>
+
+<section class="view" id="v-developers"><div class="band"><div class="wrap sec">
+  <div><h1>Developers</h1><p class="lead">Brand assets for Sizewise: 20 simple, minimal app icons. Pick one and download it as a square PNG (up to 4096 × 4096 px) or as an SVG that scales to any size.</p></div>
+  <div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px"><label style="min-width:220px">PNG size<select id="icSz"><option value="512">512 × 512 px</option><option value="1024" selected>1024 × 1024 px</option><option value="2048">2048 × 2048 px</option><option value="4096">4096 × 4096 px</option></select></label><button class="btn" id="icAll" type="button">Download all 20 PNGs</button><p class="note" id="icMsg" style="margin:0;flex:1;min-width:220px">Square, full-bleed artwork. If your browser or an embedded preview blocks downloads, use Copy SVG and paste the code into a file ending in .svg.</p></div>
+    <div class="icons" id="icons"></div></div>
+  <div class="card"><h2>Using the icons</h2><ul class="steps"><li><h3>App stores and home screens</h3><p class="mute">Upload the 1024 px PNG; iOS and Android round the corners for you, so the art is kept square.</p></li><li><h3>Favicon</h3><p class="mute">Use the SVG, or the 512 px PNG resized to 32 and 180 px for the apple-touch-icon.</p></li><li><h3>Colours</h3><p class="mute">Tape yellow #F6C945 · ink #1B1A17 · tape red #C4301C · white #FFFFFF.</p></li></ul></div>
+</div></div></section>
+
+<section class="view" id="v-finder"><div class="band"><div class="wrap sec">
+  <div><h1>Size finder</h1><p class="lead">Enter body measurements and get a size in every system at once. Leave any field blank to skip it.</p></div>
+  <div class="card"><h2>Women</h2><div class="calc"><div class="cvin"><label>Bust (<span class="u-in"></span>)<input id="fwB" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Waist (<span class="u-in"></span>)<input id="fwW" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Hips (<span class="u-in"></span>)<input id="fwH" type="number" step="0.1" inputmode="decimal" data-t="in"></label></div><div class="out" id="fwOut"></div></div></div>
+  <div class="card"><h2>Men</h2><div class="calc"><div class="cvin"><label>Chest (<span class="u-in"></span>)<input id="fmC" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Neck (<span class="u-in"></span>)<input id="fmN" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Waist (<span class="u-in"></span>)<input id="fmW" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Inseam (<span class="u-in"></span>)<input id="fmI" type="number" step="0.1" inputmode="decimal" data-t="in"></label></div><div class="out" id="fmOut"></div></div></div>
+  <div class="card"><h2>From clothes that already fit</h2><p>Lay a garment that fits you well flat, button it, and measure straight across. Good for buying second-hand or online, where sellers list flat measurements.</p>
+    <div class="calc"><div class="cvin"><label>Sizes<select id="gmG"><option value="w">Women's</option><option value="m">Men's</option></select></label><label>Fit of that garment<select id="gmF"><option value="3">Regular</option><option value="1.5">Slim / fitted</option><option value="5">Relaxed / oversized</option></select></label><label>Top: armpit to armpit (<span class="u-in"></span>)<input id="gmC" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Trousers: waistband flat (<span class="u-in"></span>)<input id="gmW" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Trousers: hips flat (<span class="u-in"></span>)<input id="gmH" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Trousers: inseam (<span class="u-in"></span>)<input id="gmI" type="number" step="0.1" inputmode="decimal" data-t="in"></label></div><div class="out" id="gmOut"></div></div></div>
+  <div class="card"><h2>Children</h2><div class="calc"><div class="cvin"><label>Height (<span class="u-in"></span>)<input id="fkH" type="number" step="0.1" inputmode="decimal" data-t="in"></label><label>Weight (<span class="u-lb"></span>)<input id="fkW" type="number" step="0.1" inputmode="decimal" data-t="lb"></label></div><div class="out" id="fkOut"></div></div></div>
+</div></div></section>
+
+<section class="view" id="v-units"><div class="band"><div class="wrap sec">
+  <div><h1>Unit converter</h1><p class="lead">Type in either box; the other updates.</p></div>
+  <div class="cards">
+    <div class="card"><h3>Length</h3><div class="row2"><label>cm<input id="uc1" type="number" step="any"></label><label>inches<input id="ui1" type="number" step="any"></label></div></div>
+    <div class="card"><h3>Height</h3><div class="row2"><label>feet<input id="uf2" type="number" step="1"></label><label>inches<input id="ui2" type="number" step="any"></label></div><label style="margin-top:10px">cm<input id="uc2" type="number" step="any"></label></div>
+    <div class="card"><h3>Weight</h3><div class="row2"><label>kg<input id="uk3" type="number" step="any"></label><label>pounds<input id="ul3" type="number" step="any"></label></div></div>
+    <div class="card"><h3>Small lengths</h3><div class="row2"><label>mm<input id="um4" type="number" step="any"></label><label>inches<input id="ui4" type="number" step="any"></label></div></div>
+  </div>
+</div></div></section>
+
+<section class="view" id="v-my-sizes"><div class="band"><div class="wrap sec">
+  <div><h1>My sizes</h1><p class="lead">Sizes you save from any chart or calculator. Name each one (you, a partner, a child) and copy the list for gift shopping.</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn solid" id="mCopy" type="button">Copy all</button><button class="btn" id="mClear" type="button">Clear list</button></div>
+  <div class="mine" id="mine"></div>
+</div></div></section>
+
+<section class="view" id="v-guide"><div class="band"><div class="wrap sec">
+  <div><h1>How to measure, and fit advice</h1><p class="lead">A soft tape measure and a friend give the best results. Measure over thin clothing, keep the tape level and snug but not tight.</p></div>
+  <div class="card fig2">
+    <svg viewBox="0 0 320 420" role="img" aria-label="Measuring foot length from heel to longest toe against a wall">
+      <rect x="40" y="20" width="240" height="380" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+      <rect x="40" y="10" width="240" height="12" fill="var(--ink)"/>
+      <path d="M160 34c34 0 56 22 60 62 4 44-10 70-12 120-2 46 14 70 10 110-4 34-26 52-58 52s-52-20-54-56c-2-40 14-60 10-104-4-46-26-70-18-114 6-42 30-70 62-70z" fill="var(--tape)" stroke="var(--tink)" stroke-width="2"/>
+      <g fill="var(--tink)"><ellipse cx="128" cy="40" rx="11" ry="13"/><ellipse cx="153" cy="34" rx="8" ry="10"/><ellipse cx="174" cy="38" rx="7" ry="9"/><ellipse cx="192" cy="46" rx="6" ry="8"/><ellipse cx="207" cy="58" rx="5" ry="7"/></g>
+      <line x1="260" y1="24" x2="260" y2="380" stroke="var(--red)" stroke-width="3"/>
+      <path d="M252 36l8-14 8 14M252 368l8 14 8-14" fill="none" stroke="var(--red)" stroke-width="3"/>
+      <line x1="226" y1="22" x2="270" y2="22" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/>
+      <line x1="200" y1="382" x2="270" y2="382" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="272" y="210" fill="var(--red)" font-family="Archivo" font-weight="700" font-size="15" transform="rotate(90 272 210)" text-anchor="middle">foot length</text>
+    </svg>
+    <div><h2>Measuring feet</h2><p>Put your heel against a wall, stand with full weight on the foot, and mark the tip of the longest toe (not always the big toe). Measure late in the day, wearing the socks you'll wear with the shoes. Use the longer foot.</p><p class="mute">Width: measure the widest part of the forefoot, across the joints behind the toes. Compare with the width chart on the Shoes page.</p></div>
+  </div>
+  <ul class="steps" id="howto"></ul>
+  <div class="card"><h2>The world's sizing systems</h2><p>Why the numbers differ, and what each one measures.</p><div id="systems"></div></div>
+  <div class="card"><h2>Size words in other languages</h2><p>For shopping abroad. Letters (S, M, L) are understood almost everywhere; Mexico uses CH, M, G, EG, and Brazil P, M, G, GG.</p><div data-conv="words"></div></div>
+  <div class="card"><h2>Glossary</h2><div id="gloss"></div></div>
+  <div class="card"><h2>Fit advice and common questions</h2><div id="faq"></div></div>
+</div></div></section>
+</main>
+
+<footer class="band foot"><div class="wrap"><p><a href="#developers">Developers and brand icons</a> · Shortcuts: press / to search, U to switch units. Sizewise charts use industry-standard conversions (Brannock and ISO 9407 Mondopoint for feet, EN 13402 and common retail charts for clothing, ISO 8653 for rings). Real garments vary by brand, cut and country; when a brand publishes its own chart, that chart wins. Tap any table row to load it into the converter above it.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('sw_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('sw_'+k,JSON.stringify(v))}catch(e){}}};
+let unit=store.get('unit',null);if(!unit){const lg=(navigator.language||'en-US');unit=/^en-(US|LR)$|^my/.test(lg)?'in':(lg.startsWith('en-GB')?'cm':'cm');try{if(/^en-US/.test(lg))unit='in'}catch(e){}}
+const refresh=[];
+const mu=t=>t==='in'?(unit==='in'?'in':'cm'):t==='lb'?(unit==='in'?'lb':'kg'):'';
+const toD=(x,t)=>t==='in'?(unit==='in'?x:x*2.54):t==='lb'?(unit==='in'?x:x*0.45359237):x;
+const toB=(x,t)=>t==='in'?(unit==='in'?x:x/2.54):t==='lb'?(unit==='in'?x:x/0.45359237):x;
+const rd=(x,t)=>{const p=(t==='in'&&unit==='in')?100:10;return String(Math.round(x*p)/p)};
+function fv(v,t){if(v==null||v==='')return '—';if(!t)return String(v);
+  if(Array.isArray(v))return v[0]==null?'up to '+rd(toD(v[1],t),t):rd(toD(v[0],t),t)+'–'+rd(toD(v[1],t),t);
+  return rd(toD(v,t),t)}
+const half=x=>Math.round(x*2)/2;
+const seq=(a,b,s)=>{const o=[];for(let x=a;x<=b+1e-9;x+=s)o.push(Math.round(x*10)/10);return o};
+const C={};const chart=(id,o)=>{o.id=id;C[id]=o};
+
+/* ---------- SHOES ---------- */
+const EUM={3.5:35.5,4:36,4.5:36.5,5:37.5,5.5:38,6:38.5,6.5:39,7:40,7.5:40.5,8:41,8.5:42,9:42.5,9.5:43,10:44,10.5:44.5,11:45,11.5:45.5,12:46,12.5:47,13:47.5,13.5:48,14:48.5,14.5:49,15:49.5,16:50.5,17:51.5,18:52.5};
+const EUW={4:34.5,4.5:35,5:35.5,5.5:36,6:36.5,6.5:37.5,7:38,7.5:38.5,8:39,8.5:40,9:40.5,9.5:41,10:42,10.5:42.5,11:43,11.5:44,12:44.5,12.5:45,13:45.5,14:47,15:48};
+const keysN=o=>Object.keys(o).map(Number).sort((a,b)=>a-b);
+chart('shoeM',{title:"Men's shoes",cols:[{k:'us',l:'US men'},{k:'usw',l:'US women'},{k:'uk',l:'UK / IE / AU / IN'},{k:'eu',l:'EU / FR / DE / IT'},{k:'jp',l:'JP / KR / MX (cm)'},{k:'mm',l:'Mondopoint (mm)'},{k:'cn',l:'China'},{k:'br',l:'Brazil'},{k:'ru',l:'Russia'},{k:'foot',l:'Foot length',t:'in'}],
+  rows:keysN(EUM).map(u=>({us:u,usw:u+1.5,uk:u-1,eu:EUM[u],ru:Math.floor(EUM[u])-1,jp:u+18,mm:(u+18)*10,cn:2*(u+18)-10,br:Math.floor(EUM[u])-2,foot:(u+22)/3})),
+  note:"Scale follows the most common sneaker convention (UK = US − 1). Some brands, including adidas and New Balance, put UK only ½ size below US. EU sizes are Paris points (⅔ cm). Foot length is the Brannock heel-to-toe length the size fits."});
+chart('shoeW',{title:"Women's shoes",cols:[{k:'usw',l:'US women'},{k:'us',l:'US men'},{k:'uk',l:'UK / IE / IN'},{k:'eu',l:'EU / FR / DE / IT'},{k:'jp',l:'JP / KR / MX (cm)'},{k:'mm',l:'Mondopoint (mm)'},{k:'cn',l:'China'},{k:'br',l:'Brazil'},{k:'ru',l:'Russia'},{k:'foot',l:'Foot length',t:'in'}],
+  rows:keysN(EUW).map(u=>({usw:u,us:u-1.5,uk:u-2.5,eu:EUW[u],ru:Math.floor(EUW[u])-1,jp:u+17,mm:(u+17)*10,cn:2*(u+17)-10,br:Math.floor(EUW[u])-2,foot:(u+20.5)/3})),
+  note:"Many fashion and heel brands use UK = US − 2. Australian retailers label women's shoes in either US or UK sizes; check which. Men's and women's US differ by 1.5 at most brands (1 or 2 at some)."});
+const KA=[15,16,17,18.5,19.5,20.5,22,23,24.5,25.5,27,28,29.5,31,32,33,34.5,36,37,38.5,40];
+const kEU=p=>{const i=Math.floor(p),f=p-i;return half(i>=20?KA[20]:KA[i]+(KA[i+1]-KA[i])*f)};
+const AGE=[[1,'0–3 months'],[2,'3–6 months'],[3.5,'6–9 months'],[4.5,'9–12 months'],[5.5,'12–18 months'],[7,'18–24 months'],[8.5,'2–3 years'],[10,'3–4 years'],[11.5,'4–5 years'],[13,'5–6 years'],[15.5,'6–7 years'],[17,'7–8 years'],[18,'8–9 years'],[19,'9–10 years'],[21,'10–12 years']];
+const kidRows=[...seq(0,13.5,.5).map(n=>['C',n,n]),...seq(1,7,.5).map(n=>['Y',n,13+n])].map(([s,n,p])=>{const eu=kEU(p),cm=eu/1.5-1.5;
+  return {us:n+s,uk:s==='C'?Math.max(0,n-.5)+' (kids)':n<=1?'13.5 (kids)':String(Math.max(1,n-1)),eu,jp:half(cm),foot:cm/2.54,stage:p<=3.5?'Baby (crib)':p<=10?'Toddler':s==='C'||n<=3?'Little kid':'Big kid',age:AGE.find(a=>p<=a[0])[1]}});
+chart('shoeK',{title:"Kids' shoes",cols:[{k:'us',l:'US'},{k:'uk',l:'UK'},{k:'eu',l:'EU'},{k:'jp',l:'JP / KR (cm)'},{k:'stage',l:'Stage'},{k:'age',l:'Typical age'},{k:'foot',l:'Foot length',t:'in'}],rows:kidRows,
+  note:"C = child/toddler sizes, Y = youth (big kid). Big kid 7Y is about men's 7 / women's 8.5. Ages are averages; feet vary widely, so measure every 2–3 months under age 3."});
+chart('width',{title:'Shoe widths',cols:[{k:'fit',l:'Fit'},{k:'men',l:'US men'},{k:'women',l:'US women'},{k:'kids',l:'US kids'},{k:'ukm',l:'UK men'},{k:'ukw',l:'UK women'}],rows:[
+  {fit:'Extra narrow',men:'2A (AA)',women:'4A (AAAA)',kids:'—',ukm:'D',ukw:'B'},{fit:'Narrow',men:'B',women:'2A (AA)',kids:'N',ukm:'E',ukw:'C'},{fit:'Medium / standard',men:'D',women:'B',kids:'M',ukm:'F',ukw:'D'},
+  {fit:'Wide',men:'2E (EE)',women:'D',kids:'W',ukm:'G',ukw:'E'},{fit:'Extra wide',men:'4E (EEEE)',women:'2E (EE)',kids:'XW',ukm:'H',ukw:'EE'},{fit:'Extra-extra wide',men:'6E',women:'4E',kids:'—',ukm:'J',ukw:'EEE'}],
+  note:"Each width step is about 3/16 in (5 mm) of foot width. EU and Asian brands rarely offer widths; many Japanese brands use E, 2E, 3E, 4E for increasingly wide standard fits."});
+
+/* ---------- WOMEN ---------- */
+const WK=['00','0','2','4','6','8','10','12','14','16','18','20','22','24'];
+const wm={'00':[31.5,23.5,34],'0':[32.5,24.5,35],'2':[33.5,25.5,36],'4':[34.5,26.5,37],'6':[35.5,27.5,38],'8':[36.5,28.5,39],'10':[37.5,29.5,40],'12':[39,31,41.5],'14':[40.5,32.5,43],'16':[42,34,44.5],'18':[44,36,46.5],'20':[46,38,48.5],'22':[48,40,50.5],'24':[50,42,52.5]};
+const wl={'00':'XXS','0':'XS','2':'XS','4':'S','6':'S','8':'M','10':'M','12':'L','14':'L','16':'XL','18':'XL','20':'XXL / 1X','22':'2X','24':'3X'};
+const wk={'00':'44','0':'44','2':'44','4':'55','6':'55','8':'66','10':'66','12':'77','14':'77','16':'88','18':'88','20':'99','22':'99','24':'—'};
+const wc={'00':'150/76A','0':'155/80A','2':'155/80A','4':'160/84A','6':'160/84A','8':'165/88A','10':'165/88A','12':'170/92A','14':'170/92A','16':'175/96A','18':'175/100A','20':'180/104A','22':'180/108A','24':'185/112A'};
+const wn=u=>u==='00'?-2:+u;
+chart('womenDress',{title:"Women's dresses & tops",cols:[{k:'us',l:'US / CA'},{k:'let',l:'Letter'},{k:'uk',l:'UK / AU / NZ'},{k:'eu',l:'EU / DE / NL / SE'},{k:'fr',l:'FR / ES / BE / PT'},{k:'it',l:'IT / RU'},{k:'jp',l:'Japan'},{k:'kr',l:'Korea'},{k:'cn',l:'China'},{k:'brl',l:'Brazil / PT letter'},{k:'b',l:'Bust',t:'in'},{k:'w',l:'Waist',t:'in'},{k:'h',l:'Hips',t:'in'}],
+  rows:WK.map(u=>{const n=wn(u),m=wm[u];return {us:u,let:wl[u],uk:n+4,eu:n+30,fr:n+32,it:n+36,jp:n+3,kr:wk[u],cn:wc[u],brl:({XXS:'PP',XS:'PP',S:'P',M:'M',L:'G',XL:'GG'})[wl[u]]||'XG',b:m[0],w:m[1],h:m[2]}}),
+  note:"Body measurements are typical US misses' fit. Petite sizes (P) use the same numbers for women 5′4″ and under, with shorter lengths; tall sizes (T) suit 5′8″ and over."});
+chart('womenPlus',{title:"Women's plus sizes",cols:[{k:'us',l:'US plus'},{k:'let',l:'Letter'},{k:'uk',l:'UK / AU'},{k:'eu',l:'EU / DE'},{k:'fr',l:'FR / ES'},{k:'it',l:'IT'},{k:'b',l:'Bust',t:'in'},{k:'w',l:'Waist',t:'in'},{k:'h',l:'Hips',t:'in'}],
+  rows:[14,16,18,20,22,24,26,28,30,32].map((n,i)=>({us:n+'W',let:['1X','1X','2X','2X','3X','3X','4X','4X','5X','5X'][i],uk:n+4,eu:n+30,fr:n+32,it:n+36,b:42+2*i,w:35+2*i,h:45+2*i}))});
+const JL={24:'00',25:'0',26:'2',27:'4',28:'6',29:'8',30:'10',31:'12',32:'14',33:'16',34:'18',36:'20'};
+chart('womenJeans',{title:"Women's jeans",cols:[{k:'j',l:'Jean size (W)'},{k:'us',l:'US'},{k:'let',l:'Letter'},{k:'uk',l:'UK / AU'},{k:'eu',l:'EU / DE'},{k:'fr',l:'FR'},{k:'it',l:'IT'},{k:'w',l:'Waist',t:'in'},{k:'h',l:'Hips',t:'in'}],
+  rows:keysN(JL).map(j=>{const u=JL[j],n=wn(u);return {j,us:u,let:wl[u],uk:n+4,eu:n+30,fr:n+32,it:n+36,w:[j-.5,j+.5],h:[j+9,j+10]}}),
+  note:"Jeans list waist and length as W × L (for example 28 × 30). Stretch denim fits tighter at the same number; rigid denim may need one size up."});
+
+/* ---------- MEN ---------- */
+const ML=['XS','S','M','L','XL','XXL','3XL','4XL','5XL'];
+chart('menTops',{title:"Men's tops",cols:[{k:'l',l:'US / UK letter'},{k:'n',l:'US / UK chest'},{k:'eu',l:'EU / DE / FR'},{k:'it',l:'Italy'},{k:'jp',l:'Japan'},{k:'kr',l:'Korea'},{k:'cn',l:'China'},{k:'br',l:'Brazil / PT'},{k:'mx',l:'Mexico'},{k:'c',l:'Chest',t:'in'},{k:'w',l:'Waist',t:'in'},{k:'nk',l:'Neck',t:'in'}],
+  rows:ML.map((l,i)=>({l,n:['34','36','38–40','42','44–46','48','50','52','54'][i],eu:['44','46','48–50','52','54–56','58','60','62','64'][i],it:['44','46','48–50','52','54–56','58','60','62','64'][i],jp:['S','M','L','LL / XL','3L','4L','5L','6L','—'][i],kr:['85','90','95','100','105','110','115','120','—'][i],cn:['165/84A','170/88A','175/92A','180/96A','185/100A','190/104A','195/108A','200/112A','—'][i],br:['PP','P','M','G','GG','XGG','EGG','—','—'][i],mx:['XCH','CH','M','G','EG','2EG','3EG','4EG','5EG'][i],c:[32+3*i,34+3*i],w:[26+3*i,28+3*i],nk:[13.5+i,14+i]}))});
+chart('menSuits',{title:"Men's suits",cols:[{k:'us',l:'US / UK'},{k:'eu',l:'EU / IT / FR / DE'},{k:'jp',l:'Japan'},{k:'let',l:'Letter'},{k:'c',l:'Chest',t:'in'},{k:'tw',l:'Drop-6 trouser waist',t:'in'}],
+  rows:seq(34,56,2).map((u,i)=>({us:u,eu:u+10,jp:['A2','A3','A4','A5','A6','A7','A8','AB8','E8','E9','—','—'][i],let:['XS','S','M','M','L','L','XL','XL','XXL','XXL','3XL','3XL'][i],c:[u-.5,u+1.5],tw:u-6})),
+  note:"Add S, R, L or XL after the number for jacket length (40R = 40 regular). Japanese A sizes are standard build; AB and E are fuller builds."});
+chart('menShirts',{title:"Men's dress shirts",cols:[{k:'col',l:'Collar (US / UK in)'},{k:'eu',l:'EU / IT / FR (cm)'},{k:'let',l:'Letter'},{k:'sl',l:'Common sleeve (in)'},{k:'nk',l:'Neck',t:'in'}],
+  rows:seq(14,20,.5).map(c=>({col:c,eu:{14:36,14.5:37,15:38,15.5:39,16:41,16.5:42,17:43,17.5:44,18:46,18.5:47,19:48,19.5:50,20:51}[c],let:c<15?'S':c<16?'M':c<17?'L':c<18?'XL':c<19?'XXL':c<20?'3XL':'4XL',sl:c<15?'32–33':c<16?'32–35':c<17?'33–35':c<18?'34–36':c<19?'35–37':'36–38',nk:c-.5}))});
+chart('menPants',{title:"Men's trousers",cols:[{k:'w',l:'US / UK waist'},{k:'eu',l:'EU / IT / FR'},{k:'let',l:'Letter'},{k:'jp',l:'Japan (cm)'},{k:'m',l:'Waist',t:'in'}],
+  rows:[28,29,30,31,32,33,34,36,38,40,42,44,46].map(w=>({w,eu:w+16,let:w<29?'XS':w<31?'S':w<33?'M':w<35?'L':w<39?'XL':w<43?'XXL':'3XL',jp:Math.round(w*2.54),m:w})),
+  note:"Trousers marked 32/30 have a 32 in waist and 30 in inseam. EU sizes 24–31 are short fittings and 98–110 are long fittings."});
+chart('inseam',{title:'Inseam length',cols:[{k:'i',l:'Inseam (in)'},{k:'cm',l:'Inseam (cm)'},{k:'n',l:'Name'},{k:'h',l:'Typical height',t:'in'}],
+  rows:[[28,'Short'],[29,'Short'],[30,'Regular'],[31,'Regular'],[32,'Regular / long'],[33,'Long'],[34,'Long'],[36,'Extra long']].map(([i,n])=>({i,cm:Math.round(i*2.54),n,h:[i+35,i+39]}))});
+
+/* ---------- KIDS CLOTHES ---------- */
+chart('baby',{title:'Baby clothes',cols:[{k:'us',l:'US'},{k:'uk',l:'UK'},{k:'eu',l:'EU (cm)'},{k:'jp',l:'JP / CN / KR (cm)'},{k:'h',l:'Height',t:'in'},{k:'wt',l:'Weight',t:'lb'}],rows:[
+  ['Preemie','Tiny baby','44',[null,17],[null,5]],['Newborn','Newborn','50',[17,21.5],[5,8]],['0–3M','0–3 months','56–62',[21.5,24],[8,12.5]],['3–6M','3–6 months','68',[24,26.5],[12.5,17]],['6–9M','6–9 months','74',[26.5,28.5],[17,20.5]],['9–12M','9–12 months','80',[28.5,30.5],[20.5,24]],['12–18M','12–18 months','86',[30.5,32.5],[24,27.5]],['18–24M','18–24 months','92',[32.5,34],[27.5,30]]].map(([us,uk,eu,h,wt],i)=>({us,uk,eu,jp:['50','50','60','60–70','70','80','80','90'][i],h,wt}))});
+chart('toddler',{title:'Toddler clothes',cols:[{k:'us',l:'US'},{k:'uk',l:'UK'},{k:'eu',l:'EU (cm)'},{k:'jp',l:'JP / CN / KR (cm)'},{k:'h',l:'Height',t:'in'},{k:'wt',l:'Weight',t:'lb'}],rows:[
+  ['2T','2–3 years','92',[33.5,35.5],[27,30]],['3T','3–4 years','98',[35.5,38],[30,33]],['4T','4–5 years','104',[38,41],[33,37]],['5T','5–6 years','110',[41,44],[37,42]]].map(([us,uk,eu,h,wt],i)=>({us,uk,eu,jp:['90–95','95–100','100–110','110'][i],h,wt})),
+  note:"T sizes have room for a diaper; the same number in kids' sizing (4, 5) is longer and slimmer."});
+chart('kidsCl',{title:"Kids' clothes",cols:[{k:'us',l:'US'},{k:'let',l:'Letter'},{k:'uk',l:'UK (age)'},{k:'eu',l:'EU (cm)'},{k:'jp',l:'JP / CN / KR (cm)'},{k:'h',l:'Height',t:'in'},{k:'wt',l:'Weight',t:'lb'}],rows:[
+  ['4','XS','3–4 years','104',[39.5,42],[35,39]],['5','XS','4–5 years','110',[42,44.5],[39,44]],['6','S','5–6 years','116',[44.5,47],[44,50]],['6X / 7','S','6–7 years','122',[47,49.5],[50,57]],['8','M','7–8 years','128',[49.5,52],[57,65]],['10','M','9–10 years','140',[52,55],[65,80]],['12','L','11–12 years','152',[55,58],[80,95]],['14','L / XL','12–13 years','158',[58,61],[95,110]],['16','XL','14–15 years','164',[61,63],[110,125]],['18','XXL','15–16 years','170',[63,65],[125,140]]].map(([us,let,uk,eu,h,wt],i)=>({us,let,uk,eu,jp:['100–110','110','120','120–130','130','140','150','150–160','160','165–170'][i],h,wt})),
+  note:"Girls' and boys' cuts differ slightly; husky (boys) and plus (girls) versions add width at the same height."});
+
+/* ---------- BRAS ---------- */
+const BANDS=seq(28,48,2);
+chart('braBand',{title:'Bra bands',cols:[{k:'us',l:'US / UK'},{k:'eu',l:'EU / JP / KR'},{k:'fr',l:'FR / ES / BE'},{k:'au',l:'AU / NZ'},{k:'it',l:'Italy'},{k:'u',l:'Underbust',t:'in'}],
+  rows:BANDS.map(b=>{const eu=60+(b-28)/2*5;return {us:b,eu,fr:eu+15,au:b-22,it:(b-28)/2,u:[b-1.5,b+.5]}})});
+const CUS=['AA','A','B','C','D','DD / E','DDD / F','G','H','I','J','K','L','M','N'],CUK=['AA','A','B','C','D','DD','E','F','FF','G','GG','H','HH','J','JJ'],CEU=['AA','A','B','C','D','E','F','G','H','I','J','K','L','M','N'];
+chart('braCup',{title:'Bra cups',cols:[{k:'d',l:'Bust − band (in)'},{k:'cm',l:'Bust − band (cm)'},{k:'us',l:'US'},{k:'uk',l:'UK / AU / NZ'},{k:'eu',l:'EU / FR / JP / KR'}],
+  rows:CUS.map((u,i)=>({d:i,cm:i?(i*2.5-1)+'–'+(i*2.5+1):'<1',us:u,uk:CUK[i],eu:CEU[i]})),
+  note:"Sister sizes hold the same cup volume: go down a band and up a cup (34C → 32D), or up a band and down a cup (34C → 36B)."});
+
+/* ---------- RINGS / HATS / GLOVES / SOCKS / BELTS ---------- */
+const RUK=['F','G','H','I','J½','K½','L½','M½','N½','O½','P½','Q½','R½','S½','T½','U½','V½','W½','Y','Z','Z+1','Z+2'];
+const RJP=[4,5,7,8,9,10,12,13,14,15,16,17,18,19,20,22,23,24,25,26,27,28];
+chart('rings',{title:'Ring sizes',cols:[{k:'us',l:'US / Canada'},{k:'uk',l:'UK / AU / IE / NZ'},{k:'eu',l:'EU / ISO / FR / DE'},{k:'jp',l:'Japan / China'},{k:'ch',l:'Switzerland / IT / ES'},{k:'d',l:'Diameter (mm)'},{k:'c',l:'Circumference (mm)'}],
+  rows:seq(3,13.5,.5).map((u,i)=>{const d=11.63+.8128*u,c=Math.PI*d;return {us:u,uk:RUK[i],eu:Math.round(c),jp:RJP[i],ch:Math.round(c)-40,d:(Math.round(d*10)/10).toFixed(1),c:(Math.round(c*10)/10).toFixed(1)}})});
+const frac=x=>{let w=Math.floor(x),e=Math.round((x-w)*8);if(e===8){w++;e=0}const f=['','1/8','1/4','3/8','1/2','5/8','3/4','7/8'][e];return w+(f?' '+f:'')};
+chart('hats',{title:'Hat sizes',cols:[{k:'us',l:'US fitted'},{k:'uk',l:'UK'},{k:'eu',l:'EU / JP (cm)'},{k:'let',l:'Letter'},{k:'c',l:'Head',t:'in'}],
+  rows:seq(52,64,1).map(cm=>{const us=cm/2.54/Math.PI;return {us:frac(us),uk:frac(us-.125),eu:cm,let:cm<53?'XXS':cm<55?'XS':cm<57?'S':cm<59?'M':cm<61?'L':cm<63?'XL':'XXL',c:cm/2.54}}),
+  note:"Between sizes? Choose the larger and add hat-sizing tape. Stretch-fit caps usually cover two letter sizes (S/M, L/XL)."});
+chart('hatKids',{title:"Kids' head sizes",cols:[{k:'a',l:'Age'},{k:'cm',l:'Head (cm)'},{k:'c',l:'Head',t:'in'},{k:'s',l:'Typical label'}],rows:[
+  ['Preemie','30–33',[11.8,13],'Preemie'],['Newborn','33–36',[13,14.2],'0–3M'],['3–6 months','40–43',[15.7,16.9],'3–6M'],['6–12 months','43–46',[16.9,18.1],'6–12M'],['1–3 years','46–49',[18.1,19.3],'Toddler'],['3–10 years','49–52',[19.3,20.5],'Child'],['Teen','52–55',[20.5,21.7],'Youth / adult XS']].map(([a,cm,c,s])=>({a,cm,c,s}))});
+chart('gloves',{title:'Glove sizes',cols:[{k:'s',l:'Size (US / EU)'},{k:'let',l:'Letter'},{k:'w',l:'Usual fit'},{k:'c',l:'Hand',t:'in'}],
+  rows:seq(6,11,.5).map(s=>({s,let:s<7?'XS':s<8?'S':s<9?'M':s<10?'L':s<11?'XL':'XXL',w:s<7.5?"Women's S":s<8.5?"Women's M / men's S":s<9.5?"Women's L / men's M":s<10.5?"Men's L":"Men's XL",c:s}))});
+chart('socks',{title:'Sock sizes',cols:[{k:'l',l:'Letter'},{k:'us',l:'US sock size'},{k:'m',l:"Men's shoe (US)"},{k:'w',l:"Women's shoe (US)"},{k:'eu',l:'EU shoe'},{k:'uk',l:'UK shoe'}],rows:[
+  ['Toddler','4–5.5','—','4C–7C (kids)','19–24','3–6 (kids)'],['Kids','6–7.5','—','8C–13C (kids)','25–31','7–12 (kids)'],['Youth','8–9.5','—','1Y–6Y (kids)','32–38','13 (kids)–5'],['S','9–10','—','4–6','34–37','2–4'],['M','10–12','6–9','6–10','38–42','5–8'],['L','12–14','9–12','10–12','42–46','8–11'],['XL','13–15','12–15','—','46–50','11–14']].map(([l,us,m,w,eu,uk])=>({l,us,m,w,eu,uk}))});
+chart('belts',{title:'Belt sizes',cols:[{k:'w',l:'Trouser waist'},{k:'b',l:'Belt size'},{k:'let',l:'Letter'},{k:'eu',l:'EU belt (cm)'},{k:'len',l:'Buckle to middle hole',t:'in'}],
+  rows:seq(28,46,2).map(w=>({w,b:w+2,let:w<31?'S':w<35?'M':w<39?'L':w<43?'XL':'XXL',eu:Math.round((w+2)*2.54/5)*5,len:w+2}))});
+
+/* ---------- MORE CHARTS ---------- */
+chart('shoeSki',{title:'Ski & snowboard boots',cols:[{k:'mp',l:'Mondopoint (cm)'},{k:'m',l:'US men'},{k:'w',l:'US women'},{k:'uk',l:'UK'},{k:'eu',l:'EU'},{k:'foot',l:'Foot length',t:'in'}],
+  rows:seq(22,32,.5).map(mp=>{const m=mp-18;return {mp,m,w:mp-17,uk:m-1,eu:EUM[m]||'—',foot:mp/2.54}}),
+  note:'Ski and snowboard boots are sold by Mondopoint, your foot length in centimetres. Shells usually come in whole-centimetre steps (26 and 26.5 share a shell, with a thicker liner on the smaller size). Race fits are often 0.5–1 smaller.'});
+chart('skates',{title:'Skates',cols:[{k:'m',l:'Street shoe (US men)'},{k:'w',l:'Street shoe (US women)'},{k:'eu',l:'Street shoe (EU)'},{k:'h',l:'Hockey skate (approx.)'},{k:'f',l:"Figure skate (women's, approx.)"},{k:'r',l:'Inline / rec skate'}],
+  rows:seq(4,14,.5).map(m=>({m,w:m+1.5,eu:EUM[m],h:(m-1.5)+'–'+(m-1),f:(m+.5)+'–'+(m+1),r:m})),
+  note:'Hockey skates (Bauer, CCM, True) usually run 1–1.5 sizes smaller than US men’s shoes, and come in widths (Bauer Fit 1–3, CCM tapered/regular/wide). Figure skates usually run ½–1 size smaller than street shoes. Recreational and inline skates mostly match street shoe size. Always confirm with the brand’s chart.'});
+chart('bikeAdult',{title:'Adult bike frames',cols:[{k:'s',l:'Frame letter'},{k:'road',l:'Road / gravel (cm)'},{k:'mtb',l:'Mountain (in)'},{k:'h',l:'Rider height',t:'in'}],rows:[
+  ['XS','47–49','13–14',[58,63]],['S','50–52','15–16',[62,67]],['M','53–55','17–18',[66,70]],['L','56–58','19–20',[69,73]],['XL','58–60','21–22',[72,76]],['XXL','61–63','23+',[75,80]]].map(([s,road,mtb,h])=>({s,road,mtb,h})),
+  note:'Frame geometry varies; heights overlap between sizes. If you are between sizes, a smaller frame is easier to adjust with a longer stem and seatpost.'});
+chart('bikeKids',{title:"Kids' bikes",cols:[{k:'wh',l:'Wheel size'},{k:'age',l:'Typical age'},{k:'h',l:'Rider height',t:'in'},{k:'i',l:'Rider inseam',t:'in'}],rows:[
+  ['10–12 in balance bike','18 months–3 years',[31,37],[12,16]],['12 in','2–4 years',[33,39],[14,17]],['14 in','3–5 years',[37,43],[16,20]],['16 in','4–7 years',[41,48],[18,22]],['20 in','6–9 years',[45,54],[20,25]],['24 in','8–12 years',[51,59],[24,28]],['26 / 27.5 in (adult XS)','11+ years',[57,64],[26,30]]].map(([wh,age,h,i])=>({wh,age,h,i}))});
+chart('helmets',{title:'Helmets',cols:[{k:'s',l:'Size'},{k:'who',l:'Typical wearer'},{k:'cm',l:'Head (cm)'},{k:'c',l:'Head',t:'in'}],rows:[
+  ['Toddler / XXS','1–3 years','46–50',[18.1,19.7]],['Youth / XS','3–8 years','50–53',[19.7,20.9]],['S','Older children, small adults','52–55',[20.5,21.7]],['M','Most adults','55–59',[21.7,23.2]],['L','Larger adults','59–62',[23.2,24.4]],['XL','','62–65',[24.4,25.6]]].map(([s,who,cm,c])=>({s,who,cm,c})),
+  note:'Bike, ski and skate helmets use similar head ranges, but each brand sets its own; use the brand’s range for your measurement.'});
+chart('juniors',{title:'Juniors (teen) sizes',cols:[{k:'j',l:'Juniors'},{k:'let',l:'Letter'},{k:'mis',l:"Misses' equivalent"},{k:'uk',l:'UK'},{k:'eu',l:'EU'},{k:'b',l:'Bust',t:'in'},{k:'w',l:'Waist',t:'in'},{k:'h',l:'Hips',t:'in'}],
+  rows:[1,3,5,7,9,11,13,15].map((j,i)=>{const m=String(j-1),n=j-1;return {j,let:['XS','S','S','M','M','L','L','XL'][i],mis:m,uk:n+4,eu:n+30,b:wm[m][0]-.5,w:wm[m][1]-.5,h:wm[m][2]-1}})});
+chart('womenUnder',{title:"Women's underwear",cols:[{k:'us',l:'US'},{k:'let',l:'Letter'},{k:'uk',l:'UK'},{k:'eu',l:'EU / FR'},{k:'w',l:'Waist',t:'in'},{k:'h',l:'Hips',t:'in'}],rows:[
+  ['4','XS','6','34',[23,24],[33,34]],['5','S','8','36',[25,26],[35,36]],['6','M','10–12','38–40',[27,28],[37,38]],['7','L','14','42',[29,30],[39,40]],['8','XL','16','44',[31,32],[41,42]],['9','XXL','18','46',[33,35],[43,45]],['10','1X','20','48',[36,38],[46,48]],['11','2X','22–24','50–52',[39,42],[49,52]]].map(([us,let,uk,eu,w,h])=>({us,let,uk,eu,w,h}))});
+chart('hosiery',{title:'Tights and hosiery',cols:[{k:'s',l:'Size'},{k:'a',l:'Also called'},{k:'h',l:'Height',t:'in'},{k:'wt',l:'Weight',t:'lb'}],rows:[
+  ['A','S / 1',[59,65],[90,130]],['B','M / 2',[60,67],[120,155]],['C','L / 3',[64,70],[145,175]],['D','XL / 4',[67,72],[160,200]],['Q','1X / Queen',[59,72],[180,230]],['Q+','2X / Queen plus',[59,72],[230,280]]].map(([s,a,h,wt])=>({s,a,h,wt})),
+  note:'European brands often use numbered sizes (1–5) or S/M/L on similar grids. When your height and weight fall in different sizes, choose by height for length, or the larger size for comfort.'});
+chart('fitLen',{title:'Length fittings',cols:[{k:'f',l:'Fitting'},{k:'lab',l:'Label'},{k:'h',l:'Height',t:'in'},{k:'i',l:'Typical inseam',t:'in'}],rows:[
+  ["Women's petite",'P / Short',[null,64],[27,29]],["Women's regular",'R / M',[64,67.5],[30,32]],["Women's tall",'T / Long',[68,74],[33,36]],["Men's short",'S',[null,67.5],[28,30]],["Men's regular",'R',[68,72],[30,32]],["Men's long",'L',[72,75],[32,34]],["Men's extra long",'XL',[75,80],[34,37]]].map(([f,lab,h,i])=>({f,lab,h,i}))});
+chart('menUnder',{title:"Men's underwear",cols:[{k:'l',l:'Letter'},{k:'de',l:'DE / AT / CH'},{k:'fr',l:'France'},{k:'w',l:'Waist',t:'in'}],rows:[
+  ['S','4','2',[28,30]],['M','5','3',[31,33]],['L','6','4',[34,36]],['XL','7','5',[37,40]],['XXL','8','6',[41,44]],['3XL','9','7',[45,48]]].map(([l,de,fr,w])=>({l,de,fr,w}))});
+chart('bigTall',{title:'Big & tall',cols:[{k:'s',l:'Size'},{k:'t',l:'Type'},{k:'c',l:'Chest',t:'in'},{k:'w',l:'Waist',t:'in'},{k:'h',l:'Height',t:'in'}],rows:[
+  ['LT','Tall',[42,44],[36,38],[74,79]],['XLT','Tall',[46,48],[40,42],[74,79]],['2XLT','Tall',[50,52],[44,46],[74,79]],['3XLT','Tall',[54,56],[48,50],[74,79]],['4XLT','Tall',[58,60],[52,54],[74,79]],
+  ['1XB','Big',[48,50],[42,44],null],['2XB','Big',[50,52],[44,46],null],['3XB','Big',[52,54],[46,48],null],['4XB','Big',[54,56],[48,50],null],['5XB','Big',[56,58],[50,52],null],['6XB','Big',[58,60],[52,54],null]].map(([s,t,c,w,h])=>({s,t,c,w,h})),
+  note:'Big & tall ranges vary more between retailers than standard sizes; check the store’s own chart.'});
+chart('bracelets',{title:'Bracelets & bangles',cols:[{k:'s',l:'Size'},{k:'wr',l:'Wrist',t:'in'},{k:'b',l:'Bracelet length',t:'in'},{k:'in',l:'Bangle (India)'},{k:'mm',l:'Bangle inner diameter (mm)'}],rows:[
+  ['XS',[5,5.5],[6,6.5],'2-2','54'],['S',[5.5,6],[6.5,7],'2-4','57'],['M',[6,6.5],[7,7.5],'2-6','60'],['L',[6.5,7],[7.5,8],'2-8','64'],['XL',[7,7.5],[8,8.5],'2-10','67'],['XXL',[7.5,8],[8.5,9],'2-12','70']].map(([s,wr,b,inn,mm])=>({s,wr,b,in:inn,mm}))});
+chart('necklaces',{title:'Necklace lengths',cols:[{k:'i',l:'Length (in)'},{k:'cm',l:'Length (cm)'},{k:'n',l:'Name'},{k:'w',l:'Where it sits'}],rows:[
+  [14,'Choker','High on the neck'],[16,'Collar','Base of the neck'],[18,'Princess','Just below the collarbone; the most common length'],[20,'Matinee','A little below the collarbone'],[22,'Matinee','At or just above a crew neckline'],[24,'Long matinee','Top of the bust'],[30,'Opera','At the bust; can be doubled'],[36,'Rope','Below the bust; wraps twice']].map(([i,n,w])=>({i,cm:Math.round(i*2.54),n,w}))});
+chart('dogs',{title:'Dog sizes',cols:[{k:'s',l:'Size'},{k:'br',l:'Example breeds'},{k:'n',l:'Neck',t:'in'},{k:'c',l:'Chest',t:'in'},{k:'b',l:'Back length',t:'in'},{k:'wt',l:'Weight',t:'lb'}],rows:[
+  ['XS','Chihuahua, Yorkshire terrier',[8,12],[12,16],[8,12],[null,10]],['S','Pug, Shih Tzu, Dachshund',[12,16],[16,22],[12,16],[10,25]],['M','Beagle, Cocker spaniel, Border collie',[16,20],[22,28],[16,20],[25,50]],['L','Labrador, Golden retriever, Boxer',[20,26],[28,34],[20,26],[50,90]],['XL','German shepherd, Mastiff, Great Dane',[24,30],[34,42],[26,32],[90,180]]].map(([s,br,n,c,b,wt])=>({s,br,n,c,b,wt})),
+  note:'Breeds vary widely in build; a deep-chested dog may need a larger harness than its weight suggests. Fit two fingers under any collar or strap.'});
+chart('diapers',{title:'Diaper sizes',cols:[{k:'s',l:'Size'},{k:'wt',l:'Baby weight',t:'lb'},{k:'age',l:'Typical age'}],rows:[
+  ['Preemie',[null,6],'Premature'],['Newborn',[null,10],'0–1 month'],['1',[8,14],'0–4 months'],['2',[12,18],'2–8 months'],['3',[16,28],'5–24 months'],['4',[22,37],'18–36 months'],['5',[27,null],'2–3 years'],['6',[35,null],'3+ years'],['7',[41,null],'3–4 years']].map(([s,wt,age])=>({s,wt:wt[1]==null?[wt[0],wt[0]+15]:wt,age})),
+  note:'Weights follow the ranges printed by the major US brands (Pampers, Huggies); sizes 5 and up are open-ended ("and over"), shown here with a 15 lb span. Overnight and pull-up products use their own ranges.'});
+chart('boxing',{title:'Boxing gloves',cols:[{k:'w',l:'Body weight',t:'lb'},{k:'bag',l:'Bag / pad work'},{k:'spar',l:'Sparring'},{k:'who',l:'Typical user'}],rows:[
+  [[null,100],'6–8 oz','10–12 oz','Children, small youth'],[[100,125],'8–10 oz','12–14 oz','Youth, small adults'],[[125,150],'10–12 oz','14 oz','Light adults'],[[150,175],'12–14 oz','16 oz','Medium adults'],[[175,200],'14–16 oz','16–18 oz','Heavier adults'],[[200,300],'16 oz','18–20 oz','Heavyweights']].map(([w,bag,spar,who])=>({w,bag,spar,who})),
+  note:'Gyms often require 16 oz gloves for all adult sparring. Hand wraps add bulk, so try gloves with wraps on.'});
+chart('baseball',{title:'Baseball gloves',cols:[{k:'a',l:'Age / position'},{k:'bb',l:'Baseball glove (in)'},{k:'sb',l:'Softball glove (in)'}],rows:[
+  ['Under 7 (tee-ball)','9–10.5','9–10.5'],['7–8 years','10.5–11','10.5–11.5'],['9–12 years','11–12','11.5–12'],['13+ / adult infield','11.25–12','11.5–12.5'],['13+ / adult outfield','12.25–12.75','12.5–14'],['First base mitt','12–13','12.5–14'],['Pitcher','11.5–12.25','12–12.5'],['Catcher’s mitt','32–34.5 (circumference)','33–35 (circumference)']].map(([a,bb,sb])=>({a,bb,sb}))});
+chart('words',{title:'Size words by language',cols:[{k:'en',l:'English'},{k:'es',l:'Spanish'},{k:'fr',l:'French'},{k:'de',l:'German'},{k:'it',l:'Italian'},{k:'pt',l:'Portuguese'},{k:'ja',l:'Japanese'},{k:'zh',l:'Chinese'},{k:'ko',l:'Korean'}],rows:[
+  ['Size (clothing)','talla','taille','Größe','taglia','tamanho','サイズ','尺码','사이즈'],['Shoe size','número','pointure','Schuhgröße','numero','número','靴のサイズ','鞋码','신발 사이즈'],['Small','pequeño (chico)','petit','klein','piccolo','pequeno','小','小号','소'],['Medium','mediano','moyen','mittel','medio','médio','中','中号','중'],['Large','grande','grand','groß','grande','grande','大','大号','대'],['Waist','cintura','tour de taille','Taillenweite','vita','cintura','ウエスト','腰围','허리'],['Chest / bust','pecho / busto','tour de poitrine','Brustumfang','petto / seno','peito / busto','バスト','胸围','가슴둘레'],['Hips','cadera','tour de hanches','Hüftumfang','fianchi','quadril','ヒップ','臀围','엉덩이둘레'],['Length','largo','longueur','Länge','lunghezza','comprimento','丈','长度','길이'],['Width','ancho','largeur','Weite','larghezza','largura','ワイズ','宽度','발볼'],['Too big','demasiado grande','trop grand','zu groß','troppo grande','muito grande','大きすぎる','太大','너무 커요'],['Too small','demasiado pequeño','trop petit','zu klein','troppo piccolo','muito pequeno','小さすぎる','太小','너무 작아요'],['Fitting room','probador','cabine d’essayage','Umkleidekabine','camerino','provador','試着室','试衣间','탈의실'],['Can I try it on?','¿Me lo puedo probar?','Je peux l’essayer ?','Kann ich es anprobieren?','Posso provarlo?','Posso experimentar?','試着できますか？','可以试穿吗？','입어 봐도 돼요?']].map(r=>({en:r[0],es:r[1],fr:r[2],de:r[3],it:r[4],pt:r[5],ja:r[6],zh:r[7],ko:r[8]}))});
+chart('alter',{title:'Alterations',cols:[{k:'c',l:'Change'},{k:'e',l:'Difficulty'},{k:'lim',l:'Typical limit'}],rows:[
+  ['Hem trousers or jeans','Easy','Any amount; keep the original hem on jeans if you like the wash'],['Taper trouser legs','Easy','Most styles'],['Take in trouser waist','Easy','About 1–2 in (2.5–5 cm)'],['Let out trouser waist','Sometimes','About 1 in, only if seam allowance exists'],['Shorten jacket sleeves','Easy–moderate','1–2 in; harder with working buttonholes'],['Lengthen jacket sleeves','Sometimes','Up to about 1 in of allowance'],['Take in jacket sides or back','Moderate','About 1–2 in in total'],['Change jacket shoulders','Hard','Rarely worth it; buy to fit the shoulders'],['Shorten jacket length','Hard','At most about 1 in'],['Take in a dress at waist or sides','Easy–moderate','About 1–3 in'],['Let out a dress','Hard','Seam allowances are usually small'],['Shorten a dress or skirt','Easy','Harder with linings, pleats, lace or beading'],['Take in a shirt','Easy','Side seams or back darts'],['Stretch leather shoes','Moderate','About ½ size wider; length barely changes']].map(([c,e,lim])=>({c,e,lim}))});
+chart('fabric',{title:'Fabrics',cols:[{k:'f',l:'Fabric'},{k:'sh',l:'Shrinkage'},{k:'st',l:'Stretch with wear'},{k:'adv',l:'Size advice'}],rows:[
+  ['Cotton (untreated)','3–5%, more in a hot dryer','Little','True size; one up if you tumble-dry'],['Pre-shrunk cotton','Under 3%','Little','True size'],['Raw (unsanforized) denim','Up to about 10%','Waist gives about 1 in','Follow the brand’s soak-and-size advice'],['Sanforized rigid denim','1–3%','Waist gives about 1 in','Snug at first'],['Stretch denim','Minimal','½–1 size','Buy snug; it loosens'],['Wool','Felts and shrinks in hot water','Some','True size; wash cold or hand wash'],['Linen','3–4%','Relaxes','True size'],['Rayon / viscose','3–5% or more','Some','Wash cold; avoid the dryer'],['Polyester, nylon','Minimal','Little','True size'],['Elastane blends','Minimal','Recovers','True size'],['Leather shoes','—','About ½ size in width','Snug across the widest part, never short'],['Synthetic shoes','—','Very little','Buy the fit that feels right now']].map(([f,sh,st,adv])=>({f,sh,st,adv}))});
+/* ---------- helpers ---------- */
+function best(ch,k,b){let bst=null,bd=1e9;ch.rows.forEach(r=>{const v=r[k];let d;if(Array.isArray(v)){const lo=v[0]==null?-1e9:v[0];d=b<lo?lo-b:b>v[1]?b-v[1]:0}else d=Math.abs(v-b);if(d<bd){bd=d;bst=r}});return bst}
+const lab=c=>esc(c.l)+(c.t?' ('+mu(c.t)+')':'');
+const cells=(ch,r,on)=>ch.cols.map(c=>`<div class="cell${c.k===on?' on':''}"><span>${lab(c)}</span><b title="${esc(fv(r[c.k],c.t))}">${esc(fv(r[c.k],c.t))}</b></div>`).join('');
+const line=(ch,r,ks)=>(ks||ch.cols.map(c=>c.k)).map(k=>{const c=ch.cols.find(x=>x.k===k);return lab(c)+' <b class="num">'+esc(fv(r[k],c.t))+'</b>'}).join(' · ');
+const plain=(ch,r)=>ch.cols.map(c=>c.l+(c.t?' ('+mu(c.t)+')':'')+': '+fv(r[c.k],c.t)).join(' · ');
+const tsv=ch=>[ch.cols.map(c=>c.l+(c.t?' ('+mu(c.t)+')':'')).join('\t'),...ch.rows.map(r=>ch.cols.map(c=>fv(r[c.k],c.t)).join('\t'))].join('\n');
+function copy(text,btn){const done=()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1400)};
+  try{navigator.clipboard.writeText(text).then(done,()=>fb())}catch(e){fb()}
+  function fb(){try{const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()}catch(e){btn.textContent='Copy blocked'}}}
+function saveText(cat,text){const l=store.get('mine',[]);l.unshift({id:Date.now(),who:'Me',cat,text});store.set('mine',l);renderMine()}
+const saveBtn=(cat,text)=>`<button class="btn sv" type="button" data-cat="${esc(cat)}" data-text="${esc(text)}">Save to My sizes</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.sv');if(b&&b.dataset.text){saveText(b.dataset.cat,b.dataset.text);b.textContent='Saved ✓'}});
+
+/* ---------- converter engine ---------- */
+const CV={};
+function conv(el,id,o={}){
+  const ch=C[id],key='cv_'+id+(o.q?'_q':'');let st=store.get(key,{c:0,v:null,m:''});
+  el.innerHTML=`<div class="cv"><div class="cvin">
+    <label>Convert from<select class="cf">${ch.cols.map((c,i)=>`<option value="${i}">${esc(c.l)}${c.t?' (by measurement)':''}</option>`).join('')}</select></label>
+    <label class="lv">Size<select class="cs"></select></label>
+    <label class="lm" hidden>Your measurement (<span class="mu"></span>)<input class="ci" type="number" inputmode="decimal" step="0.1"></label>
+  </div><div class="cvout" aria-live="polite"></div></div>${o.q?'':`<details class="full"><summary>Show the full chart (${ch.rows.length} sizes)</summary><div class="tblbar"><label style="flex:1">Filter chart<input class="tf" type="search" placeholder="Type any size, e.g. 42 or M"></label><button class="btn cp" type="button">Copy chart</button></div><div class="scroll"><table class="tb"></table></div></details>${ch.note?`<p class="note">${ch.note}</p>`:''}`}`;
+  const cf=$('.cf',el),cs=$('.cs',el),ci=$('.ci',el),out=$('.cvout',el),tb=$('.tb',el),tf=$('.tf',el);
+  cf.value=ch.cols[st.c]?st.c:0;let hits=[];
+  function fill(){const c=ch.cols[+cf.value];$('.lv',el).hidden=!!c.t;$('.lm',el).hidden=!c.t;
+    if(!c.t){const vals=[...new Set(ch.rows.map(r=>String(r[c.k])).filter(v=>v!=='—'))];cs.innerHTML=vals.map(v=>`<option>${esc(v)}</option>`).join('');cs.value=vals.includes(st.v)?st.v:vals[Math.floor(vals.length/2)]}
+    else{$('.mu',el).textContent=mu(c.t);ci.dataset.t=c.t}}
+  function calc(){const c=ch.cols[+cf.value];
+    if(!c.t){hits=ch.rows.filter(r=>String(r[c.k])===cs.value);st={c:+cf.value,v:cs.value,m:st.m}}
+    else{const x=parseFloat(ci.value);st={c:+cf.value,v:st.v,m:ci.value};hits=isNaN(x)?[]:[best(ch,c.k,toB(x,c.t))]}
+    store.set(key,st);draw()}
+  function draw(){const c=ch.cols[+cf.value];
+    out.innerHTML=hits.length?hits.slice(0,6).map((r,i)=>`<div class="res">${hits.length>1?`<p class="tag">Match ${i+1} of ${hits.length}</p>`:''}${c.t?'<p class="tag">Closest size to your measurement</p>':''}<div class="cells">${cells(ch,r,c.k)}</div>${saveBtn(ch.title,plain(ch,r))}</div>`).join(''):`<p class="empty">${c.t?'Enter a measurement to find the closest size.':'No size found.'}</p>`;
+    if(tb)table()}
+  function table(){const q=(tf.value||'').trim().toLowerCase();
+    tb.innerHTML=`<thead><tr>${ch.cols.map(c=>`<th scope="col">${esc(c.l)}${c.t?` <small>(${mu(c.t)})</small>`:''}</th>`).join('')}</tr></thead><tbody>${ch.rows.map((r,i)=>[r,i]).filter(([r])=>!q||ch.cols.some(c=>fv(r[c.k],c.t).toLowerCase()===q||fv(r[c.k],c.t).toLowerCase().startsWith(q))).map(([r,i])=>`<tr data-i="${i}" class="${hits.includes(r)?'hl':''}">${ch.cols.map(c=>{const t=fv(r[c.k],c.t),m=q&&t.toLowerCase().startsWith(q);return `<td${m?' class="mt"':''}>${esc(t)}</td>`}).join('')}</tr>`).join('')}</tbody>`}
+  const rec=()=>{const c=ch.cols[+cf.value];if(c.t)return;const l=store.get('recent',[]).filter(x=>!(x.id===id&&x.v===cs.value));l.unshift({id,c:+cf.value,v:cs.value,t:ch.title+': '+c.l+' '+cs.value});store.set('recent',l.slice(0,8));renderRecent()};
+  cf.onchange=()=>{fill();calc();rec()};cs.onchange=()=>{calc();rec()};ci.oninput=calc;
+  if(tb){tf.oninput=table;$('.cp',el).onclick=e=>copy(tsv(ch),e.target);
+    tb.onclick=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=ch.rows[+tr.dataset.i];let c=ch.cols[+cf.value];if(c.t){cf.value=0;c=ch.cols[0];fill()}cs.value=String(r[c.k]);calc();el.scrollIntoView({behavior:'smooth',block:'start'})}}
+  ci.value=st.m||'';fill();calc();refresh.push(()=>{fill();calc()});
+  (CV[id]=CV[id]||[]).push((c,v)=>{cf.value=c;fill();cs.value=v;calc()});
+}
+$$('[data-conv]').forEach(el=>conv(el,el.dataset.conv));
+
+function renderRecent(){const l=store.get('recent',[]),b=$('#recentBox');if(!b)return;b.hidden=!l.length;$('#recent').innerHTML=l.map((x,i)=>`<a href="#home" data-r="${i}" style="background:var(--panel);color:var(--ink)">${esc(x.t)}</a>`).join('')}
+$('#recent').onclick=e=>{const a=e.target.closest('a[data-r]');if(!a)return;e.preventDefault();const x=store.get('recent',[])[+a.dataset.r];if(!x)return;store.set('cv_'+x.id+'_q',{c:x.c,v:x.v,m:''});$('#qcat').value=x.id;quick();window.scrollTo(0,0)};
+/* ---------- calculators ---------- */
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v};
+const empty=t=>`<p class="empty">${t}</p>`;
+function footCalc(){const x=num('#fl'),o=$('#flOut');if(x==null){o.innerHTML=empty('Enter your foot length to see your size in every system.');return}
+  const L=toB(x,'in');const m=C.shoeM,w=C.shoeW,k=C.shoeK;
+  const rm=best(m,'us',half(3*L-22)),rw=best(w,'usw',rm.us+1.5),rk=best(k,'foot',L);
+  const blk=(t,ch,r,ks,big)=>`<h4>${t}</h4><p class="big num">${esc(big)}</p><p>${line(ch,r,ks)}</p>${saveBtn(t,plain(ch,r))}`;
+  o.innerHTML=(L<8.6?blk("Kids' size",k,rk,['uk','eu','jp','age'],'US '+rk.us):'')+blk("Men's size",m,rm,['uk','eu','jp','usw'],'US '+rm.us)+blk("Women's size",w,rw,['uk','eu','jp','us'],'US '+rw.usw)+(L>=8.6&&L<10.4?blk("Kids' size",k,rk,['uk','eu','jp','age'],'US '+rk.us):'')}
+$('#fl').oninput=footCalc;
+function braCalc(){const u=num('#bu'),b=num('#bb'),o=$('#braOut');if(u==null||b==null){o.innerHTML=empty('Enter both measurements to calculate your bra size.');return}
+  const U=toB(u,'in'),B=toB(b,'in');let band=Math.round(U);if(band%2)band++;band=Math.min(48,Math.max(28,band));
+  const ci=i=>Math.max(0,Math.min(14,i));const idx=ci(Math.round(B-band));
+  const sz=(bd,i)=>{const r=C.braBand.rows.find(x=>x.us===bd);if(!r)return null;i=ci(i);return {us:bd+CUS[i],uk:bd+CUK[i],eu:r.eu+CEU[i],fr:r.fr+CEU[i],au:r.au+CUK[i],it:r.it+CEU[i]}};
+  const s=sz(band,idx),dn=sz(band-2,idx+1),up=sz(band+2,idx-1);
+  const t=`US ${s.us} · UK ${s.uk} · EU ${s.eu} · FR ${s.fr} · AU ${s.au} · IT ${s.it}`;
+  o.innerHTML=`<h4>Your size (US)</h4><p class="big num">${esc(s.us)}</p><div class="cells">${[['UK',s.uk],['EU / JP',s.eu],['FR / ES',s.fr],['AU / NZ',s.au],['Italy',s.it]].map(([a,v])=>`<div class="cell"><span>${a}</span><b>${esc(v)}</b></div>`).join('')}</div><h4>Sister sizes</h4><p>${[dn,up].filter(Boolean).map(z=>'US <b class="num">'+esc(z.us)+'</b> (UK '+esc(z.uk)+', EU '+esc(z.eu)+')').join(' · ')||'—'}</p>${saveBtn('Bra size',t)}`}
+$('#bu').oninput=braCalc;$('#bb').oninput=braCalc;
+function ringCalc(){const v=num('#rv'),mode=$('#rm').value,o=$('#ringOut');if(v==null){o.innerHTML=empty('Enter a measurement to find your ring size.');return}
+  const d=mode==='d'?v:mode==='c'?v/Math.PI:v*25.4/Math.PI;const us=(d-11.63)/.8128;const r=best(C.rings,'us',half(us));
+  o.innerHTML=`<h4>Closest US size</h4><p class="big num">${esc(r.us)}</p><div class="cells">${cells(C.rings,r,'us')}</div>${Math.abs(us-r.us)>.6?'<p class="note">Your measurement is outside the chart range; this is the nearest listed size.</p>':''}${saveBtn('Ring size',plain(C.rings,r))}`}
+$('#rv').oninput=ringCalc;$('#rm').onchange=ringCalc;
+function womenFind(){const ch=C.womenDress,o=$('#fwOut'),v={b:num('#fwB'),w:num('#fwW'),h:num('#fwH')};const ix={};
+  for(const k in v)if(v[k]!=null)ix[k]=ch.rows.indexOf(best(ch,k,toB(v[k],'in')));
+  if(!Object.keys(ix).length){o.innerHTML=empty('Enter at least one measurement.');return}
+  const mx=(...a)=>{const f=a.filter(x=>x!=null);return f.length?ch.rows[Math.max(...f)]:null};
+  const parts=[['Tops and jackets (by bust)',mx(ix.b)],['Skirts and trousers (by waist and hips)',mx(ix.w,ix.h)],['Dresses (largest of all)',mx(ix.b,ix.w,ix.h)]].filter(p=>p[1]);
+  o.innerHTML=parts.map(([t,r])=>`<h4>${t}</h4><p class="big num">US ${esc(r.us)}</p><p>${line(ch,r,['let','uk','eu','fr','it','jp','kr','cn'])}</p>`).join('')+saveBtn("Women's clothing",parts.map(([t,r])=>t+': '+plain(ch,r)).join(' | '))}
+['#fwB','#fwW','#fwH'].forEach(i=>$(i).oninput=womenFind);
+function menFind(){const o=$('#fmOut'),c=num('#fmC'),n=num('#fmN'),w=num('#fmW'),i=num('#fmI');const parts=[];
+  if(c!=null){const C2=toB(c,'in');const r=best(C.menTops,'c',C2);parts.push(['Tops',r.l,line(C.menTops,r,['eu','jp','kr','cn'])]);const s=best(C.menSuits,'us',Math.round(C2/2)*2);parts.push(['Suit / blazer',s.us+'R',line(C.menSuits,s,['eu','jp','let'])])}
+  if(n!=null){const r=best(C.menShirts,'col',half(toB(n,'in')+.5));parts.push(['Dress shirt collar',r.col,line(C.menShirts,r,['eu','let','sl'])])}
+  if(w!=null){const r=best(C.menPants,'m',toB(w,'in'));parts.push(['Trouser waist',r.w,line(C.menPants,r,['eu','let','jp'])])}
+  if(i!=null){const r=best(C.inseam,'i',toB(i,'in'));parts.push(['Inseam',r.i,line(C.inseam,r,['cm','n'])])}
+  o.innerHTML=parts.length?parts.map(([t,b,l])=>`<h4>${t}</h4><p class="big num">${esc(b)}</p><p>${l}</p>`).join('')+saveBtn("Men's clothing",parts.map(p=>p[0]+': '+p[1]).join(' · ')):empty('Enter at least one measurement.')}
+['#fmC','#fmN','#fmW','#fmI'].forEach(i=>$(i).oninput=menFind);
+function kidFind(){const o=$('#fkOut'),h=num('#fkH'),w=num('#fkW');if(h==null&&w==null){o.innerHTML=empty('Enter height, weight or both. Height is the better guide.');return}
+  const all=[...C.baby.rows.map(r=>[C.baby,r]),...C.toddler.rows.map(r=>[C.toddler,r]),...C.kidsCl.rows.map(r=>[C.kidsCl,r])];
+  const dist=(v,x)=>{if(x==null)return 0;const lo=v[0]==null?-1e9:v[0];return x<lo?lo-x:x>v[1]?x-v[1]:0};
+  const H=h==null?null:toB(h,'in'),W=w==null?null:toB(w,'lb');let bst=null,bd=1e9;
+  all.forEach(([ch,r])=>{const d=dist(r.h,H)*3+dist(r.wt,W);if(d<bd){bd=d;bst=[ch,r]}});
+  const [ch,r]=bst;o.innerHTML=`<h4>${esc(ch.title)}</h4><p class="big num">US ${esc(r.us)}</p><p>${line(ch,r,ch.cols.slice(1).map(c=>c.k))}</p>${saveBtn(ch.title,plain(ch,r))}`}
+['#fkH','#fkW'].forEach(i=>$(i).oninput=kidFind);
+const calcs=[footCalc,braCalc,ringCalc,womenFind,menFind,kidFind];calcs.forEach(f=>f());
+
+/* ---------- more calculators ---------- */
+const BRS=seq(4,15,.5);$('#brS').innerHTML=BRS.map(v=>`<option${v===9?' selected':''}>${v}</option>`).join('');
+const fmtH=v=>String(v);
+function brandCalc(){const g=$('#brG').value,s=parseFloat($('#brS').value),o=$('#brOut');
+  const m=g==='m'?s:s-1.5,w=g==='m'?s+1.5:s;const isHalf=x=>x%1!==0;
+  const chM=g==='m'?s-.5:w-.5-2,chW=chM+2;
+  const birk=g==='m'?Math.floor(s)+33:Math.floor(s)+31;
+  const crM=g==='m'?Math.ceil(s):Math.ceil(s)-2;
+  const dmUS=g==='m'?(isHalf(s)?Math.ceil(s):s):(isHalf(s)?Math.floor(s):s);const dmM=g==='m'?dmUS:dmUS-1;
+  const rM=best(C.shoeM,'us',m);
+  const rows=[['Nike, Jordan, Vans',`US ${g==='m'?'M':'W'} ${s}`,g==='m'?`UK ${rM.uk} · EU ${rM.eu}`:`UK ${best(C.shoeW,'usw',s).uk} · EU ${best(C.shoeW,'usw',s).eu}`],
+   ['adidas',`US ${g==='m'?'M':'W'} ${s}`,`Usually the same US size; adidas UK labels sit ½ size above Nike's (men's US 9 = UK 8.5).`],
+   ['Converse Chuck Taylor / Chuck 70',`M${fmtH(chM)} / W${fmtH(chW)}`,'Chucks run large; Converse suggests about ½ size down. Unisex pairs are labelled M/W, two sizes apart.'],
+   ['Birkenstock',`EU ${birk}`,`EU sizes only, no half sizes (women's US + 31, men's US + 33). Regular width fits women C–D / men D–EE; Narrow fits women A–B / men B–C.`],
+   ['Crocs',`M${crM} / W${crM+2}`,'Whole sizes only, unisex M/W labels two sizes apart. If you wear a half size, Crocs suggests going up.'],
+   ['Dr. Martens',`UK ${dmM-1} (US M${dmM} / W${dmM+1})`,`Whole sizes only. Half-size women: go down; half-size men: go up (Dr. Martens advice).`]];
+  o.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Brand</th><th>Order</th><th>Why</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="nw">${esc(r[1])}</td><td class="wrapc">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>${saveBtn('Brand shoe sizes',rows.map(r=>r[0]+': '+r[1]).join(' · '))}`}
+$('#brG').onchange=brandCalc;$('#brS').onchange=brandCalc;
+$('#grS').innerHTML=C.shoeK.rows.map(r=>`<option>${r.us}</option>`).join('');$('#grS').value='6C';
+function growCalc(){const a=num('#grA'),o=$('#grOut');if(a==null){o.innerHTML=empty('Enter the child’s age in months.');return}
+  const iv=a<15?2:a<24?3:a<36?4:a<72?5:6;const i=C.shoeK.rows.findIndex(r=>r.us===$('#grS').value);const nx=C.shoeK.rows[i+1];
+  const d=new Date();d.setMonth(d.getMonth()+iv);
+  o.innerHTML=`<h4>Check the fit again in about</h4><p class="big num">${iv} months</p><p>Around <b>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b>${nx?`, when they will likely need <b>US ${esc(nx.us)}</b> (EU ${nx.eu}, UK ${esc(nx.uk)})`:''}.</p><p class="note">Typical guidance: feet grow about half a size every 2 months under 15 months, every 3 months to age 2, every 4 months to age 3, and every 4–6 months after that. Check by pressing at the toe: there should be a thumb's width of room.</p>`}
+$('#grA').oninput=growCalc;$('#grS').onchange=growCalc;
+function hoseCalc(){const h=num('#hoH'),w=num('#hoW'),o=$('#hoOut');if(h==null||w==null){o.innerHTML=empty('Enter height and weight.');return}
+  const H=toB(h,'in'),W=toB(w,'lb');const ch=C.hosiery;const d=(v,x)=>{const lo=v[0];return x<lo?lo-x:x>v[1]?x-v[1]:0};
+  let fit=ch.rows.find(r=>!d(r.h,H)&&!d(r.wt,W));if(!fit){let bd=1e9;ch.rows.forEach(r=>{const s=d(r.h,H)*4+d(r.wt,W);if(s<bd){bd=s;fit=r}})}
+  o.innerHTML=`<h4>Your hosiery size</h4><p class="big num">${esc(fit.s)}</p><p>${line(ch,fit,['a','h','wt'])}</p>${H>72?'<p class="note">Over 6 ft: look for tall or long-leg tights.</p>':''}${saveBtn('Tights',plain(ch,fit))}`}
+['#hoH','#hoW'].forEach(i=>$(i).oninput=hoseCalc);
+function skiCalc(){const h=num('#skH'),o=$('#skOut');if(h==null){o.innerHTML=empty('Enter your height.');return}
+  const cm=toB(h,'in')*2.54,w=num('#skW'),kg=w==null?null:toB(w,'lb')*0.45359237,L=$('#skL').value,S=$('#skS').value;
+  const sk={b:[-20,-10],i:[-12,-2],a:[-5,5]}[L];const adj={all:0,park:-5,pow:5}[S];
+  let sb=cm*.88+{b:-3,i:0,a:2}[L]+adj*.6;if(kg!=null){const bmi=kg/((cm/100)**2);if(bmi>27)sb+=3;if(bmi<19)sb-=3}
+  const r=x=>Math.round(x);
+  o.innerHTML=`<h4>Ski length</h4><p class="big num">${r(cm+sk[0]+adj)}–${r(cm+sk[1]+adj)} cm</p><p class="note">Beginners: roughly chin height. Intermediates: nose to eyebrows. Experts: forehead to head height or longer. Twin-tips for the park run shorter; powder skis run longer.</p><h4>Snowboard length</h4><p class="big num">${r(sb-2)}–${r(sb+2)} cm</p><p class="note">About 88% of your height, shorter for park and beginners, longer for powder.${kg!=null?' Adjusted for weight; check the board’s listed rider-weight range.':' Add your weight for a better estimate.'} Boot size over US men’s 11 usually needs a wide board.</p>${saveBtn('Ski & snowboard',`Skis ${r(cm+sk[0]+adj)}–${r(cm+sk[1]+adj)} cm · Snowboard ${r(sb-2)}–${r(sb+2)} cm`)}`}
+['#skH','#skW'].forEach(i=>$(i).oninput=skiCalc);['#skL','#skS'].forEach(i=>$(i).onchange=skiCalc);
+function bikeCalc(){const i=num('#bkI'),o=$('#bkOut');if(i==null){o.innerHTML=empty('Enter your inseam.');return}
+  const cm=toB(i,'in')*2.54,road=Math.round(cm*.665),mtb=Math.round(cm*.226),city=Math.round(cm*.685);
+  const lt=road<50?'XS':road<53?'S':road<56?'M':road<58?'L':road<61?'XL':'XXL';
+  o.innerHTML=`<h4>Road / gravel frame</h4><p class="big num">${road} cm <small>(${lt})</small></p><h4>Mountain bike frame</h4><p class="big num">${mtb} in</p><h4>Hybrid / city frame</h4><p class="big num">${city} cm</p><p class="note">Common formulas: road = inseam (cm) × 0.665; mountain = inseam (cm) × 0.226 for inches; city = inseam × 0.685. Use them as a starting point for a test ride.</p>${saveBtn('Bike frame',`Road ${road} cm (${lt}) · MTB ${mtb} in · City ${city} cm`)}`}
+$('#bkI').oninput=bikeCalc;
+/* label decoder */
+const JISB={3:74,5:77,7:80,9:83,11:86,13:89,15:92,17:96,19:100};
+function decode(raw){const s=raw.trim().toUpperCase().replace(/\s+/g,' ');const R=[];if(!s)return R;const add=(t,d,v)=>R.push({t,d,v});let m;
+  if(m=s.match(/^W?\s*(\d{2})\s*(?:X|×|\/|\s|L)\s*L?\s*(\d{2})$/))add('Trousers or jeans: waist × length',`Waist ${m[1]} in (${Math.round(m[1]*2.54)} cm), inseam ${m[2]} in (${Math.round(m[2]*2.54)} cm). EU waist size about ${+m[1]+16}.`,'men');
+  if(m=s.match(/^(\d{2})\s*(S|R|L|XL|XS|SHORT|REG|REGULAR|LONG)$/))add('Suit or blazer: chest + length',`Chest ${m[1]} in (EU ${+m[1]+10}); length ${({S:'short',SHORT:'short',R:'regular',REG:'regular',REGULAR:'regular',L:'long',LONG:'long',XL:'extra long',XS:'extra short'})[m[2]]}.`,'men');
+  if((m=s.match(/^(\d{2,3})\s*(AA|A|B|C|D|DD|DDD|E|F|FF|G|GG|H|HH|I|J|JJ|K|L|M|N)$/))&&+m[1]>=28){const b=+m[1];if(b<=48)add('Bra size (US / UK band in inches)',`Band ${b} in = EU ${60+(b-28)/2*5}, FR ${75+(b-28)/2*5}, AU ${b-22}. Cup ${m[2]}.`,'bras');else if(b>=60&&b<=110)add('Bra size (EU band in cm)',`Band ${b} cm = US/UK ${28+(b-60)/5*2}. Cup ${m[2]}.`,'bras')}
+  if(m=s.match(/^(\d{3})\/(\d{2,3})\s*([YABC])?$/))add('Chinese GB/T body size',`For a body ${m[1]} cm tall with a ${m[2]} cm chest or bust (or waist, on trousers). ${m[3]?'Body type '+m[3]+': '+({Y:'slim',A:'standard',B:'slightly full',C:'full'})[m[3]]+'.':''}`,'women');
+  if(m=s.match(/^(\d{1,2})\s*(AB|A|Y|B)\s*(PP|P|R|T)$/))add('Japanese JIS women’s size',`Size ${m[1]}${JISB[m[1]]?' = bust about '+JISB[m[1]]+' cm':''}; body type ${m[2]}; height ${({PP:'about 142 cm',P:'about 150 cm',R:'about 158 cm',T:'about 166 cm'})[m[3]]}.`,'women');
+  if(m=s.match(/^M\s*(\d{1,2}(?:\.5)?)\s*\/\s*W\s*(\d{1,2}(?:\.5)?)$/))add('Unisex shoe size',`Men's US ${m[1]} / women's US ${m[2]}. EU about ${EUM[+m[1]]||'—'}.`,'shoes');
+  if(m=s.match(/^(\d{1,2}(?:\.5)?)\s*(C|K|T|TODDLER|Y|J)$/)){const n=+m[1],t=m[2];if(t==='T'&&n>=2&&n<=5)add('Toddler clothing',`${n}T: for about ${n}–${n+1} years, ${fv(C.toddler.rows[n-2].h,'in')} ${mu('in')} tall. T sizes have room for a diaper.`,'kids');
+    const k=C.shoeK.rows.find(r=>r.us===n+(t==='Y'||t==='J'?'Y':'C'));if(k&&t!=='T')add(t==='Y'||t==='J'?'Big kid shoe size (youth)':'Toddler / little kid shoe size',`US ${k.us} = UK ${k.uk}, EU ${k.eu}; foot about ${fv(k.foot,'in')} ${mu('in')}; ${k.age}.`,'kids-shoes')}
+  if(m=s.match(/^(\d{1,2}(?:\.5)?)\s*(W|M)$/)){const n=+m[1];if(m[2]==='W'){const r=C.shoeW.rows.find(x=>x.usw===n);if(r)add('Women’s shoe size',`US women's ${n} = UK ${r.uk}, EU ${r.eu}. (On some labels W can also mean wide width, or a plus size like 14W.)`,'shoes');if(n>=14&&n%2===0)add('Women’s plus clothing',`${n}W = UK ${n+4}, EU ${n+30}.`,'women')}else{const r=C.shoeM.rows.find(x=>x.us===n);if(r)add('Men’s shoe size',`US men's ${n} = UK ${r.uk}, EU ${r.eu}. (M can also mean medium width.)`,'shoes')}}
+  if(m=s.match(/^(\d)X$/)){const n=+m[1];if(n<=5)add('Plus size',`${n}X is women's plus ${n===1?'14W–16W':n===2?'18W–20W':n===3?'22W–24W':n===4?'26W–28W':'30W–32W'}.`,'women');if(n===6||n===7)add('Girls’ 6X',"Girls' 6X sits between 6 and 7: a little longer and roomier than 6.",'kids')}
+  if(m=s.match(/^(?:EU|EUR|GR\.?|GRÖSSE|T\.?)\s*(\d{2}(?:\.5)?)$/)){const n=+m[1];if(n>=33&&n<=52){const r=C.shoeM.rows.find(x=>x.eu===n),q=C.shoeW.rows.find(x=>x.eu===n);add('EU shoe size',`EU ${n}: ${r?'men’s US '+r.us:''}${r&&q?', ':''}${q?'women’s US '+q.usw:''}.`,'shoes')}if(n>=30&&n<=56&&n%2===0)add('EU / German clothing size',`Women's EU ${n} = US ${n-30}, UK ${n-26}. ${n>=44?`Men's EU ${n} jacket = US ${n-10}.`:''}`,'women')}
+  if(m=s.match(/^UK\s*(\d{1,2}(?:\.5)?)$/)){const n=+m[1];add('UK size',`As shoes: men's US ${n+1}, women's US ${n+2.5}. As women's clothing: US ${n-4}, EU ${n+26}.`,'shoes')}
+  if(m=s.match(/^(?:FR|IT|JP)\s*(\d{1,2})$/)){const n=+m[1],c=s.slice(0,2);add(c+' women’s clothing',c==='FR'?`FR ${n} = US ${n-32}, UK ${n-28}.`:c==='IT'?`IT ${n} = US ${n-36}, UK ${n-32}.`:`JP ${n} = US ${n-3}, UK ${n+1}.`,'women')}
+  const L={XXS:'Extra extra small',XS:'Extra small',S:'Small',M:'Medium',L:'Large',XL:'Extra large',XXL:'2XL',XXXL:'3XL','2XL':'2XL','3XL':'3XL','4XL':'4XL','5XL':'5XL',PP:'Brazil / Portugal: XS (extra pequeno)',P:'Brazil / Spain / Portugal: small (pequeno); or petite in the US',G:'Brazil / Portugal: large (grande)',GG:'Brazil: extra large',XG:'Brazil: 2XL',LL:'Japan: XL (one size up from L)','3L':'Japan: about US XXL','4L':'Japan: about US 3XL',OS:'One size',ONE:'One size','ONE SIZE':'One size; typically fits US 4–12 or S–L','TU':'Taille unique (French one size)','U':'Unique / one size'};
+  if(L[s])add('Letter size',L[s]+(['S','M','L','XL','XS','XXL'].includes(s)?`. Women's ${s} ≈ US ${({XS:'0–2',S:'4–6',M:'8–10',L:'12–14',XL:'16–18',XXL:'20'})[s]}; men's ${s} ≈ chest ${fv(C.menTops.rows.find(r=>r.l===s).c,'in')} ${mu('in')}.`:'.'),'women');
+  if(m=s.match(/^(\d{1,2}(?:\.5)?)$/)){const n=+m[1];const out=[];const rm=C.shoeM.rows.find(x=>x.us===n),rw=C.shoeW.rows.find(x=>x.usw===n);if(rm)out.push(`men's US shoe → EU ${rm.eu}`);if(rw)out.push(`women's US shoe → EU ${rw.eu}`);if(n%2===0&&n<=24)out.push(`women's US dress → UK ${n+4}, EU ${n+30}`);if(n>=3&&n<=13.5)out.push(`US ring → UK ${C.rings.rows.find(r=>r.us===n)?.uk||'—'}`);if(n>=14&&n<=20)out.push(`shirt collar in inches → ${Math.round(n*2.54)} cm`);if(n>=24&&n<=48)out.push(`waist in inches (trousers/jeans), or a jean size`);if(n>=28&&n<=56&&n%2===0)out.push(`US suit chest → EU ${n+10}`);if(out.length)add('A plain number could be…',out.join('; ')+'.','home')}
+  return R}
+function decCalc(){const v=$('#dec').value,o=$('#decOut');if(!v.trim()){o.innerHTML=empty('Type a size label to decode it.');return}const r=decode(v);
+  o.innerHTML=r.length?r.map(x=>`<h4>${esc(x.t)}</h4><p>${esc(x.d)} <a href="#${x.v}">Open chart</a></p>`).join(''):empty('Not recognised. Try formats like 32x30, 40R, 34C, 9AR, 160/84A, M7/W9, 10.5C, EU 42.')}
+$('#dec').oninput=decCalc;
+/* ruler and ring sizer */
+let ppm=store.get('ppm',96/25.4);$('#cal').value=ppm;
+function drawRuler(){const box=$('#cardbox');box.style.width=(85.6*ppm)+'px';box.style.height=(53.98*ppm)+'px';
+  const W=Math.max(320,Math.min(2400,($('#v-tools .wrap')?.clientWidth||900)-4)),mmMax=Math.floor(W/ppm);let s='';
+  for(let mm=0;mm<=mmMax;mm++){const x=mm*ppm+1;const h=mm%10===0?22:mm%5===0?15:9;s+=`<line x1="${x}" y1="74" x2="${x}" y2="${74-h}" stroke="currentColor" stroke-width="${mm%10?.8:1.4}"/>`;if(mm%10===0)s+=`<text x="${x+2}" y="44" font-size="12" fill="currentColor">${mm/10}</text>`}
+  const ip=ppm*25.4;for(let q=0;q*ip/16<=W;q++){const x=q*ip/16+1;const h=q%16===0?20:q%8===0?14:q%4===0?10:q%2===0?7:4;s+=`<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="var(--red)" stroke-width="${q%16?.8:1.4}"/>`;if(q%16===0&&q)s+=`<text x="${x+2}" y="30" font-size="12" fill="var(--red)">${q/16} in</text>`}
+  const r=$('#ruler');r.setAttribute('width',W);r.setAttribute('viewBox',`0 0 ${W} 74`);r.innerHTML=s+`<text x="${W-4}" y="62" font-size="11" text-anchor="end" fill="currentColor">cm</text>`;ringSize()}
+function ringSize(){const us=parseFloat($('#rsz').value),d=11.63+.8128*us,px=d*ppm,S=px+16,r=best(C.rings,'us',half(us));
+  const sv=$('#ringSvg');sv.setAttribute('width',S);sv.setAttribute('height',S);sv.setAttribute('viewBox',`0 0 ${S} ${S}`);
+  sv.innerHTML=`<circle cx="${S/2}" cy="${S/2}" r="${px/2}" fill="var(--tape)" stroke="var(--tink)" stroke-width="1"/><line x1="${S/2-px/2}" y1="${S/2}" x2="${S/2+px/2}" y2="${S/2}" stroke="var(--red)" stroke-width="1.5"/>`;
+  $('#rsOut').innerHTML=`<p class="big num">US ${us}</p><p>Diameter ${d.toFixed(1)} mm · circumference ${(Math.PI*d).toFixed(1)} mm</p><p>Nearest: UK ${esc(r.uk)} · EU ${r.eu} · JP ${r.jp} · CH ${r.ch}</p>`}
+$('#cal').oninput=()=>{ppm=parseFloat($('#cal').value);store.set('ppm',ppm);drawRuler()};$('#rsz').oninput=ringSize;drawRuler();
+window.addEventListener('resize',()=>{if($('#v-tools').classList.contains('on'))drawRuler()});window.addEventListener('hashchange',()=>{if(location.hash==='#tools')setTimeout(drawRuler,30)});
+/* gift helper */
+const GIFT={'0–3 months':['0–3M · EU 56–62','33–40 cm (newborn–3M)'],'3–6 months':['3–6M · EU 68','40–43 cm'],'6–9 months':['6–9M · EU 74','43–45 cm'],'9–12 months':['9–12M · EU 80','44–46 cm'],'12–18 months':['12–18M · EU 86','45–47 cm'],'18–24 months':['18–24M · EU 92','46–48 cm'],'2–3 years':['2T · EU 92–98','47–49 cm'],'3–4 years':['3T · EU 98–104','48–50 cm'],'4–5 years':['4T or 4 · EU 104–110','49–51 cm'],'5–6 years':['5T or 5–6 · EU 110–116','50–52 cm'],'6–7 years':['6–7 (S) · EU 116–122','50–52 cm'],'7–8 years':['7–8 (S/M) · EU 122–128','51–53 cm'],'8–9 years':['8 (M) · EU 128–134','51–53 cm'],'9–10 years':['10 (M) · EU 134–140','52–54 cm'],'10–12 years':['10–12 (M/L) · EU 140–152','52–55 cm']};
+$('#gfA').innerHTML=Object.keys(GIFT).map(a=>`<option>${a}</option>`).join('');$('#gfA').value='3–4 years';
+function giftCalc(){const a=$('#gfA').value,o=$('#gfOut'),sh=C.shoeK.rows.filter(r=>r.age===a),g=GIFT[a];
+  const shoe=sh.length?`US ${sh[0].us}–${sh[sh.length-1].us} (EU ${sh[0].eu}–${sh[sh.length-1].eu}, UK ${sh[0].uk.replace(' (kids)','')}–${sh[sh.length-1].uk})`:'—';
+  const sock=sh.length?(parseFloat(sh[sh.length-1].us)<=7&&sh[0].us.endsWith('C')?'Toddler (sock 4–5.5)':sh[0].us.endsWith('C')&&parseFloat(sh[0].us)<=13.5?'Kids (sock 6–7.5)':'Youth (sock 8–9.5)'):'—';
+  o.innerHTML=`<h4>Clothing</h4><p class="big num" style="font-size:clamp(28px,4vw,40px)">${esc(g[0])}</p><h4>Shoes</h4><p>${esc(shoe)}</p><h4>Hats</h4><p>Head about ${esc(g[1])}</p><h4>Socks</h4><p>${esc(sock)}</p><p class="note">Typical sizes only: children of the same age can be several sizes apart. Toddler sizes have diaper room; buy one size up if they are tall for their age.</p>${saveBtn('Gift sizes ('+a+')',`Clothing ${g[0]} · Shoes ${shoe} · Head ${g[1]} · Socks ${sock}`)}`}
+$('#gfA').onchange=giftCalc;
+/* glossary */
+const GL=[['Brannock device','The metal foot-measuring tool used in US shoe stores; measures heel-to-toe length, arch length and width.'],['Paris point','The unit of EU shoe sizes: ⅔ cm. EU size ≈ 1.5 × shoe-last length in cm.'],['Barleycorn','The ⅓-inch unit behind UK and US shoe sizes; each whole size adds one barleycorn.'],['Mondopoint','ISO 9407 shoe sizing in millimetres of foot length (and sometimes width).'],['Last','The foot-shaped form a shoe is built around; it sets a brand’s fit.'],['Vanity sizing','Labelling garments with smaller size numbers than their measurements would suggest.'],['Sister size','A bra size with the same cup volume on a different band: 34C, 32D and 36B are sisters.'],['Inseam','Inside leg length from crotch to hem.'],['Rise','Distance from crotch seam to waistband; low, mid or high rise.'],['Drop','Difference between suit jacket chest and trouser waist; a drop-6 40R has 34 in trousers.'],['EN 13402','The European standard for labelling clothes by body measurements in centimetres.'],['T sizes','Toddler sizes (2T–5T), cut with room for a diaper.'],['C / Y','Child (toddler and little kid) and Youth (big kid) shoe sizes in the US.'],['Petite / tall','Fittings for women under about 5′4″ or over 5′8″: the same width, different lengths.'],['Fit 1 / 2 / 3','Bauer hockey skate volumes, from narrow to wide.'],['2E, 4E','Width letters: each E step is about 3/16 in wider.']];
+$('#gloss').innerHTML=GL.map(g=>`<details><summary>${g[0]}</summary><p>${g[1]}</p></details>`).join('');
+calcs.push(brandCalc,growCalc,hoseCalc,skiCalc,bikeCalc,decCalc,giftCalc);[brandCalc,growCalc,hoseCalc,skiCalc,bikeCalc,decCalc,giftCalc].forEach(f=>f());
+/* cross-brand */
+const BMAP=[['Nike / Jordan',u=>(u+18)*10,u=>(u+16.5)*10],['Vans',u=>(u+18)*10,u=>(u+16.5)*10],['Converse (regular)',u=>(u+18)*10,u=>(u+16.5)*10],['Converse Chuck Taylor / Chuck 70',u=>(u+18.5)*10,u=>(u+17)*10],['adidas',u=>(u+18)*10,u=>(u+17)*10],['New Balance',u=>(u+18)*10,u=>(u+17)*10],['HOKA',u=>(u+18)*10,u=>(u+17)*10],['Brooks',u=>(u+18)*10,u=>(u+17)*10],['ASICS',u=>u<=10.5?(u+18)*10:u===11?287.5:(u+17.5)*10,u=>(u+17)*10],['Birkenstock (EU)',e=>(e-15)*10,e=>(e-14.5)*10],['Crocs (unisex)',n=>221+8.4*(n-4),n=>221+8.4*(n-6)]];
+const bSizes=(i,g)=>i===9?seq(34,50,1):i===10?(g==='m'?seq(1,17,1):seq(3,19,1)):g==='m'?seq(3.5,16,.5):seq(4,15,.5);
+const bLabel=(i,g,u)=>i===9?'EU '+u:i===10?(g==='m'?`M${u} / W${u+2}`:`W${u} / M${u-2}`):`US ${g==='m'?'M':'W'} ${u}`;
+$('#xbB').innerHTML=BMAP.map((b,i)=>`<option value="${i}">${esc(b[0])}</option>`).join('');
+function xbFill(){const i=+$('#xbB').value,g=$('#xbG').value,c=$('#xbS').value,L=bSizes(i,g);$('#xbS').innerHTML=L.map(u=>`<option value="${u}">${esc(bLabel(i,g,u))}</option>`).join('');$('#xbS').value=L.map(String).includes(c)?c:String(L[Math.floor(L.length/2)])}
+function xbCalc(){const i=+$('#xbB').value,g=$('#xbG').value,u=parseFloat($('#xbS').value),f=BMAP[i][g==='m'?1:2],mm=f(u),o=$('#xbOut');
+  const rows=BMAP.map((b,j)=>{const fn=b[g==='m'?1:2],L=bSizes(j,g);const hit=L.find(x=>fn(x)>=mm-(j===9?7.5:2.5))??L[L.length-1];return [b[0],bLabel(j,g,hit),Math.round(fn(hit))]});
+  o.innerHTML=`<h4>Foot length on the ${esc(BMAP[i][0])} chart</h4><p class="big num">${fv(mm/25.4,'in')} ${mu('in')}</p><div class="scroll"><table><thead><tr><th>Brand</th><th>Your size</th><th>Fits foot (mm)</th></tr></thead><tbody>${rows.map(r=>`<tr${r[0]===BMAP[i][0]?' class="hl"':''}><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>${saveBtn('Shoe sizes by brand',rows.map(r=>r[0]+': '+r[1]).join(' · '))}`}
+$('#xbB').onchange=()=>{xbFill();xbCalc()};$('#xbG').onchange=()=>{xbFill();xbCalc()};$('#xbS').onchange=xbCalc;xbFill();
+/* width */
+const NBM=[[6,93,97,101,104],[6.5,95,98,102,105],[7,96,99,103,106],[7.5,97,100,104,107],[8,98,101,105,108],[8.5,99,102,106,109],[9,100,104,107,110],[9.5,101,105,108,111],[10,102,106,109,113],[10.5,103,107,110,114],[11,104,108,111,115],[11.5,105,109,113,116],[12,106,110,114,117],[12.5,107,111,115,118],[13,108,112,116,119],[13.5,109,113,117,120],[14,110,114,118,121],[14.5,111,115,119,122],[15,113,116,120,123],[15.5,114,117,121,124],[16,115,118,122,125]];
+const NBW=[[5,78,81,85,88],[5.5,79,83,86,89],[6,80,84,87,90],[6.5,81,85,88,92],[7,82,86,89,93],[7.5,83,87,90,94],[8,84,88,92,95],[8.5,85,89,93,96],[9,86,90,94,97],[9.5,87,91,95,98],[10,88,92,96,99],[10.5,89,93,97,100],[11,90,94,98,101],[11.5,92,95,99,102],[12,93,96,100,103],[12.5,94,97,101,104],[13,95,98,102,105]];
+function wdFill(){const t=$('#wdG').value==='m'?NBM:NBW,c=$('#wdS').value;$('#wdS').innerHTML=t.map(r=>`<option>${r[0]}</option>`).join('');$('#wdS').value=t.some(r=>String(r[0])===c)?c:String(t[Math.floor(t.length/2)][0])}
+function wdCalc(){const g=$('#wdG').value,t=g==='m'?NBM:NBW,r=t.find(x=>String(x[0])===$('#wdS').value),w=num('#wdW'),o=$('#wdOut');
+  const L=g==='m'?['B (narrow)','D (medium)','2E (wide)','4E (extra wide)']:['2A (narrow)','B (medium)','D (wide)','2E (extra wide)'];
+  const tbl=`<div class="cells">${L.map((l,i)=>`<div class="cell"><span>${l}</span><b>${fv(r[i+1]/25.4,'in')}</b></div>`).join('')}</div><p class="note">Foot width that each width fits at US ${g==='m'?'men’s':'women’s'} ${r[0]} (${mu('in')}).</p>`;
+  if(w==null){o.innerHTML=tbl;return}const mm=toB(w,'in')*25.4;let k=r.slice(1).findIndex(v=>v>=mm-1);
+  const res=k===-1?(g==='m'?'6E or wider':'4E or wider'):(k===0&&mm<r[1]-3?(g==='m'?'2A (extra narrow)':'4A (extra narrow)'):L[k]);
+  o.innerHTML=`<h4>Your width</h4><p class="big num">${esc(res)}</p>${tbl}${saveBtn('Shoe width',`US ${g==='m'?'M':'W'} ${r[0]} ${res}`)}`;
+  o.querySelectorAll('.cell').forEach((c,i)=>c.classList.toggle('on',i===k))}
+$('#wdG').onchange=()=>{wdFill();wdCalc()};$('#wdS').onchange=wdCalc;$('#wdW').oninput=wdCalc;wdFill();
+/* batch */
+$('#bcC').innerHTML=Object.keys(C).map(id=>`<option value="${id}">${esc(C[id].title)}</option>`).join('');$('#bcC').value='shoeM';
+function bcFill(){const ch=C[$('#bcC').value];$('#bcF').innerHTML=ch.cols.map((c,i)=>c.t?'':`<option value="${i}">${esc(c.l)}</option>`).join('')}
+let bcText='';
+function bcCalc(){const ch=C[$('#bcC').value],c=ch.cols[+$('#bcF').value]||ch.cols[0],items=$('#bcT').value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean),o=$('#bcOut');
+  if(!items.length){o.innerHTML=empty('Enter some sizes.');return}
+  const norm=x=>x.toLowerCase().replace(/^(us|uk|eu|size)\s*/,'').replace(/\s+/g,'').replace('½','.5');
+  const rows=items.map(it=>[it,ch.rows.find(r=>norm(String(r[c.k]))===norm(it))]);
+  o.innerHTML=`<div class="scroll"><table><thead><tr><th>Entered</th>${ch.cols.map(x=>`<th>${lab(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(([it,r])=>`<tr><td>${esc(it)}</td>${r?ch.cols.map(x=>`<td>${esc(fv(r[x.k],x.t))}</td>`).join(''):`<td colspan="${ch.cols.length}" style="text-align:left">Not found in ${esc(c.l)}</td>`}</tr>`).join('')}</tbody></table></div>`;
+  bcText=['Entered\t'+ch.cols.map(x=>x.l).join('\t'),...rows.map(([it,r])=>it+'\t'+(r?ch.cols.map(x=>fv(r[x.k],x.t)).join('\t'):'not found'))].join('\n')}
+$('#bcC').onchange=()=>{bcFill();bcCalc()};$('#bcF').onchange=bcCalc;$('#bcT').oninput=bcCalc;$('#bcCopy').onclick=e=>copy(bcText,e.target);bcFill();
+calcs.push(xbCalc,wdCalc,bcCalc);[xbCalc,wdCalc,bcCalc].forEach(f=>f());
+/* ---------- unit converter ---------- */
+const pair=(a,b,f,g)=>{$(a).oninput=()=>{const v=parseFloat($(a).value);$(b).value=isNaN(v)?'':+f(v).toFixed(2)};$(b).oninput=()=>{const v=parseFloat($(b).value);$(a).value=isNaN(v)?'':+g(v).toFixed(2)}};
+pair('#uc1','#ui1',v=>v/2.54,v=>v*2.54);pair('#uk3','#ul3',v=>v/0.45359237,v=>v*0.45359237);pair('#um4','#ui4',v=>v/25.4,v=>v*25.4);
+const hFrom=()=>{const f=parseFloat($('#uf2').value)||0,i=parseFloat($('#ui2').value)||0;$('#uc2').value=(f||i)?+((f*12+i)*2.54).toFixed(1):''};
+$('#uf2').oninput=hFrom;$('#ui2').oninput=hFrom;$('#uc2').oninput=()=>{const c=parseFloat($('#uc2').value);if(isNaN(c)){$('#uf2').value=$('#ui2').value='';return}const t=c/2.54;let f=Math.floor(t/12),i=+(t-f*12).toFixed(1);if(i>=12){f++;i=0}$('#uf2').value=f;$('#ui2').value=i};
+
+/* ---------- my sizes ---------- */
+function renderMine(){const l=store.get('mine',[]),el=$('#mine');
+  el.innerHTML=l.length?l.map(x=>`<div class="item" data-id="${x.id}"><label>For<input class="who" value="${esc(x.who)}" aria-label="Who this size is for"></label><div><b>${esc(x.cat)}</b><p>${esc(x.text)}</p></div><button class="btn del" type="button">Remove</button></div>`).join(''):empty('Nothing saved yet. Use "Save to My sizes" under any result.');
+  $$('.rail a[href="#my-sizes"]').forEach(a=>a.textContent='My sizes'+(l.length?' ('+l.length+')':''))}
+$('#mine').addEventListener('input',e=>{if(!e.target.classList.contains('who'))return;const id=+e.target.closest('.item').dataset.id;const l=store.get('mine',[]);const it=l.find(x=>x.id===id);if(it){it.who=e.target.value;store.set('mine',l)}});
+$('#mine').addEventListener('click',e=>{if(!e.target.classList.contains('del'))return;const id=+e.target.closest('.item').dataset.id;store.set('mine',store.get('mine',[]).filter(x=>x.id!==id));renderMine()});
+$('#mCopy').onclick=e=>copy(store.get('mine',[]).map(x=>`${x.who} — ${x.cat}: ${x.text}`).join('\n')||'No saved sizes',e.target);
+let clr=0;$('#mClear').onclick=e=>{if(!clr){clr=1;e.target.textContent='Tap again to clear';setTimeout(()=>{clr=0;e.target.textContent='Clear list'},2500);return}store.set('mine',[]);clr=0;e.target.textContent='Clear list';renderMine()};
+
+/* ---------- navigation ---------- */
+const VIEWS=[['home','Home','',''],['passport','Size passport','Every size for each person, from one set of measurements','passport profile family all my sizes measurements card'],['shoes','Shoes',"Men's & women's, widths, brands, foot length",'shoe shoes sneaker boot trainer heel men women foot brannock mondopoint width eu uk us jp russia brazil brand nike adidas converse birkenstock crocs dr martens vans asics hoka brooks new balance cross-brand compare width wide narrow'],['kids-shoes','Kids\u2019 shoes','Baby to big kid, growth timing','kid kids child toddler baby infant youth shoe growth grow'],['women','Women','Dresses, plus, juniors, jeans, underwear, tights','women woman dress top skirt jeans plus petite tall blouse ladies juniors teen underwear panties tights hosiery swimwear maternity bridal'],['men','Men','Tops, suits, shirts, trousers, big & tall','men man suit blazer shirt collar trousers pants jeans jacket inseam underwear boxers big tall'],['kids','Kids\u2019 clothes','Baby, toddler and kids by height','baby kids toddler children infant newborn clothes 2t 3t diaper diapers nappy'],['bras','Bras','Calculator, bands, cups, sister sizes','bra cup band lingerie bust underbust sister'],['rings','Jewellery','Rings, bracelets, bangles, necklaces','ring rings finger jewelry jewellery bracelet bangle necklace chain'],['accessories','Accessories','Hats, gloves, socks, belts','hat cap head glove hand sock socks belt'],['sports','Sports gear','Ski boots, skates, skis, bikes, helmets','sport sports ski snowboard boot skate hockey figure bike bicycle frame helmet running hiking climbing cycling boxing baseball softball glove'],['pets','Pets','Dog collars, harnesses, coats','pet pets dog cat collar harness coat'],['tools','Tools','Label decoder, screen ruler, gift helper','tool tools decoder label decode ruler screen ring sizer gift calibrate batch list'],['fit-help','Fit help','Fix bra, shoe and clothing fit problems; alterations and fabrics','fit help problem troubleshoot gape gaping slips tight loose tailor alteration alter hem shrink shrinkage stretch fabric wash'],['finder','Size finder','From body measurements','measure measurement body finder recommend height weight'],['units','Units','cm, in, ft, kg, lb, mm','unit units cm inch inches kg lb pounds convert height feet mm'],['my-sizes','My sizes','Saved sizes for the family','saved my sizes profile family'],['developers','Developers','20 app icons to download as large square PNGs or SVGs','developer developers icon icons logo brand assets download png svg'],['guide','Guide','How to measure, sizing systems, glossary, FAQ','how to measure faq guide tips fit glossary language spanish french german japanese chinese korean italian portuguese words']];
+{const ORD=['home','passport','shoes','kids-shoes','women','men','kids','bras','rings','accessories','sports','pets','finder','fit-help','tools','units','my-sizes','guide','developers'];VIEWS.sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]))}
+$('#rail').innerHTML=VIEWS.map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
+$('#count').textContent=`${VIEWS.length-1} sections, ${Object.keys(C).length} size charts and 36 calculators and tools, including a size passport for the whole family.`;
+$('#cats').innerHTML=VIEWS.slice(1).map(v=>`<a class="cat" href="#${v[0]}"><b>${v[1]}</b><span>${v[2]}</span></a>`).join('');
+$('#sqd').innerHTML=VIEWS.slice(1).map(v=>`<option value="${esc(v[1].replace('’',"'"))}">`).join('');
+function route(){const h=location.hash.slice(1);const id=VIEWS.some(v=>v[0]===h)?h:'home';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+id));$$('.rail a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id));
+  const a=$('.rail a.act');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'});window.scrollTo(0,0);store.set('view',id)}
+window.addEventListener('hashchange',route);
+$('#sf').onsubmit=e=>{e.preventDefault();const q=$('#sq').value.trim().toLowerCase();if(!q)return;const w=q.split(/\s+/);
+  let bst=null,bs=0;VIEWS.slice(1).forEach(v=>{const hay=(v[1]+' '+v[3]).toLowerCase();const s=w.filter(t=>hay.includes(t)).length+(v[1].toLowerCase().replace('’',"'")===q?5:0);if(s>bs){bs=s;bst=v}});
+  if(bst){location.hash=bst[0];$('#sq').value=''}else{$('#sq').value='';$('#sq').placeholder='No match. Try "ring" or "suit"'}};
+$('#sq').addEventListener('change',()=>{const v=VIEWS.find(x=>x[1].replace('’',"'")===$('#sq').value);if(v){location.hash=v[0];$('#sq').value=''}});
+
+/* ---------- quick convert ---------- */
+const GROUPS=[['Shoes',['shoeM','shoeW','shoeK','width','shoeSki','skates']],['Women',['womenDress','womenPlus','juniors','womenJeans','womenUnder','hosiery','fitLen']],['Men',['menTops','menSuits','menShirts','menPants','inseam','menUnder','bigTall']],['Kids\u2019 clothes',['baby','toddler','kidsCl','diapers']],['Bras',['braBand','braCup']],['Jewellery',['rings','bracelets','necklaces']],['Accessories',['hats','hatKids','gloves','socks','belts']],['Sports',['bikeAdult','bikeKids','helmets','boxing','baseball']],['Pets',['dogs']]];
+const VIEW_OF={};$$('[data-conv]').forEach(el=>{const v=el.closest('.view');if(!VIEW_OF[el.dataset.conv])VIEW_OF[el.dataset.conv]=v.id.slice(2)});
+$('#qcat').innerHTML=GROUPS.map(g=>`<optgroup label="${esc(g[0])}">${g[1].map(id=>`<option value="${id}">${esc(C[id].title)}</option>`).join('')}</optgroup>`).join('');
+const PICKS=[['shoeM',"Men's shoes"],['shoeW',"Women's shoes"],['womenDress','Dresses'],['menTops',"Men's tops"],['rings','Rings'],['braBand','Bra bands']];
+$('#pick').innerHTML=PICKS.map(p=>`<a href="#home" data-q="${p[0]}">${p[1]}</a>`).join('');
+$('#pick').onclick=e=>{const a=e.target.closest('a[data-q]');if(!a)return;e.preventDefault();$('#qcat').value=a.dataset.q;quick()};
+function quick(){const id=$('#qcat').value;store.set('qcat',id);conv($('#qbox'),id,{q:1});$('#qlink').innerHTML=`<a href="#${VIEW_OF[id]}">Open the full ${esc(C[id].title.toLowerCase())} chart and calculators</a>`}
+$('#qcat').value=C[store.get('qcat','shoeM')]?store.get('qcat','shoeM'):'shoeM';$('#qcat').onchange=quick;quick();
+
+/* ---------- size passport ---------- */
+const PF=[['height','Height','in','wmk'],['weight','Weight','lb','wmk'],['foot','Foot length','in','wmk'],['footw','Foot width','in','wm'],['bust','Bust','in','w'],['under','Underbust','in','w'],['chest','Chest','in','m'],['neck','Neck','in','m'],['waist','Waist','in','wm'],['hips','Hips','in','w'],['inseam','Inseam','in','wmk'],['head','Head','in','wmk'],['hand','Hand (palm)','in','wm'],['wrist','Wrist','in','wm'],['finger','Ring finger (circumference, mm)','mm','wm']];
+let PP=store.get('pass',null)||[{id:1,name:'Me',who:'w',v:{}}],ppCur=store.get('passCur',PP[0].id);
+const ppGet=()=>PP.find(x=>x.id===ppCur)||PP[0];const ppSave=()=>{store.set('pass',PP);store.set('passCur',ppCur)};
+function ppForm(){const p=ppGet();ppCur=p.id;$('#ppSel').innerHTML=PP.map(x=>`<option value="${x.id}">${esc(x.name||'Unnamed')}</option>`).join('');$('#ppSel').value=p.id;$('#ppName').value=p.name;$('#ppWho').value=p.who;
+  $('#ppFields').innerHTML=PF.filter(f=>f[3].includes(p.who)).map(f=>{const v=p.v[f[0]],mmF=f[2]==='mm';const dv=v==null?'':(mmF?v:+toD(v,f[2]).toFixed(1));return `<label>${esc(f[1].replace(', mm',''))}${mmF?'':' ('+mu(f[2])+')'}<input data-k="${f[0]}" data-u="${f[2]}" type="number" step="0.1" inputmode="decimal" value="${dv}"></label>`}).join('');ppCalc()}
+$('#ppFields').addEventListener('input',e=>{const i=e.target;if(!i.dataset.k)return;const p=ppGet(),x=parseFloat(i.value);if(isNaN(x))delete p.v[i.dataset.k];else p.v[i.dataset.k]=i.dataset.u==='mm'?x:toB(x,i.dataset.u);ppSave();ppCalc()});
+$('#ppName').oninput=()=>{ppGet().name=$('#ppName').value;ppSave();const o=$('#ppSel').selectedOptions[0];if(o)o.textContent=$('#ppName').value||'Unnamed'};
+$('#ppWho').onchange=()=>{ppGet().who=$('#ppWho').value;ppSave();ppForm()};
+$('#ppSel').onchange=()=>{ppCur=+$('#ppSel').value;ppSave();ppForm()};
+$('#ppNew').onclick=()=>{const id=Date.now();PP.push({id,name:'Person '+(PP.length+1),who:'w',v:{}});ppCur=id;ppSave();ppForm();$('#ppName').focus();$('#ppName').select()};
+let ppDelArm=0;$('#ppDel').onclick=e=>{if(!ppDelArm){ppDelArm=1;e.target.textContent='Tap again to delete';setTimeout(()=>{ppDelArm=0;e.target.textContent='Delete'},2500);return}ppDelArm=0;e.target.textContent='Delete';PP=PP.filter(x=>x.id!==ppCur);if(!PP.length)PP=[{id:Date.now(),name:'Me',who:'w',v:{}}];ppCur=PP[0].id;ppSave();ppForm()};
+function meter(ch,k,val,lk,name){const vals=ch.rows.map(r=>Array.isArray(r[k])?((r[k][0]??r[k][1])+r[k][1])/2:r[k]),n=vals.length;let pos=0;
+  if(val>=vals[n-1])pos=n-1;else if(val>vals[0]){for(let i=0;i<n-1;i++)if(val<=vals[i+1]){pos=i+(val-vals[i])/(vals[i+1]-vals[i]);break}}
+  return `<div class="meter"><span>${esc(name)}: ${fv(val,'in')} ${mu('in')}</span><div class="mtrack" aria-hidden="true">${ch.rows.map(r=>`<i>${esc(r[lk])}</i>`).join('')}<b style="left:${(pos+.5)/n*100}%"></b></div></div>`}
+let ppText='';
+function ppCalc(pArg){const p=pArg||ppGet(),v=p.v,w=p.who,S=[],o=$('#ppOut');const add=(t,it)=>{it=it.filter(Boolean);if(it.length)S.push([t,it])};let meters='';
+  const kidSize=()=>{const all=[...C.baby.rows.map(r=>[C.baby,r]),...C.toddler.rows.map(r=>[C.toddler,r]),...C.kidsCl.rows.map(r=>[C.kidsCl,r])];const d=(q,x)=>x==null?0:(x<(q[0]??-1e9)?(q[0]??-1e9)-x:x>q[1]?x-q[1]:0);let b=null,bd=1e9;all.forEach(([c,r])=>{const s=d(r.h,v.height)*3+d(r.wt,v.weight);if(s<bd){bd=s;b=[c,r]}});return b};
+  if(v.foot!=null){const L=v.foot;
+    if(w==='k'){const r=best(C.shoeK,'foot',L);add('Shoes',[['US','US '+r.us],['UK · EU · JP',`UK ${r.uk} · EU ${r.eu} · JP ${r.jp}`],['Stage',r.stage+' ('+r.age+')'],['Growing room','Buy for a foot about '+fv(L+.5,'in')+' '+mu('in')+' long']])}
+    else{const rm=best(C.shoeM,'us',half(3*L-22)),rw=best(C.shoeW,'usw',rm.us+1.5),r=w==='m'?rm:rw,g=w;const sz=w==='m'?r.us:r.usw;
+      const it=[[w==='m'?"US men's":"US women's",'US '+sz],['UK · EU · JP',`UK ${r.uk} · EU ${r.eu} · JP ${r.jp}`],['Mondopoint · CN · BR · RU',`${r.mm} · ${r.cn} · ${r.br} · ${r.ru}`],[w==='m'?"Women's equal":"Men's equal",'US '+(w==='m'?r.usw:r.us)]];
+      if(v.footw!=null){const t=w==='m'?NBM:NBW,row=t.reduce((a,x)=>Math.abs(x[0]-sz)<Math.abs(a[0]-sz)?x:a),mm=v.footw*25.4,k=row.slice(1).findIndex(q=>q>=mm-1);it.push(['Width',k<0?(w==='m'?'6E or wider':'4E or wider'):k===0&&mm<row[1]-3?(w==='m'?'2A (extra narrow)':'4A (extra narrow)'):(w==='m'?['B (narrow)','D (medium)','2E (wide)','4E (extra wide)']:['2A (narrow)','B (medium)','D (wide)','2E (extra wide)'])[k]])}
+      const mmF=(w==='m'?sz+18:sz+16.5)*10;it.push(['By brand',BMAP.map((b,j)=>{const fn=b[g==='m'?1:2],Ls=bSizes(j,g),h=Ls.find(x=>fn(x)>=mmF-(j===9?7.5:2.5))??Ls[Ls.length-1];return b[0].replace(' / Chuck 70','')+' '+bLabel(j,g,h)}).join(' · ')]);
+      it.push(['Ski boots','Mondopoint '+half(L*2.54)],['Hockey skates',`about ${rm.us-1.5}–${rm.us-1}`],['Socks',rm.us<=6?'S':rm.us<=9?'M':rm.us<=12?'L':'XL']);add('Shoes',it)}}
+  if(w==='w'){const ch=C.womenDress,ix={};[['bust','b'],['waist','w'],['hips','h']].forEach(([k,c])=>{if(v[k]!=null){ix[k]=ch.rows.indexOf(best(ch,c,v[k]));meters+=meter(ch,c,v[k],'us',{bust:'Bust',waist:'Waist',hips:'Hips'}[k])}});
+    const pk=(...a)=>{a=a.filter(x=>x!=null);return a.length?ch.rows[Math.max(...a)]:null};const f=r=>`US ${r.us} · ${r.let} · UK ${r.uk} · EU ${r.eu} · FR ${r.fr} · IT ${r.it} · JP ${r.jp} · KR ${r.kr} · CN ${r.cn}`;
+    const dr=pk(ix.bust,ix.waist,ix.hips),tp=pk(ix.bust),bt=pk(ix.waist,ix.hips),it=[];
+    if(dr)it.push(['Dresses',f(dr)]);if(tp)it.push(['Tops, jackets',f(tp)]);if(bt)it.push(['Skirts, trousers',f(bt)]);
+    if(dr&&+dr.us>=14&&v.bust!=null){const pl=best(C.womenPlus,'b',v.bust);it.push(['Plus equivalent',`${pl.us} · ${pl.let}`])}
+    if(v.waist!=null){const j=best(C.womenJeans,'w',v.waist);it.push(['Jeans',`W${j.j}${v.inseam!=null?' × L'+Math.round(v.inseam):''} (US ${j.us})`])}
+    if(v.hips!=null){const u=best(C.womenUnder,'h',v.hips);it.push(['Underwear',`US ${u.us} · ${u.let} · UK ${u.uk} · EU ${u.eu}`])}
+    if(v.height!=null&&v.weight!=null){const d=(q,x)=>x<q[0]?q[0]-x:x>q[1]?x-q[1]:0;let fit=C.hosiery.rows.find(r=>!d(r.h,v.height)&&!d(r.wt,v.weight));if(!fit){let bd=1e9;C.hosiery.rows.forEach(r=>{const sc=d(r.h,v.height)*4+d(r.wt,v.weight);if(sc<bd){bd=sc;fit=r}})}it.push(['Tights',fit.s+' ('+fit.a+')'])}
+    if(v.height!=null)it.push(['Length fitting',best({rows:C.fitLen.rows.slice(0,3)},'h',v.height).f.replace("Women's ",'')]);
+    add('Clothing',it);
+    if(v.bust!=null&&v.under!=null){let band=Math.round(v.under);if(band%2)band++;band=Math.min(48,Math.max(28,band));const ci=i=>Math.max(0,Math.min(14,i)),i=ci(Math.round(v.bust-band)),br=C.braBand.rows.find(x=>x.us===band);
+      add('Bra',[['US',band+CUS[i]],['UK · AU',`${band}${CUK[i]} · ${br.au}${CUK[i]}`],['EU · FR · IT',`${br.eu}${CEU[i]} · ${br.fr}${CEU[i]} · ${br.it}${CEU[i]}`],['Sister sizes',`${band-2}${CUS[ci(i+1)]} · ${band+2}${CUS[ci(i-1)]}`]])}}
+  if(w==='m'){const it=[];if(v.chest!=null){const t=best(C.menTops,'c',v.chest);meters+=meter(C.menTops,'c',v.chest,'l','Chest');it.push(['Tops',`${t.l} · EU ${t.eu} · JP ${t.jp} · KR ${t.kr} · CN ${t.cn} · BR ${t.br}`]);const su=best(C.menSuits,'us',Math.round(v.chest/2)*2);const ln=v.height==null?'R':v.height<68?'S':v.height<72.5?'R':v.height<75.5?'L':'XL';it.push(['Suit, blazer',`${su.us}${ln} · EU ${su.eu} · JP ${su.jp}`]);
+      if(v.chest>=48.5){const b=best({rows:C.bigTall.rows.filter(r=>r.t==='Big')},'c',v.chest);it.push(['Big sizes',b.s])}}
+    if(v.height!=null&&v.height>=74&&v.chest!=null){const tt=best({rows:C.bigTall.rows.filter(r=>r.t==='Tall')},'c',v.chest);it.push(['Tall sizes',tt.s])}
+    if(v.neck!=null){const sh=best(C.menShirts,'col',half(v.neck+.5));it.push(['Dress shirt',`${sh.col} in collar · EU ${sh.eu} · ${sh.let}`])}
+    if(v.waist!=null){meters+=meter(C.menPants,'m',v.waist,'w','Waist');const pn=best(C.menPants,'m',v.waist);it.push(['Trousers, jeans',`W${pn.w}${v.inseam!=null?' × L'+Math.round(v.inseam):''} · EU ${pn.eu} · ${pn.let}`]);const un=best(C.menUnder,'w',v.waist);it.push(['Underwear',`${un.l} · DE ${un.de} · FR ${un.fr}`]);it.push(['Belt',`${pn.w+2} (${Math.round((pn.w+2)*2.54/5)*5} cm)`])}
+    if(v.height!=null)it.push(['Length fitting',best({rows:C.fitLen.rows.slice(3)},'h',v.height).f.replace("Men's ",'')]);add('Clothing',it)}
+  if(w==='k'&&(v.height!=null||v.weight!=null)){const [c,r]=kidSize();add('Clothing',[[c.title,'US '+r.us],['UK · EU · JP',`${r.uk} · ${r.eu} · ${r.jp}`]])}
+  const bmi=v.height!=null&&v.weight!=null?v.weight*703/(v.height**2):null;
+  if(bmi&&w!=='k'&&((w==='w'&&v.bust==null&&v.waist==null&&v.hips==null)||(w==='m'&&v.chest==null&&v.waist==null))){const L=w==='w'?(bmi<18.5?'XS':bmi<21?'S':bmi<24?'M':bmi<27?'L':bmi<30?'XL':bmi<34?'1X':'2X+'):(bmi<20?'S':bmi<23?'M':bmi<26?'L':bmi<29?'XL':bmi<32?'XXL':'3XL+');add('Rough estimate',[['Letter size',L+(w==='m'&&v.height>=74?' (tall)':'')],['Note','From height and weight only; body shape varies a lot. Add chest/bust, waist and hip measurements for real sizes.']])}
+  const ac=[];if(v.head!=null){const h=best(C.hats,'c',v.head),hl=best(C.helmets,'c',v.head);ac.push(['Hat',`US ${h.us} · UK ${h.uk} · EU ${h.eu} · ${h.let}`],['Helmet',hl.s])}
+  if(v.hand!=null){const g=best(C.gloves,'c',v.hand);ac.push(['Gloves',`${g.s} · ${g.let}`])}
+  if(v.finger!=null){const us=(v.finger/Math.PI-11.63)/.8128,r=best(C.rings,'us',half(us));ac.push(['Ring',`US ${r.us} · UK ${r.uk} · EU ${r.eu} · JP ${r.jp} · CH ${r.ch}`])}
+  if(v.wrist!=null){const b=best(C.bracelets,'wr',v.wrist);ac.push(['Bracelet',`${b.s} · ${fv(v.wrist+1,'in')} ${mu('in')} comfort length · bangle ${b.in}`])}
+  add('Accessories',ac);
+  const sp=[];if(v.inseam!=null&&w!=='k'){const cm=v.inseam*2.54,rd=Math.round(cm*.665);sp.push(['Bike frame',`Road ${rd} cm · MTB ${Math.round(cm*.226)} in · City ${Math.round(cm*.685)} cm`])}
+  if(v.inseam!=null&&w==='k'){const b=best(C.bikeKids,'i',v.inseam);sp.push(['Bike',b.wh])}
+  if(v.height!=null&&w!=='k'){const cm=v.height*2.54;sp.push(['Skis (intermediate)',`${Math.round(cm-12)}–${Math.round(cm-2)} cm`],['Snowboard',`${Math.round(cm*.88-2)}–${Math.round(cm*.88+2)} cm`])}
+  if(v.weight!=null&&w!=='k'){const b=best(C.boxing,'w',v.weight);sp.push(['Boxing gloves',`Bag ${b.bag} · sparring ${b.spar}`])}
+  add('Sports',sp);
+  if(pArg)return S;
+  ppText=(p.name||'Sizes')+'\n'+S.map(([t,it])=>t+'\n'+it.map(([a,b])=>'  '+a+': '+b).join('\n')).join('\n');
+  o.innerHTML=S.length?(meters?`<div class="psec" style="margin-bottom:12px;background:none;padding:0"><h3>Where you fall</h3>${meters}</div>`:'')+`<div class="pcards">${S.map(([t,it])=>`<div class="psec"><h3>${esc(t)}</h3>${it.map(([a,b])=>`<div class="pi"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`).join('')}</div>`:empty('Add any measurement to see your sizes here. Foot length alone gives every shoe size, including brands, skis and skates.')}
+$('#ppCopy').onclick=e=>copy(ppText||'No sizes yet',e.target);
+ppForm();calcs.push(ppForm);
+
+/* ---------- global search ---------- */
+$('#sq').removeAttribute('list');let SR=[],SRi=0;
+function gsearch(raw){const q=raw.trim().toLowerCase().replace('½','.5');if(!q)return [];const out=[],tok=q.split(/\s+/);
+  VIEWS.slice(1).forEach(v=>{const hay=(v[1]+' '+v[3]).toLowerCase();if(tok.every(t=>hay.includes(t)))out.push({t:v[1],d:v[2]||'Section',go:()=>{location.hash=v[0]}})});
+  const val=tok[tok.length-1],flt=tok.slice(0,-1).map(t=>({men:"men",mens:"men",women:"women",womens:"women",kids:"kid"})[t]||t),norm=x=>String(x).toLowerCase().replace(/\s+/g,'');let n=0;
+  for(const id of Object.keys(C)){if(n>=14)break;const ch=C[id];let per=0;
+    ch.cols.forEach((c,ci)=>{if(c.t||per>=2)return;const hay=(ch.title+' '+c.l).toLowerCase();if(!flt.every(f=>hay.includes(f)))return;
+      const r=ch.rows.find(r=>norm(r[c.k])===norm(val)||norm(r[c.k])===norm(tok.join('')));if(!r)return;per++;n++;
+      out.push({t:`${ch.title}: ${c.l} ${r[c.k]}`,d:ch.cols.filter(x=>x!==c).slice(0,4).map(x=>x.l+' '+fv(r[x.k],x.t)).join(' · '),go:()=>{location.hash=VIEW_OF[id];setTimeout(()=>{(CV[id]||[]).forEach(f=>f(ci,String(r[c.k])));const el=$(`.view.on [data-conv="${id}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'})},60)}})})}
+  if(/^[0-9a-z\/.\s]+$/i.test(raw.trim())){const dc=decode(raw);dc.slice(0,2).forEach(x=>out.push({t:'Label: '+x.t,d:x.d,go:()=>{location.hash='tools';setTimeout(()=>{$('#dec').value=raw.trim();decCalc();$('#dec').scrollIntoView&&$('#dec').scrollIntoView({block:'center'})},60)}}))}
+  return out.slice(0,18)}
+function sRender(){const b=$('#sres'),q=$('#sq').value;if(!q.trim()){b.hidden=true;return}SR=gsearch(q);SRi=0;b.hidden=false;
+  b.innerHTML=SR.length?SR.map((r,i)=>`<button type="button" role="option" data-i="${i}" class="${i===0?'act':''}">${esc(r.t)}<small>${esc(r.d)}</small></button>`).join(''):'<p>No matches. Try "EU 42", "34C", "ring 7", "suit" or "2T".</p>'}
+$('#sq').addEventListener('input',sRender);$('#sq').addEventListener('focus',sRender);
+$('#sres').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;SR[+b.dataset.i].go();$('#sres').hidden=true;$('#sq').value='';$('#sq').blur()});
+$('#sq').addEventListener('keydown',e=>{const bs=$$('#sres button');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;SRi=(SRi+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((x,i)=>x.classList.toggle('act',i===SRi));bs[SRi].scrollIntoView&&bs[SRi].scrollIntoView({block:'nearest'})}else if(e.key==='Escape'){$('#sres').hidden=true;$('#sq').blur()}});
+$('#sf').onsubmit=e=>{e.preventDefault();if(SR[SRi]){SR[SRi].go();$('#sres').hidden=true;$('#sq').value='';$('#sq').blur()}};
+document.addEventListener('click',e=>{if(!e.target.closest('#sf'))$('#sres').hidden=true});
+document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(/INPUT|TEXTAREA|SELECT/.test(tg)||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='/'){e.preventDefault();$('#sq').focus()}else if(e.key==='u'||e.key==='U'){setUnit(unit==='in'?'cm':'in',1)}});
+
+/* ---------- photo measuring ---------- */
+const phC=$('#phC'),phX=phC.getContext('2d');let phImg=null,phP=[];
+function phDraw(){if(!phImg){phC.width=800;phC.height=200;phX.fillStyle=getComputedStyle(document.body).getPropertyValue('background-color')||'#eee';phX.fillRect(0,0,800,200);phX.fillStyle='#888';phX.font='20px Archivo, sans-serif';phX.textAlign='center';phX.fillText('Your photo appears here',400,108);return}
+  phX.drawImage(phImg,0,0,phC.width,phC.height);const R=Math.max(6,phC.width/140);
+  [[0,1,'#f6c945'],[2,3,'#e0412b']].forEach(([a,b,col])=>{[a,b].forEach(i=>{if(!phP[i])return;phX.beginPath();phX.arc(phP[i][0],phP[i][1],R,0,7);phX.fillStyle=col;phX.fill();phX.lineWidth=R/3;phX.strokeStyle='#111';phX.stroke()});if(phP[a]&&phP[b]){phX.beginPath();phX.moveTo(...phP[a]);phX.lineTo(...phP[b]);phX.lineWidth=R/2;phX.strokeStyle=col;phX.stroke()}})}
+const phSteps=['Tap one end of the reference object.','Tap the other end of the reference object.','Now tap one end of what you are measuring.','Tap the other end.','Done. Tap Clear points to measure again.'];
+function phCalc(){$('#phStep').textContent=phImg?phSteps[Math.min(phP.length,4)]:'Choose a photo to begin.';const o=$('#phOut');phDraw();if(phP.length<4){o.innerHTML='';return}
+  const dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mm=dd(phP[2],phP[3])*parseFloat($('#phR').value)/dd(phP[0],phP[1]),t=$('#phT').value,L=mm/25.4;
+  let h=`<h4>Measured length</h4><p class="big num">${mm.toFixed(1)} mm</p><p>${(L).toFixed(2)} in · ${(mm/10).toFixed(1)} cm</p>`;
+  if(t==='foot'){const rm=best(C.shoeM,'us',half(3*L-22)),rw=best(C.shoeW,'usw',rm.us+1.5),rk=best(C.shoeK,'foot',L);h+=`<h4>Shoe size</h4><p>Men's US <b class="num">${rm.us}</b> · women's US <b class="num">${rw.usw}</b> · EU <b class="num">${rm.eu}</b> · UK <b class="num">${rm.uk}</b>${L<9?` · kids US <b class="num">${rk.us}</b>`:''}</p>`}
+  if(t==='footw')h+=`<p>Enter this as foot width in the <a href="#shoes">shoe width calculator</a> or your <a href="#passport">size passport</a>.</p>`;
+  if(t==='ring'){const r=best(C.rings,'us',half((mm-11.63)/.8128));h+=`<h4>Ring size</h4><p>US <b class="num">${r.us}</b> · UK ${esc(r.uk)} · EU ${r.eu} · JP ${r.jp}</p>`}
+  h+=`<p class="note">Accuracy depends on the photo being taken from straight above with the reference flat and level with the object. Check against a second photo.</p>`;o.innerHTML=h}
+$('#phF').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height));phC.width=Math.round(im.width*sc);phC.height=Math.round(im.height*sc);phImg=im;phP=[];phCalc()};im.src=URL.createObjectURL(f)};
+phC.addEventListener('pointerdown',e=>{if(!phImg)return;if(phP.length>=4)phP=[];const b=phC.getBoundingClientRect();phP.push([(e.clientX-b.left)*phC.width/b.width,(e.clientY-b.top)*phC.height/b.height]);phCalc()});
+$('#phReset').onclick=()=>{phP=[];phCalc()};$('#phR').onchange=phCalc;$('#phT').onchange=phCalc;phCalc();
+
+/* ---------- garment flat ---------- */
+function gmCalc(){const g=$('#gmG').value,e=parseFloat($('#gmF').value),c=num('#gmC'),wv=num('#gmW'),hv=num('#gmH'),iv=num('#gmI'),o=$('#gmOut'),it=[];
+  if(c!=null){const body=toB(c,'in')*2-e;if(g==='w'){const r=best(C.womenDress,'b',body);it.push(['Tops',`Body bust about ${fv(body,'in')} ${mu('in')} → US ${r.us} · ${r.let} · UK ${r.uk} · EU ${r.eu}`])}else{const r=best(C.menTops,'c',body);it.push(['Tops',`Body chest about ${fv(body,'in')} ${mu('in')} → ${r.l} · EU ${r.eu} · JP ${r.jp}; suit about ${Math.round(body/2)*2}`])}}
+  if(wv!=null){const body=toB(wv,'in')*2;if(g==='w'){const r=best(C.womenJeans,'w',body);it.push(['Trousers',`Waist about ${fv(body,'in')} ${mu('in')} → W${r.j} · US ${r.us}`])}else{const r=best(C.menPants,'m',body);it.push(['Trousers',`Waist about ${fv(body,'in')} ${mu('in')} → W${r.w} · EU ${r.eu} · ${r.let}`])}}
+  if(hv!=null&&g==='w'){const body=toB(hv,'in')*2-2,r=best(C.womenDress,'h',body);it.push(['By hips',`Hips about ${fv(body,'in')} ${mu('in')} → US ${r.us} · UK ${r.uk} · EU ${r.eu}`])}
+  if(iv!=null)it.push(['Inseam',`L${Math.round(toB(iv,'in'))}`]);
+  o.innerHTML=it.length?it.map(([a,b])=>`<h4>${a}</h4><p>${esc(b)}</p>`).join('')+'<p class="note">Flat measurements are doubled; tops subtract the ease of the chosen fit. Stretch fabrics can be one size smaller.</p>'+saveBtn('From a garment',it.map(x=>x[0]+': '+x[1]).join(' · ')):empty('Enter at least one flat measurement.')}
+['#gmC','#gmW','#gmH','#gmI'].forEach(i=>$(i).oninput=gmCalc);['#gmG','#gmF'].forEach(i=>$(i).onchange=gmCalc);calcs.push(gmCalc);gmCalc();
+
+/* ---------- systems guide ---------- */
+const SYST=[['US and Canada','Shoes: barleycorn (⅓ in) steps from a child’s starting point, separate men’s, women’s and kids’ scales, with letter widths. Clothing: misses’ even numbers (0–24), juniors’ odd numbers, plus "W" sizes, toddler T sizes; men by chest, neck and waist in inches.'],
+['UK and Ireland','Shoes: barleycorn steps, unisex adult scale starting after kids’ 13.5; usually ½–1 below US men’s. Clothing: women’s even numbers 4 above US (US 8 = UK 12). Also used for men’s shoes in Australia and India.'],
+['Europe (EU)','Shoes: Paris points (⅔ cm), unisex. Clothing: German/Dutch numbers (34, 36, 38…) for women; French and Spanish add 2, Italian adds 4. Men’s jackets use half the chest in cm (EU 50 ≈ 100 cm chest). EN 13402 recommends labelling body measurements in cm.'],
+['Mondopoint (ISO 9407)','Foot length (and optionally width) in millimetres. The most precise system; standard for ski boots and military footwear and the basis of Japanese, Korean and Chinese shoe sizes.'],
+['Japan (JIS)','Shoes in cm of foot length, with widths E–4E. Women’s clothing: odd numbers by bust (9 = 83 cm) plus body type (A, Y, AB, B) and height (PP, P, R, T), e.g. 9AR. Letters usually run one size smaller than US.'],
+['China (GB/T 1335)','Clothing by height/chest-or-waist in cm plus body type: 170/92A means a 170 cm person with a 92 cm chest, standard build (Y slim, A standard, B and C fuller). Shoes in mm (250) or old numbers (40).'],
+['Korea (KS)','Shoes in mm of foot length (260). Women’s clothing in 44/55/66/77/88 steps; men’s tops by chest in cm (95, 100, 105).'],
+['Australia and New Zealand','Women’s clothing matches UK numbers. Men’s shoes use UK sizes; women’s shoes are often labelled in US sizes. Bra bands use dress-size numbers (10 = 32).'],
+['Brazil and Mexico','Brazil: shoes about 2 below EU (EU 42 ≈ BR 40), letters PP, P, M, G, GG. Mexico: shoes often in cm; letters CH (chica), M, G, EG.'],
+['Russia and CIS','Shoes about 1 below EU; women’s clothing follows Italian numbers (US 6 = RU 42); men’s by half the chest in cm.'],
+['India','Shoes follow UK sizes; clothing uses UK or US letter sizes depending on the brand. Bangles use their own scale (2-2, 2-4, 2-6…).']];
+$('#systems').innerHTML=SYST.map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+/* ---------- passport extras ---------- */
+const MZ=[['head','Head',[118,52,182,52],[188,47]],['neck','Neck',[136,94,164,94],[236,98]],['bust','Bust / chest',[98,142,202,142],[236,146]],['under','Underbust',[102,166,198,166],[236,170]],['waist','Waist',[108,206,192,206],[236,210]],['hips','Hips',[98,258,202,258],[236,262]],['wrist','Wrist',[218,284,242,284],[246,280]],['hand','Hand',[218,306,244,306],[250,312]],['inseam','Inseam',[150,310,150,478],[156,398]],['foot','Foot length',[88,512,136,512],[4,500]]];
+const MZH={head:'Around the head about 1 cm above ears and eyebrows.',neck:'Around the base of the neck where a collar sits; one finger under the tape.',bust:'Around the fullest part of the chest or bust, tape level across the back, arms relaxed.',under:'Snug around the ribcage directly below the bust; breathe out normally.',waist:'Around the natural waist, the narrowest point above the belly button.',hips:'Around the fullest part of the hips and seat, feet together.',wrist:'Around the wrist just above the wrist bone.',hand:'Around the palm at the knuckles, thumb excluded, on your dominant hand.',inseam:'From the crotch to the ankle bone, or the inside leg seam of trousers that fit.',foot:'Heel against a wall, mark the tip of the longest toe, measure the gap. Use the longer foot.'};
+$('#mzs').innerHTML=MZ.map(([k,l,[x1,y1,x2,y2],[tx,ty]])=>`<g class="mz" data-k="${k}" tabindex="0" role="button" aria-label="${l}"><line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${k==='foot'?'':`<line x1="${x2}" y1="${y2}" x2="${tx-3}" y2="${ty-4}" stroke-width="1" style="stroke-dasharray:none;opacity:.5"/>`}<text x="${tx}" y="${ty}">${l}</text></g>`).join('');
+function mzPick(k){$$('.mz').forEach(g=>g.classList.toggle('on',g.dataset.k===k));$('#ppHow').innerHTML=`<h4>${esc(MZ.find(m=>m[0]===k)[1])}</h4><p>${esc(MZH[k])}</p>`;
+  $$('#ppFields input').forEach(i=>i.classList.remove('hlf'));const alias=k==='bust'&&ppGet().who==='m'?'chest':k;const inp=$(`#ppFields [data-k="${alias}"]`);if(inp){inp.classList.add('hlf');inp.focus({preventScroll:true})}else $('#ppHow').innerHTML+='<p class="note">Not used for this person type.</p>'}
+$('#mzs').addEventListener('click',e=>{const g=e.target.closest('.mz');if(g)mzPick(g.dataset.k)});$('#mzs').addEventListener('keydown',e=>{const g=e.target.closest('.mz');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mzPick(g.dataset.k)}});mzPick('bust');
+/* QR */
+const ascii=t=>t.replace(/·/g,'|').replace(/½/g,'.5').replace(/[–—]/g,'-').replace(/[’‘]/g,"'").replace(/×/g,'x').replace(/[^\x20-\x7E\n]/g,'');
+$('#ppQRb').onclick=()=>{const b=$('#ppQRBox');b.hidden=!b.hidden;if(b.hidden)return;const el=$('#ppQR');el.innerHTML='';
+  const lines=ppText.split('\n'),short=[];let cur=0;lines.forEach(l=>{if(!l.startsWith('  ')){short.push(l);cur=0}else if(cur++<4)short.push(l)});const txt=ascii(short.join('\n')).slice(0,1200);
+  if(typeof QRCode==='undefined'){el.textContent='QR library could not load. Use Copy all sizes instead.';return}
+  try{new QRCode(el,{text:txt,width:240,height:240,correctLevel:QRCode.CorrectLevel.L});$('#ppQRn').textContent='Contains the key sizes from each section ('+txt.length+' characters). Use Copy all sizes for the full list.'}catch(e){el.textContent='Too much to fit in a QR code. Use Copy all sizes instead.'}};
+/* fit diary */
+$('#fdBL').innerHTML=['Nike','adidas','New Balance','ASICS','HOKA','Brooks','Vans','Converse','Birkenstock','Crocs','Dr. Martens','Levi’s','Zara','H&M','Uniqlo','Gap','J.Crew','Lululemon','Patagonia','The North Face','Victoria’s Secret','Calvin Klein'].map(b=>`<option value="${esc(b)}">`).join('');
+function fdRender(){const p=ppGet(),L=p.fit||[],o=$('#fdOut');if(!L.length){o.innerHTML=empty('No entries yet. Add your first purchase.');return}
+  const g={};L.forEach(e=>{const sh=e.t==='Shoes',k=e.b.toLowerCase()+'|'+sh;(g[k]=g[k]||{b:e.b,sh,n:0,s:0,ok:null}).n++;g[k].s+=e.f;if(e.f===0)g[k].ok=e.s});
+  const ins=Object.values(g).map(x=>{const a=x.s/x.n,step=x.sh?'½ size':'one size';const adv=a<=-.5?`runs small on you: order ${step} up`:a>=.5?`runs large on you: order ${step} down`:'fits true to size for you';return `<div><span><b>${esc(x.b)}</b> ${x.sh?'shoes':'clothing'} ${adv}${x.ok?` (your best fit: ${esc(x.ok)})`:''}</span><span class="mute">${x.n} item${x.n>1?'s':''}</span></div>`}).join('');
+  o.innerHTML=`<h4>What your diary says</h4><div class="fdl">${ins}</div><h4>Entries</h4><div class="fdl">${L.map((e,i)=>`<div><span>${esc(e.d)} · ${esc(e.b)} · ${esc(e.t)} · size ${esc(e.s)} · <b>${['Too small','Just right','Too big'][e.f+1]}</b></span><button class="btn fdx" data-i="${i}" type="button" style="min-height:34px">Remove</button></div>`).join('')}</div>`}
+$('#fdAdd').onclick=()=>{const b=$('#fdB').value.trim(),sz=$('#fdS').value.trim();if(!b||!sz){$('#fdOut').insertAdjacentHTML('afterbegin','<p class="tag">Enter a brand and the size you bought.</p>');return}const p=ppGet();(p.fit=p.fit||[]).unshift({d:new Date().toISOString().slice(0,10),b,t:$('#fdT').value,s:sz,f:+$('#fdF').value});ppSave();$('#fdS').value='';fdRender()};
+$('#fdOut').addEventListener('click',e=>{const x=e.target.closest('.fdx');if(!x)return;ppGet().fit.splice(+x.dataset.i,1);ppSave();fdRender()});
+/* history */
+function hiFill(){const p=ppGet(),H=p.hist||[],ks=PF.filter(f=>H.some(h=>h.v[f[0]]!=null)),c=$('#hiK').value;$('#hiK').innerHTML=ks.length?ks.map(f=>`<option value="${f[0]}">${esc(f[1].replace(', mm',''))}</option>`).join(''):'<option value="">No history yet</option>';if(ks.some(f=>f[0]===c))$('#hiK').value=c;hiDraw()}
+function hiDraw(){const p=ppGet(),H=(p.hist||[]).slice().sort((a,b)=>a.d<b.d?-1:1),k=$('#hiK').value,sv=$('#hiSvg'),W=sv.clientWidth||600,Hh=sv.clientHeight||240;
+  if(!k){sv.innerHTML=`<text x="${W/2}" y="${Hh/2}" text-anchor="middle" fill="var(--mute)" font-size="14">Save measurements to start a chart</text>`;$('#hiList').textContent='';return}
+  const f=PF.find(x=>x[0]===k),U=f[2]==='mm'?'mm':mu(f[2]),pts=H.filter(h=>h.v[k]!=null).map(h=>[Date.parse(h.d),f[2]==='mm'?h.v[k]:toD(h.v[k],f[2]),h.d]);
+  const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);let x0=Math.min(...xs),x1=Math.max(...xs);if(x0===x1){x0-=864e5*15;x1+=864e5*15}let y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0)*.2||1;y0-=pad;y1+=pad;
+  const L=48,R=16,T=16,B=30,X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(Hh-T-B);let g='';
+  for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${Math.round(v*10)/10}</text>`}
+  g+=`<text x="${L}" y="${Hh-8}" font-size="12" fill="var(--mute)">${esc(pts[0][2])}</text><text x="${W-R}" y="${Hh-8}" font-size="12" text-anchor="end" fill="var(--mute)">${esc(pts[pts.length-1][2])}</text>`;
+  g+=`<polyline fill="none" stroke="var(--red)" stroke-width="2.5" points="${pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`+pts.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="4.5" fill="var(--tape)" stroke="var(--tink)"><title>${esc(q[2])}: ${Math.round(q[1]*10)/10} ${U}</title></circle>`).join('');
+  sv.setAttribute('viewBox',`0 0 ${W} ${Hh}`);sv.innerHTML=g;
+  $('#hiList').innerHTML=pts.map(q=>`${esc(q[2])}: ${Math.round(q[1]*10)/10} ${U}`).join(' · ')+(pts.length>1?` · change ${(pts[pts.length-1][1]-pts[0][1]>0?'+':'')}${Math.round((pts[pts.length-1][1]-pts[0][1])*10)/10} ${U}`:'')}
+const hiRO=new ResizeObserver(()=>hiDraw());hiRO.observe($('#hiSvg'));
+$('#hiLog').onclick=e=>{const p=ppGet();if(!Object.keys(p.v).length){e.target.textContent='Enter measurements first';setTimeout(()=>e.target.textContent="Save today's measurements",1800);return}const d=new Date().toISOString().slice(0,10);p.hist=(p.hist||[]).filter(h=>h.d!==d);p.hist.push({d,v:{...p.v}});ppSave();hiFill();e.target.textContent='Saved ✓';setTimeout(()=>e.target.textContent="Save today's measurements",1800)};
+$('#hiK').onchange=hiDraw;
+const ppForm0=ppForm;ppForm=function(){ppForm0();fdRender();hiFill();if(!$('#ppQRBox').hidden)$('#ppQRBox').hidden=true};
+/* size ruler */
+const RT=[['Kids US',C.shoeK.rows.map(r=>[r.foot,r.us])],['US men',C.shoeM.rows.map(r=>[r.foot,r.us])],['US women',C.shoeW.rows.map(r=>[r.foot,r.usw])],['UK',C.shoeM.rows.map(r=>[r.foot,r.uk])],['EU',[...C.shoeK.rows.filter(r=>r.foot<C.shoeM.rows[0].foot).map(r=>[r.foot,r.eu]),...C.shoeM.rows.map(r=>[r.foot,r.eu])]],['JP / cm',C.shoeM.rows.map(r=>[r.foot,r.jp])]];
+const RLO=3.5,RHI=13.5,rp=f=>(f-RLO)/(RHI-RLO)*100;
+function rulDraw(){const el=$('#rul'),W=el.clientWidth||800,ev=W<640?2:1;
+  el.innerHTML=RT.map(([n,pts])=>`<div class="rt"><span>${n}</span><div class="rtk">${pts.filter(([f,u])=>{const x=parseFloat(u);return Number.isInteger(x)&&x%ev===0&&!(n==='EU'&&x%(ev*2)!==0&&W<900)}).map(([f,u])=>`<i style="left:${rp(f)}%">${esc(String(u))}</i>`).join('')}<em></em></div></div>`).join('');rulCur()}
+function rulCur(){const mm=+$('#rulR').value,L=mm/25.4;$$('#rul em').forEach(e=>e.style.left=rp(L)+'%');
+  const near=pts=>{let b=null,bd=1;pts.forEach(([f,u])=>{const d=Math.abs(f-L);if(d<bd){bd=d;b=u}});return bd<.2?b:'—'};
+  $('#rulOut').innerHTML=`<div class="cells"><div class="cell on"><span>Foot length</span><b>${fv(L,'in')} ${mu('in')}</b></div>${RT.map(([n,pts])=>`<div class="cell"><span>${n}</span><b>${esc(String(near(pts)))}</b></div>`).join('')}</div>`}
+$('#rulR').oninput=rulCur;const rulRO=new ResizeObserver(()=>rulDraw());rulRO.observe($('#rul'));rulDraw();
+/* size difference */
+const SDS=[['US men',C.shoeM,'us'],['US women',C.shoeW,'usw'],['UK',C.shoeM,'uk'],['EU',C.shoeM,'eu'],['JP / cm',C.shoeM,'jp'],['Kids US',C.shoeK,'us']];
+['A','B'].forEach((x,i)=>{$('#sd'+x+'1').innerHTML=SDS.map((q,j)=>`<option value="${j}">${q[0]}</option>`).join('');$('#sd'+x+'1').value=i?'1':'0';const fill=()=>{const q=SDS[+$('#sd'+x+'1').value];const vals=[...new Set(q[1].rows.map(r=>String(r[q[2]])))];$('#sd'+x+'2').innerHTML=vals.map(v=>`<option>${esc(v)}</option>`).join('');$('#sd'+x+'2').value=vals.includes('9')?'9':vals[Math.floor(vals.length/2)]};fill();$('#sd'+x+'1').onchange=()=>{fill();sdCalc()};$('#sd'+x+'2').onchange=sdCalc});
+function sdCalc(){const g=x=>{const q=SDS[+$('#sd'+x+'1').value],v=$('#sd'+x+'2').value,r=q[1].rows.find(r=>String(r[q[2]])===v);return [q[0]+' '+v,r.foot]};const [a,fa]=g('A'),[b,fb]=g('B'),d=fb-fa,hs=Math.round(Math.abs(d)/(1/6)*2)/2/2;
+  $('#sdOut').innerHTML=`<h4>${esc(b)} vs ${esc(a)}</h4><p class="big num">${Math.abs(d)<.03?'Same length':(d>0?'+':'−')+fv(Math.abs(d),'in')+' '+mu('in')}</p><p>${Math.abs(d)<.03?'These sizes fit the same foot.':`About ${hs} US size${hs===1?'':'s'} ${d>0?'longer':'shorter'} (${Math.round(Math.abs(d)*25.4)} mm). One US half size is about 4.2 mm; one EU size is 6.7 mm.`}</p>`}
+sdCalc();
+/* growth forecast */
+function gfore(){const a=num('#grA'),m=num('#grM'),o=$('#grOut');if(a==null||m==null)return;const i=C.shoeK.rows.findIndex(r=>r.us===$('#grS').value);let acc=0;for(let k=0;k<m;k++){const ag=a+k;acc+=1/(ag<15?2:ag<24?3:ag<36?4:ag<72?5:6)}const steps=Math.round(acc),r=C.shoeK.rows[Math.min(C.shoeK.rows.length-1,i+steps)];const d=new Date();d.setMonth(d.getMonth()+m);
+  o.insertAdjacentHTML('beforeend',`<h4>Forecast for ${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h4><p class="big num" style="font-size:clamp(28px,4vw,40px)">US ${esc(r.us)}</p><p>EU ${r.eu} · UK ${esc(r.uk)}: about ${steps} half size${steps===1?'':'s'} of growth. Good for buying gifts or seasonal shoes ahead of time.</p>`)}
+const grow0=growCalc;$('#grA').oninput=()=>{grow0();gfore()};$('#grS').onchange=()=>{grow0();gfore()};$('#grM').oninput=()=>{grow0();gfore()};
+calcs.push(()=>{rulCur();sdCalc();hiDraw()});ppForm();
+/* ---------- family, backup ---------- */
+function famRender(){const all=PP.map(p=>[p,ppCalc(p)]),keys=[];all.forEach(([p,S])=>S.forEach(([t,it])=>it.forEach(([a])=>{const k=t+'|'+a;if(!keys.includes(k)&&a!=='By brand'&&a!=='Note')keys.push(k)})));
+  const val=(S,k)=>{const [t,a]=k.split('|');const sec=S.find(x=>x[0]===t);const it=sec&&sec[1].find(x=>x[0]===a);return it?it[1]:''};
+  $('#famT').innerHTML=keys.length?`<thead><tr><th>Size</th>${all.map(([p])=>`<th>${esc(p.name||'Unnamed')}</th>`).join('')}</tr></thead><tbody>${keys.map(k=>`<tr><td>${esc(k.replace('|',': '))}</td>${all.map(([,S])=>`<td class="wrapc" style="min-width:180px">${esc(val(S,k))}</td>`).join('')}</tr>`).join('')}</tbody>`:'<tbody><tr><td class="wrapc" style="font-weight:400;color:var(--mute)">Add measurements to a passport to see everyone side by side.</td></tr></tbody>';
+  famRender.txt=['Size\t'+all.map(([p])=>p.name).join('\t'),...keys.map(k=>k.replace('|',': ')+'\t'+all.map(([,S])=>val(S,k)).join('\t'))].join('\n')}
+$('#famCopy').onclick=e=>copy(famRender.txt||'',e.target);
+$('#ppExp').onclick=e=>copy('SIZEWISE1'+JSON.stringify(PP),e.target);
+$('#ppImpB').onclick=()=>{$('#ppImpBox').hidden=!$('#ppImpBox').hidden};
+$('#ppImpGo').onclick=()=>{const m=$('#ppImpMsg');try{const raw=$('#ppImpT').value.trim().replace(/^SIZEWISE1/,'');const arr=JSON.parse(raw);if(!Array.isArray(arr))throw 0;let n=0;arr.forEach(x=>{if(x&&typeof x==='object'&&x.v&&typeof x.v==='object'){const clean={};PF.forEach(f=>{const q=parseFloat(x.v[f[0]]);if(!isNaN(q))clean[f[0]]=q});PP.push({id:Date.now()+n,name:String(x.name||'Imported').slice(0,60),who:['w','m','k'].includes(x.who)?x.who:'w',v:clean,fit:Array.isArray(x.fit)?x.fit.slice(0,200).map(e=>({d:String(e.d||'').slice(0,10),b:String(e.b||'').slice(0,60),t:String(e.t||'Other').slice(0,20),s:String(e.s||'').slice(0,20),f:[-1,0,1].includes(e.f)?e.f:0})):[],hist:Array.isArray(x.hist)?x.hist.slice(0,500).filter(h=>h&&h.v).map(h=>({d:String(h.d||'').slice(0,10),v:Object.fromEntries(PF.map(f=>[f[0],parseFloat(h.v[f[0]])]).filter(q=>!isNaN(q[1])))})):[]});n++}});ppSave();ppForm();m.textContent=n?`Added ${n} passport${n>1?'s':''}.`:'No passports found in that text.';$('#ppImpT').value=''}catch(e){m.textContent='That doesn’t look like a Sizewise backup.'}};
+const ppForm1=ppForm;ppForm=function(){ppForm1();famRender()};
+const ppCalc1=ppCalc;ppCalc=function(a){const r=ppCalc1(a);if(!a)famRender();return r};
+/* ---------- baby planner ---------- */
+function bgCalc(){const b=$('#bgB').value,w=$('#bgW').value,o=$('#bgOut');if(!b||!w){o.innerHTML=empty('Enter both dates.');return}
+  const mo=(Date.parse(w)-Date.parse(b))/(864e5*30.44);if(mo<0){o.innerHTML=empty('The baby isn’t born yet on that date: choose Newborn or 0–3M for the first weeks.');return}
+  const lab=mo<1?['Newborn','0–3M']:mo<3?['0–3M','3–6M']:mo<6?['3–6M','6–9M']:mo<9?['6–9M','9–12M']:mo<12?['9–12M','12–18M']:mo<18?['12–18M','18–24M']:mo<24?['18–24M','2T']:mo<36?['2T','3T']:['3T','4T'];
+  const r=C.baby.rows.find(x=>x.us===lab[0].replace('9–12M','9–12M'))||C.toddler.rows.find(x=>x.us===lab[0]);
+  o.innerHTML=`<h4>Baby will be about ${Math.floor(mo)} months old</h4><p class="big num">${esc(lab[0])}</p>${r?`<p>${line(r.us.endsWith('T')?C.toddler:C.baby,r,['uk','eu','h','wt'])}</p>`:''}<p>If the outfit should last a season, or the baby is long for their age, buy <b>${esc(lab[1])}</b>. Many brands label by weight and height as well; those beat age.</p>${saveBtn('Baby gift',`${lab[0]} (or ${lab[1]}) for ${w}`)}`}
+['#bgB','#bgW'].forEach(i=>$(i).onchange=bgCalc);(()=>{const d=new Date();$('#bgB').value=new Date(d.getTime()-864e5*60).toISOString().slice(0,10);$('#bgW').value=new Date(d.getTime()+864e5*90).toISOString().slice(0,10)})();
+/* ---------- fit help ---------- */
+const sisterOf=(sz,db,dc)=>{const m=String(sz||'').toUpperCase().replace(/\s/g,'').match(/^(\d{2})([A-Z]+|DD|DDD)$/);if(!m)return null;const b=+m[1],i=CUS.findIndex(c=>c.split(' / ')[0]===m[2]);if(i<0)return null;const j=Math.max(0,Math.min(14,i+dc));return (b+db)+CUS[j].split(' / ')[0]};
+const TB=[['Band rides up at the back',0,'The band is too loose, so it can’t anchor the bra.','Go down a band and up a cup to keep the same cup volume.',-2,1],['Band digs in or feels hard to breathe in',0,'The band is too tight.','Go up a band and down a cup, or try a bra extender first.',2,-1],['Cups gape or wrinkle',0,'The cups are too big, or the cup shape doesn’t suit you.','Go down a cup; if gaping is only at the top, try a balconette or plunge shape instead.',0,-1],['Breast spills over the top or sides',0,'The cups are too small.','Go up a cup, same band.',0,1],['Underwire sits on breast tissue at the sides',0,'The cups are too small or the wires too narrow.','Go up a cup; if it persists, try a brand with wider wires.',0,1],['Centre gore doesn’t lie flat against the breastbone',0,'Usually the cups are too small (or the gore is too high for your shape).','Go up a cup, or try a plunge style with a lower centre.',0,1],['Straps dig into the shoulders',0,'The band is too loose, so the straps carry the weight.','Go down a band and up a cup; loosen straps slightly.',-2,1],['Straps keep slipping off',0,'Straps are loose or set too wide for your shoulders.','Tighten the straps; try a style with closer-set straps or a racerback.',0,0]];
+$('#tbP').innerHTML=TB.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('');
+function tbCalc(){const x=TB[+$('#tbP').value],sz=$('#tbS').value.trim(),ns=(x[4]||x[5])?sisterOf(sz,x[4],x[5]):null;
+  $('#tbOut').innerHTML=`<h4>Likely cause</h4><p>${esc(x[2])}</p><h4>Fix</h4><p>${esc(x[3])}</p>${ns?`<h4>Try</h4><p class="big num">${esc(ns)}</p><p class="note">From ${esc(sz.toUpperCase())}. Check the fit on the loosest hook.</p>`:sz&&(x[4]||x[5])?'<p class="note">Enter a size like 34C to see the exact size to try.</p>':''}`}
+$('#tbP').onchange=tbCalc;$('#tbS').oninput=tbCalc;
+const TS=[['Heel slips when walking','Too long, or the heel is wider than your heel.','Try ½ size down or a narrower width; use heel-lock (runner’s loop) lacing or heel grips.'],['Toes touch the end','Too short.','Go ½ size up. Keep a thumb’s width (about 1–1.5 cm) beyond the longest toe.'],['Pinching at the sides or little toe','Too narrow, not too short.','Choose a wider width (men’s D → 2E, women’s B → D) rather than a longer size.'],['Pressure across the top of the foot','Low-volume shoe or tight lacing.','Skip eyelets over the pressure point, use a thinner insole, or try a higher-volume model.'],['Black toenails after running or hiking','Toes hit the front on downhills, or the foot slides forward.','Go ½ size up and lock the heel with runner’s loop lacing.'],['Blisters at the back of the heel','Heel moves or the heel counter rubs.','Check length first; then heel-lock lacing, thinner socks or a different heel shape.'],['Arch or ball-of-foot pain','Lack of support or cushioning for your foot type.','Try a supportive insole or a model with more support; persistent pain is worth a podiatrist visit.'],['Feet go numb','Too tight in width or laced too hard.','Loosen lacing, try a wider width, and size for your foot at the end of the day.']];
+$('#tsP').innerHTML=TS.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('');
+const tsCalc=()=>{const x=TS[+$('#tsP').value];$('#tsOut').innerHTML=`<h4>Likely cause</h4><p>${esc(x[1])}</p><h4>Fix</h4><p>${esc(x[2])}</p>`};$('#tsP').onchange=tsCalc;
+const TC=[['Shirt or blouse gapes between buttons','Too small across the chest or bust.','Size up, and have the waist taken in if it’s then loose.'],['Shoulder seams hang past the shoulder','Too big in the shoulders, which is hard to alter.','Size down; choose jackets and shirts by shoulder fit.'],['Sleeves or legs too short','Proportions, not size.','Look for tall or long fittings rather than a bigger size.'],['Trousers gape at the back of the waist','Hips and seat larger relative to waist.','Try a curvy fit, or buy for hips and have the waist taken in (easy).'],['Tight at thighs, loose at waist','Same as above: cut doesn’t match your shape.','Size for thighs and hips; take in the waist.'],['Jacket shows an X of creases when buttoned','Too tight at the waist.','Size up, or let out the side seams if allowance exists.'],['Dress fits bust but is loose at the waist','Sized to the larger measurement, as it should be.','Keep the size; take in the waist.'],['Collar too tight to button','Neck size too small.','Go up ½ in (1 cm) in collar size; slim-fit cuts in that collar if the body is loose.']];
+$('#tcP').innerHTML=TC.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('');
+const tcCalc=()=>{const x=TC[+$('#tcP').value];$('#tcOut').innerHTML=`<h4>Likely cause</h4><p>${esc(x[1])}</p><h4>Fix</h4><p>${esc(x[2])}</p>`};$('#tcP').onchange=tcCalc;
+calcs.push(bgCalc,famRender);[bgCalc,tbCalc,tsCalc,tcCalc,famRender].forEach(f=>f());
+/* ---------- developer icons ---------- */
+{const Y='#F6C945',K='#1B1A17',R='#C4301C',W='#FFFFFF';
+const ticks=(x0,x1,base,n,col,wd,hs)=>{let o='';for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,h=hs(i);o+=`<line x1="${x}" y1="${base}" x2="${x}" y2="${base-h}" stroke="${col}" stroke-width="${wd}"/>`}return o};
+const foot=(dx,dy,sc,col)=>`<g transform="translate(${dx} ${dy}) scale(${sc})" fill="${col}"><path d="M256 150C330 150 350 230 340 300C330 380 320 440 256 440C192 440 186 380 176 300C166 230 182 150 256 150Z"/><circle cx="204" cy="128" r="24"/><circle cx="242" cy="110" r="19"/><circle cx="277" cy="108" r="16"/><circle cx="306" cy="118" r="14"/><circle cx="329" cy="135" r="12"/></g>`;
+const ICONS=[
+['Tape measure',Y,`<rect x="64" y="356" width="384" height="22" fill="${K}"/>`+ticks(76,436,356,12,K,14,i=>i%4===0?150:i%2===0?100:64)+`<line x1="256" y1="356" x2="256" y2="190" stroke="${R}" stroke-width="16"/>`],
+['Tape roll',K,`<rect x="220" y="330" width="232" height="56" fill="${Y}"/>`+ticks(240,440,386,10,K,6,i=>i%2?16:28)+`<circle cx="220" cy="248" r="138" fill="${Y}"/><circle cx="220" cy="248" r="44" fill="${K}"/>`],
+['Footprint',Y,foot(0,10,1,K)],
+['Sneaker',W,`<path d="M72 330V246Q72 214 104 214H196L250 266Q330 298 412 300Q446 302 446 330Z" fill="${K}"/><rect x="64" y="326" width="390" height="46" rx="23" fill="${R}"/><path d="M206 236l22 22M224 222l22 22M242 208l22 22" stroke="${Y}" stroke-width="12"/>`],
+['T-shirt',Y,`<path d="M176 112H216Q256 156 296 112H336L436 180 394 250 352 226V416H160V226L118 250 76 180Z" fill="${K}"/>`],
+['Hanger',K,`<path d="M256 204V178Q256 144 284 144Q312 144 312 170M256 204L92 344H420Z" fill="none" stroke="${Y}" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>`],
+['Ring',R,`<circle cx="256" cy="306" r="112" fill="none" stroke="${W}" stroke-width="38"/><path d="M256 96L306 150 256 204 206 150Z" fill="${Y}"/>`],
+['Convert arrows',Y,`<path d="M110 196H352" stroke="${K}" stroke-width="40"/><path d="M344 136L430 196 344 256Z" fill="${K}"/><path d="M402 316H160" stroke="${R}" stroke-width="40"/><path d="M168 256L82 316 168 376Z" fill="${R}"/>`],
+['Small, medium, large',Y,`<rect x="72" y="328" width="64" height="64" fill="${K}"/><rect x="160" y="280" width="112" height="112" fill="${R}"/><rect x="296" y="216" width="176" height="176" fill="${W}" stroke="${K}" stroke-width="14"/>`],
+['Dimension line',K,`<path d="M100 256H412" stroke="${Y}" stroke-width="26"/><path d="M150 206L84 256 150 306ZM362 206L428 256 362 306Z" fill="${Y}"/><path d="M68 160V352M444 160V352" stroke="${Y}" stroke-width="22"/>`],
+['Globe',Y,`<circle cx="256" cy="256" r="156" fill="none" stroke="${K}" stroke-width="28"/><ellipse cx="256" cy="256" rx="64" ry="156" fill="none" stroke="${K}" stroke-width="20"/><path d="M100 256H412M128 180H384M128 332H384" stroke="${K}" stroke-width="18"/>`],
+['Dress',K,`<path d="M214 92H298L306 176Q302 202 288 218L396 432H116L224 218Q210 202 206 176Z" fill="${Y}"/>`],
+['Cap',W,`<path d="M132 316Q132 160 256 160Q380 160 380 316Z" fill="${K}"/><path d="M132 312H452Q452 356 402 356H132Z" fill="${R}"/><circle cx="256" cy="158" r="16" fill="${K}"/>`],
+['Sock',R,`<path d="M196 72H316V292Q316 334 344 352L404 392Q446 422 416 456Q384 488 342 458L238 388Q196 362 196 316Z" fill="${W}"/><rect x="196" y="72" width="120" height="60" fill="${Y}"/>`],
+['Size rings',K,`<circle cx="256" cy="256" r="58" fill="none" stroke="${Y}" stroke-width="26"/><circle cx="256" cy="256" r="118" fill="none" stroke="${W}" stroke-width="26"/><circle cx="256" cy="256" r="178" fill="none" stroke="${R}" stroke-width="26"/>`],
+['Size passport',Y,`<rect x="140" y="88" width="232" height="336" rx="20" fill="${K}"/>`+[...Array(11)].map((_,i)=>`<line x1="164" y1="${124+i*26}" x2="${164+(i%2?26:50)}" y2="${124+i*26}" stroke="${Y}" stroke-width="8"/>`).join('')+`<circle cx="292" cy="256" r="44" fill="none" stroke="${Y}" stroke-width="14"/>`],
+['Foot and ruler',W,`<rect x="80" y="72" width="72" height="368" fill="${R}"/>`+[...Array(13)].map((_,i)=>`<line x1="80" y1="${92+i*28}" x2="${80+(i%2?24:44)}" y2="${92+i*28}" stroke="${W}" stroke-width="8"/>`).join('')+foot(110,40,.86,K)],
+['Foot gauge',K,`<path d="M112 408V104H196V324H408V408Z" fill="${Y}"/>`+[...Array(9)].map((_,i)=>`<line x1="112" y1="${132+i*22}" x2="${112+(i%2?22:40)}" y2="${132+i*22}" stroke="${K}" stroke-width="7"/>`).join('')+`<rect x="268" y="270" width="92" height="40" rx="8" fill="${R}"/>`],
+['Tape S',K,`<path d="M354 160Q354 104 256 104Q158 104 158 178Q158 250 256 256Q354 262 354 336Q354 408 256 408Q158 408 158 352" fill="none" stroke="${Y}" stroke-width="64" stroke-linecap="butt"/><path d="M354 160Q354 104 256 104Q158 104 158 178Q158 250 256 256Q354 262 354 336Q354 408 256 408Q158 408 158 352" fill="none" stroke="${K}" stroke-width="64" stroke-dasharray="5 31"/>`],
+['Size chart',Y,[...Array(9)].map((_,i)=>{const x=106+(i%3)*104,y=106+Math.floor(i/3)*104;return `<rect x="${x}" y="${y}" width="92" height="92" fill="${i===4?R:i<3?K:W}"/>`}).join('')]];
+const svgOf=([n,bg,body])=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>Sizewise: ${n}</title><rect width="512" height="512" fill="${bg}"/>${body}</svg>`;
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('#fav').href='data:image/svg+xml,'+encodeURIComponent(svgOf(ICONS[0]));
+$('#icons').innerHTML=ICONS.map((ic,i)=>`<div class="ico"><div class="sq">${svgOf(ic).replace('width="512" height="512"','role="img" aria-label="'+esc(ic[0])+' icon"')}</div><b>${i+1}. ${esc(ic[0])}</b><div class="row"><button class="btn solid" type="button" data-png="${i}">PNG</button><button class="btn" type="button" data-svg="${i}">SVG</button><button class="btn" type="button" data-cp="${i}">Copy SVG</button></div></div>`).join('');
+const save=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+const png=(i,N)=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.drawImage(im,0,0,N,N);c.toBlob(b=>b?(save(b,`sizewise-icon-${String(i+1).padStart(2,'0')}-${slug(ICONS[i][0])}-${N}.png`),res()):rej(),'image/png')};im.onerror=rej;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgOf(ICONS[i]))});
+$('#icons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const N=+$('#icSz').value;
+  if(b.dataset.png){png(+b.dataset.png,N).then(()=>{b.textContent='Saved ✓';setTimeout(()=>b.textContent='PNG',1600)}).catch(()=>{$('#icMsg').textContent='This viewer blocked the download. Open the published site, or use Copy SVG.'})}
+  else if(b.dataset.svg){const i=+b.dataset.svg;save(new Blob([svgOf(ICONS[i])],{type:'image/svg+xml'}),`sizewise-icon-${String(i+1).padStart(2,'0')}-${slug(ICONS[i][0])}.svg`)}
+  else if(b.dataset.cp)copy(svgOf(ICONS[+b.dataset.cp]),b)});
+$('#icAll').onclick=async e=>{const N=+$('#icSz').value;e.target.disabled=true;for(let i=0;i<ICONS.length;i++){e.target.textContent=`Saving ${i+1} of 20…`;try{await png(i,N)}catch(_){}await new Promise(r=>setTimeout(r,350))}e.target.textContent='Download all 20 PNGs';e.target.disabled=false};}
+/* ---------- units toggle ---------- */
+function setUnit(u,convert){if(convert&&u!==unit){$$('input[data-t]').forEach(i=>{const v=parseFloat(i.value);if(isNaN(v))return;const t=i.dataset.t;const k=t==='in'?2.54:0.45359237;i.value=+(u==='cm'?v*k:v/k).toFixed(1)})}
+  unit=u;store.set('unit',u);$('#uIn').setAttribute('aria-pressed',u==='in');$('#uCm').setAttribute('aria-pressed',u==='cm');
+  $$('.u-in').forEach(s=>s.textContent=mu('in'));$$('.u-lb').forEach(s=>s.textContent=mu('lb'));refresh.forEach(f=>f());calcs.forEach(f=>f())}
+$('#uIn').onclick=()=>setUnit('in',1);$('#uCm').onclick=()=>setUnit('cm',1);
+
+/* ---------- guide content ---------- */
+const HOW=[['Bust','Around the fullest part of the chest, tape level across the back, arms relaxed.'],['Underbust','Snug around the ribcage directly under the bust; exhale normally.'],['Waist','Around the natural waist, the narrowest point above the belly button.'],['Hips','Around the fullest part of the hips and seat, feet together.'],['Chest (men)','Under the arms around the broadest part of the chest and shoulder blades.'],['Neck','Around the base of the neck where a collar sits, one finger under the tape.'],['Sleeve','From the centre back of the neck, over the shoulder, to the wrist bone with the arm slightly bent.'],['Inseam','From the crotch seam to the ankle bone; or measure a pair of trousers that fit.'],['Head','Around the head 1 cm above the ears and eyebrows, across the back bump.'],['Hand','Around the palm at the knuckles, thumb excluded, on your dominant hand.'],['Finger','Around the base of the finger at the end of the day, when fingers are largest.'],['Height (kids)','Back against a wall without shoes; mark the top of the head with a flat book.']];
+$('#howto').innerHTML=HOW.map(h=>`<li><h3>${h[0]}</h3><p class="mute">${h[1]}</p></li>`).join('');
+const FAQ=[['Why does my size change between brands?','There is no legally enforced standard for most clothing and shoe sizes. Each brand grades its patterns and shoe lasts from its own fit model, and many have shifted larger over time ("vanity sizing"). Use measurements, then the brand’s own chart.'],
+['Are EU shoe sizes the same for men and women?','Yes. EU (Paris point) sizes are unisex: a men’s EU 40 and women’s EU 40 are the same length. Only US sizes split by gender.'],
+['How do I convert men’s to women’s shoes?','Add 1.5 to a men’s US size to get the women’s US size (men’s 8 = women’s 9.5). Some brands use 1 or 2. Unisex sneakers are often labelled in men’s sizes.'],
+['What is Mondopoint?','The ISO 9407 system: foot length in millimetres, sometimes with width. It is used for ski boots, military footwear, and is the basis of Japanese, Korean and Chinese shoe sizes.'],
+['How much room should shoes have?','About a thumb’s width (1–1.5 cm, ½ in) beyond the longest toe. Running and hiking shoes often need half a size more, since feet swell; children need 1–1.5 cm of growing room.'],
+['My feet are two different sizes. Which do I use?','Fit the larger foot and use an insole or thicker sock on the smaller one.'],
+['Why are UK women’s clothes 4 numbers above US?','The two systems started from different base sizes. A US 8 is a UK 12 and an EU 40 (French) / 38 (German).'],
+['Do Asian clothing sizes run small?','Usually. Japanese, Korean and Chinese labels are commonly about one size smaller than the same US letter. Check the chest or bust measurement in the chart.'],
+['What is the difference between 4T and size 4?','4T is cut fuller for toddlers in diapers; kids’ size 4 is longer and slimmer for preschoolers.'],
+['Should I size a ring up for a wide band?','Bands 6 mm and wider fit tighter; most people go up ¼ to ½ size. Measure at the end of a warm day for comfort.'],
+['Is a bra band supposed to be tight?','The band carries most of the support. A new bra should fit level and snug on the loosest hook, so you can tighten it as it stretches.'],
+['How accurate are these charts?','They reflect standard conversion formulas and widely used retail charts, accurate to about half a size for shoes and one size for clothing. Brand charts and trying on are the final word.']];
+$('#faq').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* ---------- tape picture ---------- */
+(()=>{let s='<rect width="2600" height="64" fill="#f9d35f"/>';const px=40;
+  for(let mm=0;mm<=650;mm++){const x=mm*px/10;const h=mm%10===0?18:mm%5===0?12:7;s+=`<line x1="${x}" y1="64" x2="${x}" y2="${64-h}" stroke="#1b1a17" stroke-width="${mm%10?1:1.5}"/>`;if(mm%10===0&&mm)s+=`<text x="${x}" y="40" font-family="Archivo Narrow,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="${mm%100?'#1b1a17':'#c4301c'}">${mm/10}</text>`}
+  const ip=px*2.54;for(let q=0;q<=2600/ip*8;q++){const x=q*ip/8;const h=q%8===0?16:q%4===0?11:q%2===0?7:4;s+=`<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#1b1a17"/>`;if(q%8===0&&q)s+=`<text x="${x+4}" y="26" font-family="Archivo Narrow,sans-serif" font-weight="700" font-size="12" fill="#c4301c">${q/8}"</text>`}
+  $('#tape').innerHTML=s})();
+
+setUnit(unit,0);renderMine();renderRecent();
+$$('.view:not(#v-home) h1').forEach(h=>{const b=document.createElement('button');b.type='button';b.className='btn';b.style.cssText='margin-top:4px;min-height:38px;font-size:13px';b.textContent='Copy link to this page';b.onclick=()=>copy(location.href.split('#')[0]+'#'+h.closest('.view').id.slice(2),b);h.parentElement.appendChild(b)});
+{const sec=$('#v-passport .sec');['ppQRBox','ppFig','fdB','hiLog','famT'].forEach(id=>{const c=$('#'+id).closest('.card');if(c)sec.appendChild(c)})}
+{const sec=$('#v-shoes .sec'),O=['Find your shoe size from foot length',"Men's shoe sizes","Women's shoe sizes",'Cross-brand shoe converter','Brand fit tips: whole sizes and unisex labels','Shoe width calculator','Shoe widths','Size ruler','Size difference'];O.forEach(t=>{const c=[...sec.children].find(x=>x.querySelector(':scope>h2')?.textContent===t);if(c)sec.appendChild(c)})}
+$$('.view:not(#v-home)').forEach(v=>{const cards=[...v.querySelectorAll('.sec>.card')].filter(c=>c.querySelector(':scope>h2, :scope>div>h2'));if(cards.length<4)return;const nav=document.createElement('nav');nav.className='jump';nav.setAttribute('aria-label','On this page');nav.innerHTML='<span>On this page:</span>'+cards.map((c,i)=>`<button type="button" data-j="${i}">${esc((c.querySelector('h2').textContent).replace(/ sizes$/,'').replace(/^(.{34}).+$/,'$1…'))}</button>`).join('');nav.onclick=e=>{const b=e.target.closest('button[data-j]');if(b){const c=cards[+b.dataset.j];c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}};v.querySelector('.sec>div').appendChild(nav)});
+if(!location.hash){const v=store.get('view','home');if(v!=='home')location.hash=v}
+route();
+}
+</script>
+<script>window.KIT_SITE={"name": "Sizewise", "key": "sizewise", "tagline": "Clothing and shoe sizes for every country", "description": "Sizewise converts clothing, shoe, ring and hat sizes between countries and brands in seconds, so you order the right size the first time.", "chips": ["👟 Shoes", "👕 Clothing", "💍 Rings", "🌍 Every country"], "share": "Sizewise converts clothing and shoe sizes for every country. Try it free:", "freeNote": "Every size converter stays free for everyone."};</script><script src="/kit/shell.js?v=2"></script>
+</body>
+</html>

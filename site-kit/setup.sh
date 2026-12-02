@@ -1,7 +1,7 @@
 #!/bin/sh
 # Turns a fresh copy of the Site Kit into one site. Usage: sh setup.sh <site-key> <commit-sha> "<Site Name>"
 set -e
-KEY="$1"; SHA="$2"; NAME="$3"
+KEY="$1"; SHA="$2"; NAME="$3"; SLUG="${4:-$1}"
 R="https://raw.githubusercontent.com/DavidLi777/davids-app-installers/$SHA/site-kit"
 # 1. rename the kit's placeholder name everywhere in the code
 grep -rlI --exclude-dir=node_modules -e "UltimaVPN" -e "ultimavpn" src public base44 2>/dev/null | while read f; do
@@ -20,4 +20,5 @@ if curl -fsSL "$R/sites/$KEY/files.txt" -o /tmp/files.txt 2>/dev/null; then
   while read f; do [ -n "$f" ] || continue; mkdir -p "public/$(dirname "$f")"; curl -fsSL "$R/sites/$KEY/files/$f" -o "public/$f"; done < /tmp/files.txt
 fi
 sed -i "s/const CACHE = \"[^\"]*\"/const CACHE = \"$KEY-v1\"/" public/sw.js
+sed -i "s#https://$KEY.base44.app#https://$SLUG.base44.app#g" src/site.config.js public/index.html
 echo "setup done for $NAME ($KEY)"

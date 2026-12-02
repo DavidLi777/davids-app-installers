@@ -1,0 +1,20 @@
+
+/* ---- Any screen, any orientation (Site Kit) ---- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, video, iframe, canvas, svg { max-width: 100%; }
+img, video { height: auto; }
+.btn { max-width: 100%; }
+.row > * { min-width: 0; }
+h1, h2, h3, .h1, .h2, .h3, p, li, a { overflow-wrap: break-word; }
+table { max-width: 100%; }
+pre { white-space: pre-wrap; word-break: break-word; }
+@media (max-width: 480px) {
+  .btn { white-space: normal; height: auto; text-align: center; line-height: 1.25; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .sect { padding-top: 20px; padding-bottom: 20px; }
+}
+/* Big desktops, 4K monitors and TVs: scale the whole page up so nothing looks tiny. */
+@media (min-width: 2200px) and (min-height: 1100px) { body { zoom: 1.2; } }
+@media (min-width: 3000px) and (min-height: 1500px) { body { zoom: 1.5; } }
+@media (min-width: 3800px) and (min-height: 2000px) { body { zoom: 1.8; } }

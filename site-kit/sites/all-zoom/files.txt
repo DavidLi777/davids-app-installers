@@ -1,0 +1,4 @@
+az.js
+icons.js
+pagetools.js
+vendor/jszip.min.js

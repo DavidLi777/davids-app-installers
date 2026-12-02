@@ -15,5 +15,9 @@ curl -fsSL "$R/sites/$KEY/index.html" -o public/index.html
 curl -fsSL "$R/sites/$KEY/manifest.webmanifest" -o public/manifest.webmanifest
 curl -fsSL "$R/sites/$KEY/favicon.ico" -o public/favicon.ico
 for i in favicon-32.png apple-touch-icon.png icon-192.png icon-512.png icon-maskable-512.png; do curl -fsSL "$R/sites/$KEY/icons/$i" -o "public/icons/$i"; done
+# the app's own extra files (scripts, data, images), if it has any
+if curl -fsSL "$R/sites/$KEY/files.txt" -o /tmp/files.txt 2>/dev/null; then
+  while read f; do [ -n "$f" ] || continue; mkdir -p "public/$(dirname "$f")"; curl -fsSL "$R/sites/$KEY/files/$f" -o "public/$f"; done < /tmp/files.txt
+fi
 sed -i "s/const CACHE = \"[^\"]*\"/const CACHE = \"$KEY-v1\"/" public/sw.js
 echo "setup done for $NAME ($KEY)"

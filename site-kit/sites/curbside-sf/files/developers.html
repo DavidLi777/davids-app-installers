@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b6b3a">
+<title>Curbside SF: Developers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a plain developer page; the icons are the picture.
+   IDEA: a sheet of street-sign blanks laid out for picking.
+   PICTURE: the 20-icon gallery itself, large, at the top.
+   COLOUR and TYPE: sign green header, white sheet; Overpass.
+   LAYOUT: header, gallery grid that reflows from 1 to 5 columns, then data notes. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f2,#111412);--panel:light-dark(#fff,#1a1e1b);--ink:light-dark(#141815,#e9ece9);--mute:light-dark(#5b645e,#9aa49d);--line:light-dark(#dde1dd,#2c322e);--sign:#0b6b3a;--chip:light-dark(#eef1ee,#232925)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:light-dark(#0b5d33,#6fd39b)}
+header{background:var(--sign);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 22px}
+header .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;max-width:1240px;margin:auto}
+header h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}
+header p{margin:4px 0 0;opacity:.9;max-width:62ch}
+header a{color:#fff;font-weight:600;margin-left:auto;border:1px solid #ffffff66;border-radius:8px;padding:10px 14px;text-decoration:none;white-space:nowrap}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 64px}
+h2{font-size:24px;margin:30px 0 8px;line-height:1.15}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 18px}
+.bar label{font-weight:600;color:var(--mute);font-size:14px}
+select,button{font:inherit;color:inherit}
+select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 10px;min-height:44px;font-size:16px}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px 12px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.btn.pri{background:var(--sign);color:#fff;border-color:var(--sign)}
+.btn:focus-visible,select:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.card.sel{outline:3px solid var(--sign);outline-offset:-1px}
+.art{aspect-ratio:1;border-radius:22%;overflow:hidden;box-shadow:0 6px 18px #0002;cursor:pointer}
+.art svg{width:100%;height:100%;display:block}
+.card b{font-size:17px}.card span{color:var(--mute);font-size:14px;display:block;line-height:1.3}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .btn{flex:1;min-height:40px}
+.num{color:var(--mute);font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:12px}
+code{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:14px;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;display:none;max-width:90vw;z-index:10}
+.scroll{overflow-x:auto}
+@media(max-width:600px){header a{margin-left:0}.acts .btn{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.art{transition:transform .15s}.art:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<header><div class="row"><div><h1>Curbside SF for developers</h1><p>App icons, data sources and the details you need to build on Curbside.</p></div><a href="./">← Back to the map</a></div></header>
+<main>
+ <h2>Pick an app icon</h2>
+ <p class="num">20 simple, square icons. Each downloads as a full-bleed square PNG at the size you choose (corners stay square so app stores and launchers can round them), or as a scalable SVG.</p>
+ <div class="bar">
+  <label for="size">PNG size</label>
+  <select id="size"><option value="512">512 × 512</option><option value="1024" selected>1024 × 1024</option><option value="2048">2048 × 2048</option><option value="4096">4096 × 4096</option></select>
+  <button class="btn" id="allPng">Download all PNGs</button><button class="btn" id="allSvg">Download all SVGs</button>
+ </div>
+ <div class="grid" id="grid"></div>
+
+ <h2>Data sources</h2>
+ <div class="scroll"><table><thead><tr><th>Layer</th><th>Source</th><th>License</th></tr></thead><tbody>
+  <tr><td>Street sweeping schedule, every block side</td><td>San Francisco Public Works via DataSF (yhqp-riqs), updated 2026-05-14</td><td>Public domain (PDDL)</td></tr>
+  <tr><td>Meter posts, colored-cap meter schedules, loading zones, ticket timing, sweeper GPS passes, routes, hill grades</td><td>DataSF, SFMTA and USGS data, precomputed by CURB (curb.guide)</td><td>MIT</td></tr>
+  <tr><td>Residential permit areas, city garages and lots, public EV chargers</td><td>SFMTA via DataSF, U.S. DOE Alternative Fuels Data Center, compiled by Layers.City</td><td>Public domain sources</td></tr>
+  <tr><td>Holidays and fines</td><td>SFMTA street parking enforcement calendar; SFMTA fee schedule effective July 2026</td><td>Public information</td></tr>
+ </tbody></table></div>
+
+ <h2>Deep links</h2>
+ <p>Every block side has a stable id: the city’s street centerline number (CNN) plus <code>L</code> or <code>R</code> for the side relative to the line’s direction. Link straight to one with <code>#b-&lt;id&gt;</code>, for example <code>#b-6584201R</code>.</p>
+
+ <h2>Data file</h2>
+ <p><code>sf3.json</code> holds the whole city (about 3 MB). <code>cnns</code> is an array of blocks: street index, limits index, CNN, delta-encoded coordinates (lat and lng × 100,000), and its sides. Each side lists its sweeping rules as <code>[day, fromHour, toHour, weekMask, alsoOnHolidays]</code> (day 0 = Sunday, 7 = holidays only; week mask bit 1 = first week of the month), meter count, colored-cap meters and loading zones. <code>ext</code> adds ticket timing, sweeper passes, grade and route per CNN; <code>rpp</code>, <code>gar</code> and <code>ev</code> hold permit areas, garages and chargers.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons=window.CURB_ICONS||[];
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+const slug=n=>'curbside-icon-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>DL=d).catch(()=>{})}catch(e){}
+function save(blob,name){if(DL){DL.save({filename:name,data:blob}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function png(svg,size){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+ img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,size,size);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png')};img.onerror=rej;img.src=url})}
+async function dlPng(i){const s=+$('#size').value,ic=icons[i];try{save(await png(ic.svg,s),slug(ic.name)+'-'+s+'.png');toast('Saved '+ic.name+' at '+s+' × '+s)}catch(e){toast('Could not make the PNG in this browser; try SVG')}}
+function dlSvg(i){const ic=icons[i];save(new Blob([ic.svg],{type:'image/svg+xml'}),slug(ic.name)+'.svg');toast('Saved '+ic.name+' SVG')}
+$('#grid').innerHTML=icons.map((ic,i)=>`<div class="card" id="ic-${i}"><div class="art" data-i="${i}" title="Download ${esc(ic.name)} PNG">${ic.svg}</div><div><span class="num">${String(i+1).padStart(2,'0')}</span><b>${esc(ic.name)}</b><span>${esc(ic.note)}</span></div><div class="acts"><button class="btn pri" data-png="${i}">PNG</button><button class="btn" data-svg="${i}">SVG</button></div></div>`).join('');
+document.querySelectorAll('[data-png]').forEach(b=>b.onclick=()=>dlPng(+b.dataset.png));
+document.querySelectorAll('[data-svg]').forEach(b=>b.onclick=()=>dlSvg(+b.dataset.svg));
+document.querySelectorAll('.art').forEach(b=>b.onclick=()=>dlPng(+b.dataset.i));
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+$('#allPng').onclick=async()=>{for(let i=0;i<icons.length;i++){await dlPng(i);await wait(350)}toast('Saved all 20 PNGs')};
+$('#allSvg').onclick=async()=>{for(let i=0;i<icons.length;i++){dlSvg(i);await wait(250)}toast('Saved all 20 SVGs')};
+}
+</script>
+</body>
+</html>

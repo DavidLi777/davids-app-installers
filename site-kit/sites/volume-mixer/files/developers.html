@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Volume Mixer for developers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff4f00'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9.5' cy='13' r='3'/%3E%3Ccircle cx='16' cy='19' r='3'/%3E%3Ccircle cx='22.5' cy='11' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a tidy spec sheet for people building with the mixer.
+   IDEA: a brand kit drawer: icons laid out like specimens, then colours, then the API.
+   PICTURE: the icon grid itself, large, with live shape previews.
+   COLOUR and TYPE: aluminium, black, orange pointer; Geist.
+   LAYOUT: nav, icon tools + grid, colours, API, CLI, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f7f7f8,#1d1f22);--ink:light-dark(#111214,#eceef1);--mute:light-dark(#5d6168,#9aa0a8);--line:light-dark(#d3d5d9,#2c2f34);--track:light-dark(#d9dbdf,#2e3136);--or:#ff4f00;--orBtn:#d43f00;--ok:light-dark(#1f7a46,#4cc27e);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px,calc(16px + var(--sr)))}
+.band{padding-left:max(5vw,calc(16px + var(--sl)))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(5vw,calc(16px + var(--sr))) 12px max(5vw,calc(16px + var(--sl)));border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;text-decoration:none;min-height:44px}
+.brand svg{width:28px;height:28px;flex:none}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:14px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.links a[aria-current=page]{color:var(--ink);font-weight:600}
+h1{font-weight:600;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
+.lede{font-size:17px;color:var(--mute);max-width:62ch;margin:0 0 20px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin:0 0 20px}
+.field{display:grid;gap:6px}
+.field>span{font-size:13px;font-weight:600;color:var(--mute)}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{font:inherit;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.primary{background:var(--orBtn);border-color:var(--orBtn);color:#fff}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.status{font-size:14px;min-height:1.5em;margin:-8px 0 16px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.prev{aspect-ratio:1;display:grid;place-items:center;background:repeating-conic-gradient(var(--track) 0 25%,transparent 0 50%) 50%/20px 20px;border-radius:10px;overflow:hidden;cursor:zoom-in;border:0;padding:0;width:100%}
+.prev .ic{width:82%;aspect-ratio:1;overflow:hidden;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transition:border-radius .2s}
+.prev .ic svg{width:100%;height:100%;display:block}
+.shape-rounded .ic{border-radius:22.5%}.shape-circle .ic{border-radius:50%}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.meta b{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dl .btn{font-size:13.5px;min-height:40px;padding:0 8px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px;margin-top:16px}
+.sw{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;text-align:left;font:inherit;color:inherit;padding:0;cursor:pointer}
+.sw i{height:72px;display:block}
+.sw div{padding:10px 12px}
+.sw b{display:block;font-weight:600}
+.sw span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-top:16px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;font-size:14.5px}
+thead th{border-top:0;font-size:13px;color:var(--mute);font-weight:600}
+code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--track);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+td code{white-space:nowrap}
+.verb{font:600 12px ui-monospace,Menlo,Consolas,monospace;padding:2px 7px;border-radius:6px;background:var(--track)}
+.verb.post{background:var(--orBtn);color:#fff}
+.codebox{position:relative;margin-top:14px}
+pre{margin:0;background:light-dark(#111214,#0b0c0d);color:#eceef1;border-radius:14px;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.copy{position:absolute;top:8px;right:8px;font:600 12.5px Geist,system-ui,sans-serif;min-height:34px;padding:0 12px;border-radius:9px;border:1px solid #3a3d42;background:#1d1f22;color:#eceef1;cursor:pointer}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.note{color:var(--mute);font-size:14px;margin:12px 0 0}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--ink);padding:18px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.big div{aspect-ratio:1;overflow:hidden}
+.big svg{width:100%;height:100%;display:block}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh h3{margin:0;font-size:18px}
+.x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:18px}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:14px;transition:.18s;z-index:9;max-width:calc(100vw - 24px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+@media(max-width:600px){.links{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 16px);margin:0 -8px;scrollbar-width:none}.links a{flex:none;padding:10px 9px}.tools{align-items:stretch}.tools .btn{width:100%}}
+@media(max-width:340px){.dl{grid-template-columns:1fr}}
+@media(max-height:520px) and (orientation:landscape){.band{padding-top:20px;padding-bottom:20px}h1{font-size:30px}}
+@media(min-width:1800px){body{zoom:1.15}}@media(min-width:2400px){body{zoom:1.35}}@media(min-width:3200px){body{zoom:1.7}}
+@media(prefers-reduced-motion:reduce){.toast,.prev .ic{transition:none}}
+</style></head><body>
+<header><nav aria-label="Site"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ff4f00"/><g fill="#fff"><rect x="8.5" y="7" width="2" height="18" rx="1" opacity=".45"/><rect x="15" y="7" width="2" height="18" rx="1" opacity=".45"/><rect x="21.5" y="7" width="2" height="18" rx="1" opacity=".45"/><circle cx="9.5" cy="13" r="3"/><circle cx="16" cy="19" r="3"/><circle cx="22.5" cy="11" r="3"/></g></svg>Volume Mixer</a>
+<div class="links"><a href="index.html">Home</a><a href="#icons">Icons</a><a href="#colours">Colours</a><a href="#api">API</a><a href="#cli">Command line</a></div></nav></header>
+<main>
+<section class="band" id="icons"><div class="wrap">
+<h1>For developers</h1>
+<p class="lede">Twenty app icons to choose from, brand colours, and the reference for the mixer’s built-in API. Every icon downloads as a square PNG at any size up to 4096 px, or as a scalable SVG.</p>
+<div class="tools">
+ <div class="field"><span id="sizeL">PNG size</span><div class="seg" id="size" role="group" aria-labelledby="sizeL"></div></div>
+ <div class="field"><span id="shapeL">Preview as</span><div class="seg" id="shape" role="group" aria-labelledby="shapeL"></div></div>
+ <button class="btn primary" id="all" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Download all 20 (.zip)</span></button>
+</div>
+<p class="status" id="status" role="status"></p>
+<div class="grid" id="grid"></div>
+<p class="note">Icons are full-bleed squares, ready for app stores and launchers, which round the corners themselves. The shape buttons only change the preview.</p>
+</div></section>
+
+<section class="band" id="colours"><div class="wrap">
+<h2>Brand colours</h2>
+<p class="lede" style="margin:0">Click a colour to copy its hex code.</p>
+<div class="swatches" id="sw"></div>
+</div></section>
+
+<section class="band" id="api"><div class="wrap">
+<h2>Local API</h2>
+<p class="lede">The mixer helper serves a small JSON API on your own computer at <code>http://127.0.0.1:8765</code>. Every <code>/api/</code> request needs the header <code>X-Token</code>, holding the key saved in <code>~/.volume-mixer/key</code>. Requests from other websites are refused.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Path</th><th>What it does</th><th>Body</th></tr></thead><tbody id="ep"></tbody></table></div>
+<div class="codebox"><button class="copy" type="button" data-copy="ex1">Copy</button><pre id="ex1">KEY=$(cat ~/.volume-mixer/key)
+
+# Read every device and app
+curl -s -H "X-Token: $KEY" http://127.0.0.1:8765/api/state
+
+# Set an app to 40% and unmute it (ids come from /api/state)
+curl -s -H "X-Token: $KEY" -H "Content-Type: application/json" \
+  -d '{"id":"sink-input:42","volume":40,"muted":false}' \
+  http://127.0.0.1:8765/api/set
+
+# Fade out and mute in 30 minutes
+curl -s -H "X-Token: $KEY" -d '{"minutes":30,"fade":60}' http://127.0.0.1:8765/api/timer</pre></div>
+<p class="note">Control ids differ by system (for example <code>out:&lt;device id&gt;</code> on Windows, <code>sink:12</code> on Linux), so always read them from <code>/api/state</code>.</p>
+</div></section>
+
+<section class="band" id="cli"><div class="wrap two">
+<div><h2>Command line</h2>
+<p class="lede" style="margin:0 0 8px">Run <code>python mixer.py</code> with any of these options.</p>
+<div class="tablewrap"><table style="min-width:0"><tbody id="cliT"></tbody></table></div></div>
+<div><h2>Files it keeps</h2>
+<p class="lede" style="margin:0 0 8px">Everything lives in one folder in your home directory.</p>
+<div class="tablewrap"><table style="min-width:0"><tbody>
+<tr><td><code>~/.volume-mixer/key</code></td><td>Access key, readable only by you</td></tr>
+<tr><td><code>~/.volume-mixer/presets.json</code></td><td>Saved presets</td></tr>
+<tr><td><code>~/.volume-mixer/settings.json</code></td><td>Call ducking, schedules, limits</td></tr>
+</tbody></table></div></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Volume Mixer · Icons and code are yours to use for this app.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><h3 id="dlgT"></h3><button class="x" type="button" id="dlgX" aria-label="Close">✕</button></div>
+<div class="big" id="dlgBig"></div>
+<p class="note" style="margin:0 0 12px">Square, rounded and circle, as launchers may show it.</p>
+<div class="dl"><button class="btn primary" type="button" id="dlgPng"></button><button class="btn" type="button" id="dlgSvg">SVG</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const ICONS=[{"name": "Faders", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#ff4f00\"/><rect x=\"334.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#ffffff\" opacity=\"0.45\"/><circle cx=\"352\" cy=\"430\" r=\"64\" fill=\"#ffffff\"/><rect x=\"494.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#ffffff\" opacity=\"0.45\"/><circle cx=\"512\" cy=\"600\" r=\"64\" fill=\"#ffffff\"/><rect x=\"654.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#ffffff\" opacity=\"0.45\"/><circle cx=\"672\" cy=\"370\" r=\"64\" fill=\"#ffffff\"/><\/svg>"}, {"name": "Faders, dark", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#141517\"/><rect x=\"334.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#ffffff\" opacity=\"0.45\"/><circle cx=\"352\" cy=\"430\" r=\"64\" fill=\"#ff4f00\"/><rect x=\"494.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#ffffff\" opacity=\"0.45\"/><circle cx=\"512\" cy=\"600\" r=\"64\" fill=\"#ff4f00\"/><rect x=\"654.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#ffffff\" opacity=\"0.45\"/><circle cx=\"672\" cy=\"370\" r=\"64\" fill=\"#ff4f00\"/><\/svg>"}, {"name": "Faders, aluminium", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#e9eaec\"/><rect x=\"334.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#141517\" opacity=\"0.25\"/><circle cx=\"352\" cy=\"430\" r=\"64\" fill=\"#ff4f00\"/><rect x=\"494.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#141517\" opacity=\"0.25\"/><circle cx=\"512\" cy=\"600\" r=\"64\" fill=\"#ff4f00\"/><rect x=\"654.0\" y=\"232\" width=\"36\" height=\"560\" rx=\"18.0\" fill=\"#141517\" opacity=\"0.25\"/><circle cx=\"672\" cy=\"370\" r=\"64\" fill=\"#ff4f00\"/><\/svg>"}, {"name": "Speaker", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#ff4f00\"/><path d=\"M262 420h120l170-140v464L382 604H262z\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"24\" stroke-linejoin=\"round\"/><path d=\"M640 400a160 160 0 0 1 0 224M716 316a280 280 0 0 1 0 392\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"56\" stroke-linecap=\"round\"/><\/svg>"}, {"name": "Speaker, dark", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#141517\"/><path d=\"M262 420h120l170-140v464L382 604H262z\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"24\" stroke-linejoin=\"round\"/><path d=\"M640 400a160 160 0 0 1 0 224M716 316a280 280 0 0 1 0 392\" fill=\"none\" stroke=\"#ff4f00\" stroke-width=\"56\" stroke-linecap=\"round\"/><\/svg>"}, {"name": "Dial", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#141517\"/><circle cx=\"512\" cy=\"512\" r=\"300\" fill=\"none\" stroke=\"#ffffff\" stroke-opacity=\".18\" stroke-width=\"40\"/><path d=\"M299 725A300 300 0 1 1 812 512\" fill=\"none\" stroke=\"#ff4f00\" stroke-width=\"40\" stroke-linecap=\"round\"/><circle cx=\"512\" cy=\"512\" r=\"190\" fill=\"#ffffff\"/><rect x=\"496\" y=\"340\" width=\"32\" height=\"110\" rx=\"16\" fill=\"#141517\" transform=\"rotate(60 512 512)\"/><\/svg>"}, {"name": "Level bars", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#ff4f00\"/><rect x=\"212\" y=\"512\" width=\"88\" height=\"300\" rx=\"44\" fill=\"#ffffff\"/><rect x=\"340\" y=\"292\" width=\"88\" height=\"520\" rx=\"44\" fill=\"#ffffff\"/><rect x=\"468\" y=\"412\" width=\"88\" height=\"400\" rx=\"44\" fill=\"#ffffff\"/><rect x=\"596\" y=\"212\" width=\"88\" height=\"600\" rx=\"44\" fill=\"#ffffff\"/><rect x=\"724\" y=\"552\" width=\"88\" height=\"260\" rx=\"44\" fill=\"#ffffff\"/><\/svg>"}, {"name": "Rising bars", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff7a2e\"/><stop offset=\"1\" stop-color=\"#d93a00\"/><\/linearGradient><\/defs><rect width=\"1024\" height=\"1024\" fill=\"url(#g)\"/><rect x=\"212\" y=\"612\" width=\"88\" height=\"200\" rx=\"44\" fill=\"#ffffff\" opacity=\"0.55\"/><rect x=\"340\" y=\"492\" width=\"88\" height=\"320\" rx=\"44\" fill=\"#ffffff\" opacity=\"0.65\"/><rect x=\"468\" y=\"372\" width=\"88\" height=\"440\" rx=\"44\" fill=\"#ffffff\" opacity=\"0.75\"/><rect x=\"596\" y=\"252\" width=\"88\" height=\"560\" rx=\"44\" fill=\"#ffffff\" opacity=\"0.8500000000000001\"/><rect x=\"724\" y=\"132\" width=\"88\" height=\"680\" rx=\"44\" fill=\"#ffffff\" opacity=\"0.9500000000000001\"/><\/svg>"}, {"name": "Slider", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#ffffff\"/><rect x=\"192\" y=\"490\" width=\"640\" height=\"44\" rx=\"22\" fill=\"#141517\" opacity=\".12\"/><rect x=\"192\" y=\"490\" width=\"400\" height=\"44\" rx=\"22\" fill=\"#ff4f00\"/><circle cx=\"592\" cy=\"512\" r=\"92\" fill=\"#ff4f00\"/><circle cx=\"592\" cy=\"512\" r=\"40\" fill=\"#ffffff\"/><\/svg>"}, {"name": "Waveform", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#141517\"/><polyline points=\"212,512 272,392 332,632 392,282 452,742 512,352 572,672 632,432 692,592 752,472 812,512\" fill=\"none\" stroke=\"#ff4f00\" stroke-width=\"44\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>"}, {"name": "Ripples", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#ff4f00\"/><circle cx=\"512\" cy=\"512\" r=\"110\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"40\" opacity=\"1\"/><circle cx=\"512\" cy=\"512\" r=\"210\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"40\" opacity=\"0.7\"/><circle cx=\"512\" cy=\"512\" r=\"310\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"40\" opacity=\"0.4\"/><circle cx=\"512\" cy=\"512\" r=\"40\" fill=\"#ffffff\"/><\/svg>"}, {"name": "Headphones", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#141517\"/><path d=\"M262 600V512a250 250 0 0 1 500 0v88\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"56\" stroke-linecap=\"round\"/><rect x=\"222\" y=\"560\" width=\"140\" height=\"230\" rx=\"60\" fill=\"#ff4f00\"/><rect x=\"662\" y=\"560\" width=\"140\" height=\"230\" rx=\"60\" fill=\"#ff4f00\"/><\/svg>"}, {"name": "Volume ramp", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#ffffff\"/><path d=\"M212 772L812 252v520z\" fill=\"#ff4f00\"/><path d=\"M212 772L512 512v260z\" fill=\"#141517\"/><\/svg>"}, {"name": "Gauge", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#e9eaec\"/><path d=\"M232 652a280 280 0 1 1 560 0\" fill=\"none\" stroke=\"#141517\" stroke-opacity=\".15\" stroke-width=\"64\" stroke-linecap=\"round\"/><path d=\"M232 652a280 280 0 0 1 432-235\" fill=\"none\" stroke=\"#ff4f00\" stroke-width=\"64\" stroke-linecap=\"round\"/><circle cx=\"512\" cy=\"652\" r=\"44\" fill=\"#141517\"/><path d=\"M512 652L652 452\" stroke=\"#141517\" stroke-width=\"32\" stroke-linecap=\"round\"/><\/svg>"}, {"name": "Mixer rows", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#141517\"/><rect x=\"212\" y=\"334\" width=\"600\" height=\"36\" rx=\"18\" fill=\"#ffffff\" opacity=\".4\"/><rect x=\"212\" y=\"334\" width=\"428\" height=\"36\" rx=\"18\" fill=\"#ff4f00\"/><circle cx=\"640\" cy=\"352\" r=\"56\" fill=\"#ff4f00\"/><rect x=\"212\" y=\"494\" width=\"600\" height=\"36\" rx=\"18\" fill=\"#ffffff\" opacity=\".4\"/><rect x=\"212\" y=\"494\" width=\"208\" height=\"36\" rx=\"18\" fill=\"#ff4f00\"/><circle cx=\"420\" cy=\"512\" r=\"56\" fill=\"#ff4f00\"/><rect x=\"212\" y=\"654\" width=\"600\" height=\"36\" rx=\"18\" fill=\"#ffffff\" opacity=\".4\"/><rect x=\"212\" y=\"654\" width=\"348\" height=\"36\" rx=\"18\" fill=\"#ff4f00\"/><circle cx=\"560\" cy=\"672\" r=\"56\" fill=\"#ff4f00\"/><\/svg>"}, {"name": "Mute", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#ff4f00\"/><path d=\"M232 420h120l170-140v464L352 604H232z\" fill=\"#ffffff\" stroke=\"#ffffff\" stroke-width=\"24\" stroke-linejoin=\"round\"/><path d=\"M632 412l200 200M832 412L632 612\" stroke=\"#ffffff\" stroke-width=\"60\" stroke-linecap=\"round\"/><\/svg>"}, {"name": "Dot meter", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#141517\"/><circle cx=\"272\" cy=\"772\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"272\" cy=\"668\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"272\" cy=\"564\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"272\" cy=\"460\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"272\" cy=\"356\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"272\" cy=\"252\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"392\" cy=\"772\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"392\" cy=\"668\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"392\" cy=\"564\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"392\" cy=\"460\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"392\" cy=\"356\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"392\" cy=\"252\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"512\" cy=\"772\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"512\" cy=\"668\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"512\" cy=\"564\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"512\" cy=\"460\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"512\" cy=\"356\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"512\" cy=\"252\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"632\" cy=\"772\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"632\" cy=\"668\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"632\" cy=\"564\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"632\" cy=\"460\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"632\" cy=\"356\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"632\" cy=\"252\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"752\" cy=\"772\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"752\" cy=\"668\" r=\"38\" fill=\"#ff4f00\" opacity=\"1\"/><circle cx=\"752\" cy=\"564\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"752\" cy=\"460\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"752\" cy=\"356\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><circle cx=\"752\" cy=\"252\" r=\"38\" fill=\"#ffffff\" opacity=\"0.14\"/><\/svg>"}, {"name": "Fader cap", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><defs><linearGradient id=\"g2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d1f22\"/><stop offset=\"1\" stop-color=\"#000000\"/><\/linearGradient><\/defs><rect width=\"1024\" height=\"1024\" fill=\"url(#g2)\"/><rect x=\"490\" y=\"192\" width=\"44\" height=\"640\" rx=\"22\" fill=\"#ffffff\" opacity=\".25\"/><rect x=\"392\" y=\"452\" width=\"240\" height=\"120\" rx=\"36\" fill=\"#ff4f00\"/><rect x=\"412\" y=\"502\" width=\"200\" height=\"20\" rx=\"10\" fill=\"#141517\" opacity=\".35\"/><\/svg>"}, {"name": "Mix wave", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><rect width=\"1024\" height=\"1024\" fill=\"#ffffff\"/><path d=\"M192 512c106-200 214-200 320 0s214 200 320 0\" fill=\"none\" stroke=\"#ff4f00\" stroke-width=\"64\" stroke-linecap=\"round\"/><path d=\"M192 512c106 200 214 200 320 0s214-200 320 0\" fill=\"none\" stroke=\"#141517\" stroke-width=\"64\" stroke-linecap=\"round\" opacity=\".9\"/><\/svg>"}, {"name": "Speaker slider", "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1024 1024\" width=\"1024\" height=\"1024\"><defs><linearGradient id=\"g3\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff4f00\"/><stop offset=\"1\" stop-color=\"#ff9a3d\"/><\/linearGradient><\/defs><rect width=\"1024\" height=\"1024\" fill=\"url(#g3)\"/><path d=\"M232 382h96l136-112v484L328 642h-96z\" fill=\"#ffffff\"/><rect x=\"540\" y=\"486\" width=\"300\" height=\"52\" rx=\"26\" fill=\"#ffffff\" opacity=\".45\"/><rect x=\"540\" y=\"486\" width=\"140\" height=\"52\" rx=\"26\" fill=\"#ffffff\"/><circle cx=\"680\" cy=\"512\" r=\"76\" fill=\"#ffffff\"/><\/svg>"}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=(i,n)=>String(i+1).padStart(2,"0")+"-"+n.toLowerCase().replace(/, /g,"-").replace(/ /g,"-");
+let size=1024,shape="square",toastT;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),2600)}
+
+/* Save a file: Claude's downloads capability when hosted on claude.ai, a normal download everywhere else */
+let dlCap=null;
+if(window.claude&&claude.use)claude.use("downloads").then(d=>{dlCap=d}).catch(()=>{});
+async function saveFile(name,blob){
+ if(dlCap){try{await dlCap.save({filename:name,data:blob});return true}catch(e){if(e&&e.code==="declined")return false;throw e}}
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);return true;
+}
+function pngBlob(svg,px){return new Promise((ok,no)=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=px;const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(img,0,0,px,px);c.toBlob(b=>b?ok(b):no(new Error("Your browser couldn't make the PNG.")),"image/png")};img.onerror=()=>no(new Error("Couldn't draw the icon."));img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})}
+const svgBlob=svg=>new Blob([svg],{type:"image/svg+xml"});
+
+/* Tiny zip writer (stored entries; PNG is already compressed) */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const f of files){const name=enc.encode(f.name),d=f.data,crc=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(8,0,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,name.length,true);
+  parts.push(new Uint8Array(h.buffer),name,d);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+  cd.push(new Uint8Array(c.buffer),name);off+=30+name.length+d.length}
+ const cdSize=cd.reduce((s,p)=>s+p.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdSize,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:"application/zip"})}
+
+/* Controls */
+const seg=(el,opts,cur,fn)=>{el.innerHTML=opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v==cur}">${l}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;for(const x of el.children)x.setAttribute("aria-pressed",x===b);fn(b.dataset.v)}};
+seg($("#size"),[[512,"512"],[1024,"1024"],[2048,"2048"],[4096,"4096"]],size,v=>{size=+v;paintSizes()});
+seg($("#shape"),[["square","Square"],["rounded","Rounded"],["circle","Circle"]],shape,v=>{shape=v;$("#grid").className="grid shape-"+v});
+function paintSizes(){for(const b of document.querySelectorAll("[data-png]"))b.textContent="PNG "+size;$("#dlgPng").textContent="PNG "+size+" px";}
+
+$("#grid").innerHTML=ICONS.map((ic,i)=>`<article class="card"><button class="prev" type="button" data-open="${i}" aria-label="Preview ${esc(ic.name)} larger"><span class="ic">${ic.svg}</span></button><div class="meta"><b>${esc(ic.name)}</b><span>${String(i+1).padStart(2,"0")}</span></div><div class="dl"><button class="btn primary" type="button" data-png="${i}">PNG</button><button class="btn" type="button" data-svg="${i}">SVG</button></div></article>`).join("");
+paintSizes();
+async function getPng(i){const ic=ICONS[i];try{const ok=await saveFile(`volume-mixer-icon-${slug(i,ic.name)}-${size}.png`,await pngBlob(ic.svg,size));if(ok)toast(`${ic.name} saved as a ${size} × ${size} PNG`)}catch(e){toast(e.message||"Download didn’t work here.")}}
+async function getSvg(i){const ic=ICONS[i];try{const ok=await saveFile(`volume-mixer-icon-${slug(i,ic.name)}.svg`,svgBlob(ic.svg));if(ok)toast(`${ic.name} saved as SVG`)}catch(e){toast(e.message||"Download didn’t work here.")}}
+let cur=0;
+$("#grid").addEventListener("click",e=>{const p=e.target.closest("[data-png]"),s=e.target.closest("[data-svg]"),o=e.target.closest("[data-open]");
+ if(p)getPng(+p.dataset.png);else if(s)getSvg(+s.dataset.svg);else if(o){cur=+o.dataset.open;const ic=ICONS[cur];$("#dlgT").textContent=`${String(cur+1).padStart(2,"0")} · ${ic.name}`;$("#dlgBig").innerHTML=["0","22.5%","50%"].map(r=>`<div style="border-radius:${r}">${ic.svg}</div>`).join("");$("#dlg").showModal()}});
+$("#dlgX").onclick=()=>$("#dlg").close();
+$("#dlg").addEventListener("click",e=>{if(e.target===$("#dlg"))$("#dlg").close()});
+$("#dlgPng").onclick=()=>getPng(cur);$("#dlgSvg").onclick=()=>getSvg(cur);
+
+$("#all").onclick=async()=>{const b=$("#all"),label=b.querySelector("span"),st=$("#status");b.disabled=true;
+ try{const enc=new TextEncoder(),files=[];
+  for(let i=0;i<ICONS.length;i++){label.textContent=`Preparing ${i+1} of ${ICONS.length}…`;
+   files.push({name:`volume-mixer-icons/png-${size}/${slug(i,ICONS[i].name)}.png`,data:new Uint8Array(await (await pngBlob(ICONS[i].svg,size)).arrayBuffer())});
+   files.push({name:`volume-mixer-icons/svg/${slug(i,ICONS[i].name)}.svg`,data:enc.encode(ICONS[i].svg)})}
+  label.textContent="Saving…";
+  const ok=await saveFile(`volume-mixer-icons-${size}.zip`,zip(files));st.textContent=ok?`Saved all 20 icons as ${size} px PNGs plus SVGs.`:"Download cancelled.";
+ }catch(e){st.textContent=e.message||"Download didn’t work here."}
+ finally{b.disabled=false;label.textContent="Download all 20 (.zip)"}};
+
+const SW=[["Signal orange","#ff4f00","Accents, meters, icons"],["Button orange","#d43f00","Buttons with white text"],["Ink","#111214","Text, dark icons"],["Aluminium","#e9eaec","Light background"],["Night","#141517","Dark background"],["Level green","#2f8a55","Live meters"]];
+$("#sw").innerHTML=SW.map(([n,h,u])=>`<button class="sw" type="button" data-hex="${h}"><i style="background:${h}"></i><div><b>${n}</b><span>${h} · ${u}</span></div></button>`).join("");
+$("#sw").onclick=async e=>{const b=e.target.closest("[data-hex]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.hex);toast(b.dataset.hex+" copied")}catch(err){toast(b.dataset.hex)}};
+
+const EP=[["GET","/api/state","Every device, app, setting and the sleep timer","-"],["GET","/api/levels","Live peak levels, 0 to 1, by control id","-"],["GET","/api/presets","Saved presets","-"],["GET","/api/diagnose","Runs the setup check and returns a report","-"],
+["POST","/api/set","Change one control","id, volume, muted"],["POST","/api/batch","Change many controls at once","changes: [ {id, volume, muted} ]"],["POST","/api/default","Make a device the default","id"],["POST","/api/move","Send an app to another device","id, device"],
+["POST","/api/balance","Left/right balance, -100 to 100","id, balance"],["POST","/api/presets","Save, apply or delete a preset","action, name"],["POST","/api/timer","Start or cancel the sleep timer","minutes, fade (s) or cancel"],["POST","/api/rules","Call ducking, limits, schedules","duck, limits, schedules"]];
+$("#ep").innerHTML=EP.map(([m,p,d,b])=>`<tr><td><span class="verb ${m.toLowerCase()}">${m}</span></td><td><code>${p}</code></td><td>${d}</td><td>${b==="-"?"":"<code>"+esc(b)+"</code>"}</td></tr>`).join("");
+const CLI=[["--port N","Use another port (default 8765)"],["--lan","Let phones on your Wi-Fi connect"],["--autostart on|off","Start at login"],["--check","Test every feature, then exit"],["--new-key","Make a new access key"],["--no-browser","Don't open the page on start"],["--demo","Pretend devices, to try it out"]];
+$("#cliT").innerHTML=CLI.map(([o,d])=>`<tr><td><code>${esc(o)}</code></td><td>${d}</td></tr>`).join("");
+document.addEventListener("click",async e=>{const c=e.target.closest("[data-copy]");if(!c)return;try{await navigator.clipboard.writeText(document.getElementById(c.dataset.copy).textContent);c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1600)}catch(err){toast("Select the text and copy it")}});
+}
+</script>
+</body></html>

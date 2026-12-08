@@ -39,8 +39,12 @@ if cfgs:
         st = k + len('<script id="ux-cfg">window.UX_CFG=')
         c, end = json.JSONDecoder().raw_decode(out, st)
         for e in cfgs:
-            if e["cfg"] in c: c[e["cfg"]] = e["new"]; done += 1
-            else: miss += 1; print("MISS cfg:", e["cfg"])
+            parts_ = [int(x) if x.isdigit() else x for x in e["cfg"].split(".")]
+            try:
+                tgt = c
+                for x in parts_[:-1]: tgt = tgt[x]
+                tgt[parts_[-1]]; tgt[parts_[-1]] = e["new"]; done += 1
+            except (KeyError, IndexError, TypeError): miss += 1; print("MISS cfg:", e["cfg"])
         out = out[:st] + json.dumps(c, ensure_ascii=False) + out[end:]
     else: print("no ux-cfg script"); miss += len(cfgs)
 open(p, "w", encoding="utf-8").write(out)

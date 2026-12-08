@@ -23,9 +23,9 @@
     ".epux-sx-btn.l{left:2px}.epux-sx-btn.r{right:2px}.epux-sx.can-l .epux-sx-btn.l,.epux-sx.can-r .epux-sx-btn.r{display:flex}" +
     ".epux-how{max-width:1180px;margin:18px auto 8px;padding:0 clamp(14px,3vw,28px)}" +
     ".epux-how-in{border:1px solid #E5E7EB;border-radius:14px;background:#fff;padding:16px 18px}" +
-    ".epux-how h2{font:700 17px/1.3 Inter,system-ui,sans-serif;color:#0F172A;margin:0 0 4px}.epux-how .sub{color:#475569;font-size:14px;margin:0 0 12px}" +
+    ".epux-how h2{font:700 17px/1.3 Inter,system-ui,sans-serif!important;color:#0F172A!important;margin:0 0 4px!important;letter-spacing:0!important}.epux-how .sub{color:#475569!important;font:14px/1.5 Inter,system-ui,sans-serif!important;margin:0 0 12px!important;max-width:none!important}" +
     ".epux-how ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));counter-reset:s}" +
-    ".epux-how li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font:14px/1.45 Inter,system-ui,sans-serif;color:#0F172A}" +
+    ".epux-how li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font:14px/1.45 Inter,system-ui,sans-serif!important;color:#0F172A!important;margin:0!important}" +
     ".epux-how li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;font-weight:700;display:grid;place-items:center;font-size:13px}" +
     ".epux-how .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.epux-how .row button{border:1px solid #E5E7EB;background:#fff;border-radius:9px;padding:7px 12px;font:600 13px Inter,system-ui,sans-serif;color:#0F172A;cursor:pointer}.epux-how .row button.p{background:#2563EB;border-color:#2563EB;color:#fff}" +
     ".epux-how .x{float:right;border:0;background:none;color:#64748B;cursor:pointer;font-size:18px;line-height:1;padding:2px 4px}" +
@@ -107,7 +107,8 @@
     if (h1.closest(".ux-promo,.ux-ov")) return;
     // the hero = the largest block around the main headline that holds no other section heading
     var sec = h1;
-    while (sec.parentElement && sec.parentElement !== document.body && sec.parentElement.querySelectorAll("h1,h2").length <= sec.querySelectorAll("h1,h2").length) sec = sec.parentElement;
+    var cnt = function (n) { return n.querySelectorAll("h1,h2").length + (n.matches("h1,h2") ? 1 : 0); };
+    while (sec.parentElement && sec.parentElement !== document.body && !sec.parentElement.matches("main,.view,[class~=view]") && cnt(sec.parentElement) <= cnt(sec)) sec = sec.parentElement;
     if (!sec.parentNode) return;
     var d = document.createElement("section"); d.className = "epux-how"; d.setAttribute("aria-label", "How it works");
     d.innerHTML = '<div class="epux-how-in"><button class="x" type="button" aria-label="Hide this guide" title="Hide">×</button><h2>How it works</h2><p class="sub">' + esc(C.name || "This app") + " in " + steps.length + " simple steps — free to start, no download needed.</p><ol>" + steps.map(function (s) { return "<li><span>" + esc(s) + "</span></li>"; }).join("") + '</ol><div class="row"><button type="button" class="p" data-epux="start">Start now — it’s free</button><button type="button" data-epux="manual">Read the full guide</button></div></div>';

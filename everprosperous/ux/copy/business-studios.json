@@ -21,7 +21,7 @@
 },
 {
 "old": "100% browser-local privacy",
-"new": "Private: your work stays on your device"
+"new": "full privacy on your own device"
 },
 {
 "old": "Sensitive files, invoices and customer records stay on your device. Processing happens in your browser's memory, not on our servers.",
@@ -29,7 +29,7 @@
 },
 {
 "old": "Instant zero-friction testing",
-"new": "Try any tool right away"
+"new": "instant, no-sign-up testing"
 },
 {
 "old": "Open any app and use it live before paying a dime. No signup wall, no sales demo, no credit card for the starter tier.",
@@ -37,7 +37,7 @@
 },
 {
 "old": "Honest standalone pricing",
-"new": "Honest, simple pricing"
+"new": "honest, simple pricing"
 },
 {
 "old": "Subscribe only to the exact tool your business needs. No forced bundles, no package upsells, no multi-app discounts that lock you in.",
@@ -57,7 +57,7 @@
 },
 {
 "old": "100% browser-side privacy",
-"new": "Private: your work stays on your device"
+"new": "full privacy on your own device"
 },
 {
 "old": "Sensitive files, invoices and checklists stay on your device — zero external cloud databases.",
@@ -65,7 +65,7 @@
 },
 {
 "old": "Strict standalone pricing",
-"new": "Each tool priced on its own"
+"new": "each tool priced on its own"
 },
 {
 "old": "Subscribe only to the individual app you use — zero multi-app bundle discounts or forced packages.",
@@ -73,7 +73,7 @@
 },
 {
 "old": "Zero-lock-in cancellation",
-"new": "Cancel any time"
+"new": "easy cancellation, any time"
 },
 {
 "old": "Cancel any standalone subscription anytime in one click.",

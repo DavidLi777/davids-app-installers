@@ -257,5 +257,117 @@
     "url": "https://ultimamap.davidsapplicationstore.com/",
     "icon": "https://ultimamap.davidsapplicationstore.com/icons/icon-512.png",
     "color": "#0e4f8a"
+  },
+  {
+    "id": "everprosperous-business-studios",
+    "name": "EverProsperous Business Studios",
+    "url": "https://everprosperouscompany.com/",
+    "icon": "https://everprosperous-business-studios.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-invoices",
+    "name": "EverProsperous Invoices",
+    "url": "https://everprosperous-invoices.everprosperouscompany.com/",
+    "icon": "https://everprosperous-invoices.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-quotes",
+    "name": "EverProsperous Quotes",
+    "url": "https://everprosperous-quotes.everprosperouscompany.com/",
+    "icon": "https://everprosperous-quotes.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-documents",
+    "name": "EverProsperous Documents",
+    "url": "https://everprosperous-documents.everprosperouscompany.com/",
+    "icon": "https://everprosperous-documents.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-price-menu-studios",
+    "name": "EverProsperous Price Menu Studios",
+    "url": "https://everprosperous-price-menu-studios.everprosperouscompany.com/",
+    "icon": "https://everprosperous-price-menu-studios.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-qr-menus",
+    "name": "EverProsperous QR Menus",
+    "url": "https://everprosperous-qr-menus.everprosperouscompany.com/",
+    "icon": "https://everprosperous-qr-menus.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-business-card-studios",
+    "name": "EverProsperous Business Card Studios",
+    "url": "https://everprosperous-business-card-studios.everprosperouscompany.com/",
+    "icon": "https://everprosperous-business-card-studios.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-brand-maker",
+    "name": "EverProsperous Brand Maker",
+    "url": "https://everprosperous-brand-maker.everprosperouscompany.com/",
+    "icon": "https://everprosperous-brand-maker.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-signature-studios",
+    "name": "EverProsperous Signature Studios",
+    "url": "https://everprosperous-signature-studios.everprosperouscompany.com/",
+    "icon": "https://everprosperous-signature-studios.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-reviews",
+    "name": "EverProsperous Reviews",
+    "url": "https://everprosperous-reviews.everprosperouscompany.com/",
+    "icon": "https://everprosperous-reviews.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-comments",
+    "name": "EverProsperous Comments",
+    "url": "https://everprosperous-comments.everprosperouscompany.com/",
+    "icon": "https://everprosperous-comments.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-faq",
+    "name": "EverProsperous FAQ",
+    "url": "https://everprosperous-faq.everprosperouscompany.com/",
+    "icon": "https://everprosperous-faq.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-checklists",
+    "name": "EverProsperous Checklists",
+    "url": "https://everprosperous-checklists.everprosperouscompany.com/",
+    "icon": "https://everprosperous-checklists.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-agendas",
+    "name": "EverProsperous Agendas",
+    "url": "https://everprosperous-agendas.everprosperouscompany.com/",
+    "icon": "https://everprosperous-agendas.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-holidays",
+    "name": "EverProsperous Holidays",
+    "url": "https://everprosperous-holidays.everprosperouscompany.com/",
+    "icon": "https://everprosperous-holidays.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-equipment-trackers",
+    "name": "EverProsperous Equipment Trackers",
+    "url": "https://everprosperous-equipment-trackers.everprosperouscompany.com/",
+    "icon": "https://everprosperous-equipment-trackers.base44.app/share/icon.png",
+    "color": "#2563EB"
   }
 ]

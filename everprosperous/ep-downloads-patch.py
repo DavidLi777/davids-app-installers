@@ -53,7 +53,7 @@ function openInstall(){var os=epDev(),can=!!deferred,standalone=window.matchMedi
   '<div class="ux-dlk">✨ Recommended for your device</div>'+row(os,true)+'<p class="ux-mut" style="margin:8px 2px 14px">'+esc(D[os][3])+'</p>'+
   ((can&&(os==='win'||os==='mac'))?'<button class="ux-b" id="ux-inst-now" style="margin-bottom:14px">⬇ Or install as an app (opens in its own window)</button>':'')+
   '<div class="ux-dlk">✨ Other devices</div><div class="ux-dll">'+ORD.filter(function(k){return k!==os}).map(function(k){return row(k,false)}).join('')+'</div>'+
-  '<details class="ux-man-add"><summary>▾ Or add it manually from your browser</summary><ul class="ux-mut" style="margin:10px 0 0;padding-left:20px;line-height:1.7">'+man+'</ul></details>'+
+  '<details class="ux-man-add"><summary>Or add it manually from your browser</summary><ul class="ux-mut" style="margin:10px 0 0;padding-left:20px;line-height:1.7">'+man+'</ul></details>'+
   (framed()?'<p class="ux-mut" style="margin-top:12px">Viewing this inside another page? Open it in its own tab for one-click install.</p>':''),
   foot:'<button class="ux-b full" data-ux="close">Close</button>',
   on:function(d){$$('[data-dl]',d).forEach(function(b){b.onclick=function(){var k=b.dataset.dl;if(k==='chromeos'){if(deferred)prompt();else{var m=$('.ux-man-add',d);if(m)m.open=true}return}shortcut(k)}});var n=$('#ux-inst-now',d);if(n)n.onclick=function(){prompt();n.remove()}}});

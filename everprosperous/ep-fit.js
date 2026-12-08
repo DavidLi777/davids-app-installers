@@ -1,7 +1,7 @@
 /* EverProsperous · any screen, any orientation (same fit layer as the David's Application Store sites) */
 (function(){
   if (window.KIT_FIT) return;
-  var st=document.createElement('style');st.id='ep-fit-css';st.textContent="html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,video{max-width:100%}.ux-site-a,.ux-site a,a[href*=\"davidsapplicationstore\"]{overflow-wrap:anywhere;word-break:break-word;min-width:0}.ux-site,.ux-site>*{min-width:0}.ux-ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}.ux-ov>*{max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px);overflow:auto;overscroll-behavior:contain}@media (max-width:480px){.btn,.ux-b{white-space:normal;height:auto;text-align:center}}@media (min-width:2200px) and (min-height:1100px){body{zoom:1.2}}@media (min-width:3000px) and (min-height:1500px){body{zoom:1.5}}@media (min-width:3800px) and (min-height:2000px){body{zoom:1.8}}";document.head.appendChild(st);
+  var st=document.createElement('style');st.id='ep-fit-css';st.textContent="html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,video{max-width:100%}.pill{max-width:100%;white-space:normal}.ux-site-a,.ux-site a,a[href*=\"davidsapplicationstore\"]{overflow-wrap:anywhere;word-break:break-word;min-width:0}.ux-site,.ux-site>*{min-width:0}.ux-ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}.ux-ov>*{max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px);overflow:auto;overscroll-behavior:contain}@media (max-width:480px){.btn,.ux-b{white-space:normal;height:auto;text-align:center}}@media (min-width:2200px) and (min-height:1100px){body{zoom:1.2}}@media (min-width:3000px) and (min-height:1500px){body{zoom:1.5}}@media (min-width:3800px) and (min-height:2000px){body{zoom:1.8}}";document.head.appendChild(st);
   // ---- fit every screen: phones, tablets, desktops, TVs; portrait and landscape ----
   (function fit() {
     // One permissive viewport: full width, safe areas, pinch-zoom allowed, keyboard resizes content.
@@ -81,5 +81,31 @@
     if (document.body) startObs(); else document.addEventListener("DOMContentLoaded", startObs);
     window.addEventListener("load", function () { setTimeout(guard, 600); });
     window.KIT_FIT = guard;
+  })();
+
+  // Rows that don't fit the screen wrap onto the next line; anything wider than the screen shrinks to fit.
+  (function flow() {
+    function scroller(el) { for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) { var o = getComputedStyle(a); if (/(auto|scroll|hidden|clip)/.test(o.overflowX) || o.position === "fixed") return true; } return false; }
+    function fix() {
+      try {
+        var VW = document.documentElement.clientWidth || window.innerWidth;
+        if (document.documentElement.scrollWidth <= VW + 1) return;
+        var els = document.body.getElementsByTagName("*");
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i], r = el.getBoundingClientRect();
+          if (r.width < 2 || r.right <= VW + 1 || r.left < -2) continue;
+          var cs = getComputedStyle(el);
+          if (cs.position === "fixed" || cs.position === "absolute" || el.closest(".ux-ov,[data-kit-nofit]") || scroller(el)) continue;
+          var p = el.parentElement, ps = p && getComputedStyle(p);
+          if (ps && /flex/.test(ps.display) && ps.flexWrap === "nowrap" && ps.flexDirection.indexOf("row") === 0) { p.style.flexWrap = "wrap"; p.style.rowGap = p.style.rowGap || "6px"; }
+          if (r.width > VW - 8) { el.style.maxWidth = "100%"; el.style.boxSizing = "border-box"; if (/^(BUTTON|A|SPAN|LABEL)$/.test(el.tagName)) { el.style.whiteSpace = "normal"; el.style.overflowWrap = "anywhere"; } }
+        }
+      } catch (e) { /* never break the app */ }
+    }
+    var t; var later = function () { clearTimeout(t); t = setTimeout(fix, 400); };
+    window.addEventListener("load", function () { setTimeout(fix, 300); setTimeout(fix, 2000); });
+    window.addEventListener("resize", later);
+    window.addEventListener("orientationchange", later);
+    setTimeout(fix, 1200);
   })();
 })();

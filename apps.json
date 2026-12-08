@@ -369,5 +369,96 @@
     "url": "https://everprosperous-equipment-trackers.everprosperouscompany.com/",
     "icon": "https://everprosperous-equipment-trackers.base44.app/share/icon.png",
     "color": "#2563EB"
+  },
+  {
+    "id": "steak-atlas",
+    "name": "The Steak Atlas",
+    "url": "https://the-steak-atlas-3da959cd.base44.app/",
+    "icon": "https://the-steak-atlas-3da959cd.base44.app/icons/icon-512.png",
+    "color": "#7a1424"
+  },
+  {
+    "id": "piecewise-jigsaw",
+    "name": "Piecewise Jigsaw",
+    "url": "https://piecewise-jigsaw-e3a54599.base44.app/",
+    "icon": "https://piecewise-jigsaw-e3a54599.base44.app/icons/icon-512.png",
+    "color": "#0e4a43"
+  },
+  {
+    "id": "all-meteorology",
+    "name": "All Meteorology",
+    "url": "https://all-meteorology-9d9782f6.base44.app/",
+    "icon": "https://all-meteorology-9d9782f6.base44.app/icons/icon-512.png",
+    "color": "#1d4ed8"
+  },
+  {
+    "id": "breathing",
+    "name": "Breathing",
+    "url": "https://breathing-1f45bbf6.base44.app/",
+    "icon": "https://breathing-1f45bbf6.base44.app/icons/icon-512.png",
+    "color": "#1d3fe0"
+  },
+  {
+    "id": "keysmith",
+    "name": "Keysmith Password Generator",
+    "url": "https://keysmith-password-generator-c9b33e93.base44.app/",
+    "icon": "https://keysmith-password-generator-c9b33e93.base44.app/icons/icon-512.png",
+    "color": "#1d2bd8"
+  },
+  {
+    "id": "typest",
+    "name": "typest",
+    "url": "https://typest-0b97e6dc.base44.app/",
+    "icon": "https://typest-0b97e6dc.base44.app/icons/icon-512.png",
+    "color": "#2638d9"
+  },
+  {
+    "id": "beacon-emergency-hub",
+    "name": "Beacon Emergency Hub",
+    "url": "https://beacon-emergency-hub-a6e6ef88.base44.app/",
+    "icon": "https://beacon-emergency-hub-a6e6ef88.base44.app/icons/icon-512.png",
+    "color": "#a80d12"
+  },
+  {
+    "id": "omni-remote",
+    "name": "Omni Remote",
+    "url": "https://omni-remote-2accffce.base44.app/",
+    "icon": "https://omni-remote-2accffce.base44.app/icons/icon-512.png",
+    "color": "#1c2025"
+  },
+  {
+    "id": "event-horizon",
+    "name": "Event Horizon",
+    "url": "https://event-horizon-106a89ff.base44.app/",
+    "icon": "https://event-horizon-106a89ff.base44.app/icons/icon-512.png",
+    "color": "#05070d"
+  },
+  {
+    "id": "holiday-christmas-tree",
+    "name": "My Holiday Christmas Tree",
+    "url": "https://my-holiday-christmas-tree-a0f83b99.base44.app/",
+    "icon": "https://my-holiday-christmas-tree-a0f83b99.base44.app/icons/icon-512.png",
+    "color": "#0b3d22"
+  },
+  {
+    "id": "its-all-tires",
+    "name": "It's All Tires",
+    "url": "https://its-all-tires-67fcc7de.base44.app/",
+    "icon": "https://its-all-tires-67fcc7de.base44.app/icons/icon-512.png",
+    "color": "#18191c"
+  },
+  {
+    "id": "spelling-hero",
+    "name": "Spelling Hero",
+    "url": "https://spelling-hero-5c4cd79e.base44.app/",
+    "icon": "https://spelling-hero-5c4cd79e.base44.app/icons/icon-512.png",
+    "color": "#2a1a05"
+  },
+  {
+    "id": "abode-homes",
+    "name": "Abode",
+    "url": "https://abode-a966888e.base44.app/",
+    "icon": "https://abode-a966888e.base44.app/icons/icon-512.png",
+    "color": "#cf2f2a"
   }
 ]

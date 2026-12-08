@@ -61,6 +61,7 @@ jobs:
         run: |
           set -e
           for id in $(node -e 'for (const a of require("./apps.json")) console.log(a.id)'); do
+            if [ ! -f "build/$id/icon-512.png" ]; then echo "::warning::skipping $id (no icon this run)"; continue; fi
             node scripts/prepare.mjs "$id"
             rm -rf desktop/snapshot && mkdir -p desktop/snapshot
             if [ -d "snapshots/$id" ]; then cp -R "snapshots/$id/." desktop/snapshot/; fi
@@ -99,6 +100,7 @@ jobs:
         run: |
           set -e
           for id in $(node -e 'for (const a of require("./apps.json")) console.log(a.id)'); do
+            if [ ! -f "build/$id/icon-512.png" ]; then echo "::warning::skipping $id (no icon this run)"; continue; fi
             node scripts/prepare.mjs "$id"
             rm -rf android/app/src/main/assets/snapshot && mkdir -p android/app/src/main/assets/snapshot
             if [ -d "snapshots/$id" ]; then cp -R "snapshots/$id/." android/app/src/main/assets/snapshot/; fi

@@ -202,9 +202,10 @@
     var m = sessionStorage.getItem("epaff_cmd_msg"); if (m) { sessionStorage.removeItem("epaff_cmd_msg"); setTimeout(function () { toast(m); }, 600); }
     runHubCmd(); maintenance();
     var pend = false;
-    var mo = new MutationObserver(function () { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; enhancePartnerModals(); enhanceConsole(); }); });
+    var run = function () { try { enhancePartnerModals(); } catch (e) {} try { enhanceConsole(); } catch (e) {} };
+    var mo = new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; run(); }, 60); });
     mo.observe(document.body, { childList: true, subtree: true });
-    enhancePartnerModals(); enhanceConsole();
+    run();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 

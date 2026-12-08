@@ -29,7 +29,7 @@
     ".epux-how li:before{content:counter(s);flex:none;width:26px;height:26px;border-radius:999px;background:#EFF6FF;color:#1D4ED8;font-weight:700;display:grid;place-items:center;font-size:13px}" +
     ".epux-how .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.epux-how .row button{border:1px solid #E5E7EB;background:#fff;border-radius:9px;padding:7px 12px;font:600 13px Inter,system-ui,sans-serif;color:#0F172A;cursor:pointer}.epux-how .row button.p{background:#2563EB;border-color:#2563EB;color:#fff}" +
     ".epux-how .x{float:right;border:0;background:none;color:#64748B;cursor:pointer;font-size:18px;line-height:1;padding:2px 4px}" +
-    ".epux-term{text-decoration:underline dotted #94A3B8;text-underline-offset:3px;cursor:help}" +
+    ".epux-term{text-decoration:underline dotted #94A3B8;text-underline-offset:3px;cursor:help;white-space:nowrap}" +
     ".epux-tip{position:absolute;z-index:2147483000;max-width:min(300px,calc(100vw - 24px));background:#0F172A;color:#fff;border-radius:10px;padding:9px 12px;font:13.5px/1.45 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(15,23,42,.25)}" +
     ".epux-tip b{display:block;margin-bottom:2px}" +
     "@media (max-width:480px){.ux-pc .ux-pc-main>p.epux-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.epux-readmore{border:0;background:none;color:#2563EB;font:600 13px Inter,system-ui,sans-serif;padding:0;margin:-4px 0 8px;cursor:pointer}}" +
@@ -156,6 +156,7 @@
     $$("h1,h2,h3,p,li", root).forEach(function (el) {
       if (el.closest("input,textarea,select,[contenteditable],form,.paper,.ux-ov,.epux-tip,.epux-panel,.epaff-sync,.epaff-join,button,a,label,.no-epux")) return;
       var sec = el.closest("section"); if (sec && sec.querySelector("input,textarea,select")) return;
+      if (el.textContent.trim().length < 40) return; // short labels and chips stay as they are
       var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], n;
       while ((n = walker.nextNode())) nodes.push(n);
       nodes.forEach(function (tn) {

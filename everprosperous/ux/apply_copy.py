@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Apply plain-language rewrites to public/index.html. Usage: apply_copy.py map.json
 Each entry {"old": "...", "new": "..."} replaces whole element text  >old<  outside <script>/<style> only.
-Keeps an untouched copy at public/index.pre-ux.html the first time. Safe to run twice."""
+Keeps an untouched copy at .ux-backup/index.html (not public) the first time. Safe to run twice."""
 import html, json, os, re, sys, shutil
 p = "public/index.html"
-if not os.path.exists("public/index.pre-ux.html"): shutil.copy(p, "public/index.pre-ux.html")
+os.makedirs(".ux-backup", exist_ok=True)
+if not os.path.exists(".ux-backup/index.html"): shutil.copy(p, ".ux-backup/index.html")
 src = open(p, encoding="utf-8").read()
 pairs = json.load(open(sys.argv[1], encoding="utf-8"))
 parts = re.split(r"(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>)", src, flags=re.I)

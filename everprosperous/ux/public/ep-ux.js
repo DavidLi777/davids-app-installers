@@ -14,7 +14,7 @@
     ".epux-more.open .epux-panel{display:flex}" +
     ".epux-panel .ux-b{width:100%!important;justify-content:flex-start!important;gap:10px!important;height:auto!important;min-height:40px;padding:8px 10px!important;border:0!important;background:none!important;border-radius:8px!important;color:#0F172A!important;font:500 14px Inter,system-ui,sans-serif!important;text-align:left}" +
     ".epux-panel .ux-b:hover,.epux-panel .ux-b:focus-visible{background:#F1F5F9!important}" +
-    ".epux-panel .ux-b .ux-l,.epux-panel .ux-b span{display:inline!important}" +
+    ".epux-panel .ux-b .ux-l,.epux-panel .ux-b>span{display:block!important}.epux-panel .ux-b .epux-hint{display:block!important;margin-top:1px}" +
     ".epux-panel .epux-hint{display:block;font-size:12px;color:#64748B;font-weight:400}" +
     ".epux-panel hr{border:0;border-top:1px solid #E5E7EB;margin:4px 2px}" +
     "@media (max-width:720px){.ux-ctl .ux-b.ux-keep .ux-l{display:inline!important}.ux-ctl .ux-b.ux-keep{width:auto!important;padding:0 10px!important}}" +
@@ -104,7 +104,11 @@
     if (steps.length < 2) return;
     try { if (localStorage.getItem("epux_how_hidden") === "1") return; } catch (e) {}
     var h1 = $("main h1") || $("h1"); if (!h1) return;
-    var sec = h1.closest("section") || h1.parentNode; if (!sec || !sec.parentNode || sec.closest(".ux-promo,.ux-ov")) return;
+    if (h1.closest(".ux-promo,.ux-ov")) return;
+    // the hero = the largest block around the main headline that holds no other section heading
+    var sec = h1;
+    while (sec.parentElement && sec.parentElement !== document.body && sec.parentElement.querySelectorAll("h1,h2").length <= sec.querySelectorAll("h1,h2").length) sec = sec.parentElement;
+    if (!sec.parentNode) return;
     var d = document.createElement("section"); d.className = "epux-how"; d.setAttribute("aria-label", "How it works");
     d.innerHTML = '<div class="epux-how-in"><button class="x" type="button" aria-label="Hide this guide" title="Hide">×</button><h2>How it works</h2><p class="sub">' + esc(C.name || "This app") + " in " + steps.length + " simple steps — free to start, no download needed.</p><ol>" + steps.map(function (s) { return "<li><span>" + esc(s) + "</span></li>"; }).join("") + '</ol><div class="row"><button type="button" class="p" data-epux="start">Start now — it’s free</button><button type="button" data-epux="manual">Read the full guide</button></div></div>';
     sec.parentNode.insertBefore(d, sec.nextSibling);

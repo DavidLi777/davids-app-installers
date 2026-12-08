@@ -10,6 +10,14 @@ src = open(p, encoding="utf-8").read()
 pairs = json.load(open(sys.argv[1], encoding="utf-8"))
 parts = re.split(r"(<script\b[\s\S]*?</script>|<style\b[\s\S]*?</style>)", src, flags=re.I)
 done = miss = 0
+cfgs = [e for e in pairs if "cfg" in e]; raws = [e for e in pairs if "raw" in e]
+pairs = [e for e in pairs if "old" in e]
+for e in raws:
+    hit = False
+    for i in range(0, len(parts), 2):
+        if e["raw"] in parts[i]: parts[i] = parts[i].replace(e["raw"], e["new"]); hit = True
+    if hit or e["new"] in "".join(parts[0::2]): done += 1
+    else: miss += 1; print("MISS raw:", e["raw"][:70])
 for e in pairs:
     old, new = e["old"], e["new"]
     news = html.escape(new, quote=False)
@@ -24,5 +32,15 @@ for e in pairs:
     if hit: done += 1
     elif html.escape(new, quote=False) in "".join(parts[0::2]): done += 1
     else: miss += 1; print("MISS:", old[:70])
-open(p, "w", encoding="utf-8").write("".join(parts))
+out = "".join(parts)
+if cfgs:
+    mm = re.search(r'(<script id="ux-cfg">window.UX_CFG=)(\{[\s\S]*?\})(;?\s*</script>)', out)
+    if mm:
+        c, end = json.JSONDecoder().raw_decode(mm.group(2))
+        for e in cfgs:
+            if e["cfg"] in c: c[e["cfg"]] = e["new"]; done += 1
+            else: miss += 1; print("MISS cfg:", e["cfg"])
+        out = out[:mm.start(2)] + json.dumps(c, ensure_ascii=False) + mm.group(2)[end:] + out[mm.end(2):]
+    else: print("no ux-cfg script"); miss += len(cfgs)
+open(p, "w", encoding="utf-8").write(out)
 print(f"applied {done}, missed {miss}")

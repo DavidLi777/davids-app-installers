@@ -14,3 +14,13 @@ for t, x in items:
     line = f"{t}|{x}"; n += len(line)
     if n > LIM: print("…more"); break
     print(line)
+
+import json as _j
+for m in re.finditer(r"<h1\b[^>]*>([\s\S]*?)</h1>", nos):
+    if "<" in m.group(1): print("H1RAW|" + m.group(1).strip())
+mm = re.search(r'<script id="ux-cfg">window.UX_CFG=(\{[\s\S]*?\});?\s*</script>', src)
+if mm:
+    try:
+        c = _j.JSONDecoder().raw_decode(mm.group(1))[0]
+        for k in ("headline", "value"): print(f"CFG.{k}|{c.get(k)}")
+    except Exception as e: print("CFG parse error", e)

@@ -194,5 +194,13 @@
 {
 "old": "Recurring maintenance and inspection checklists that run in the browser. Records stay on your device.",
 "new": "Maintenance and safety checklists that work in your web browser. Your records stay on your device."
+},
+{
+"raw": "Recurring inspections your crews <span>actually finish</span>, with a signed audit trail.",
+"new": "Simple safety checklists your team will <span>actually finish</span> — with a signed record of every check."
+},
+{
+"cfg": "value",
+"new": "Make maintenance and safety checklists, fill them in on any phone or tablet, and print QR code signs so the right checklist is always one scan away. Free to start; Pro adds unlimited signs and records."
 }
 ]

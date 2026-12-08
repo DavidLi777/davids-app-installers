@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Abode"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#cf2f2a"><meta name="description" content="Abode lets you browse homes for sale and rent on a real map, compare neighborhoods, estimate costs and design rooms."><meta property="og:title" content="Abode — Homes, maps and design"><meta property="og:description" content="Abode lets you browse homes for sale and rent on a real map, compare neighborhoods, estimate costs and design rooms."><meta property="og:url" content="https://abode-homes.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://abode-homes.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abode — Homes and Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+/* VOICE: a confident, warm marketplace you can live in — clear facts, generous space.
+   IDEA: the front door and the blueprint: every home opens onto its own floor plan.
+   PICTURE: illustrated homes, a drawn city map with price pins, and a live drafting table.
+   COLOUR and TYPE: white ground, front-door red, slate-blue blueprint, brass accent; Fraunces + Manrope.
+   LAYOUT: sticky header, full-bleed bands, map/list split, three-pane studio. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf8,#111317);--panel:light-dark(#ffffff,#1a1d22);--soft:light-dark(#f3f1ed,#20242a);
+--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5b616d,#a3aab7);--line:light-dark(#e4e0d9,#2d3139);
+--brand:light-dark(#cf2f2a,#ff6157);--brand-ink:#fff;--slate:light-dark(#2f4a6d,#8fb2dc);--slate-bg:light-dark(#eaf0f7,#18222f);
+--brass:light-dark(#c98a1c,#f0b952);--ok:light-dark(#22804f,#4fc488);--warn:light-dark(#b8740a,#f2a93b);--bad:light-dark(#cf2f2a,#ff6157);
+--shadow:0 1px 2px rgba(0,0,0,.06),0 6px 24px rgba(0,0,0,.07);--r:14px;
+--disp:"Fraunces",Georgia,serif;--ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,54px)}h2{font-size:clamp(24px,3vw,34px)}h3{font-size:20px;font-family:var(--ui);font-weight:800}
+p{margin:0 0 .8em}a{color:var(--slate)}small,.mute{color:var(--mute)}.mute{font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px;border-radius:6px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.btn.pri:hover{filter:brightness(1.07)}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}.btn.sm{min-height:36px;padding:0 12px;font-size:14px}.btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--soft)}
+.btn[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.inp,select.inp,textarea.inp{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px}
+textarea.inp{min-height:96px;resize:vertical}label.f{display:block;font-size:14px;font-weight:700;margin:0 0 12px}label.f>span{display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;background:var(--soft);white-space:nowrap}
+.badge.red{background:var(--brand);color:#fff}.badge.slate{background:var(--slate);color:light-dark(#fff,#0f1720)}.badge.brass{background:var(--brass);color:#1b1305}.badge.ok{background:var(--ok);color:#fff}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:700}td.r,th.r{text-align:right}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;margin-bottom:18px}.tabs button{border:0;background:none;padding:12px 14px;font-weight:700;font-size:15px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;color:var(--mute)}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--brand)}
+.fig{position:relative;min-height:260px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.meter{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.meter>i{display:block;height:100%;background:var(--slate);border-radius:9px}
+input[type=range]{width:100%;accent-color:var(--brand);min-height:30px}input[type=checkbox],input[type=radio]{accent-color:var(--brand);width:18px;height:18px}
+.sample{font-size:12px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.hdr{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .in{display:flex;align-items:center;gap:14px;padding:8px max(3vw,14px);min-height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-size:25px;font-weight:700;text-decoration:none;color:var(--ink);flex:none}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1}.nav a{padding:10px 11px;border-radius:9px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);white-space:nowrap}.nav a:hover,.nav a[aria-current=page]{background:var(--soft)}
+.hdr .tools{display:flex;gap:6px;align-items:center;flex:none}.hdr select{min-height:38px;border-radius:9px;border:1px solid var(--line);background:var(--panel);padding:0 6px;font-size:14px}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;padding:0 5px}
+.burger{display:none}
+@media(max-width:1100px){.nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:10px}.nav.open{display:flex}.burger{display:inline-flex}.hdr .tools .opt{display:none}}
+</style>
+<header class="hdr"><div class="in">
+ <button class="btn sm ghost burger" id="burger" aria-label="Menu">☰</button>
+ <a class="logo" href="#home" aria-label="Abode home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v13H4z" fill="var(--brand)"/><path d="M12 28v-8h8v8" fill="var(--bg)"/><circle cx="18.2" cy="24" r="1" fill="var(--brand)"/></svg>Abode</a>
+ <nav class="nav" id="nav">
+  <a href="#buy">Buy</a><a href="#rent">Rent</a><a href="#sell">Sell</a><a href="#mortgage">Mortgage</a><a href="#agents">Agents</a><a href="#studio">Design studio</a>
+  <details class="more"><summary>More</summary><div class="menu"><a href="#value">Home value</a><a href="#planner">Floor planner</a><a href="#new-homes">New construction</a><a href="#communities">Builder communities</a><a href="#auctions">Auctions</a><a href="#foreclosures">Foreclosures</a><a href="#open-houses">Open houses</a><a href="#sold">Recently sold</a><a href="#commercial">Commercial and land</a><a href="#roommates">Roommates</a><a href="#neighborhoods">Neighborhood guides</a><a href="#market">Market trends</a><a href="#services">Home services and moving</a><a href="#lenders">Compare lenders</a><a href="#post">Post a property</a><a href="#saved">Saved homes</a><a href="#compare">Compare</a><a href="#alerts">Alerts</a><a href="#help">Help and fair housing</a></div></details>
+ </nav>
+ <div class="tools">
+  <select id="cur" class="opt" aria-label="Currency"></select>
+  <select id="unit" class="opt" aria-label="Units"><option value="ft">sq ft</option><option value="m">m²</option></select>
+  <a class="btn sm ghost" href="#saved" title="Saved homes">♥ <span class="cnt" id="savedCnt">0</span></a>
+  <a class="btn sm ghost" href="#compare" title="Compare">⇄ <span class="cnt" id="cmpCnt">0</span></a>
+  <a class="btn sm dark" href="#dashboard">My Abode</a>
+ </div>
+</div></header>
+<main id="app" tabindex="-1"><div class="band"><div class="wrap"><h1>Loading homes…</h1><p class="mute">Preparing listings, maps and the design studio.</p></div></div></main>
+<style>
+.ftr{border-top:1px solid var(--line);background:var(--soft)}.ftr .cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.ftr a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:3px 0}.ftr a:hover{text-decoration:underline}.ftr h4{margin:0 0 8px;font-size:14px}
+@media(max-width:800px){.ftr .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer class="ftr band"><div class="wrap">
+ <div class="cols">
+  <div><h4>Buy</h4><a href="#buy">Homes for sale</a><a href="#new-homes">New construction</a><a href="#foreclosures">Foreclosures</a><a href="#open-houses">Open houses</a><a href="#sold">Recently sold</a><a href="#auctions">Auctions</a><a href="#communities">Builder communities</a><a href="#commercial">Commercial and land</a></div>
+  <div><h4>Rent</h4><a href="#rent">Rentals</a><a href="#dashboard">Rental applications</a><a href="#post">List a rental</a><a href="#landlord">Landlord tools</a><a href="#roommates">Roommates</a><a href="#rentafford">Rent affordability</a></div>
+  <div><h4>Sell and own</h4><a href="#sell">Selling options</a><a href="#value">Home value estimate</a><a href="#post">Post your home</a><a href="#dashboard">Owner dashboard</a></div>
+  <div><h4>Finance</h4><a href="#mortgage">Mortgage calculator</a><a href="#afford">Affordability</a><a href="#refi">Refinance</a><a href="#rentvbuy">Rent vs buy</a><a href="#lenders">Compare lenders</a></div>
+  <div><h4>Design and plan</h4><a href="#studio">Design studio</a><a href="#planner">Floor planner</a><a href="#furniture">Will my furniture fit?</a><a href="#services">Home services and moving</a><a href="#neighborhoods">Neighborhood guides</a><a href="#pro">Agent pro tools</a><a href="#market">Market trends</a><a href="#help">Help and fair housing</a></div>
+ </div>
+ <p class="mute" style="margin-top:22px">Abode is a working prototype. All listings, people, prices, rates, scores and market figures shown are generated sample data, not real properties. Tours, offers, messages and applications are saved in this browser only and are not sent to anyone. Equal Housing Opportunity.</p>
+</div></footer>
+<div id="modal"></div><div id="toasts" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/views.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/more.js"></script>
+<script src="js/more2.js"></script>
+<script src="js/more3.js"></script>
+<script src="js/map.js"></script>
+<script src="js/advisor.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/live.js"></script>
+<script src="js/realmap.js"></script>
+<script src="js/studio2.js"></script>
+<script src="js/studio3.js"></script>
+<script src="js/gov2.js"></script>
+<script src="js/boot.js"></script>
+<script>window.KIT_SITE={"name": "Abode", "key": "abode-homes", "tagline": "Homes, maps and design", "description": "Abode lets you browse homes for sale and rent on a real map, compare neighborhoods, estimate costs and design rooms.", "chips": ["🏠 Listings", "🗺️ Map search", "📐 Floor plans", "🛋️ Room design"], "share": "Abode lets you browse homes on a map and design your rooms. Try it free:", "freeNote": "Searching, maps, tools and design stay free for everyone."};</script><script src="/kit/shell.js?v=3"></script>
+</body>
+</html>

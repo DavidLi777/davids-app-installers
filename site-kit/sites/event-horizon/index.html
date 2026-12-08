@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Event Horizon"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#05070d"><meta name="description" content="Event Horizon is a 3D black hole flight simulator with real gravitational lensing, a story campaign and free flight."><meta property="og:title" content="Event Horizon — Fly a ship to a black hole"><meta property="og:description" content="Event Horizon is a 3D black hole flight simulator with real gravitational lensing, a story campaign and free flight."><meta property="og:url" content="https://event-horizon.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://event-horizon.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Event Horizon — Black Hole Flight Simulator</title>
+<style>
+:root{--hud:#9fe8ff;--warn:#ffb347;--bad:#ff4d4d;--dim:rgba(159,232,255,.55)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--hud);touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+#hud{position:fixed;inset:0;pointer-events:none;font-size:12px;letter-spacing:.03em}
+.panel{position:absolute;background:linear-gradient(180deg,rgba(4,14,22,.6),rgba(4,14,22,.34));border:1px solid rgba(159,232,255,.16);backdrop-filter:blur(5px);padding:9px 12px;border-radius:4px}
+#tl{left:12px;top:12px;min-width:300px}
+#tr{right:12px;top:12px;padding:6px}
+#bl{left:12px;bottom:12px;min-width:300px}
+#br{right:12px;bottom:12px;text-align:right}
+.row{display:flex;justify-content:space-between;gap:16px;line-height:1.6}
+.k{color:var(--dim)}.v{color:#e9fbff;font-variant-numeric:tabular-nums;text-align:right}
+.title{font-size:10px;letter-spacing:.25em;color:var(--dim);margin-bottom:5px;text-transform:uppercase}
+.big{font-size:19px;color:#fff}
+#status{position:absolute;top:calc(50% + 34px);left:50%;transform:translateX(-50%);text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 0 8px #000;white-space:nowrap}
+#flash{position:absolute;top:28%;left:50%;transform:translateX(-50%);text-align:center;font-size:21px;letter-spacing:.28em;color:#fff;text-shadow:0 0 18px rgba(255,140,60,.9),0 0 3px #000;opacity:0;transition:opacity .8s;white-space:pre-line;width:90%}
+#reticle{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:1px solid rgba(159,232,255,.35);border-radius:50%}
+#reticle:after{content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;margin:-1px;background:var(--hud)}
+#map{width:210px;height:210px;display:block}
+.bar{height:4px;background:rgba(159,232,255,.15);margin-top:3px;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--hud)}
+.warn{color:var(--warn)}.bad{color:var(--bad)}
+#overlay,#death{position:fixed;inset:0;display:flex;align-items:safe center;justify-content:center;overflow:auto;padding:20px 0;background:radial-gradient(ellipse at center,rgba(0,0,0,.3),rgba(0,0,0,.86));z-index:10}
+#death{display:none}
+.card{max-width:900px;width:94%;padding:26px 30px;background:rgba(5,12,18,.8);border:1px solid rgba(159,232,255,.22);border-radius:6px;backdrop-filter:blur(10px);margin:auto}
+h1{margin:0 0 4px;font-weight:300;letter-spacing:.42em;font-size:30px;color:#fff}
+.sub{color:var(--dim);font-size:12px;letter-spacing:.12em;margin-bottom:14px}
+.bhs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.bh{border:1px solid rgba(159,232,255,.2);padding:9px;border-radius:4px;cursor:pointer;font-size:11px;line-height:1.5;background:rgba(159,232,255,.03)}
+.bh b{display:block;color:#fff;font-size:13px;margin-bottom:3px}
+.bh.sel{border-color:#ffb347;background:rgba(255,179,71,.09)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px 22px;font-size:11.5px;color:#cfefff;margin:12px 0 16px}
+.ctl span{color:#ffb347;display:inline-block;min-width:86px}
+button{font:inherit;background:#ffb347;color:#120800;border:0;padding:11px 26px;letter-spacing:.28em;text-transform:uppercase;cursor:pointer;border-radius:3px;font-weight:700}
+button.ghost{background:transparent;color:var(--hud);border:1px solid rgba(159,232,255,.35);font-weight:400}
+select,input[type=range]{accent-color:#ffb347}
+select{background:#081520;color:#e9fbff;border:1px solid rgba(159,232,255,.3);font:inherit;padding:3px;max-width:160px}
+#settings,#info{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:6;display:none;width:330px;max-height:92vh;overflow:auto;font-size:12px;pointer-events:auto}
+#info{left:12px;right:auto;width:380px}
+#settings label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:5px 0}
+#settings input[type=range]{width:140px}
+.note{font-size:11px;color:var(--dim);line-height:1.6}
+.spinrow{display:flex;gap:12px;align-items:center;margin:4px 0 6px;font-size:12px;flex-wrap:wrap}
+#fps{position:absolute;right:14px;top:236px;font-size:10px;color:var(--dim)}
+/* touch controls */
+#touch{position:fixed;inset:0;z-index:4;display:none;pointer-events:none}
+#stick{position:absolute;left:24px;bottom:24px;width:140px;height:140px;border-radius:50%;border:1px solid rgba(159,232,255,.35);background:rgba(159,232,255,.05);pointer-events:auto}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(159,232,255,.25)}
+#tbtns{position:absolute;right:16px;bottom:16px;display:grid;grid-template-columns:repeat(4,58px);gap:8px;pointer-events:auto}
+#tbtns button{padding:10px 0;font-size:10px;letter-spacing:.05em;background:rgba(5,20,30,.7);color:var(--hud);border:1px solid rgba(159,232,255,.35);font-weight:400}
+body.touch #br,body.touch #bl{display:none}
+body.touch #touch{display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<svg id="cockpit" viewBox="0 0 1600 900" preserveAspectRatio="none" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none;z-index:1">
+  <defs><linearGradient id="cpg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0b1219"/><stop offset="1" stop-color="#03060a"/></linearGradient>
+  <linearGradient id="cpe" x1="0" x2="1"><stop offset="0" stop-color="rgba(159,232,255,0)"/><stop offset=".5" stop-color="rgba(159,232,255,.35)"/><stop offset="1" stop-color="rgba(159,232,255,0)"/></linearGradient></defs>
+  <path d="M0 0H1600V46Q800 96 0 46Z" fill="url(#cpg)"/><path d="M0 46Q800 96 1600 46" stroke="url(#cpe)" stroke-width="2" fill="none"/>
+  <path d="M560 70 L618 74 L300 900 L170 900Z" fill="url(#cpg)"/><path d="M618 74 L300 900" stroke="rgba(159,232,255,.22)" stroke-width="2"/>
+  <path d="M1040 70 L982 74 L1300 900 L1430 900Z" fill="url(#cpg)"/><path d="M982 74 L1300 900" stroke="rgba(159,232,255,.22)" stroke-width="2"/>
+  <path d="M0 900V745Q800 668 1600 745V900Z" fill="url(#cpg)"/><path d="M0 745Q800 668 1600 745" stroke="url(#cpe)" stroke-width="2.5" fill="none"/>
+  <g fill="rgba(80,190,255,.16)" stroke="rgba(159,232,255,.35)"><rect x="610" y="742" width="150" height="70" rx="6"/><rect x="840" y="742" width="150" height="70" rx="6"/><rect x="720" y="826" width="160" height="44" rx="5"/></g>
+  <g fill="rgba(255,179,71,.7)"><circle cx="540" cy="790" r="5"/><circle cx="1060" cy="790" r="5"/></g>
+  <g stroke="rgba(159,232,255,.5)" stroke-width="2"><path d="M630 790h110M630 775h70M630 800h90M860 760l30 30 30-20 40 25"/></g>
+</svg>
+
+<div id="hud">
+  <div id="reticle"></div>
+  <div id="status"></div>
+  <div id="flash"></div>
+  <div class="panel" id="tl">
+    <div class="title" id="bhname">—</div>
+    <div class="row"><span class="k">Distance r</span><span class="v big" id="h_r">—</span></div>
+    <div class="row"><span class="k"></span><span class="v" id="h_rkm">—</span></div>
+    <div class="row"><span class="k">Speed (local static frame)</span><span class="v" id="h_v">—</span></div>
+    <div class="row"><span class="k">Speed vs local free-fall frame</span><span class="v" id="h_vr">—</span></div>
+    <div class="row"><span class="k">Time dilation (distant clocks/you)</span><span class="v" id="h_td">—</span></div>
+    <div class="row"><span class="k">Frame dragging (space spins once per)</span><span class="v" id="h_fd">—</span></div>
+    <div class="row"><span class="k">Thrust needed to hover</span><span class="v" id="h_g">—</span></div>
+    <div class="row"><span class="k">Tidal stretch (2 m body)</span><span class="v" id="h_tidal">—</span></div>
+  </div>
+  <div class="panel" id="tr"><canvas id="map" width="420" height="420"></canvas></div>
+  <div id="fps"></div>
+  <div class="panel" id="bl">
+    <div class="title">Ship</div>
+    <div class="row"><span class="k">Ship clock (proper time τ)</span><span class="v" id="h_tau">—</span></div>
+    <div class="row"><span class="k">Distant-universe clock</span><span class="v" id="h_tinf">—</span></div>
+    <div class="row"><span class="k">Time warp</span><span class="v" id="h_warp">—</span></div>
+    <div class="row"><span class="k">Drive thrust</span><span class="v" id="h_thr">—</span></div>
+    <div class="row"><span class="k">Engine load</span><span class="v" id="h_load">—</span></div>
+    <div class="bar"><i id="h_loadbar" style="width:0"></i></div>
+    <div class="row" style="margin-top:3px"><span class="k">Autopilot · camera</span><span class="v" id="h_ap">—</span></div>
+  </div>
+  <div class="panel" id="br">
+    <div class="note">
+      WASD thrust · Space/C up/down · Q/E roll · mouse/arrows look<br>
+      Shift ×10 · [ ] power · Z/X warp · 1 real time · F camera<br>
+      H hover · O orbit · P drop · B brake · L face hole · J jump<br>
+      Tab settings · I info · K galaxy · U photo mode · N sound · V HUD
+    </div>
+  </div>
+</div>
+
+<div id="touch">
+  <div id="stick"><div id="knob"></div></div>
+  <div id="tbtns">
+    <button data-k="Space">▲ Up</button><button data-k="KeyC">▼ Down</button><button data-a="hover">Hover</button><button data-a="orbit">Orbit</button>
+    <button data-a="drop">Drop</button><button data-a="wd">Warp −</button><button data-a="wu">Warp +</button><button data-a="rt">1×</button>
+    <button data-k="KeyB">Brake</button><button data-a="cam">Camera</button><button data-a="face">Face BH</button><button data-a="set">Menu</button>
+  </div>
+</div>
+
+<div id="settings" class="panel">
+  <div class="title">Settings · Tab</div>
+  <button class="ghost" style="width:100%;margin:4px 0 8px;padding:8px" onclick="window.__sim&&window.__sim.openGalaxy()">Galaxy map · interstellar travel (K)</button>
+  <label>Jump to location <select id="s_jump"><option value="">—</option></select></label>
+  <label>Black hole spin a/M <input type="range" id="s_spin" min="0" max="0.998" step="0.001" value="0"></label>
+  <div class="note" id="s_spinv"></div>
+  <label>Camera <select id="s_cam"><option value="chase">Chase (see ship)</option><option value="cockpit">Cockpit</option></select></label>
+  <label>Render quality <select id="s_q"><option value="0.35">Low</option><option value="0.55">Medium</option><option value="0.75" selected>High</option><option value="1">Ultra (native)</option></select></label>
+  <label>Dynamic resolution <input type="checkbox" id="s_dyn" checked></label>
+  <label>Field of view <input type="range" id="s_fov" min="30" max="120" value="75"></label>
+  <label>Drag-to-look style <select id="s_drag"><option value="grab" selected>Grab the sky (like 3D viewers)</option><option value="fps">First-person (like captured mouse)</option></select></label>
+  <label>Invert mouse X <input type="checkbox" id="s_ix"></label>
+  <label>Invert mouse Y <input type="checkbox" id="s_iy"></label>
+  <label>Mouse sensitivity <input type="range" id="s_sens" min="0.2" max="3" step="0.05" value="1"></label>
+  <label>Accretion disk <input type="checkbox" id="s_disk" checked></label>
+  <label>Disk peak temperature <input type="range" id="s_dt" min="2500" max="40000" value="6800" step="100"></label>
+  <label>Disk outer radius <input type="range" id="s_dout" min="10" max="60" value="28"></label>
+  <label>Disk opacity <input type="range" id="s_dd" min="0.1" max="4" value="1.4" step="0.05"></label>
+  <label>Thick 3D gas disk (volumetric) <input type="checkbox" id="s_cor" checked></label>
+  <label>Temporal anti-aliasing <input type="checkbox" id="s_taa" checked></label>
+  <label>Relativistic jets <input type="checkbox" id="s_jet"></label>
+  <label>Companion star <input type="checkbox" id="s_star" checked></label>
+  <label>Bloom <input type="range" id="s_bloom" min="0" max="0.4" value="0.12" step="0.01"></label>
+  <label>Exposure <input type="range" id="s_exp" min="-4" max="4" value="0" step="0.1"></label>
+  <label>Auto exposure <input type="checkbox" id="s_ae" checked></label>
+  <label>Sound volume <input type="range" id="s_vol" min="0" max="1" value="0.6" step="0.05"></label>
+  <label>Auto real-time near horizon <input type="checkbox" id="s_art" checked></label>
+  <label>Indestructible hull <input type="checkbox" id="s_inv"></label>
+  <div class="note">Tidal forces near small black holes tear the ship apart far outside the horizon, as they would in reality. Turn on the indestructible hull to keep flying anyway.</div>
+</div>
+<div id="info" class="panel"></div>
+<div id="photoHud" class="panel" style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:8;display:none;text-align:center;font-size:12px;letter-spacing:.15em;pointer-events:none"></div>
+<div id="galaxy" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:9;background:rgba(0,0,0,.6)"><div class="card" style="max-width:820px">
+  <h1 style="font-size:22px">GALAXY MAP</h1>
+  <div class="sub">REAL POSITIONS · CONSTANT 1 g ACCELERATION, FLIP AT MIDPOINT, DECELERATE</div>
+  <div class="note">Pick a destination and the ship flies the whole trip, accelerating at a comfortable 1 g. Time aboard stays human-scale because of relativity, while the rest of the universe ages by the full distance in years. Distances to M87* and TON 618 ignore cosmic expansion.</div>
+  <div class="bhs"></div><button class="ghost" onclick="document.getElementById('galaxy').style.display='none'">Close</button></div></div>
+<div id="cruiseHud" class="panel" style="position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:3;min-width:340px;display:none;pointer-events:none"></div>
+
+<div id="overlay">
+  <div class="card">
+    <h1>EVENT HORIZON</h1>
+    <div class="sub">REAL-SCALE BLACK HOLE FLIGHT SIMULATOR · KERR SPACETIME · PER-PIXEL GEODESIC RAY TRACING</div>
+    <div class="note">Pick a black hole. Distances, speeds, clocks, spin and tidal forces are all at their true scale. Each pixel traces its own light path through curved, rotating spacetime. Your ship follows the exact general-relativistic equations of motion, including across the event horizon.</div>
+    <div class="bhs" id="bhs"></div>
+    <div class="spinrow">Spin a/M <input type="range" id="m_spin" min="0" max="0.998" step="0.001" value="0.9" style="width:220px"><span id="m_spinv"></span></div>
+    <div class="ctl">
+      <div><span>Mouse / arrows</span>look (click to capture; drag otherwise)</div>
+      <div><span>W / S</span>thrust forward / back</div>
+      <div><span>A / D</span>strafe left / right</div>
+      <div><span>Space / C</span>thrust up / down</div>
+      <div><span>Q / E</span>roll left / right</div>
+      <div><span>Shift</span>boost thrust ×10</div>
+      <div><span>[ / ]</span>drive power ÷2 / ×2</div>
+      <div><span>Z / X</span>time warp slower / faster</div>
+      <div><span>1</span>true real time (1×)</div>
+      <div><span>H</span>hover autopilot</div>
+      <div><span>O</span>circular orbit</div>
+      <div><span>P</span>cut engines, drop</div>
+      <div><span>B</span>brake</div>
+      <div><span>L</span>face the black hole</div>
+      <div><span>F</span>chase / cockpit camera</div>
+      <div><span>J</span>jump to next location</div>
+      <div><span>K</span>galaxy map: fly to another black hole</div>
+      <div><span>U</span>ultra photo mode (film-quality stills)</div>
+      <div><span>Tab / I</span>settings / physics info</div>
+      <div><span>N / V / M</span>sound / HUD / map</div>
+      <div><span>Gamepad</span>sticks, triggers, A/B/X/Y</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button id="go">Launch</button>
+      <span class="note">To fall in, press P, then raise the time warp until you reach the horizon. The simulation drops back to true real time automatically just before you cross.</span>
+    </div>
+  </div>
+</div>
+
+<div id="death"><div class="card" style="max-width:640px">
+  <h1 id="d_title" style="font-size:22px">SPAGHETTIFIED</h1>
+  <div class="sub" id="d_sub"></div>
+  <div id="d_stats" class="note" style="font-size:13px;color:#cfefff;line-height:1.9"></div>
+  <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button id="d_restart">Restart</button><button class="ghost" id="d_menu">Change black hole</button></div>
+</div></div>
+
+<script>
+"use strict";
+{
+// =====================================================================
+//  Constants & catalogue (real data)
+// =====================================================================
+const C=299792458, MSUN_M=1476.6250, MSUN_S=4.925490947e-6, G0=9.80665, AU=1.495978707e11, RSUN=6.957e8, DAY=86400, YR=3.15576e7;
+const HBAR=1.054571817e-34, KB=1.380649e-23;
+const BHS=[
+ {name:"Sagittarius A*",mass:4.297e6,spin:0.9,jet:false,
+  info:"Milky Way centre · 4.3 million M☉ · Rs ≈ 12.7 million km. Gentle tides, so you can cross the horizon alive.",
+  star:{name:"S2",T:28000,R:7*RSUN,a:1031*AU,e:0.884,P:16.05*YR,inc:0.6,ph:0.08}},
+ {name:"M87*",mass:6.5e9,spin:0.9,jet:true,
+  info:"Giant galaxy M87 · 6.5 billion M☉ · Rs ≈ 129 AU. Has a famous relativistic jet. You get hours inside the horizon.",star:null},
+ {name:"TON 618",mass:4.07e10,spin:0.5,jet:false,
+  info:"Quasar · 40.7 billion M☉ · Rs ≈ 800 AU. One of the largest black holes known (spin unknown).",star:null},
+ {name:"Gaia BH1",mass:9.62,spin:0.0,jet:false,
+  info:"Nearest known black hole · 9.6 M☉ · Rs ≈ 28 km. Has a Sun-like companion. Tides are lethal far out.",
+  star:{name:"Gaia BH1 companion (G dwarf)",T:5850,R:0.99*RSUN,a:1.4*AU,e:0.45,P:185.6*DAY,inc:0.3,ph:0.5}},
+ {name:"Cygnus X-1",mass:21.2,spin:0.98,jet:false,
+  info:"First confirmed black hole · 21 M☉ · near-maximal spin. Its giant blue companion fills the sky.",
+  star:{name:"HDE 226868 (blue supergiant)",T:31000,R:22.2*RSUN,a:0.2*AU,e:0.018,P:5.6*DAY,inc:0.15,ph:0.3}},
+];
+let bhIndex=0, spin=0.9;
+
+// =====================================================================
+//  Math helpers
+// =====================================================================
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const len=a=>Math.hypot(a[0],a[1],a[2]), norm=a=>{const l=len(a)||1;return [a[0]/l,a[1]/l,a[2]/l]};
+const qmul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
+const qaxis=(ax,an)=>{const s=Math.sin(an/2);return [ax[0]*s,ax[1]*s,ax[2]*s,Math.cos(an/2)]};
+const qnorm=q=>{const l=Math.hypot(...q);return q.map(v=>v/l)};
+const qconj=q=>[-q[0],-q[1],-q[2],q[3]];
+function qrot(q,v){const u=[q[0],q[1],q[2]],s=q[3];const t=mul(cross(u,v),2);return add(add(v,mul(t,s)),cross(u,t));}
+function qFromBasis(r,u,b){const m00=r[0],m01=u[0],m02=b[0],m10=r[1],m11=u[1],m12=b[1],m20=r[2],m21=u[2],m22=b[2];const tr=m00+m11+m22;let x,y,z,w;
+  if(tr>0){const s=Math.sqrt(tr+1)*2;w=.25*s;x=(m21-m12)/s;y=(m02-m20)/s;z=(m10-m01)/s;}
+  else if(m00>m11&&m00>m22){const s=Math.sqrt(1+m00-m11-m22)*2;w=(m21-m12)/s;x=.25*s;y=(m01+m10)/s;z=(m02+m20)/s;}
+  else if(m11>m22){const s=Math.sqrt(1+m11-m00-m22)*2;w=(m02-m20)/s;x=(m01+m10)/s;y=.25*s;z=(m12+m21)/s;}
+  else{const s=Math.sqrt(1+m22-m00-m11)*2;w=(m10-m01)/s;x=(m02+m20)/s;y=(m12+m21)/s;z=.25*s;}
+  return qnorm([x,y,z,w]);}
+function lookQuat(fwd,upHint){const f=norm(fwd);let r=cross(f,upHint);if(len(r)<1e-6)r=cross(f,[1,0,0]);r=norm(r);const u=cross(r,f);return qFromBasis(r,u,mul(f,-1));}
+// World frame: y = spin axis (up). Kerr–Schild ("KS") frame: z = spin axis.  KS = (Wz,Wx,Wy)
+const toK=w=>[w[2],w[0],w[1]], toW=k=>[k[1],k[2],k[0]];
+
+// =====================================================================
+//  PHYSICS — exact Kerr geodesics in Cartesian Kerr–Schild coordinates
+//  g_{μν} = η_{μν} + f l_μ l_ν ,  f = 2Mr³/(r⁴+a²z²),  l = (1,(rx+ay)/(r²+a²),(ry−ax)/(r²+a²),z/r)
+//  Hamiltonian H = ½ g^{μν}p_μp_ν, regular across the horizon. G=c=M=1.
+//  Reference observers: "normal" observers orthogonal to the t=const slices,
+//  with orthonormal triad e_(j) = ∂_j + (1/√(1+f) − 1) l_j l^i ∂_i.
+// =====================================================================
+function ksM(q){
+  const a=spin,a2=a*a,rho2=q[0]*q[0]+q[1]*q[1]+q[2]*q[2],w=rho2-a2,sq=Math.sqrt(w*w+4*a2*q[2]*q[2]);
+  const r2=Math.max(.5*(w+sq),1e-14),r=Math.sqrt(r2),ra=r2+a2,D=r2*r2+a2*q[2]*q[2];
+  return {r,r2,sq,ra,D,f:2*r*r2/D,l:[(r*q[0]+a*q[1])/ra,(r*q[1]-a*q[0])/ra,q[2]/r]};
+}
+function deriv(q,pt,p,acc){
+  const m=ksM(q),{r,r2,sq,ra,D,f,l}=m,a=spin,a2=a*a;
+  const gr=[q[0]*r2/(r*sq),q[1]*r2/(r*sq),(q[2]*r2+a2*q[2])/(r*sq)];
+  const c1=3*r2*D, c2=r*r2;
+  const gf=[0,1,2].map(i=>2*(c1*gr[i]-c2*(4*r*r2*gr[i]+(i===2?2*a2*q[2]:0)))/(D*D));
+  const nx=r*q[0]+a*q[1], ny=r*q[1]-a*q[0], ra2=ra*ra;
+  const dlx=[0,1,2].map(i=>((gr[i]*q[0]+(i===0?r:i===1?a:0))*ra-nx*2*r*gr[i])/ra2);
+  const dly=[0,1,2].map(i=>((gr[i]*q[1]+(i===0?-a:i===1?r:0))*ra-ny*2*r*gr[i])/ra2);
+  const dlz=[0,1,2].map(i=>((i===2?r:0)-q[2]*gr[i])/r2);
+  const L=-pt+dot(l,p);
+  return {
+    dq:[p[0]-f*L*l[0],p[1]-f*L*l[1],p[2]-f*L*l[2]],
+    dt:-pt+f*L,
+    dp:[0,1,2].map(i=>.5*gf[i]*L*L+f*L*(dlx[i]*p[0]+dly[i]*p[1]+dlz[i]*p[2])+acc[1][i]),
+    dpt:acc[0], m};
+}
+const S={q:[0,0,40],p:[0,0,0],pt:-1,t:0,qo:[0,0,0,1],tau:0,tInf:0,tauH:null,maxTidal:0,dead:false,dying:0,deathKind:''};
+function rk4(h,acc){
+  const q=S.q,p=S.p,pt=S.pt;
+  const k1=deriv(q,pt,p,acc);
+  const k2=deriv(add(q,mul(k1.dq,h/2)),pt+k1.dpt*h/2,add(p,mul(k1.dp,h/2)),acc);
+  const k3=deriv(add(q,mul(k2.dq,h/2)),pt+k2.dpt*h/2,add(p,mul(k2.dp,h/2)),acc);
+  const k4=deriv(add(q,mul(k3.dq,h)),pt+k3.dpt*h,add(p,mul(k3.dp,h)),acc);
+  for(let i=0;i<3;i++){S.q[i]+=h/6*(k1.dq[i]+2*k2.dq[i]+2*k3.dq[i]+k4.dq[i]);S.p[i]+=h/6*(k1.dp[i]+2*k2.dp[i]+2*k3.dp[i]+k4.dp[i]);}
+  S.pt+=h/6*(k1.dpt+2*k2.dpt+2*k3.dpt+k4.dpt);
+  const dt=h/6*(k1.dt+2*k2.dt+2*k3.dt+k4.dt);
+  S.t+=dt;
+  renorm();
+  return {dt,k1};
+}
+// proper velocity relative to the local normal observer (triad components, KS order)
+function frame(q,p){const m=ksM(q),s=Math.sqrt(1+m.f),lp=dot(m.l,p);const W=add(p,mul(m.l,(1/s-1)*lp));return {m,s,W,g:Math.sqrt(1+dot(W,W))};}
+function renorm(){const F=frame(S.q,S.p);S.pt=((F.m.f/F.s)*dot(F.m.l,S.p)-F.g)/F.s;}
+// contravariant 4-velocity from covariant p
+function upU(q,pt,p){const m=ksM(q),L=-pt+dot(m.l,p);return {ut:-pt+m.f*L,u:sub(p,mul(m.l,m.f*L)),m};}
+// covariant 4-vector from normal-frame components (A0, A[3])
+function lowerFromFrame(m,A0,A){const s=Math.sqrt(1+m.f),lA=dot(m.l,A);return [-A0/s+m.f*lA/s, add(A,mul(m.l,(s-1)*lA))];}
+function mag2(m,a){const la=dot(m.l,a[1]);return -(1+m.f)*a[0]*a[0]+2*m.f*la*a[0]+dot(a[1],a[1])-m.f*la*la;}
+// Give the ship a coordinate velocity V = dx/dt (KS order). Returns false if superluminal.
+function setVel(V){
+  const m=ksM(S.q),lV=dot(m.l,V),arg=1-dot(V,V)-m.f*(1+lV)*(1+lV);
+  if(arg<=1e-9)return false;
+  const ut=1/Math.sqrt(arg);
+  S.pt=ut*(-1+m.f*(1+lV)); S.p=add(V,mul(m.l,m.f*(1+lV))).map(v=>v*ut); return true;
+}
+function setNormalObserver(){S.p=[0,0,0];renorm();}
+// Kerr landmarks
+const rPlus=()=>1+Math.sqrt(1-spin*spin), rMinus=()=>1-Math.sqrt(1-spin*spin);
+function rISCO(a=spin){const b=Math.abs(a),z1=1+Math.cbrt(1-b*b)*(Math.cbrt(1+b)+Math.cbrt(1-b)),z2=Math.sqrt(3*b*b+z1*z1);return 3+z2+(a<0?1:-1)*Math.sqrt((3-z1)*(3+z1+2*z2));}
+const rPhPro=()=>2*(1+Math.cos(2/3*Math.acos(-spin))), rPhRet=()=>2*(1+Math.cos(2/3*Math.acos(spin)));
+function posKS(r,th,ph){const R=Math.sqrt(r*r+spin*spin);return [R*Math.sin(th)*Math.cos(ph),R*Math.sin(th)*Math.sin(ph),r*Math.cos(th)];}
+
+// =====================================================================
+//  Game state & controls
+// =====================================================================
+const keys={};
+let warp=100,thrust=0.05,hover=true,braking=false,artFired=false,camMode='chase';
+const WARPS=[1e-7,1e-6,1e-5,1e-4,1e-3,0.003,0.01,0.03,0.1,0.25,0.5,1,2,5,10,30,100,300,1000,3000,1e4,3e4,1e5,3e5,1e6,3e6,1e7,3e7,1e8,3e8,1e9,1e10];
+let fov=75,hudOn=true,mapOn=true,running=false,lastLoad=0,flags={},shake=0;
+const $=id=>document.getElementById(id);
+const bh=()=>BHS[bhIndex], Rg=()=>MSUN_M*bh().mass, Tg=()=>MSUN_S*bh().mass, gUnit=()=>C*C/Rg()/G0;
+function startPos(){return posKS(34,Math.PI/2-0.1,Math.PI/2);} // world: on +z side, slightly above disk
+function reset(){
+  S.q=startPos();S.t=0;S.tau=0;S.tInf=0;S.tauH=null;S.maxTidal=0;S.dead=false;S.dying=0;
+  setVel([0,0,0]); S.qo=lookQuat(mul(toW(S.q),-1),[0,1,0]);
+  hover=true;artFired=false;flags={};braking=false;
+  warp=bh().mass>1e3?100:1e-4; thrust=0.05;
+  $('death').style.display='none';
+  $('s_jet').checked=bh().jet; $('s_star').checked=!!bh().star;
+}
+function flash(t,ms=3500){const f=$('flash');f.textContent=t;f.style.opacity=1;clearTimeout(flash._t);flash._t=setTimeout(()=>f.style.opacity=0,ms);}
+function warpStep(d){if(d<0){const i=WARPS.findIndex(w=>w>=warp);warp=WARPS[Math.max(0,i-1)];}else{const i=WARPS.findIndex(w=>w>warp);warp=WARPS[i<0?WARPS.length-1:i];}}
+function action(a){
+  const r=ksM(S.q).r;
+  switch(a){
+    case'hover': if(window.__noAutopilot){flash('AUTOPILOT DISABLED');break;}if(ksM(S.q).f>=1){flash(r<=rPlus()?'NO HOVERING INSIDE THE HORIZON\nspace flows inward faster than light':'CANNOT HOVER IN THE ERGOSPHERE\nframe dragging forces you to co-rotate');hover=false;}else hover=!hover; break;
+    case'orbit': {if(window.__noAutopilot){flash('AUTOPILOT DISABLED');break;}const b=[S.pt,S.p.slice(),S.q.slice()];circularize();chargeDv(b);break;}
+    case'drop':{if(window.__noAutopilot){flash('AUTOPILOT DISABLED');break;}const b=[S.pt,S.p.slice(),S.q.slice()];
+      if(setVel([0,0,0])){if(chargeDv(b)){hover=false;flash('ENGINES CUT · FREE FALL FROM REST',2000);}}
+      else{setNormalObserver();if(chargeDv(b)){hover=false;flash('ENGINES CUT · drifting with local space (rest is impossible here)',2500);}}
+      break;}
+    case'wd': warpStep(-1);break; case'wu': warpStep(1);break;
+    case'rt': warp=1;flash('TRUE REAL TIME  1×',1500);break;
+    case'cam': camMode=camMode==='chase'?'cockpit':'chase';$('s_cam').value=camMode;break;
+    case'face': S.qo=lookQuat(mul(toW(S.q),-1),qrot(S.qo,[0,1,0]));break;
+    case'set': {const s=$('settings');s.style.display=s.style.display==='block'?'none':'block';break;}
+  }
+}
+function togglePhoto(){
+  if(photo){photo=null;window.__photoActive=false;$('hud').style.display=hudOn?'block':'none';$('photoHud').style.display='none';taaReset=true;return;}
+  photo={n:0,hideShip:false};window.__photoActive=true;taaReset=true;$('hud').style.display='none';$('photoHud').style.display='block';
+}
+addEventListener('keydown',e=>{
+  if(e.code==='KeyU'&&running){togglePhoto();return;}
+  if(photo){if(e.code==='KeyH')photo.hideShip=!photo.hideShip;if(e.code==='Escape')togglePhoto();if(e.code==='KeyF'){camMode=camMode==='chase'?'cockpit':'chase';$('s_cam').value=camMode;}return;}
+  if(e.code==='Tab'){e.preventDefault();action('set');if($('settings').style.display==='block')document.exitPointerLock?.();return;}
+  if(!running)return;
+  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
+  keys[e.code]=true;
+  if(e.repeat)return;
+  if(window.__gameKey&&window.__gameKey(e.code))return;
+  switch(e.code){
+    case'KeyZ':action('wd');break; case'KeyX':action('wu');break; case'Digit1':action('rt');break;
+    case'BracketLeft':thrust=Math.max(1e-6,thrust/2);break; case'BracketRight':thrust=Math.min(1e5,thrust*2);break;
+    case'KeyH':action('hover');break; case'KeyO':action('orbit');break; case'KeyP':action('drop');break;
+    case'KeyL':action('face');break; case'KeyF':action('cam');break;
+    case'KeyJ':{const s=$('s_jump');s.selectedIndex=(s.selectedIndex%(s.options.length-1))+1;jump(s.value);break;}
+    case'KeyI':{const i=$('info');i.style.display=i.style.display==='block'?'none':'block';break;}
+    case'KeyN':audioMuted=!audioMuted;flash(audioMuted?'SOUND OFF':'SOUND ON',1000);break;
+    case'KeyV':hudOn=!hudOn;$('hud').style.display=hudOn?'block':'none';break;
+    case'KeyM':mapOn=!mapOn;$('tr').style.display=mapOn?'block':'none';break;
+    case'KeyR':reset();break;
+    case'KeyK':openGalaxy();break;
+    case'KeyB':braking=true;break;
+  }
+});
+document.addEventListener('click',e=>{const t=e.target.closest('#galaxy [data-to]');if(t)engage(+t.dataset.to);});
+addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyB')braking=false;});
+addEventListener('blur',()=>{for(const k in keys)keys[k]=false;braking=false;});
+
+function dvCost(q,pt0,p0,pt1,p1){const U=upU(q,pt0,p0);const g=-(U.ut*pt1+dot(U.u,p1));return Math.acosh(Math.max(1,g));}
+function chargeDv(b){
+  if(S.fuel==null)return true;
+  const c=dvCost(b[2],b[0],b[1],S.pt,S.p);
+  if(c>S.fuel+1e-12){S.pt=b[0];S.p=b[1];S.q=b[2];flash('NOT ENOUGH Δv\nneeds '+fmtNum(c,4)+' c, you have '+fmtNum(S.fuel,4)+' c',2500);return false;}
+  S.fuel-=c;return true;
+}
+function circularize(){
+  const m=ksM(S.q),r=m.r,a=spin;
+  const fw=toK(qrot(S.qo,[0,0,-1]));
+  // tangent: ship forward projected perpendicular to the radius
+  let t=sub(fw,mul(norm(S.q),dot(fw,norm(S.q))));if(len(t)<0.15)t=cross([0,0,1],S.q);if(len(t)<1e-6)t=[1,0,0];t=norm(t);
+  let V,ok,msg='CIRCULAR ORBIT';
+  const nearEq=Math.abs(S.q[2])<0.03*r;
+  if(a<1e-4||nearEq){
+    if(a>=1e-4)S.q[2]=0;
+    const pro=cross(S.q,t)[2]>=0||a<1e-4;
+    const rph=a<1e-4?3:(pro?rPhPro():rPhRet());
+    if(r<=rph*1.01){flash('NO CIRCULAR ORBITS INSIDE THE PHOTON ORBIT');return;}
+    if(a<1e-4){V=mul(t,Math.pow(r,-1.5)*len(S.q));}
+    else{const Om=pro?1/(Math.pow(r,1.5)+a):-1/(Math.pow(r,1.5)-a);V=[-S.q[1]*Om,S.q[0]*Om,0];msg=pro?'PROGRADE EQUATORIAL ORBIT':'RETROGRADE EQUATORIAL ORBIT';}
+    const isco=a<1e-4?6:rISCO(pro?a:-a);
+    if(r<isco)msg+='\n(unstable: inside the ISCO)';
+  }else{V=mul(t,len(S.q)/(Math.pow(r,1.5)+a*Math.sign(cross(S.q,t)[2])*Math.abs(dot(norm(S.q),[0,0,1])<1?1:0)));msg='ORBIT (approximate)\nno exactly circular orbits off the equator of a spinning hole';}
+  ok=setVel(V);
+  if(!ok){flash('ORBIT WOULD BE FASTER THAN LIGHT HERE');return;}
+  hover=false;flash(msg,2500);
+}
+// ---- mouse look: pointer-lock = flight style; drag (no lock) = same direction as pointer lock ----
+const cv=$('c');
+let dragging=false,lastMX=0,lastMY=0;
+function look(dx,dy){
+  const s=0.0022*(+$('s_sens').value)*fov/75;
+  const ix=$('s_ix').checked?-1:1, iy=$('s_iy').checked?-1:1;
+  S.qo=qnorm(qmul(S.qo,qaxis([0,1,0],-dx*s*ix)));
+  S.qo=qnorm(qmul(S.qo,qaxis([1,0,0],-dy*s*iy)));
+}
+cv.addEventListener('mousedown',e=>{if(!running)return;dragging=true;lastMX=e.clientX;lastMY=e.clientY;
+  try{const p=cv.requestPointerLock?.();if(p&&p.catch)p.catch(()=>{});}catch(_){} initAudio();});
+addEventListener('mouseup',()=>dragging=false);
+addEventListener('mousemove',e=>{
+  if(!running)return;
+  if(document.pointerLockElement===cv){look(e.movementX,e.movementY);return;}
+  if(!dragging)return;
+  // without pointer lock: default "grab the sky" (drag the scene like a 3D viewer); option for FPS style
+  const dx=e.clientX-lastMX,dy=e.clientY-lastMY;lastMX=e.clientX;lastMY=e.clientY;
+  const g=$('s_drag').value==='grab'?-1:1;look(dx*g,dy*g);
+});
+cv.addEventListener('wheel',e=>{fov=Math.min(120,Math.max(20,fov*Math.exp(e.deltaY*0.001)));$('s_fov').value=fov;},{passive:true});
+// ---- touch ----
+let touchMove=[0,0],touchLookId=null,tlx=0,tly=0,stickId=null;
+addEventListener('touchstart',()=>document.body.classList.add('touch'),{once:true,passive:true});
+const stick=$('stick'),knob=$('knob');
+stick.addEventListener('touchstart',e=>{e.preventDefault();stickId=e.changedTouches[0].identifier;initAudio();},{passive:false});
+addEventListener('touchmove',e=>{
+  for(const t of e.changedTouches){
+    if(t.identifier===stickId){const b=stick.getBoundingClientRect();let x=(t.clientX-b.left-b.width/2)/(b.width/2),y=(t.clientY-b.top-b.height/2)/(b.height/2);const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}touchMove=[x,y];knob.style.transform=`translate(${x*42}px,${y*42}px)`;}
+    if(t.identifier===touchLookId){const g=$('s_drag').value==='grab'?-1:1;look((t.clientX-tlx)*1.6*g,(t.clientY-tly)*1.6*g);tlx=t.clientX;tly=t.clientY;}
+  }},{passive:true});
+addEventListener('touchend',e=>{for(const t of e.changedTouches){if(t.identifier===stickId){stickId=null;touchMove=[0,0];knob.style.transform='';}if(t.identifier===touchLookId)touchLookId=null;}});
+cv.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchLookId=t.identifier;tlx=t.clientX;tly=t.clientY;initAudio();},{passive:true});
+document.querySelectorAll('#tbtns button').forEach(b=>{
+  b.addEventListener('touchstart',e=>{e.preventDefault();if(b.dataset.k){keys[b.dataset.k]=true;if(b.dataset.k==='KeyB')braking=true;}else action(b.dataset.a);},{passive:false});
+  b.addEventListener('touchend',e=>{if(b.dataset.k){keys[b.dataset.k]=false;if(b.dataset.k==='KeyB')braking=false;}});
+});
+// ---- gamepad ----
+let gpPrev={};
+function pollGamepad(dt){
+  const gp=(navigator.getGamepads?navigator.getGamepads():[]).find(g=>g&&g.connected);if(!gp)return null;
+  const dz=v=>Math.abs(v)<0.12?0:v, ax=gp.axes;
+  look(dz(ax[2]||0)*900*dt,dz(ax[3]||0)*900*dt);
+  const b=i=>gp.buttons[i]&&gp.buttons[i].pressed, edge=i=>{const v=b(i),p=gpPrev[i];gpPrev[i]=v;return v&&!p;};
+  if(edge(0))action('hover');if(edge(2))action('orbit');if(edge(3))action('drop');if(edge(14))action('wd');if(edge(15))action('wu');if(edge(8))action('cam');if(edge(9))action('set');if(edge(12))thrust*=2;if(edge(13))thrust/=2;
+  braking=!!b(1)||keys.KeyB;
+  return {mv:[dz(ax[0]||0),((gp.buttons[7]?.value||0)-(gp.buttons[6]?.value||0)),dz(ax[1]||0)],roll:(b(5)?-1:0)+(b(4)?1:0),boost:b(10)};
+}
+
+// =====================================================================
+//  Fast-forward: when the ship is exactly hovering (static) or on an exact
+//  circular orbit, time symmetry / axial symmetry give the future state in
+//  closed form, so enormous time warps (years at a supermassive hole) are exact.
+// =====================================================================
+function fastForward(dtau,maxA0){
+  const m=ksM(S.q),r=m.r;
+  if(dtau<0.4*Math.pow(r,1.5))return false;
+  const U=upU(S.q,S.pt,S.p),vc=len(U.u)/U.ut;
+  if(hover&&m.f<1&&vc<2e-5){
+    const e=1e-4*Math.max(1,r);const fp=[0,1,2].map(i=>{const qq=S.q.slice();qq[i]+=e;const a1=ksM(qq).f;qq[i]-=2*e;return (a1-ksM(qq).f)/(2*e);});
+    const need=Math.sqrt(Math.max(0,mag2(m,[0,fp.map(v=>-v/(2*(1-m.f)))])));
+    if(need>maxA0)return false;
+    if(S.fuel!=null&&!S.docked){if(S.fuel<need*dtau)return false;S.fuel-=need*dtau;}
+    S.tau+=dtau;S.t+=dtau*U.ut;S.tInf+=dtau*U.ut;lastLoad=need/maxA0;return true;
+  }
+  if(hover)return false;
+  // circular-orbit check
+  let ax;
+  if(spin<1e-6){const L=cross(S.q,U.u);if(len(L)<1e-12)return false;ax=norm(L);}
+  else{if(Math.abs(S.q[2])>1e-6*r)return false;ax=[0,0,Math.sign(cross(S.q,U.u)[2])||1];}
+  const ur=(ksM(add(S.q,mul(U.u,1e-6))).r-r)/1e-6/U.ut;
+  if(Math.abs(ur)>1e-6)return false;
+  const om=len(cross(S.q,U.u))/dot(S.q,S.q)/U.ut;
+  const Om=spin<1e-6?Math.pow(r,-1.5):(ax[2]>0?1/(Math.pow(r,1.5)+spin):1/(Math.pow(r,1.5)-spin));
+  if(Math.abs(om-Om)/Om>2e-4)return false;
+  const dt=dtau*U.ut,ang=om*dt%(2*Math.PI);
+  const rot=v=>{const c=Math.cos(ang),s=Math.sin(ang);return add(add(mul(v,c),mul(cross(ax,v),s)),mul(ax,dot(ax,v)*(1-c)));};
+  S.q=rot(S.q);S.p=rot(S.p);S.tau+=dtau;S.t+=dt;S.tInf+=dt;lastLoad=0;return true;
+}
+
+// =====================================================================
+//  Physics step
+// =====================================================================
+function stepPhysics(dtWall){
+  if(S.dead)return;
+  const gp=pollGamepad(dtWall);
+  // look with arrow keys
+  const ka=1.6*dtWall*400;
+  if(keys.ArrowLeft)look(-ka,0);if(keys.ArrowRight)look(ka,0);if(keys.ArrowUp)look(0,-ka);if(keys.ArrowDown)look(0,ka);
+  const roll=(keys.KeyQ?1:0)-(keys.KeyE?1:0)+(gp?gp.roll:0);
+  if(roll)S.qo=qnorm(qmul(S.qo,qaxis([0,0,1],roll*1.4*dtWall)));
+  let dtau=dtWall*warp/Tg(),n=0,load=0,limited=false;
+  const boost=(keys.ShiftLeft||keys.ShiftRight||(gp&&gp.boost))?10:1;
+  let local=[(keys.KeyD?1:0)-(keys.KeyA?1:0)+touchMove[0],(keys.Space?1:0)-(keys.KeyC?1:0),(keys.KeyS?1:0)-(keys.KeyW?1:0)+touchMove[1]];
+  if(gp)local=add(local,gp.mv);
+  S.userThrust=len(local)>0.05;
+  if(S.userThrust){S.docked=false;if(window.__gameActive&&hover){hover=false;flash('HOVER RELEASED',1200);}}
+  const alphaShip=toK(qrot(S.qo,local)); // triad components
+  const maxA0=thrust*boost;
+  if(!S.userThrust&&!braking&&fastForward(dtau,maxA0)){stepPhysics.limited=false;return;}
+  while(dtau>0){
+    if(++n>6000){limited=true;break;}
+    const maxA=(S.fuel==null||S.fuel>0)?maxA0:0;
+    const F=frame(S.q,S.p),m=F.m,r=m.r;
+    // user thrust: ship rest-frame accel -> normal frame -> covariant
+    const al=mul(alphaShip,maxA);
+    const A=add(al,mul(F.W,dot(al,F.W)/(F.g+1)));
+    let acc=lowerFromFrame(m,dot(A,F.W)/F.g,A);
+    const U=upU(S.q,S.pt,S.p);
+    const proj=a=>{const au=a[0]*U.ut+dot(a[1],U.u);return [a[0]+au*S.pt,add(a[1],mul(S.p,au))];};
+    if((hover||braking)&&m.f<1){
+      let ff=[0,[0,0,0]];
+      // static-observer acceleration a_i = -∂_i f / (2(1-f))
+      if(hover){const e=1e-4*Math.max(1,r);const fp=[0,1,2].map(i=>{const qq=S.q.slice();qq[i]+=e;const a1=ksM(qq).f;qq[i]-=2*e;return (a1-ksM(qq).f)/(2*e);});ff=[0,fp.map(v=>-v/(2*(1-m.f)))];}
+      const kd=Math.max(0.4*Math.pow(r,-1.5),4*Math.sqrt(Math.max(0,mag2(m,ff))));
+      let a=proj([ff[0],add(ff[1],mul(U.u,-kd/Math.max(U.ut,1e-9)))]);
+      let mg=Math.sqrt(Math.max(0,mag2(m,a)));
+      const cap=braking&&!hover?maxA:maxA*1.0;
+      if(braking&&!hover){a=proj([0,mul(U.u,-1)]);mg=Math.sqrt(Math.max(1e-30,mag2(m,a)));a=[a[0]*cap/mg,mul(a[1],cap/mg)];mg=cap;}
+      if(mg>cap){a=[a[0]*cap/mg,mul(a[1],cap/mg)];}
+      acc=[acc[0]+a[0],add(acc[1],a[1])];
+      load=Math.max(load,mg/maxA0);
+    }
+    const am=Math.sqrt(Math.max(0,mag2(m,acc)));
+    if(S.userThrust)load=Math.max(load,am/maxA0);
+    const d0=deriv(S.q,S.pt,S.p,[0,[0,0,0]]);
+    let h=Math.min(dtau,0.012*Math.pow(r,1.5),0.02*r/(len(d0.dq)+1e-12),0.03/(am+1e-12));
+    h=Math.max(h,1e-12);
+    const rB=r;
+    if(S.fuel!=null&&!S.docked){S.fuel=Math.max(0,S.fuel-am*h);}
+    const res=rk4(h,acc);
+    S.tau+=h;dtau-=h;
+    const mN=ksM(S.q),rN=mN.r;
+    if(rN>rPlus()){ // distant clock: Boyer–Lindquist t = KS t − ∫2r/Δ dr
+      const Delta=rN*rN-2*rN+spin*spin, ur=(rN-rB)/h;
+      S.tInf+=res.dt-(2*rN/Delta)*ur*h;
+    }
+    if(rB>rPlus()&&rN<=rPlus()){S.tauH=S.tau;onHorizon();}
+    const tg=2*C*C*2/(Rg()*Rg()*rN*rN*rN)/G0;if(tg>S.maxTidal)S.maxTidal=tg;
+    const inv=$('s_inv').checked;
+    const rEnd=Math.max(rMinus()*1.002+0.002,0.004);
+    if(rN<=rEnd){die(spin>0.02?'inner':'singularity');return;}
+    if(!inv&&!window.__gameActive&&tg>3000){die('tidal');return;}
+    if(rN>2e7){S.q=mul(norm(S.q),2e7);setVel([0,0,0]);}
+  }
+  lastLoad=load;stepPhysics.limited=limited;
+}
+function onHorizon(){flags.horizon=true;hover=false;shake=1;boom();window.__onHorizonHook&&window.__onHorizonHook();flash('EVENT HORIZON CROSSED\nevery future path now leads inward',6000);}
+function die(kind){
+  S.dead=true;S.deathKind=kind;S.dying=performance.now();document.exitPointerLock?.();boom();
+  if(window.__onDeath){window.__onDeath(kind);return;}
+  const r=ksM(S.q).r;
+  const T=$('d_title'),sb=$('d_sub'),st=$('d_stats');
+  if(kind==='tidal'){T.textContent='SPAGHETTIFIED';sb.textContent='Tidal forces stretched the ship apart along the radial direction';}
+  else if(kind==='inner'){T.textContent='INNER HORIZON';sb.textContent='Cauchy horizon reached · radiation falling in behind you blueshifts without limit (mass inflation). Known physics ends here.';}
+  else{T.textContent='SINGULARITY';sb.textContent='r → 0 · general relativity predicts infinite tidal forces and has nothing more to say';}
+  const inside=S.tauH!=null?fmtTime((S.tau-S.tauH)*Tg()):'never crossed the horizon';
+  st.innerHTML=`Black hole: <b>${bh().name}</b> · spin a = ${spin.toFixed(3)}<br>Final radius: ${fmtDist(r)}<br>Peak tidal stretch: ${fmtG(S.maxTidal)} across 2 m<br>Proper time inside the horizon: <b>${inside}</b><br>Total ship time: ${fmtTime(S.tau*Tg())}<br>`+(spin<0.02?`Longest possible time inside a non-spinning hole = πGM/c³ = ${fmtTime(Math.PI*Tg())}`:'');
+  setTimeout(()=>{$('death').style.display='flex';},kind==='tidal'?3200:1800);
+}
+
+// =====================================================================
+//  Formatting
+// =====================================================================
+function fmtNum(v,d=3){if(!isFinite(v))return'∞';const a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e7))return v.toExponential(2);return v.toLocaleString(undefined,{maximumFractionDigits:d});}
+function fmtTime(s){if(!isFinite(s))return'∞';const a=Math.abs(s);
+  if(a<1e-6)return fmtNum(s*1e9,2)+' ns';if(a<1e-3)return fmtNum(s*1e6,2)+' µs';if(a<1)return fmtNum(s*1e3,2)+' ms';
+  if(a<120)return fmtNum(s,2)+' s';if(a<7200)return fmtNum(s/60,2)+' min';if(a<172800)return fmtNum(s/3600,2)+' h';
+  if(a<YR*2)return fmtNum(s/DAY,2)+' days';return fmtNum(s/YR,2)+' yr';}
+function fmtDist(rM){const m=rM*Rg();if(m<1000)return fmtNum(m,1)+' m';if(m<1e9)return fmtNum(m/1000,0)+' km';if(m<AU*0.5)return fmtNum(m/1e9,3)+' million km';return fmtNum(m/AU,2)+' AU';}
+function fmtG(g){if(g<0.01)return fmtNum(g*1000,2)+' mg';return fmtNum(g,g<10?2:0)+' g';}
+function fmtWarp(w){return (w>=1?fmtNum(w,0):w.toExponential(0))+'×'+(w===1?'  (real time)':'');}
+
+// =====================================================================
+//  Companion star (Keplerian orbit, real elements) — returns KS-order pos
+// =====================================================================
+function starState(){
+  const st=bh().star;if(!st)return null;
+  const a=st.a/Rg(),R=st.R/Rg(),Pm=st.P/Tg();
+  const Mmean=2*Math.PI*(S.t/Pm+st.ph);let E=Mmean;for(let i=0;i<8;i++)E-=(E-st.e*Math.sin(E)-Mmean)/(1-st.e*Math.cos(E));
+  const x=a*(Math.cos(E)-st.e),y=a*Math.sqrt(1-st.e*st.e)*Math.sin(E);
+  const ci=Math.cos(st.inc),si=Math.sin(st.inc);
+  return {pos:[x,y*ci,y*si],R,T:st.T,name:st.name};
+}
+
+// =====================================================================
+//  WebGL2
+// =====================================================================
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false,depth:false,powerPreference:'high-performance'});
+if(!gl){document.querySelector('#overlay .card').innerHTML='<h1>WebGL2 required</h1><p class="note">This browser or GPU does not support WebGL2.</p>';throw new Error('no webgl2');}
+const hasCBF=!!gl.getExtension('EXT_color_buffer_float');gl.getExtension('OES_texture_float_linear');
+const HDR_IF=hasCBF?gl.RGBA16F:gl.RGBA8, HDR_TYPE=hasCBF?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
+
+const VS=`#version 300 es
+out vec2 vUv;
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vUv=p;gl_Position=vec4(p*2.-1.,0,1);}`;
+
+const COMMON=`
+vec3 fin(vec3 c){return (any(isnan(c))||any(isinf(c)))?vec3(0):min(c,vec3(6e4));}
+const vec3 LAM=vec3(610.,545.,465.);
+uniform vec3 uChanNorm;
+// Planck B_nu at three wavelengths, normalised so 6500 K = white ≈ 1.
+// A blackbody at T seen through a frequency shift g is exactly a blackbody at gT.
+vec3 planck(float T){T=max(T,30.);vec3 x=1.4388e7/(LAM*T);return uChanNorm/(pow(LAM/545.,vec3(3.))*(exp(min(x,vec3(80.)))-1.));}
+float hash13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+vec3 hash33(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
+float vnoise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(mix(hash13(i),hash13(i+vec3(1,0,0)),f.x),mix(hash13(i+vec3(0,1,0)),hash13(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(hash13(i+vec3(0,0,1)),hash13(i+vec3(1,0,1)),f.x),mix(hash13(i+vec3(0,1,1)),hash13(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vnoise(p);p=p*2.07+vec3(1.7,9.2,3.1);a*=.5;}return s;}
+float fbm3(vec3 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*vnoise(p);p=p*2.13+vec3(5.1,1.3,7.7);a*=.5;}return s;}
+`;
+
+const TRACE_FS=`#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 o;
+uniform vec3 uCam,uRight,uUp,uFwd,uW;
+uniform float uGamma,uA,uRp,uRph,uTanFov,uAspect,uTime,uPix;
+uniform float uDiskIn,uDiskOut,uDiskTemp,uDiskOn,uDiskDens,uCorona,uJet;
+uniform vec4 uStar; uniform float uStarT,uStarOn;
+uniform int uMaxSteps;
+uniform vec2 uJitter;
+${COMMON}
+// ---------- Kerr–Schild metric & Hamiltonian flow (KS order, spin along z) ----------
+float ksR(vec3 q){float a2=uA*uA;float w=dot(q,q)-a2;return sqrt(max(.5*(w+sqrt(w*w+4.*a2*q.z*q.z)),1e-10));}
+void ksMetric(vec3 q,out float r,out float f,out vec3 l){
+  float a=uA,a2=a*a,w=dot(q,q)-a2,sq=sqrt(w*w+4.*a2*q.z*q.z),r2=max(.5*(w+sq),1e-10);r=sqrt(r2);
+  float ra=r2+a2;l=vec3((r*q.x+a*q.y)/ra,(r*q.y-a*q.x)/ra,q.z/r);f=2.*r*r2/(r2*r2+a2*q.z*q.z);}
+void deriv(vec3 q,vec3 p,float pt,out vec3 dq,out vec3 dp){
+  float a=uA,a2=a*a,w=dot(q,q)-a2,sq=sqrt(w*w+4.*a2*q.z*q.z),r2=max(.5*(w+sq),1e-10),r=sqrt(r2);
+  float ra=r2+a2,D=r2*r2+a2*q.z*q.z,f=2.*r*r2/D;
+  vec3 l=vec3((r*q.x+a*q.y)/ra,(r*q.y-a*q.x)/ra,q.z/r);
+  vec3 gr=(q*r2+vec3(0,0,a2*q.z))/(r*sq);
+  vec3 gf=2.*(3.*r2*D*gr-r*r2*(4.*r*r2*gr+vec3(0,0,2.*a2*q.z)))/(D*D);
+  float L=-pt+dot(l,p);
+  dq=p-f*L*l;
+  float nx=r*q.x+a*q.y,ny=r*q.y-a*q.x,ra2=ra*ra;
+  vec3 dlx=((gr*q.x+vec3(r,a,0.))*ra-nx*2.*r*gr)/ra2;
+  vec3 dly=((gr*q.y+vec3(-a,r,0.))*ra-ny*2.*r*gr)/ra2;
+  vec3 dlz=(vec3(0,0,r)-q.z*gr)/r2;
+  dp=.5*gf*L*L+f*L*(dlx*p.x+dly*p.y+dlz*p.z);
+}
+// ---------- sky ----------
+vec3 starLayer(vec3 d,float sc,float prob,float bmul,float g,float rad,float seed){
+  vec3 c=floor(d*sc);vec3 h=hash33(c+seed);if(h.x>prob)return vec3(0);
+  vec3 sp=normalize(c+.2+.6*hash33(c+seed+17.13));
+  float rr=min(rad,.25/sc),a=length(d-sp);
+  float I=exp(-a*a/(rr*rr))*(uPix*uPix*.56/(rad*rad));
+  float T=mix(2700.,11000.,pow(h.z,1.6));if(h.z>.975)T=26000.;
+  return planck(T*g)*I*(pow(h.y,7.)*bmul+.015*bmul);
+}
+vec3 sky(vec3 d,float g,float fw){
+  float rad=max(uPix*.55,fw*.6);
+  vec3 c=starLayer(d,55.,.07,14.,g,rad,0.)+starLayer(d,140.,.10,3.,g,rad,7.)+starLayer(d,320.,.13,.7,g,rad,13.)+starLayer(d,700.,.16,.18,g,rad,21.);
+  vec3 N=normalize(vec3(.25,.92,.30)),core=normalize(cross(N,vec3(0,0,1)));
+  float b=dot(d,N),band=exp(-b*b*26.),halo=exp(-b*b*6.),bulge=exp(-pow(length(d-core),2.)*4.5);
+  vec3 w=d*3.+vec3(fbm3(d*5.),fbm3(d*5.+7.),fbm3(d*5.+13.))*.9;          // domain warp: filamentary structure
+  float n1=fbm(w),n2=fbm(w*3.1+3.),n3=fbm(d*18.+9.);
+  float dust=smoothstep(.40,.70,fbm(w*2.2+11.))*exp(-b*b*70.);
+  float lane=smoothstep(.5,.62,fbm(d*9.+vec3(0,b*8.,0)))*exp(-b*b*160.);
+  float dens=(band*(.25+1.3*n1*n2+.5*n3*n3)+bulge*(1.6+n2)+halo*.06)*(1.-.9*dust)*(1.-.7*lane);
+  c+=mix(planck(7500.*g),planck(4200.*g),bulge)*dens*.012;
+  c+=planck(9000.*g)*pow(max(n2-.42,0.),2.)*band*.06*(1.-dust);   // young blue star clouds
+  float g3=g*g*g;
+  float hii=pow(max(fbm(w*4.+20.)-.55,0.),2.)*band*(1.-dust);    // glowing hydrogen regions
+  c+=vec3(1.,.25,.42)*hii*.25*g3+vec3(.25,.6,.75)*pow(max(fbm(w*2.6+40.)-.58,0.),2.)*band*.08*g3;
+  // distant galaxies
+  vec3 gc=floor(d*24.);vec3 gh=hash33(gc+91.);
+  if(gh.x<.08){vec3 gp=normalize(gc+.3+.4*hash33(gc+5.));vec3 dd=(d-gp)*24.;float e=length(dd-gp*dot(dd,gp)*.6);c+=planck(5500.*g)*exp(-e*e*120.)*.12*gh.y;}
+  return c;
+}
+// ---------- accretion disk (Novikov–Thorne-like, Kerr circular orbits) ----------
+float diskTemp(float r){float rin=uDiskIn;if(r<=rin)return uDiskTemp*.55*pow(r/rin,4.);
+  float f=pow(r,-.75)*pow(1.-sqrt(rin/r),.25),rp=rin*49./36.,fm=pow(rp,-.75)*pow(1.-sqrt(rin/rp),.25);return uDiskTemp*f/fm;}
+float diskDensity(float r,float phi,float Om){
+  float P=6.2831853/Om*1.5,t=uTime/P,fa=fract(t),fb=fract(t+.5),wa=1.-abs(2.*fa-1.);
+  float aa=phi-Om*fa*P,ab=phi-Om*fb*P;
+  vec3 pa=vec3(cos(aa)*2.4,sin(aa)*2.4,r*.85)+floor(t)*3.1,pb=vec3(cos(ab)*2.4,sin(ab)*2.4,r*.85+19.7)+floor(t+.5)*3.1+7.;
+  pa+=.55*vec3(fbm3(pa*1.3),fbm3(pa*1.3+5.),0.);pb+=.55*vec3(fbm3(pb*1.3),fbm3(pb*1.3+5.),0.);
+  float na=fbm(pa),nb=fbm(pb);
+  float n=mix(nb,na,wa),fil=fbm3(vec3(cos(aa)*9.,sin(aa)*9.,r*3.4));
+  float prof=smoothstep(uDiskIn*.82,uDiskIn*1.12,r)*(1.-smoothstep(uDiskOut*.55,uDiskOut,r));
+  float streak=fbm3(vec3(cos(aa)*22.,sin(aa)*22.,r*9.));
+  return prof*pow(clamp(n*1.3,0.,1.),2.4)*(.45+.8*fil)*(.7+.6*streak);
+}
+float gasG(vec3 hp,float r,float pt,vec3 p,float esr){
+  float sr=sqrt(r),r15=r*sr,Om=1./(r15+uA);
+  float ut=(r15+uA)/(pow(r,.75)*sqrt(max(r15-3.*sr+2.*uA,1e-3)));
+  float Ee=ut*(pt+Om*(-hp.y*p.x+hp.x*p.y));
+  return esr/max(Ee,1e-4);
+}
+vec4 diskSample(vec3 hp,float r,float vz,float pt,vec3 p,float esr){
+  float g=gasG(hp,r,pt,p,esr),Om=1./(pow(r,1.5)+uA);
+  float dens=diskDensity(r,atan(hp.y,hp.x),Om);
+  float a=1.-exp(-dens*uDiskDens/max(abs(vz),.04));
+  return vec4(planck(diskTemp(r)*g)*a*1.4,a);
+}
+bool hitSphere(vec3 o,vec3 d,float tmax,vec4 S,out float t){vec3 oc=o-S.xyz;float b=dot(oc,d),c=dot(oc,oc)-S.w*S.w,h=b*b-c;if(h<0.)return false;t=-b-sqrt(h);return t>0.&&t<tmax;}
+vec3 starSurface(vec3 hitp,vec3 d,float g){
+  vec3 n=normalize(hitp-uStar.xyz);float mu=max(-dot(n,d),0.);
+  float gran=.85+.3*fbm(n*38.+uTime*1e-6);
+  return planck(uStarT*g)*(1.-.6*(1.-mu))*gran;
+}
+void main(){
+  vec2 ndc=vUv*2.-1.+uJitter;
+  vec3 d=normalize(uFwd+ndc.x*uTanFov*uAspect*uRight+ndc.y*uTanFov*uUp);
+  // aberration: ship frame -> local normal-observer frame
+  vec3 kp=-d;float wk=dot(uW,kp);
+  vec3 k=normalize((kp/uGamma+uW+(uGamma/(uGamma+1.))*wk*uW)/(1.+wk));
+  float esr=1./(uGamma*(1.+wk));
+  vec3 kq=k.zxy, q=uCam;
+  float r0,f0;vec3 l0;ksMetric(q,r0,f0,l0);
+  float s=sqrt(1.+f0),lk=dot(l0,kq);
+  // backward-traced null covector K = -(n + k^j e_j)
+  float pt=-(-1.+f0*lk)/s;
+  vec3 p=-(kq+(s-1.)*lk*l0);
+  vec3 col=vec3(0);float tr=1.;bool esc=false;
+  float escR=max(400.,length(q)*1.5);
+  vec3 dq=vec3(0),dp;
+  bool starOn=uStarOn>.5;
+  for(int i=0;i<1400;i++){
+    if(i>=uMaxSteps)break;
+    float r=ksR(q);
+    vec3 k1q,k1p,k2q,k2p,k3q,k3p,k4q,k4p;
+    deriv(q,p,pt,k1q,k1p);
+    float sp=length(k1q)+1e-9;
+    float h=(r<8.?.032:.06)*r*clamp(abs(r-uRp)*1.5+.05,0.,1.)/sp;
+    float rcy=length(q.xy),hzv=.035*rcy+.12;
+    if(uCorona>.5&&uDiskOn>.5&&abs(q.z)<hzv*3.5&&rcy>uDiskIn*.8&&rcy<uDiskOut)h=min(h,.45*hzv/max(abs(k1q.z),.3*sp));
+    h=max(h,.0015/sp);
+    deriv(q+k1q*h*.5,p+k1p*h*.5,pt,k2q,k2p);
+    deriv(q+k2q*h*.5,p+k2p*h*.5,pt,k3q,k3p);
+    deriv(q+k3q*h,p+k3p*h,pt,k4q,k4p);
+    vec3 qn=q+h/6.*(k1q+2.*k2q+2.*k3q+k4q);
+    vec3 pn=p+h/6.*(k1p+2.*k2p+2.*k3p+k4p);
+    vec3 seg=qn-q;float ds=length(seg);
+    // thin disk crossing (equator z=0)
+    if(uDiskOn>.5&&q.z*qn.z<0.){
+      float t=q.z/(q.z-qn.z);vec3 hp=mix(q,qn,t);float rr=sqrt(max(dot(hp,hp)-uA*uA,0.));
+      if(rr>max(uDiskIn*.8,uRph+.05)&&rr<uDiskOut){vec4 sm=diskSample(hp,rr,seg.z/ds,pt,mix(p,pn,t),esr);col+=tr*sm.rgb;tr*=1.-sm.a;if(tr<.004)break;}
+    }
+    // thick, flared, turbulent gas layer around the disk midplane (volumetric emission + absorption)
+    if(uCorona>.5&&uDiskOn>.5){
+      vec3 mq=q+seg*.5;float rc=length(mq.xy),hz=.035*rc+.12;
+      if(abs(mq.z)<hz*3.5&&rc>uDiskIn*.8&&rc<uDiskOut){
+        float Om=1./(pow(rc,1.5)+uA),P=6.2831853/Om*2.,tt=uTime/P,fa=fract(tt),wa=1.-abs(2.*fa-1.);
+        float ph=atan(mq.y,mq.x),a1=ph-Om*fa*P,a2=ph-Om*fract(tt+.5)*P,zz=mq.z/hz;
+        float n=mix(fbm3(vec3(cos(a2)*3.,sin(a2)*3.,rc*.9+zz*.7)+floor(tt+.5)*2.3+9.),fbm3(vec3(cos(a1)*3.,sin(a1)*3.,rc*.9+zz*.7)+floor(tt)*2.3),wa);
+        float prof=smoothstep(uDiskIn*.8,uDiskIn*1.3,rc)*(1.-smoothstep(uDiskOut*.5,uDiskOut,rc));
+        float dens=exp(-zz*zz*1.6)*prof*(.04+2.2*pow(n,4.));
+        if(dens>.003){float g=gasG(vec3(mq.xy,0.),rc,pt,p,esr);
+          col+=tr*planck(diskTemp(rc)*(1.+.25*abs(zz))*g)*dens*ds*.028/hz;
+          tr*=exp(-dens*ds*.1*uDiskDens/hz);if(tr<.004)break;}
+      }
+    }
+    // relativistic jets along the spin axis (synchrotron, Doppler beamed)
+    if(uJet>.5&&pt>0.){
+      float az=abs(q.z),Rc=length(q.xy),wdt=.45+.11*pow(az,.85);
+      if(az>2.5&&az<480.&&Rc<wdt*2.2){
+        float knots=.55+.45*pow(.5+.5*sin(az*.22-uTime*.25),3.);
+        float dens=exp(-Rc*Rc/(wdt*wdt)*2.5)*knots/(1.+.04*az)*smoothstep(2.5,6.,az);
+        float bj=.98,Gj=5.025;vec3 ph=-seg/ds;float cth=dot(ph,vec3(0,0,sign(q.z)));
+        float delta=1./(Gj*(1.-bj*cth));float g=esr/pt*delta;
+        col+=tr*vec3(.55,.72,1.)*(pow(g,2.7)+.02)*dens*ds*1.2;
+      }
+    }
+    // companion star (close approach)
+    if(starOn){float th;if(hitSphere(q,seg/ds,ds,uStar,th)&&pt>0.){col+=tr*starSurface(q+seg/ds*th,seg/ds,esr/pt);tr=0.;break;}}
+    float rN=ksR(qn);
+    dq=qn-q;q=qn;p=pn;
+    if(rN<uRp+min(.06,.5*(uRph-uRp))&&rN<r){tr=0.;break;}   // traced back into the horizon: no light
+    if(pt<=0.&&rN>2.1){tr=0.;break;}            // negative-energy light cannot exist outside the ergosphere
+    if(rN<.03){tr=0.;break;}
+    if(rN>escR&&rN>r){esc=true;break;}
+  }
+  vec3 dirK=normalize(dq);
+  vec3 dir=dirK.yzx;
+  float fw=length(fwidth(dir));
+  if(esc&&tr>.004&&pt>0.){
+    float g=esr/pt;
+    float th;
+    if(starOn&&hitSphere(q,dirK,1e30,uStar,th)){col+=tr*starSurface(q+dirK*th,dirK,g);}
+    else{
+      col+=tr*sky(dir,g,fw);
+      if(starOn){ // unresolved star: point source with correct flux
+        vec3 oc=uStar.xyz-q;float b=dot(oc,dirK);
+        if(b>0.){float ang=length(oc-dirK*b)/b,arad=uStar.w/b,pr=max(uPix*.8,fw*.6);
+          if(arad<pr)col+=tr*planck(uStarT*g)*(arad*arad)/(pr*pr)*exp(-ang*ang/(pr*pr))*3.;}
+      }
+    }
+  }
+  col=max(col,0.);
+  if(any(isnan(col))||any(isinf(col)))col=vec3(0);
+  o=vec4(min(col,vec3(6e4)),1);
+}`;
+
+const DOWN_FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;uniform sampler2D uSrc;uniform vec2 uTx;uniform int uFirst;
+vec3 s(vec2 d){vec3 c=texture(uSrc,vUv+d*uTx).rgb;return (any(isnan(c))||any(isinf(c)))?vec3(0):min(c,vec3(6e4));}
+float lw(vec3 c){return 1./(1.+dot(c,vec3(.2126,.7152,.0722)));}
+void main(){
+  vec3 a=s(vec2(-2,2)),b=s(vec2(0,2)),c=s(vec2(2,2)),d=s(vec2(-2,0)),e=s(vec2(0)),f=s(vec2(2,0)),g=s(vec2(-2,-2)),h=s(vec2(0,-2)),i=s(vec2(2,-2)),j=s(vec2(-1,1)),k=s(vec2(1,1)),l=s(vec2(-1,-1)),m=s(vec2(1,-1));
+  vec3 col;
+  if(uFirst==1){vec3 g0=(j+k+l+m)*.25,g1=(a+b+d+e)*.25,g2=(b+c+e+f)*.25,g3=(d+e+g+h)*.25,g4=(e+f+h+i)*.25;
+    float w0=lw(g0),w1=lw(g1),w2=lw(g2),w3=lw(g3),w4=lw(g4);
+    col=(g0*w0*.5+(g1*w1+g2*w2+g3*w3+g4*w4)*.125)/(w0*.5+(w1+w2+w3+w4)*.125);}
+  else col=e*.125+(a+c+g+i)*.03125+(b+d+f+h)*.0625+(j+k+l+m)*.125;
+  o=vec4(max(col,0.),1);
+}`;
+const UP_FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;uniform sampler2D uSrc;uniform vec2 uTx;
+vec3 s(vec2 d){return texture(uSrc,vUv+d*uTx).rgb;}
+void main(){vec3 c=s(vec2(-1,1))+2.*s(vec2(0,1))+s(vec2(1,1))+2.*s(vec2(-1,0))+4.*s(vec2(0))+2.*s(vec2(1,0))+s(vec2(-1,-1))+2.*s(vec2(0,-1))+s(vec2(1,-1));o=vec4(c/16.,1);}`;
+const LUM_FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;uniform sampler2D uSrc;
+void main(){float s=0.;
+  for(int i=0;i<8;i++)for(int j=0;j<8;j++){vec2 uv=(vec2(i,j)+.5)/8.;float w=1.-.6*length(uv-.5);vec3 c=texture(uSrc,uv).rgb;s+=log2(dot(c,vec3(.2126,.7152,.0722))+4e-3)*w;}
+  s/=64.*.82;float e=clamp((s+20.)/30.,0.,1.);o=vec4(floor(e*255.)/255.,fract(e*255.),0,1);}`;
+const TAA_FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;
+uniform sampler2D uCur,uHist;uniform float uAlpha,uClamp;uniform vec2 uLowTx,uJ;
+// Catmull–Rom bicubic sample of the low-resolution trace (9 bilinear taps)
+vec3 cubic(vec2 uv){
+  vec2 res=1./uLowTx,sp=uv*res,tc=floor(sp-.5)+.5,f=sp-tc;
+  vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f);
+  vec2 w12=w1+w2,o12=w2/w12,t0=(tc-1.)*uLowTx,t3=(tc+2.)*uLowTx,t12=(tc+o12)*uLowTx;
+  vec3 r=texture(uCur,vec2(t0.x,t0.y)).rgb*w0.x*w0.y+texture(uCur,vec2(t12.x,t0.y)).rgb*w12.x*w0.y+texture(uCur,vec2(t3.x,t0.y)).rgb*w3.x*w0.y
+        +texture(uCur,vec2(t0.x,t12.y)).rgb*w0.x*w12.y+texture(uCur,vec2(t12.x,t12.y)).rgb*w12.x*w12.y+texture(uCur,vec2(t3.x,t12.y)).rgb*w3.x*w12.y
+        +texture(uCur,vec2(t0.x,t3.y)).rgb*w0.x*w3.y+texture(uCur,vec2(t12.x,t3.y)).rgb*w12.x*w3.y+texture(uCur,vec2(t3.x,t3.y)).rgb*w3.x*w3.y;
+  return max(r,0.);
+}
+void main(){
+  vec2 uv=vUv-uJ*uLowTx;                 // undo this frame's sub-pixel jitter
+  vec3 c=cubic(uv),mn=vec3(1e9),mx=vec3(-1e9);
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec3 n=texture(uCur,uv+vec2(x,y)*uLowTx).rgb;mn=min(mn,n);mx=max(mx,n);}
+  vec3 h=texture(uHist,vUv).rgb;if(any(isnan(h))||any(isinf(h)))h=c;
+  if(uClamp>.5){vec3 ext=(mx-mn)*.25;h=clamp(h,mn-ext,mx+ext);}
+  o=vec4(mix(h,c,uAlpha),1);
+  if(any(isnan(o.rgb))||any(isinf(o.rgb)))o=vec4(0,0,0,1);
+}`;
+const STREAK_FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;uniform sampler2D uSrc;uniform vec2 uTx;
+void main(){vec3 c=vec3(0);float wsum=0.;for(int i=-12;i<=12;i++){float w=exp(-abs(float(i))*.22);vec3 s=texture(uSrc,vUv+vec2(float(i)*uTx.x*2.5,0)).rgb;c+=max(s-vec3(1.5),0.)*w;wsum+=w;}
+  o=vec4(c/wsum*vec3(.55,.75,1.2),1);}`;
+const MERGE_FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;uniform sampler2D uImg,uShip;
+void main(){vec4 s=texture(uShip,vUv);if(any(isnan(s))||any(isinf(s)))s=vec4(0);s.a=clamp(s.a,0.,1.);vec3 b=texture(uImg,vUv).rgb;if(any(isnan(b))||any(isinf(b)))b=vec3(0);
+  o=vec4(min(b*(1.-s.a)+s.rgb,vec3(6e4)),1);}`;
+const COMP_FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 o;
+uniform sampler2D uHdr,uBloom,uStreak;uniform float uExp,uBloomS,uT,uTidal,uFade,uWhite,uStr;uniform vec2 uScr,uSD;
+vec3 aces(vec3 c){
+  const mat3 I=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777);
+  const mat3 O=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);
+  vec3 v=I*c;vec3 a=v*(v+.0245786)-.000090537,b=v*(.983729*v+.4329510)+.238081;return clamp(O*(a/b),0.,1.);}
+float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+void main(){
+  vec2 uv=vUv;
+  // first-person tidal stretching: the view elongates along the direction of the hole
+  if(uStr>1.001){vec2 p=uv-.5;float a=dot(p,uSD);uv=.5+(p-a*uSD)*sqrt(uStr)+a*uSD/uStr;}
+  vec2 cc=uv-.5;
+  float ca=.004*dot(cc,cc)+uTidal*.003;
+  vec3 c=vec3(texture(uHdr,uv-cc*ca*2.).r,texture(uHdr,uv).g,texture(uHdr,uv+cc*ca*2.).b);
+  vec3 bl=texture(uBloom,uv).rgb/5.;
+  c=mix(c,bl,uBloomS);
+  c+=texture(uStreak,uv).rgb*uBloomS*.25;   // subtle anamorphic streak from the brightest highlights
+  c*=uExp;
+  c=aces(c);
+  c*=1.-.38*pow(dot(cc,cc)*2.,1.4);
+  c=mix(c,vec3(1.,.25,.15)*length(c)+.05,uTidal*.35*dot(cc,cc)*4.);
+  c=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.18);   // gentle saturation
+  if(any(isnan(c)))c=vec3(0);
+  c=pow(max(c,0.),vec3(1./2.2));
+  c=mix(c,vec3(1),uWhite);c*=1.-uFade;
+  c+=(h(vUv*uScr+fract(uT)*91.)-.5)*(2.2/255.);
+  o=vec4(c,1);
+}`;
+// ---------------- ship mesh ----------------
+const MESH_VS=`#version 300 es
+in vec3 aP;in vec3 aN;in float aM;
+uniform vec3 uCamOff;uniform float uTanFov,uAspect,uStretch;uniform vec3 uSDir;uniform vec2 uJit;
+out vec3 vN;out vec3 vP;out vec3 vO;flat out int vM;
+void main(){
+  vec3 p=aP,n=aN;
+  if(uStretch>1.){float pd=dot(p,uSDir);p=(p-pd*uSDir)/sqrt(uStretch)+pd*uStretch*uSDir;}
+  vec3 c=p-uCamOff;
+  vO=aP;vN=n;vP=c;vM=int(aM+.5);
+  float nr=.3,fr=4000.;
+  gl_Position=vec4(c.x/(uTanFov*uAspect),c.y/uTanFov,-(fr+nr)/(fr-nr)*c.z-2.*fr*nr/(fr-nr),-c.z);
+  gl_Position.xy+=uJit*gl_Position.w;
+}`;
+const MESH_FS=`#version 300 es
+precision highp float;
+in vec3 vN;in vec3 vP;in vec3 vO;flat in int vM;out vec4 o;
+uniform sampler2D uEnvA,uEnvB;uniform vec3 uAmb,uKeyDir,uKeyCol,uKey2Dir,uKey2Col;uniform float uTanFov,uAspect,uThrust,uT,uMain;
+vec3 env(vec3 R,sampler2D tx){
+  if(R.z<-.02){vec2 uv=.5+.5*vec2(R.x/(-R.z)/(uTanFov*uAspect),R.y/(-R.z)/uTanFov);
+    vec2 e=smoothstep(vec2(0),vec2(.15),uv)*smoothstep(vec2(0),vec2(.15),1.-uv);
+    if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.)return mix(uAmb,texture(tx,uv).rgb/5.,e.x*e.y);}
+  return uAmb;
+}
+float hs(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
+// panel seams: anti-aliased grooves on a staggered grid
+float seams(vec3 p){
+  vec2 g=vec2(p.z*.42,p.y*.55+p.x*.32+.5*step(.5,fract(p.z*.21)));
+  vec2 f=abs(fract(g)-.5),w=fwidth(g)*1.2+.012;
+  return 1.-smoothstep(.5-w.x-.02,.5-.02,f.x)*0.-max(1.-smoothstep(0.,w.x+.015,.5-f.x),1.-smoothstep(0.,w.y+.015,.5-f.y));
+}
+vec3 bump(vec3 N,vec3 p,float h){vec3 dpx=dFdx(p),dpy=dFdy(p);float dhx=dFdx(h),dhy=dFdy(h);vec3 r1=cross(dpy,N),r2=cross(N,dpx);float det=dot(dpx,r1);
+  if(abs(det)<1e-12)return N;vec3 g=sign(det)*(dhx*r1+dhy*r2);return normalize(abs(det)*N-g*.6);}
+void main(){
+  vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;
+  vec3 V=normalize(-vP);
+  float sm=seams(vO),wear=vn(vO*1.7)*.6+vn(vO*7.)*.4;
+  vec3 base=vec3(.78,.79,.8);float metal=.15,rough=.38,coat=1.;vec3 emis=vec3(0);
+  if(vM==0){base=mix(vec3(.82,.83,.85),vec3(.55,.57,.6),step(.5,fract(vO.z*.11+.25)));
+    if(abs(vO.x)<.32&&vO.y>.4)base=vec3(.85,.35,.06);                       // dorsal stripe
+    if(vO.y<-.9)base=vec3(.16,.17,.19);                                       // dark belly heat tiles
+    rough=mix(.28,.55,wear);base*=mix(.82,1.,1.-wear*.4);
+    N=bump(N,vP,sm*.06+vn(vO*9.)*.004);base*=mix(.35,1.,sm);}
+  if(vM==1){base=vec3(.12,.125,.14);metal=.85;rough=mix(.3,.6,wear);coat=0.;N=bump(N,vP,vn(vO*14.)*.006);}
+  if(vM==2){base=vec3(.01,.015,.03);metal=0.;rough=.04;coat=1.;emis=vec3(.25,.6,1.)*.06*step(.0,vO.y-1.3)*smoothstep(.3,0.,abs(fract(vO.z*1.5)-.5));}
+  if(vM==3||vM==8){base=vec3(.05);metal=.9;rough=.35;coat=0.;
+    float rr=length(vO.xy-vec2(sign(vO.x)*4.3*step(1.,abs(vO.x)),-.4*step(1.,abs(vO.x))));
+    emis=vec3(.45,.72,1.)*(.04+uThrust*25.)*smoothstep(1.4,.2,rr)*(vM==3?1.:.0);}
+  if(vM==4)emis=vec3(1.,.05,.03)*(step(.85,fract(uT*.9))*60.+2.);
+  if(vM==5)emis=vec3(.05,1.,.15)*(step(.85,fract(uT*.9))*60.+2.);
+  if(vM==6)emis=vec3(1.)*(step(.93,fract(uT*.7+.3))*150.+1.);
+  vec3 F0=mix(vec3(.04),base,metal);
+  float ndv=max(dot(N,V),1e-3);
+  vec3 F=F0+(1.-F0)*pow(1.-ndv,5.);
+  vec3 R=reflect(-V,N);
+  vec3 spec=mix(env(R,uEnvA),env(R,uEnvB),smoothstep(.15,.5,rough));
+  vec3 dif=env(N,uEnvB)*.5+uAmb*.6;
+  vec3 c=dif*base*(1.-metal)*(1.-F)+spec*F*(1.-rough*.5);
+  float Fc=.04+.96*pow(1.-ndv,5.);c=c*(1.-coat*Fc)+env(reflect(-V,normalize(vN*(gl_FrontFacing?1.:-1.))),uEnvA)*coat*Fc;   // clear coat
+  for(int i=0;i<2;i++){
+    vec3 Ld=i==0?uKeyDir:uKey2Dir,Lc=i==0?uKeyCol:uKey2Col;
+    float ndl=max(dot(N,Ld),0.);vec3 H=normalize(Ld+V);
+    float a=max(rough*rough,.003),nh=max(dot(N,H),0.),dd=nh*nh*(a*a-1.)+1.,D=a*a/(3.14159*dd*dd);
+    float k=(rough+1.)*(rough+1.)/8.,G=ndl/(ndl*(1.-k)+k)*ndv/(ndv*(1.-k)+k);
+    vec3 Fh=F0+(1.-F0)*pow(1.-max(dot(H,V),0.),5.);
+    c+=Lc*ndl*(base*(1.-metal)*(1.-Fh)/3.14159+min(D*G*Fh/(4.*ndl*ndv+1e-4),vec3(60.)));
+    float Dc=pow(nh,400.)*64.;c+=Lc*ndl*Dc*coat*.04;
+  }
+  c+=uKeyCol*pow(1.-ndv,4.)*.5*smoothstep(-.2,.4,-dot(V,uKeyDir));
+  c+=emis;
+  if(any(isnan(c))||any(isinf(c)))c=vec3(0);
+  o=vec4(min(c,vec3(6e4)),1);
+}`;
+const PLUME_FS=`#version 300 es
+precision highp float;
+in vec3 vN;in vec3 vP;in vec3 vO;flat in int vM;out vec4 o;uniform float uThrust,uT;
+void main(){
+  vec3 V=normalize(-vP);float rim=pow(abs(dot(normalize(vN),V)),1.5);
+  float along=clamp((vO.z-14.)/18.,0.,1.);
+  float fl=.8+.2*sin(uT*60.+vO.z*3.);
+  vec3 c=mix(vec3(.6,.8,1.),vec3(.25,.35,1.),along)*rim*(1.-along)*(1.-along)*uThrust*30.*fl;
+  o=vec4(c,0.);
+}`;
+
+function compile(vs,fs){
+  const p=gl.createProgram();
+  for(const [t,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+    const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);
+    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){const e=gl.getShaderInfoLog(s);console.error(e);throw new Error(e);}
+    gl.attachShader(p,s);
+  }
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
+  const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+  for(let i=0;i<n;i++){const a=gl.getActiveUniform(p,i);u[a.name]=gl.getUniformLocation(p,a.name);}
+  return {p,u};
+}
+const P_STREAK=compile(VS,STREAK_FS),P_MERGE=compile(VS,MERGE_FS),P_TAA=compile(VS,TAA_FS),P_TRACE=compile(VS,TRACE_FS),P_DOWN=compile(VS,DOWN_FS),P_UP=compile(VS,UP_FS),P_LUM=compile(VS,LUM_FS),P_COMP=compile(VS,COMP_FS);
+const P_MESH=compile(MESH_VS,MESH_FS),P_PLUME=compile(MESH_VS,PLUME_FS);
+const quadVAO=gl.createVertexArray();
+
+// ---------------- procedural ship geometry (metres; forward = −z) ----------------
+function buildShip(){
+  const pos=[],nor=[],mat=[],plume={pos:[],nor:[],mat:[]};
+  const T0={pos,nor,mat};
+  function triN(a,b,c,na,nb,nc,m,T=T0){T.pos.push(...a,...b,...c);T.nor.push(...na,...nb,...nc);T.mat.push(m,m,m);}
+  function tri(a,b,c,m,T=T0){const n=norm(cross(sub(b,a),sub(c,a)));triN(a,b,c,n,n,n,m,T);}
+  const quad=(a,b,c,d,m,T)=>{tri(a,b,c,m,T);tri(a,c,d,m,T);};
+  // smooth lofted surface: rings of ellipses along z, per-vertex normals from the surface tangents
+  function loft(secs,m,seg=40,capF=m,capB=m,cx=0,T=T0){
+    const R=secs.map(s=>{const o=[];for(let i=0;i<seg;i++){const t=i/seg*2*Math.PI;o.push([cx+s[1]*Math.cos(t),s[3]+s[2]*Math.sin(t),s[0]]);}return o;});
+    const K=R.length,Nn=R.map((ring,k)=>ring.map((p,i)=>{const a=ring[(i+1)%seg],b=ring[(i-1+seg)%seg];const nx=R[Math.min(K-1,k+1)][i],pv=R[Math.max(0,k-1)][i];
+      let n=cross(sub(a,b),sub(nx,pv));if(len(n)<1e-9)n=[p[0]-cx,p[1]-secs[k][3],0];return norm(n);}));
+    for(let k=0;k<K-1;k++)for(let i=0;i<seg;i++){const j=(i+1)%seg;
+      triN(R[k][i],R[k][j],R[k+1][j],Nn[k][i],Nn[k][j],Nn[k+1][j],m,T);triN(R[k][i],R[k+1][j],R[k+1][i],Nn[k][i],Nn[k+1][j],Nn[k+1][i],m,T);}
+    const f=secs[0],b=secs[K-1],cf=[cx,f[3],f[0]],cb=[cx,b[3],b[0]];
+    if(capF!==null)for(let i=0;i<seg;i++){const j=(i+1)%seg;tri(cf,R[0][j],R[0][i],capF,T);}
+    if(capB!==null)for(let i=0;i<seg;i++){const j=(i+1)%seg;tri(cb,R[K-1][i],R[K-1][j],capB,T);}
+  }
+  function box(c,sz,m){const [x,y,z]=c,[a,b,d]=sz.map(v=>v/2);const P=[[x-a,y-b,z-d],[x+a,y-b,z-d],[x+a,y+b,z-d],[x-a,y+b,z-d],[x-a,y-b,z+d],[x+a,y-b,z+d],[x+a,y+b,z+d],[x-a,y+b,z+d]];
+    [[0,3,2,1],[4,5,6,7],[0,1,5,4],[3,7,6,2],[0,4,7,3],[1,2,6,5]].forEach(f=>quad(P[f[0]],P[f[1]],P[f[2]],P[f[3]],m));}
+  function wing(sx){ // tapered wing with a rounded leading edge
+    const root=[[2.6,-5.2],[2.6,9]],tip=[[13.6,3.6],[13.6,8.2]],dyT=0.9;
+    const prof=[[0,0],[.06,.16],[.25,.2],[.6,.14],[1,.02]];  // chord fraction, half thickness
+    const sec=(sp)=>{const x=(sp?tip:root)[0][0]*sx,z0=(sp?tip:root)[0][1],z1=(sp?tip:root)[1][1],dy=sp?dyT:0,th=sp?.5:1;
+      const top=prof.map(([u,t])=>[x,dy+t*th*.9,z0+(z1-z0)*u]),bot=prof.map(([u,t])=>[x,dy-t*th*.6,z0+(z1-z0)*u]);return {top,bot};};
+    const A=sec(0),B=sec(1);
+    for(let i=0;i<prof.length-1;i++){
+      if(sx>0){quad(A.top[i],B.top[i],B.top[i+1],A.top[i+1],0);quad(A.bot[i],A.bot[i+1],B.bot[i+1],B.bot[i],0);}
+      else{quad(A.top[i],A.top[i+1],B.top[i+1],B.top[i],0);quad(A.bot[i],B.bot[i],B.bot[i+1],A.bot[i+1],0);}
+    }
+    for(let i=0;i<prof.length-1;i++){quad(B.top[i],B.bot[i],B.bot[i+1],B.top[i+1],0);}
+  }
+  // fuselage, canopy, dorsal spine
+  loft([[-17,.05,.05,0],[-16,.55,.4,.04],[-14,1.15,.85,.1],[-12,1.65,1.2,.15],[-10,2.1,1.5,.2],[-7,2.55,1.75,.22],[-4,2.8,1.9,.2],[0,2.95,1.92,.15],[3,2.95,1.85,.1],[6,2.85,1.75,.05],[9,2.6,1.6,0],[11,2.35,1.42,0],[12,2.15,1.3,0]],0,56,0,3);
+  loft([[-12.8,.05,.04,1.0],[-11.8,.6,.45,1.18],[-10,.98,.72,1.36],[-8,1.22,.88,1.52],[-6,1.3,.95,1.6],[-4,1.22,.85,1.62],[-2,1.02,.68,1.6],[0,.6,.38,1.52],[.6,.05,.04,1.46]],2,40);
+  loft([[-1,.05,.05,1.6],[1,.45,.38,1.82],[3,.62,.5,1.9],[9,.7,.5,1.74],[11,.55,.4,1.5],[12,.4,.3,1.32]],1,24);
+  for(const sx of [-1,1]){
+    wing(sx);
+    loft([[3.4,.05,.05,.9],[3.8,.24,.24,.9],[4.6,.3,.3,.9],[6.6,.3,.3,.9],[8,.24,.24,.9],[8.4,.05,.05,.9]],sx<0?4:5,16,sx<0?4:5,sx<0?4:5,13.75*sx);
+    // nacelles: intake lip, body, cooling rings, nozzle
+    loft([[-1.4,.7,.7,-.4],[-1,1.0,1.0,-.4],[0,1.12,1.12,-.4],[2,1.18,1.18,-.4],[6,1.25,1.25,-.4],[10,1.32,1.32,-.4],[12,1.3,1.3,-.4],[13.4,1.18,1.18,-.4]],1,48,8,null,4.3*sx);
+    for(const z of [3,4.2,7.5,8.7])loft([[z,1.27,1.27,-.4],[z+.15,1.34,1.34,-.4],[z+.45,1.34,1.34,-.4],[z+.6,1.27,1.27,-.4]],0,48,null,null,4.3*sx);
+    loft([[13.3,1.1,1.1,-.4],[13.9,1.22,1.22,-.4],[14.7,1.38,1.38,-.4],[14.9,1.33,1.33,-.4]],0,48,null,3,4.3*sx);
+    loft([[14.9,1.0,1.0,-.4],[20,1.3,1.3,-.4],[32,.4,.4,-.4]],7,24,null,null,4.3*sx,plume);
+    // greebles: sensor pods, vents, antenna
+    box([2.9*sx,1.25,-5.5],[.5,.25,1.6],1);box([2.75*sx,.95,-1.5],[.35,.6,2.2],1);box([4.3*sx,.85,5],[.5,.12,3.2],1);
+    box([1.9*sx,-1.55,2],[.9,.3,4],1);box([4.3*sx,-1.62,9],[.6,.25,2],1);
+  }
+  loft([[12,1.8,1.1,0],[24,2.1,1.3,0],[38,.5,.4,0]],7,24,null,null,0,plume);
+  // tail fin (airfoil-ish) + strobe + antenna mast
+  {const A=[0,1.5,3],B=[0,1.4,12],Cc=[0,5.5,13],D=[0,5.5,10.2];const t=[.16,.16,.08,.08];
+   const L=[A,B,Cc,D].map((p,i)=>add(p,[-t[i],0,0])),Rr=[A,B,Cc,D].map((p,i)=>add(p,[t[i],0,0]));
+   quad(L[0],L[3],L[2],L[1],0);quad(Rr[0],Rr[1],Rr[2],Rr[3],0);quad(L[3],Rr[3],Rr[2],L[2],0);quad(L[0],Rr[0],Rr[3],L[3],0);quad(L[1],L[2],Rr[2],Rr[1],0);}
+  loft([[10.4,.06,.06,5.6],[10.6,.18,.18,5.6],[11.4,.22,.22,5.6],[12.4,.15,.15,5.6],[12.6,.05,.05,5.6]],6,14);
+  box([0,2.25,-3],[.06,.9,.06],1);box([0,2.7,-3],[.5,.04,.04],1);
+  box([0,-1.92,-6],[1.2,.15,3],1);box([0,-1.9,5],[2,.2,4.5],1);
+  return {pos,nor,mat,plume};
+}
+function makeVAO(P,N,M){
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  for(const [loc,data,size] of [[0,P,3],[1,N,3],[2,M,1]]){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);}
+  gl.bindVertexArray(null);return {vao,count:P.length/3};
+}
+for(const P of [P_MESH,P_PLUME]){gl.bindAttribLocation(P.p,0,'aP');gl.bindAttribLocation(P.p,1,'aN');gl.bindAttribLocation(P.p,2,'aM');gl.linkProgram(P.p);
+  const n=gl.getProgramParameter(P.p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const a=gl.getActiveUniform(P.p,i);P.u[a.name]=gl.getUniformLocation(P.p,a.name);}}
+const SHIP=buildShip();
+const shipVAO=makeVAO(SHIP.pos,SHIP.nor,SHIP.mat),plumeVAO=makeVAO(SHIP.plume.pos,SHIP.plume.nor,SHIP.plume.mat);
+
+function makeTarget(w,h,ifmt=HDR_IF,type=HDR_TYPE,depth=false){
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,ifmt,w,h,0,gl.RGBA,type,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
+  let rb=null;if(depth){rb=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);}
+  return {t,f,w,h,rb};
+}
+function freeTarget(T){if(!T)return;gl.deleteTexture(T.t);gl.deleteFramebuffer(T.f);if(T.rb)gl.deleteRenderbuffer(T.rb);}
+let hdr=null,mips=[],hist=[null,null],scene=null,shipT=null,msFB=null,msRB=[],histI=0,taaReset=true,taaJ=[0,0],taaN=0,prevCam=null,lumT=makeTarget(1,1,gl.RGBA8,gl.UNSIGNED_BYTE);
+let scale=0.75,targetScale=0.75,tw=0,th=0,ow=0,oh=0,photo=null,streakT=null;
+let SAFE=0;try{SAFE=+localStorage.getItem('eh-safe')||0;}catch(_){}
+if(matchMedia('(pointer:coarse)').matches||Math.min(screen.width,screen.height)<500)SAFE=Math.max(SAFE,1);
+const MSAA=SAFE>=2?0:Math.min(4,gl.getParameter(gl.MAX_SAMPLES)||0);
+scale=[0.42,0.34,0.28][Math.min(SAFE,2)];targetScale=[0.75,0.55,0.42][Math.min(SAFE,2)];
+if(SAFE>=2){$('s_cor').checked=false;}
+$('s_q').value=SAFE>=2?'0.35':SAFE>=1?'0.55':'0.75';
+let ctxLost=false;
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(ctxLost)return;ctxLost=true;
+  try{localStorage.setItem('eh-safe',String(Math.min(3,SAFE+1)));}catch(_){}
+  const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.85);color:#9fe8ff;font:14px ui-monospace,monospace;text-align:center;line-height:1.8;padding:20px';
+  d.innerHTML='YOUR GRAPHICS DRIVER RESET<br><span style="opacity:.7">The scene was too heavy for this device, so the 3D view went black.<br>Restarting in a lighter graphics mode. Your campaign progress is saved.</span>';
+  document.body.appendChild(d);setTimeout(()=>location.reload(),2600);},false);
+// after a minute of stable rendering, allow one step back toward higher quality next time
+setTimeout(()=>{if(!ctxLost&&SAFE>0){try{localStorage.setItem('eh-safe',String(SAFE-1));}catch(_){}}},90000);
+function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2),W=Math.floor(innerWidth*dpr),H=Math.floor(innerHeight*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const sc=photo?1:scale,os=Math.min(1,2560/W,1600/H);
+  const nw=Math.max(64,Math.floor(W*Math.min(sc,os))),nh=Math.max(36,Math.floor(H*Math.min(sc,os)));
+  const nOW=Math.floor(W*os),nOH=Math.floor(H*os);
+  if(nw===tw&&nh===th&&nOW===ow&&nOH===oh)return;
+  const outChanged=nOW!==ow||nOH!==oh;
+  tw=nw;th=nh;freeTarget(hdr);hdr=makeTarget(tw,th);taaReset=true;
+  if(outChanged){ow=nOW;oh=nOH;
+    hist.forEach(freeTarget);freeTarget(scene);freeTarget(shipT);mips.forEach(freeTarget);mips=[];
+    hist=[makeTarget(ow,oh),makeTarget(ow,oh)];scene=makeTarget(ow,oh);shipT=makeTarget(ow,oh,HDR_IF,HDR_TYPE,MSAA<2);
+    let w=ow,h=oh;for(let i=0;i<6;i++){w=Math.max(1,w>>1);h=Math.max(1,h>>1);mips.push(makeTarget(w,h));}
+    if(MSAA>=2){if(msFB)gl.deleteFramebuffer(msFB);msRB.forEach(r=>gl.deleteRenderbuffer(r));
+      msFB=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,msFB);
+      const c=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,c);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,MSAA,hasCBF?gl.RGBA16F:gl.RGBA8,ow,oh);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,c);
+      const d=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,d);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,MSAA,gl.DEPTH_COMPONENT24,ow,oh);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,d);
+      msRB=[c,d];}
+  }
+}
+const chanNorm=[610,545,465].map(l=>{const x=1.4388e7/(l*6500);return Math.pow(l/545,3)*(Math.exp(x)-1);});
+function planckJS(T){const L=[610,545,465];return L.map((l,i)=>{const x=1.4388e7/(l*Math.max(T,30));return chanNorm[i]/(Math.pow(l/545,3)*(Math.exp(Math.min(x,80))-1));});}
+
+// =====================================================================
+//  Render
+// =====================================================================
+let exposureAuto=1,lumFrame=0;const lumPx=new Uint8Array(4);
+function SHIPDRAW(time,tf,r,disk,st,starOn){
+  const stretch=S.dead&&S.deathKind==='tidal'?Math.exp(Math.min(6,(performance.now()-S.dying)/450)):1;
+  const fb=MSAA>=2?msFB:shipT.f;gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,ow,oh);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  let drew=false;
+  if(camMode==='chase'&&!photo?.hideShip&&mips.length&&!(S.dead&&S.deathKind!=='tidal'&&performance.now()-S.dying>600)){
+    drew=true;gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);
+    const inv=qconj(S.qo);
+    const toBH=norm(qrot(inv,mul(toW(S.q),-1)));
+    const dT=+$('s_dt').value;
+    const keyC=disk?planckJS(dT).map(v=>v*Math.min(1.5,Math.pow(14/Math.max(r,1),2))*0.9):[0,0,0];
+    let k2d=[0,1,0],k2c=[0,0,0];
+    if(starOn){const toS=sub(st.pos,S.q),ds=len(toS);k2d=norm(qrot(inv,toW(toS)));k2c=planckJS(st.T).map(v=>v*Math.min(3,Math.pow(st.R/ds,2)*3));}
+    const camOff=[0,9,42];
+    for(const [P,vao,blend] of [[P_MESH,shipVAO,false],[P_PLUME,plumeVAO,true]]){
+      if(blend){if(!(lastLoad>0.02&&S.userThrust))continue;gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);}
+      gl.useProgram(P.p);const U=P.u;
+      gl.uniform3fv(U.uCamOff,camOff);gl.uniform2f(U.uJit,photo?taaJ[0]*2/ow:0,photo?taaJ[1]*2/oh:0);gl.uniform1f(U.uTanFov,tf);gl.uniform1f(U.uAspect,ow/oh);gl.uniform1f(U.uStretch,stretch);gl.uniform3fv(U.uSDir,toBH);
+      gl.uniform1f(U.uThrust,Math.min(1.5,lastLoad)*(S.userThrust?1:0.15));gl.uniform1f(U.uT,time*0.001);
+      if(!blend){
+        gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,mips[1].t);gl.uniform1i(U.uEnvA,0);
+        gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mips[4].t);gl.uniform1i(U.uEnvB,1);gl.activeTexture(gl.TEXTURE0);
+        gl.uniform3fv(U.uAmb,[0.03,0.033,0.04]);
+        gl.uniform3fv(U.uKeyDir,toBH);gl.uniform3fv(U.uKeyCol,keyC);gl.uniform3fv(U.uKey2Dir,k2d);gl.uniform3fv(U.uKey2Col,k2c);
+      }
+      gl.bindVertexArray(vao.vao);gl.drawArrays(gl.TRIANGLES,0,vao.count);
+      if(blend){gl.disable(gl.BLEND);gl.depthMask(true);}
+    }
+    gl.disable(gl.DEPTH_TEST);gl.bindVertexArray(quadVAO);
+  }
+  if(MSAA>=2){gl.bindFramebuffer(gl.READ_FRAMEBUFFER,msFB);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,shipT.f);gl.blitFramebuffer(0,0,ow,oh,0,0,ow,oh,gl.COLOR_BUFFER_BIT,gl.NEAREST);gl.bindFramebuffer(gl.FRAMEBUFFER,null);}
+  gl.clearColor(0,0,0,1);return drew;
+}
+function render(time){
+  resize();
+  gl.bindVertexArray(quadVAO);
+  const F=frame(S.q,S.p);let w=mul(toW(F.W),1/F.g);if(cruise){w=cruise.w;F.g=cruise.g;}
+  const m=F.m,r=m.r;
+  // camera shake (thrust, horizon crossing, tidal)
+  const tg=2*C*C*2/(Rg()*Rg()*r*r*r)/G0;
+  const sh=shake*0.004+Math.min(0.01,lastLoad*0.0006*(S.userThrust?1:0.2))+Math.min(0.02,Math.log10(1+tg/50)*0.004);
+  const jit=()=>photo?0:(Math.random()-.5)*sh;
+  const qs=qnorm(qmul(S.qo,qnorm([jit(),jit(),jit()*.5,1])));
+  shake*=0.97;
+  const camR=qrot(qs,[1,0,0]),camU=qrot(qs,[0,1,0]),camF=qrot(qs,[0,0,-1]);
+  const disk=$('s_disk').checked,st=starState(),starOn=$('s_star').checked&&st;
+  const tf=Math.tan(fov*Math.PI/360);
+  const taaOn=$('s_taa').checked;
+  const hal=(i,b)=>{let f=1,r2=0;while(i>0){f/=b;r2+=f*(i%b);i=Math.floor(i/b);}return r2;};
+  taaN=(taaN+1)%(photo?1024:16);taaJ=(taaOn||photo)?[hal(taaN+1,2)-.5,hal(taaN+1,3)-.5]:[0,0];
+  // how much did the image change? (camera turn, movement, disk rotation)
+  const camNow={f:camF,u:camU,q:S.q.slice(),t:S.t};let alpha=1;
+  if(prevCam&&!taaReset){const ang=Math.acos(Math.min(1,dot(camF,prevCam.f)))+Math.acos(Math.min(1,dot(camU,prevCam.u)));
+    const dp=len(sub(S.q,prevCam.q))/Math.max(r,1),diskRot=Math.abs(S.t-prevCam.t)*Math.pow(Math.max(rISCO(),1),-1.5);
+    alpha=Math.min(1,Math.max(0.12,0.12+ang*30+dp*4+Math.min(diskRot,3)*0.8+(cruise?1:0)));}
+  if(!taaOn)alpha=1;
+  if(photo&&prevCam&&(Math.acos(Math.min(1,dot(camF,prevCam.f)))+Math.acos(Math.min(1,dot(camU,prevCam.u))))>1e-7)taaReset=true;
+  prevCam=camNow;
+  if(photo){photo.n=taaReset?1:Math.min(4096,photo.n+1);alpha=1/photo.n;const ph=$('photoHud');if(ph&&photo.n%4===1)ph.innerHTML=`PHOTO MODE · ${photo.n} samples${photo.n<64?' · refining…':photo.n<256?' · good':' · film quality'}<br><span class="note">mouse reframes (restarts) · H show/hide ship · F camera · U or Esc to exit</span>`;}
+  taaReset=false;
+  // ---- trace ----
+  gl.bindFramebuffer(gl.FRAMEBUFFER,hdr.f);gl.viewport(0,0,tw,th);
+  gl.useProgram(P_TRACE.p);const u=P_TRACE.u;
+  gl.uniform3fv(u.uCam,S.q);gl.uniform3fv(u.uRight,camR);gl.uniform3fv(u.uUp,camU);gl.uniform3fv(u.uFwd,camF);gl.uniform3fv(u.uW,w);
+  gl.uniform1f(u.uGamma,F.g);gl.uniform1f(u.uA,spin);gl.uniform1f(u.uRp,rPlus());gl.uniform1f(u.uRph,rPhPro());
+  gl.uniform1f(u.uTanFov,tf);gl.uniform1f(u.uAspect,tw/th);gl.uniform1f(u.uPix,2*tf/th);
+  gl.uniform1f(u.uTime,S.t%1e7);
+  gl.uniform1f(u.uDiskIn,rISCO());gl.uniform1f(u.uDiskOut,+$('s_dout').value);gl.uniform1f(u.uDiskTemp,+$('s_dt').value);
+  gl.uniform1f(u.uDiskOn,disk?1:0);gl.uniform1f(u.uDiskDens,+$('s_dd').value);
+  gl.uniform1f(u.uCorona,$('s_cor').checked?1:0);gl.uniform1f(u.uJet,$('s_jet').checked?1:0);
+  gl.uniform4fv(u.uStar,st?[...st.pos,st.R]:[1e9,0,0,1]);gl.uniform1f(u.uStarT,st?st.T:5000);gl.uniform1f(u.uStarOn,starOn?1:0);
+  gl.uniform3fv(u.uChanNorm,chanNorm);
+  gl.uniform1i(u.uMaxSteps,Math.round((380+Math.min(450,Math.log2(1+r)*40))*(SAFE>=2?0.6:SAFE>=1?0.8:1)));
+  gl.uniform2f(u.uJitter,taaJ[0]*2/tw,taaJ[1]*2/th);
+  gl.disable(gl.DEPTH_TEST);
+  {const strips=Math.max(1,Math.ceil(th/(SAFE>=1?64:110)));gl.enable(gl.SCISSOR_TEST);
+   for(let i=0;i<strips;i++){const y0=Math.floor(i*th/strips),y1=Math.floor((i+1)*th/strips);gl.scissor(0,y0,tw,y1-y0);gl.drawArrays(gl.TRIANGLES,0,3);gl.flush();}
+   gl.disable(gl.SCISSOR_TEST);}
+  // ---- temporal super-resolution: accumulate jittered low-res traces at display resolution ----
+  const hc=hist[histI],hp=hist[1-histI];histI=1-histI;
+  gl.useProgram(P_TAA.p);gl.bindFramebuffer(gl.FRAMEBUFFER,hc.f);gl.viewport(0,0,ow,oh);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,hdr.t);gl.uniform1i(P_TAA.u.uCur,0);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,hp.t);gl.uniform1i(P_TAA.u.uHist,1);gl.activeTexture(gl.TEXTURE0);
+  gl.uniform1f(P_TAA.u.uAlpha,alpha);gl.uniform1f(P_TAA.u.uClamp,photo?0:1);gl.uniform2f(P_TAA.u.uLowTx,1/tw,1/th);gl.uniform2f(P_TAA.u.uJ,taaJ[0],taaJ[1]);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  // ---- ship at native resolution with MSAA, composited before bloom ----
+  const shipOn=SHIPDRAW(time,tf,r,disk,st,starOn);
+  gl.useProgram(P_MERGE.p);gl.bindFramebuffer(gl.FRAMEBUFFER,scene.f);gl.viewport(0,0,ow,oh);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,hc.t);gl.uniform1i(P_MERGE.u.uImg,0);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shipT.t);gl.uniform1i(P_MERGE.u.uShip,1);gl.activeTexture(gl.TEXTURE0);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  const img=scene;
+  // ---- bloom down ----
+  gl.useProgram(P_DOWN.p);let src=img;
+  for(let i=0;i<mips.length;i++){const mm=mips[i];gl.bindFramebuffer(gl.FRAMEBUFFER,mm.f);gl.viewport(0,0,mm.w,mm.h);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,src.t);gl.uniform1i(P_DOWN.u.uSrc,0);gl.uniform2f(P_DOWN.u.uTx,1/src.w,1/src.h);gl.uniform1i(P_DOWN.u.uFirst,i===0?1:0);
+    gl.drawArrays(gl.TRIANGLES,0,3);src=mm;}
+  // ---- anamorphic streak from mip 2 (before upsampling adds the others) ----
+  if(!streakT||streakT.w!==mips[2].w||streakT.h!==mips[2].h){freeTarget(streakT);streakT=makeTarget(mips[2].w,mips[2].h);}
+  gl.useProgram(P_STREAK.p);gl.bindFramebuffer(gl.FRAMEBUFFER,streakT.f);gl.viewport(0,0,streakT.w,streakT.h);
+  gl.bindTexture(gl.TEXTURE_2D,mips[2].t);gl.uniform1i(P_STREAK.u.uSrc,0);gl.uniform2f(P_STREAK.u.uTx,1/mips[2].w,1/mips[2].h);gl.drawArrays(gl.TRIANGLES,0,3);
+  // ---- auto exposure ----
+  if(++lumFrame%6===0){
+    gl.useProgram(P_LUM.p);gl.bindFramebuffer(gl.FRAMEBUFFER,lumT.f);gl.viewport(0,0,1,1);
+    gl.bindTexture(gl.TEXTURE_2D,mips[3].t);gl.uniform1i(P_LUM.u.uSrc,0);gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,lumPx);
+    const e=(lumPx[0]+lumPx[1]/255)/255,L=Math.pow(2,e*30-20);
+    exposureAuto+=(Math.min(3,Math.max(0.02,0.11/Math.max(L,1e-6)))-exposureAuto)*0.25;if(!isFinite(exposureAuto))exposureAuto=1;
+  }
+  // ---- bloom up ----
+  gl.useProgram(P_UP.p);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+  for(let i=mips.length-1;i>0;i--){const s=mips[i],d=mips[i-1];gl.bindFramebuffer(gl.FRAMEBUFFER,d.f);gl.viewport(0,0,d.w,d.h);
+    gl.bindTexture(gl.TEXTURE_2D,s.t);gl.uniform1i(P_UP.u.uSrc,0);gl.uniform2f(P_UP.u.uTx,1/s.w,1/s.h);gl.drawArrays(gl.TRIANGLES,0,3);}
+  gl.disable(gl.BLEND);
+  // ---- composite ----
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);
+  gl.useProgram(P_COMP.p);const cu=P_COMP.u;
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,img.t);gl.uniform1i(cu.uHdr,0);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mips[0].t);gl.uniform1i(cu.uBloom,1);
+  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,streakT.t);gl.uniform1i(cu.uStreak,2);gl.activeTexture(gl.TEXTURE0);
+  gl.uniform1f(cu.uExp,Math.pow(2,+$('s_exp').value)*($('s_ae').checked?exposureAuto:1));
+  gl.uniform1f(cu.uBloomS,+$('s_bloom').value);gl.uniform1f(cu.uT,time*0.001);gl.uniform2f(cu.uScr,cv.width,cv.height);
+  gl.uniform1f(cu.uTidal,Math.min(1,Math.log10(1+tg/30)/2));
+  {let str=1,sd=[0,1];
+   if(camMode==='cockpit'){const rat=window.__tidalRating||3000;str=1+0.6*Math.max(0,Math.log10(2*tg/rat));
+     if(S.dead&&S.deathKind==='tidal')str*=Math.exp(Math.min(5,(performance.now()-S.dying)/500));
+     const toB=mul(toW(S.q),-1),dx=dot(toB,camR),dy=dot(toB,camU),l=Math.hypot(dx,dy);if(l>1e-9)sd=[dx/l,dy/l];}
+   gl.uniform1f(cu.uStr,Math.min(str,40));gl.uniform2f(cu.uSD,sd[0],sd[1]);}
+  const dt=S.dead?(performance.now()-S.dying)/1000:0;
+  gl.uniform1f(cu.uWhite,S.dead?(S.deathKind==='inner'?Math.min(1,dt*1.2):S.deathKind==='tidal'?Math.max(0,Math.min(1,(dt-1.8)*1.2)):0):0);
+  gl.uniform1f(cu.uFade,S.dead&&S.deathKind==='singularity'?Math.min(1,dt*1.5):0);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+// =====================================================================
+//  Audio (procedural Web Audio)
+// =====================================================================
+let AC=null,AU_={},audioMuted=false;
+function initAudio(){
+  if(AC){if(AC.state==='suspended')AC.resume();return;}
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+  const master=AC.createGain();master.gain.value=0.5;master.connect(AC.destination);
+  const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),ch=nb.getChannelData(0);let b=0;for(let i=0;i<ch.length;i++){b=0.98*b+0.02*(Math.random()*2-1);ch[i]=b*4;}
+  const noise=AC.createBufferSource();noise.buffer=nb;noise.loop=true;
+  const eF=AC.createBiquadFilter();eF.type='lowpass';eF.frequency.value=300;
+  const eG=AC.createGain();eG.gain.value=0;noise.connect(eF);eF.connect(eG);eG.connect(master);noise.start();
+  const hum=AC.createOscillator();hum.type='sawtooth';hum.frequency.value=48;const hF=AC.createBiquadFilter();hF.type='lowpass';hF.frequency.value=200;const hG=AC.createGain();hG.gain.value=0;hum.connect(hF);hF.connect(hG);hG.connect(master);hum.start();
+  const d1=AC.createOscillator(),d2=AC.createOscillator();d1.type='sine';d2.type='sine';const dG=AC.createGain();dG.gain.value=0;d1.connect(dG);d2.connect(dG);dG.connect(master);d1.start();d2.start();
+  const al=AC.createOscillator();al.type='square';al.frequency.value=740;const aF=AC.createBiquadFilter();aF.type='bandpass';aF.frequency.value=900;const aG=AC.createGain();aG.gain.value=0;al.connect(aF);aF.connect(aG);aG.connect(master);al.start();
+  const cr=AC.createBufferSource();cr.buffer=nb;cr.loop=true;cr.playbackRate.value=0.25;const cF=AC.createBiquadFilter();cF.type='bandpass';cF.frequency.value=120;cF.Q.value=4;const cG=AC.createGain();cG.gain.value=0;cr.connect(cF);cF.connect(cG);cG.connect(master);cr.start();
+  AU_={master,eF,eG,hum,hG,d1,d2,dG,aG,cG};
+}
+function boom(){if(!AC||audioMuted)return;const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(90,AC.currentTime);o.frequency.exponentialRampToValueAtTime(18,AC.currentTime+3);g.gain.setValueAtTime(0.8,AC.currentTime);g.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+4);o.connect(g);g.connect(AU_.master);o.start();o.stop(AC.currentTime+4.2);}
+function updateAudio(){
+  if(!AC)return;const t=AC.currentTime,set=(p,v)=>p.setTargetAtTime(v,t,0.08);
+  const vol=audioMuted||!running?0:+$('s_vol').value;set(AU_.master.gain,vol*0.5);
+  const r=ksM(S.q).r,ld=Math.min(1.5,lastLoad),th=S.userThrust?ld:ld*0.4;
+  set(AU_.eG.gain,th*0.5);set(AU_.eF.frequency,180+th*900);set(AU_.hG.gain,0.03+th*0.12);set(AU_.hum.frequency,40+th*25);
+  const near=1/(1+Math.pow(Math.max(r-rPlus(),0.01)/4,1.2));
+  const fo=28+60*near;set(AU_.d1.frequency,fo);set(AU_.d2.frequency,fo*1.503);set(AU_.dG.gain,0.05+0.25*near);
+  const tg=2*C*C*2/(Rg()*Rg()*r*r*r)/G0;set(AU_.cG.gain,Math.min(0.6,Math.log10(1+tg)/6));
+  const alarm=(r<=rPlus()||tg>100||(hover&&lastLoad>1.4))&&!S.dead;AU_.aG.gain.setTargetAtTime(alarm&&(t*2.5%1<0.5)?0.06:0,t,0.01);
+}
+
+// =====================================================================
+//  HUD, map, info
+// =====================================================================
+const mapCtx=$('map').getContext('2d');
+function updateHUD(){
+  const F=frame(S.q,S.p),m=F.m,r=m.r,E=-S.pt,rp=rPlus();
+  $('bhname').textContent=`${bh().name} · ${fmtNum(bh().mass,0)} M☉ · spin a = ${spin.toFixed(3)}`;
+  $('h_r').textContent=fmtNum(r/2,r<20?3:1)+' Rs';
+  $('h_rkm').textContent=fmtDist(r)+'  ('+fmtNum(r,3)+' GM/c²)';
+  if(m.f<1){const gr=E/Math.sqrt(1-m.f);$('h_v').textContent=gr>=1?fmtNum(Math.sqrt(1-1/(gr*gr)),4)+' c  ('+fmtNum(Math.sqrt(Math.max(0,1-1/(gr*gr)))*C/1000,0)+' km/s)':'—';}
+  else $('h_v').innerHTML='<span class="warn">— (no static observers here)</span>';
+  $('h_vr').textContent=fmtNum(Math.sqrt(1-1/(F.g*F.g)),4)+' c';
+  const U=upU(S.q,S.pt,S.p);
+  if(r>rp){const Delta=r*r-2*r+spin*spin,gr=[S.q[0]*m.r2/(r*m.sq),S.q[1]*m.r2/(r*m.sq),(S.q[2]*m.r2+spin*spin*S.q[2])/(r*m.sq)],ur=dot(gr,U.u);
+    const td=U.ut-(2*r/Delta)*ur;$('h_td').textContent='×'+fmtNum(td,td<10?4:1);
+    const e=1e-4*Math.max(1,r);const fp=[0,1,2].map(i=>{const qq=S.q.slice();qq[i]+=e;const a1=ksM(qq).f;qq[i]-=2*e;return (a1-ksM(qq).f)/(2*e);});
+    if(m.f<1){const a=[0,fp.map(v=>-v/(2*(1-m.f)))];$('h_g').textContent=fmtG(Math.sqrt(Math.max(0,mag2(m,a)))*gUnit());}else $('h_g').innerHTML='<span class="warn">impossible (ergosphere)</span>';
+  }else{$('h_td').innerHTML='<span class="bad">∞ · outside universe unreachable</span>';$('h_g').innerHTML='<span class="bad">impossible</span>';}
+  // frame dragging angular velocity ω (Boyer–Lindquist), at this r and θ
+  const ct=S.q[2]/r,s2=1-ct*ct,Dl=r*r-2*r+spin*spin,omg=2*spin*r/((r*r+spin*spin)**2-spin*spin*Dl*s2);
+  $('h_fd').textContent=spin<1e-4?'none (non-spinning)':fmtTime(2*Math.PI/omg*Tg());
+  const tg=2*C*C*2/(Rg()*Rg()*r*r*r)/G0;
+  $('h_tidal').innerHTML=`<span class="${tg>3000?'bad':tg>10?'warn':''}">${fmtG(tg)}</span>`;
+  $('h_tau').textContent=fmtTime(S.tau*Tg());
+  $('h_tinf').textContent=r>rp?fmtTime(S.tInf*Tg()):'∞ (frozen behind you)';
+  $('h_warp').innerHTML=fmtWarp(warp)+(stepPhysics.limited?' <span class="warn">(CPU-limited)</span>':'');
+  $('h_thr').textContent=fmtG(thrust*gUnit())+(keys.ShiftLeft?' ×10':'');
+  $('h_load').textContent=fmtNum(lastLoad*100,0)+' %';
+  $('h_loadbar').style.width=Math.min(100,lastLoad*100)+'%';$('h_loadbar').style.background=lastLoad>1.05?'#ff4d4d':'#9fe8ff';
+  $('h_ap').textContent=(hover?'HOVER':braking?'BRAKE':'free / manual')+' · '+camMode;
+  let st='',cls='';
+  if(r<=rp){st=spin<0.02?(()=>{const eta=Math.acos(Math.min(1,Math.max(-1,r-1)));return `INSIDE EVENT HORIZON · ≤ ${fmtTime((Math.PI-eta-Math.sin(eta))*Tg())} of proper time left`;})():`INSIDE EVENT HORIZON · inner horizon at ${fmtNum(rMinus()/2,3)} Rs`;cls='bad';}
+  else if(m.f>=1){st='ERGOSPHERE · space drags you around, so you cannot stay still';cls='warn';}
+  else if(r<rPhPro())st='INSIDE PHOTON ORBIT · no circular orbits',cls='warn';
+  else if(r<rISCO())st='INSIDE ISCO · orbits are unstable',cls='warn';
+  if(hover&&r>rp&&lastLoad>1.02){st='ENGINES SATURATED · CANNOT HOLD POSITION';cls='bad';}
+  $('status').innerHTML=`<span class="${cls}">${st}</span>`;
+  const chk=(k,c,t,ms=2800)=>{if(c&&!flags[k]){flags[k]=true;flash(t,ms);}if(!c)flags[k]=false;};
+  chk('isco',r<rISCO(),'CROSSING THE ISCO\ninnermost stable circular orbit');
+  chk('ph',r<rPhPro()*1.0,'CROSSING THE PHOTON ORBIT\nlight itself can circle the hole here');
+  chk('ergo',m.f>=1&&r>rp&&spin>0.01,'ENTERING THE ERGOSPHERE\nno observer can stay still here: spacetime is dragged faster than light');
+  if(mapOn)drawMap(r);
+  if($('info').style.display==='block')updateInfo();
+}
+function drawMap(r){
+  const c=mapCtx,W=420,H=420,cx=W/2,cy=H/2,pw=toW(S.q),span=Math.max(14,Math.hypot(pw[0],pw[2],pw[1])*1.35),s=W/2/span;
+  c.clearRect(0,0,W,H);
+  const rho=x=>Math.sqrt(x*x+spin*spin);
+  const dOut=+$('s_dout').value,gr=c.createRadialGradient(cx,cy,rho(rISCO())*s,cx,cy,rho(dOut)*s);
+  gr.addColorStop(0,'rgba(255,200,120,.55)');gr.addColorStop(1,'rgba(255,120,40,0)');
+  c.fillStyle=gr;c.beginPath();c.arc(cx,cy,rho(dOut)*s,0,7);c.arc(cx,cy,rho(rISCO())*s,0,7,true);c.fill();
+  c.setLineDash([4,4]);c.lineWidth=1.5;
+  c.strokeStyle='rgba(159,232,255,.45)';c.beginPath();c.arc(cx,cy,rho(rPhPro())*s,0,7);c.stroke();
+  c.strokeStyle='rgba(255,179,71,.6)';c.beginPath();c.arc(cx,cy,rho(rISCO())*s,0,7);c.stroke();
+  if(spin>0.01){c.strokeStyle='rgba(200,120,255,.7)';c.beginPath();c.arc(cx,cy,rho(2)*s,0,7);c.stroke();}
+  c.setLineDash([]);c.fillStyle='#000';c.strokeStyle='#ff6a3d';c.lineWidth=2;c.beginPath();c.arc(cx,cy,Math.max(2,rho(rPlus())*s),0,7);c.fill();c.stroke();
+  const st=starState();
+  if(st&&$('s_star').checked){const sp=toW(st.pos),d=Math.hypot(sp[0],sp[2]);const ang=Math.atan2(sp[2],sp[0]);
+    if(d<span){c.fillStyle='#ffe9b0';c.beginPath();c.arc(cx+sp[0]*s,cy+sp[2]*s,Math.max(3,st.R*s),0,7);c.fill();}
+    else{c.fillStyle='#ffe9b0';c.beginPath();c.arc(cx+Math.cos(ang)*(W/2-10),cy+Math.sin(ang)*(H/2-10),5,0,7);c.fill();}}
+  const px=cx+pw[0]*s,py=cy+pw[2]*s;
+  const d0=deriv(S.q,S.pt,S.p,[0,[0,0,0]]),vw=toW(d0.dq),vn=norm(vw);
+  c.strokeStyle='#9fe8ff';c.lineWidth=1.5;c.beginPath();c.moveTo(px,py);const vl=Math.min(60,len(vw)*120);c.lineTo(px+vn[0]*vl,py+vn[2]*vl);c.stroke();
+  const f=qrot(S.qo,[0,0,-1]);c.strokeStyle='#ffb347';c.beginPath();c.moveTo(px,py);c.lineTo(px+f[0]*22,py+f[2]*22);c.stroke();
+  c.fillStyle='#fff';c.beginPath();c.arc(px,py,4,0,7);c.fill();
+  if(window.__mapHook)try{window.__mapHook(c,s,cx,cy,W,H);}catch(e){}
+  c.fillStyle='rgba(159,232,255,.75)';c.font='17px monospace';c.fillText('TOP VIEW · '+fmtNum(span/2,1)+' Rs',12,24);
+  c.fillStyle='rgba(159,232,255,.5)';c.font='14px monospace';
+  c.fillText('height above disk '+fmtNum(pw[1]/2,2)+' Rs',12,H-34);
+  c.fillText((spin>0.01?'⋯ ergosphere  ':'')+'⋯ photon orbit  ⋯ ISCO',12,H-14);
+}
+function updateInfo(){
+  const a=spin,M=bh().mass,rg=Rg(),rp=rPlus(),rm=rMinus();
+  const kappa=Math.sqrt(1-a*a)/(2*rp)/1*1; // surface gravity in 1/M
+  const kSI=kappa*C*C/rg, TH=HBAR*kSI/(2*Math.PI*KB*C);
+  const area=4*Math.PI*(rp*rp+a*a)*rg*rg;
+  const evap=5120*Math.PI*Math.pow(6.674e-11,2)*Math.pow(M*1.98847e30,3)/(1.0546e-34*Math.pow(C,4))/YR;
+  const row=(k,v)=>`<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  const st=bh().star;
+  $('info').innerHTML=`<div class="title">Physics · ${bh().name} · I to close</div>`+
+   row('Mass',fmtNum(M,0)+' M☉')+row('Spin a/M',a.toFixed(3)+(a===bh().spin?' (published estimate)':' (custom)'))+
+   row('Gravitational radius GM/c²',fmtDist(1))+row('Outer event horizon r₊',fmtDist(rp)+` (${fmtNum(rp/2,3)} Rs)`)+
+   row('Inner (Cauchy) horizon r₋',a>0?fmtDist(rm):'— (singularity at r = 0)')+row('Ergosphere (equator)',a>0?fmtDist(2):'—')+
+   row('Photon orbit prograde / retro',`${fmtNum(rPhPro()/2,3)} / ${fmtNum(rPhRet()/2,3)} Rs`)+
+   row('ISCO prograde / retro',`${fmtNum(rISCO()/2,3)} / ${fmtNum(rISCO(-a)/2,3)} Rs`)+
+   row('Horizon area',fmtNum(area/1e6,0)+' km²')+row('Surface gravity κ',fmtG(kSI/G0))+
+   row('Hawking temperature',TH.toExponential(2)+' K')+row('Hawking evaporation time',evap.toExponential(2)+' yr')+
+   row('Light-crossing time GM/c³',fmtTime(Tg()))+row('Max time inside (a = 0)',fmtTime(Math.PI*Tg()))+
+   (st?row('Companion',st.name)+row('· orbit / period',`${fmtNum(st.a/AU,3)} AU · ${fmtTime(st.P)}`):'')+
+   `<p class="note">What you're seeing: light bent around the hole wraps the far side of the disk over the top and under the bottom. The thin bright ring at the shadow's edge is light that circled the hole one or more times. The side of the disk spinning toward you looks brighter and bluer (Doppler beaming), and gas close in looks dimmer and redder (gravitational redshift). On a spinning hole the shadow is lopsided and flattened on one side, because space itself is dragged around.</p>`;
+}
+
+// =====================================================================
+//  Locations
+// =====================================================================
+const LOCS=[
+ ['far','Distant approach (500 Rs)'],['disk','Outer accretion disk'],['isco','ISCO (inner disk edge)'],['ph','Photon orbit'],
+ ['ergo','Inside the ergosphere'],['hz','Just above the horizon'],['pole','Above the pole'],['star','Companion star']];
+function fillJump(){const s=$('s_jump');s.innerHTML='<option value="">—</option>'+LOCS.filter(l=>l[0]!=='star'||bh().star).filter(l=>l[0]!=='ergo'||spin>0.05).map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');}
+function jump(k){
+  if(!k)return;const rp=rPlus();let q,th=Math.PI/2-0.06,ph=Math.PI/2,hv=true,msg='';
+  switch(k){
+    case'far':q=posKS(1000,Math.PI/2-0.08,ph);break;
+    case'disk':q=posKS(+$('s_dout').value*0.9,Math.PI/2-0.12,ph);break;
+    case'isco':q=posKS(rISCO()*1.02,Math.PI/2,ph);hv=false;break;
+    case'ph':q=posKS(rPhPro()*1.05,Math.PI/2-0.15,ph);break;
+    case'ergo':q=posKS(Math.min(1.95,rp+0.5*(2-rp)),Math.PI/2-0.05,ph);hv=false;break;
+    case'hz':q=posKS(rp*1.03+0.02,Math.PI/2-0.25,ph);break;
+    case'pole':q=posKS(12,0.03,ph);break;
+    case'star':{const st=starState();if(!st)return;const d=norm(st.pos);q=sub(st.pos,mul(d,st.R*3.5));msg=st.name;break;}
+  }
+  S.q=q;if(k==='isco'){S.qo=lookQuat(mul(toW(q),-1),[0,1,0]);circularize();}
+  else if(k==='ergo'){setNormalObserver();hover=false;}
+  else{if(!setVel([0,0,0]))setNormalObserver();hover=hv;}
+  if(k!=='isco')S.qo=k==='star'?lookQuat(toW(sub(starState().pos,S.q)),[0,1,0]):lookQuat(mul(toW(q),-1),[0,1,0]);
+  flags={};flash('JUMP · '+(msg||LOCS.find(l=>l[0]===k)[1]).toUpperCase(),2000);
+}
+$('s_jump').onchange=e=>jump(e.target.value);
+
+// =====================================================================
+//  Connected galaxy: real sky positions (RA, Dec, distance in light-years)
+//  and relativistic travel at a constant 1 g (accelerate, flip, decelerate).
+// =====================================================================
+const GAL=[{i:3,ra:262.17,dec:-0.58,d:1560},{i:4,ra:299.59,dec:35.20,d:7240},{i:0,ra:266.42,dec:-29.01,d:26670},
+  {i:1,ra:187.71,dec:12.39,d:5.35e7},{i:2,ra:187.10,dec:31.48,d:1.08e10}].map(o=>{const a=o.ra*Math.PI/180,b=o.dec*Math.PI/180;return Object.assign(o,{p:[o.d*Math.cos(b)*Math.cos(a),o.d*Math.cos(b)*Math.sin(a),o.d*Math.sin(b)]});});
+function travelInfo(from,to){const A=GAL.find(g=>g.i===from),B=GAL.find(g=>g.i===to);if(!A||!B)return null;
+  const d=len(sub(A.p,B.p)),a=1.0323; // 1 g in light-years per year²
+  return {d,tau:2/a*Math.acosh(1+a*d/2),t:2/a*Math.sqrt((1+a*d/2)**2-1),gmax:1+a*d/2};}
+let cruise=null;
+function openGalaxy(){
+  if(window.__gameActive){flash('GALAXY TRAVEL IS AVAILABLE IN FREE FLIGHT');return;}
+  const g=$('galaxy');if(g.style.display==='flex'){g.style.display='none';return;}
+  document.exitPointerLock?.();
+  const rows=GAL.filter(o=>o.i!==bhIndex).map(o=>{const t=travelInfo(bhIndex,o.i);const B=BHS[o.i];
+    return t?`<div class="bh" data-to="${o.i}"><b>${B.name}</b>${fmtNum(t.d,0)} light-years away<br>Ship time at 1 g: <b>${fmtNum(t.tau,1)} years</b><br>Distant-universe time: ${fmtNum(t.t,0)} years<br>Peak Lorentz factor γ = ${fmtNum(t.gmax,0)}</div>`:'';}).join('');
+  g.querySelector('.bhs').innerHTML=rows||'<div class="note">Galaxy travel works between the five catalogued black holes.</div>';
+  g.style.display='flex';
+}
+function engage(to){
+  const r=ksM(S.q).r;$('galaxy').style.display='none';
+  if(r<300){flash('CLIMB ABOVE 300 GM/c² FIRST\nyou have to leave the gravity well before the cruise burn');return;}
+  const info=travelInfo(bhIndex,to);if(!info)return;
+  cruise={t0:performance.now(),dur:28000,to,info,dir:qrot(S.qo,[0,0,-1]),q0:S.q.slice(),r0:r,sw:false,tau0:S.tau*Tg(),ti0:S.tInf*Tg(),g:1,w:[0,0,0]};
+  hover=false;flash('CRUISE BURN · 1 g toward '+BHS[to].name,2500);
+}
+function cruiseStep(now){
+  const c=cruise,u=Math.min(1,(now-c.t0)/c.dur),sm=x=>x*x*(3-2*x),s2=Math.pow(Math.sin(Math.PI*u),2);
+  const gv=1+(Math.min(c.info.gmax,400)-1)*s2,beta=Math.sqrt(1-1/(gv*gv)),gReal=1+(c.info.gmax-1)*s2;
+  if(u<0.5){const k=sm(u/0.5),dist=c.r0*(Math.exp(Math.log(1e6/c.r0)*k)-1);S.q=add(c.q0,mul(toK(c.dir),dist));c.w=mul(c.dir,beta);}
+  else{
+    if(!c.sw){c.sw=true;bhIndex=c.to;setSpin(BHS[c.to].spin);$('s_jet').checked=BHS[c.to].jet;$('s_star').checked=!!BHS[c.to].star;fillJump();}
+    const k=sm((u-0.5)/0.5),rr=1e6*Math.exp(Math.log(600/1e6)*k);S.q=posKS(rr,Math.PI/2-0.08,Math.PI/2);
+    const toB=norm(toW(mul(S.q,-1)));S.qo=lookQuat(toB,[0,1,0]);c.w=mul(toB,beta);}
+  c.g=gv;S.userThrust=true;lastLoad=0.08;
+  S.tau=(c.tau0+c.info.tau*YR*u)/Tg();S.tInf=(c.ti0+c.info.t*YR*u)/Tg();
+  const pane=$('cruiseHud');pane.style.display='block';
+  pane.innerHTML=`<div class="title">Interstellar cruise · 1 g</div><div class="big">${BHS[c.to].name}</div>
+    <div class="row"><span class="k">Distance</span><span class="v">${fmtNum(c.info.d,0)} ly</span></div>
+    <div class="row"><span class="k">Lorentz factor γ</span><span class="v">${fmtNum(gReal,gReal<10?3:0)}</span></div>
+    <div class="row"><span class="k">Speed</span><span class="v">${gReal>1e6?'0.99999…':fmtNum(Math.sqrt(1-1/(gReal*gReal)),9)} c</span></div>
+    <div class="row"><span class="k">Ship time elapsed</span><span class="v">${fmtNum(c.info.tau*u,2)} yr</span></div>
+    <div class="row"><span class="k">Distant-universe time</span><span class="v">${fmtNum(c.info.t*u,0)} yr</span></div>
+    <div class="note">${u<0.5?'Accelerating: the sky crowds into a bright blue patch ahead of you (aberration and Doppler shift).':'Flipped and decelerating toward the destination.'}${gv<gReal?` Visual γ capped at ${fmtNum(gv,0)}.`:''}</div>`;
+  if(u>=1){cruise=null;pane.style.display='none';S.userThrust=false;setVel([0,0,0]);hover=true;S.qo=lookQuat(mul(toW(S.q),-1),[0,1,0]);taaReset=true;
+    flash('ARRIVED · '+BHS[bhIndex].name.toUpperCase()+`\n${fmtNum(c.info.tau,1)} years aboard · ${fmtNum(c.info.t,0)} years for everyone else`,5000);}
+}
+
+// =====================================================================
+//  Menu, settings, loop
+// =====================================================================
+const bhsEl=$('bhs');
+function selBH(i){bhIndex=i;[...bhsEl.children].forEach((c,j)=>c.classList.toggle('sel',j===i));$('m_spin').value=BHS[i].spin;showSpin();}
+function showSpin(){$('m_spinv').textContent=(+$('m_spin').value).toFixed(3)+(+$('m_spin').value===BHS[bhIndex].spin?' · published estimate':' · custom');}
+BHS.forEach((b,i)=>{const d=document.createElement('div');d.className='bh';d.innerHTML=`<b>${b.name}</b>${b.info}`;d.onclick=()=>selBH(i);bhsEl.appendChild(d);});
+selBH(0);$('m_spin').oninput=showSpin;
+function setSpin(a){spin=Math.min(0.998,Math.max(0,a));$('s_spin').value=spin;$('s_spinv').textContent=`a = ${spin.toFixed(3)} · r₊ = ${fmtNum(rPlus()/2,3)} Rs · ISCO = ${fmtNum(rISCO()/2,3)} Rs`;}
+$('s_spin').oninput=e=>{setSpin(+e.target.value);renorm();fillJump();};
+function start(){window.__gameActive=false;window.__noAutopilot=false;S.fuel=null;$('overlay').style.display='none';setSpin(+$('m_spin').value);running=true;reset();S.fuel=null;fillJump();initAudio();
+  try{const p=cv.requestPointerLock?.();if(p&&p.catch)p.catch(()=>{});}catch(_){}
+  flash(bh().name+'\nhovering at '+fmtNum(ksM(S.q).r/2,1)+' Rs',3000);}
+$('go').onclick=start;
+$('d_restart').onclick=()=>{reset();};
+$('d_menu').onclick=()=>{$('death').style.display='none';$('overlay').style.display='flex';running=false;};
+$('s_q').onchange=e=>{targetScale=+e.target.value;scale=Math.min(scale,targetScale);};
+$('s_fov').oninput=e=>fov=+e.target.value;
+$('s_cam').onchange=e=>camMode=e.target.value;
+window.__sim={S,start,reset,setVel,circularize,stepPhysics,ksM,frame,setSpin,jump,lookQuat,toW,toK,starState,rISCO,rPlus,rMinus,rPhPro,rPhRet,posKS,
+  deriv,upU,lowerFromFrame,mag2,qrot,qmul,qaxis,qnorm,flash,fmtTime,fmtDist,fmtG,fmtNum,keys,BHS,action,initAudio,planckJS,
+  get warp(){return warp},set warp(v){warp=v},get hover(){return hover},set hover(v){hover=v},get camMode(){return camMode},set camMode(v){camMode=v;$('s_cam').value=v;},
+  get thrust(){return thrust},set thrust(v){thrust=v},get spin(){return spin},get running(){return running},set running(v){running=v},
+  get fov(){return fov},get bhIndex(){return bhIndex},get lastLoad(){return lastLoad},
+  Tg:()=>Tg(),Rg:()=>Rg(),gUnit:()=>gUnit(),bh:()=>bh(),
+  selectBH(i){bhIndex=i;},addBH(o){BHS.push(o);return BHS.length-1;},
+  beginFlight(){$('overlay').style.display='none';running=true;initAudio();fillJump();},
+  showFreeFlight(){window.__gameActive=false;S.fuel=null;running=false;$('overlay').style.display='flex';},
+  camBasis(){return {pos:toW(S.q),r:qrot(S.qo,[1,0,0]),u:qrot(S.qo,[0,1,0]),f:qrot(S.qo,[0,0,-1])};},
+  openGalaxy,engage,get cruise(){return cruise},togglePhoto,get photo(){return photo},
+  tidalG(r,L=2){return 2*C*C*L/(Rg()*Rg()*r*r*r)/G0;}};
+document.dispatchEvent(new Event('sim-ready'));
+
+let last=performance.now(),acc=0,frames=0,hudTick=0;
+setSpin(0.9);reset();
+function loop(t){
+  const dt=Math.min(0.1,(t-last)/1000);last=t;
+  if(running&&cruise){cruiseStep(performance.now());}
+  else if(running&&!S.dead&&!window.__paused&&!photo){
+    const r=ksM(S.q).r;
+    if($('s_art').checked&&!window.__gameActive&&r<rPlus()*1.6&&warp>1&&!artFired){warp=1;artFired=true;flash('AUTO REAL TIME 1×\nwhat follows happens at the true rate',3500);}
+    if(r>rPlus()*2.2)artFired=false;
+    if(window.__warpCap)warp=Math.min(warp,window.__warpCap());
+    stepPhysics(dt);
+  }
+  try{render(t);}catch(e){console.error(e);}
+  frames++;acc+=dt;
+  if(acc>1){const fps=frames/acc;frames=0;acc=0;
+    if($('s_dyn').checked){if(fps<40&&scale>0.45&&!photo){scale=Math.max(0.45,scale*0.88);}else if(fps>57&&scale<targetScale){scale=Math.min(targetScale,scale*1.06);}}
+    $('fps').textContent=fmtNum(fps,0)+' fps · '+Math.round(scale*100)+'% res';}
+  if(running&&++hudTick%3===0){updateHUD();updateAudio();}
+  $('cockpit').style.display=running&&camMode==='cockpit'&&!cruise?'block':'none';
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+<script src="story.js"></script>
+<script src="game.js"></script>
+<script>window.KIT_SITE={"name": "Event Horizon", "key": "event-horizon", "tagline": "Fly a ship to a black hole", "description": "Event Horizon is a 3D black hole flight simulator with real gravitational lensing, a story campaign and free flight.", "chips": ["🕳️ Real lensing", "🚀 Flight", "📖 Story", "🌌 Free flight"], "share": "Event Horizon lets you fly a ship right up to a black hole. Try it free:", "freeNote": "The full simulator stays free for everyone."};</script><script src="/kit/shell.js?v=3"></script>
+</body>
+</html>

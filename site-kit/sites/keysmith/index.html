@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Keysmith Password Generator"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1d2bd8"><meta name="description" content="Keysmith makes strong passwords, passphrases, PINs and keys on your device, and checks their strength against known breaches."><meta property="og:title" content="Keysmith Password Generator — Strong passwords and passphrases, made on your device"><meta property="og:description" content="Keysmith makes strong passwords, passphrases, PINs and keys on your device, and checks their strength against known breaches."><meta property="og:url" content="https://keysmith.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://keysmith.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keysmith Password Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Spectral:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a precise, trustworthy instrument; calm, exact, no hype.
+   IDEA: a locksmith's key-cutting bench: every password cuts a unique key.
+   PICTURE: the live password, huge and colour-coded, beside a key blade whose teeth are cut from it.
+   COLOUR and TYPE: white / ink / ultramarine with rose for symbols; Spectral titles, Inter body, JetBrains Mono for secrets.
+   LAYOUT: tool first: modes, the cut key, then options beside the analysis; situations, checker, tools, learn below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#eceaf4);--mut:light-dark(#5d5a66,#a3a1b3);--line:light-dark(#e3e2ea,#262838);--soft:light-dark(#f4f4f8,#151726);--blue:light-dark(#1d2bd8,#8f9bff);--rose:light-dark(#c2185b,#ff7aa8);--ochre:light-dark(#8a5a00,#e0b25a);--ok:light-dark(#1d2bd8,#8f9bff);--bad:light-dark(#c2185b,#ff7aa8);--card:light-dark(#ffffff,#121423)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}.mut{color:var(--mut)}.small{font-size:13px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:.92em}html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Spectral,serif;font-size:22px;font-weight:600;text-decoration:none;color:inherit}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}.nav a:hover{background:var(--soft)}
+@media(max-width:700px){.top .wrap{gap:8px 10px}.nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;order:5}.nav a{flex:none;padding:6px 10px}#lang{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#generate"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 16h13v4h-3v3h-3v-3h-2v3h-3v-3h-2z" fill="var(--blue)"/></svg>Keysmith</a>
+ <nav class="nav" aria-label="Sections"><a href="#generate">Generate</a><a href="#situations">Situations</a><a href="#check">Check strength</a><a href="#audit">Audit</a><a href="#tools">Tools</a><a href="#learn">Learn</a></nav>
+ <select id="lang" aria-label="Language" style="width:auto;min-height:38px;font-size:14px;padding:4px 8px"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ja">日本語</option><option value="zh">中文</option></select>
+ <button type="button" class="btn" id="keysbtn" aria-label="Keyboard shortcuts" style="min-height:38px;padding:0 12px">?</button>
+</div></header>
+
+<style>
+.hero h1{font-size:clamp(32px,4.6vw,50px);max-width:20ch}
+.lede{color:var(--mut);max-width:68ch;margin:10px 0 0;font-size:17px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mut)}
+.trust span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:7px;vertical-align:1px}
+.modes{display:flex;gap:6px;margin:24px 0 0;padding-bottom:4px;scroll-snap-type:x proximity}
+.modes button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;font-size:15px;scroll-snap-align:start}
+.mypre{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mut)}.mypre select,.mypre input{width:auto;flex:1 1 180px;max-width:280px;min-height:40px;font-size:15px}.mypre .btn{min-height:40px}
+.modes button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.out{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center;box-shadow:0 1px 0 var(--line),0 18px 40px -28px color-mix(in srgb,var(--blue) 45%,transparent)}
+.pw{font-family:"JetBrains Mono",monospace;font-size:clamp(22px,3.4vw,38px);line-height:1.3;overflow-wrap:anywhere;word-break:break-all;min-height:1.3em;letter-spacing:.01em}
+.pw.long{font-size:clamp(16px,2vw,22px)}
+.pw .u{font-weight:600}.pw .d{color:var(--blue)}.pw .s{color:var(--rose)}.pw .x{color:var(--ochre)}.pw .w{background:color-mix(in srgb,var(--mut) 25%,transparent);border-radius:3px}
+.pw.plain span{color:inherit!important;font-weight:inherit!important}
+.err{color:var(--bad);font-size:16px;font-family:Inter,sans-serif}
+.list{font-family:"JetBrains Mono",monospace;font-size:15px;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 0;margin:0;list-style:none}
+.list li{display:flex;gap:10px;padding:4px 12px;align-items:baseline}.list li:hover{background:var(--soft)}
+.list li span.t{flex:1;overflow-wrap:anywhere}.list li button{border:0;background:none;color:var(--blue);cursor:pointer;padding:4px 8px}
+.meterrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.meter{flex:1 1 200px;height:10px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .35s ease,background .35s}
+.bits{font-size:15px;white-space:nowrap}.bits b{font-size:22px;font-family:"JetBrains Mono",monospace}
+.headline{color:var(--mut);font-size:14px;margin-top:6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:var(--mut)}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}:root[data-theme=dark] .btn.pri{color:#0d0e18}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#0d0e18}}
+.btn svg{width:18px;height:18px}
+.qty{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.qty input,.qty select{width:auto;min-height:44px}
+.acts .qty input[type=number]{width:84px}.qty{white-space:nowrap}
+.keyfig{position:relative;height:150px}
+.keyfig svg{position:absolute;inset:0;width:100%;height:100%}
+.keycap{text-align:center;font-size:13px;color:var(--mut);margin-top:4px}
+@media(max-width:760px){.out{grid-template-columns:minmax(0,1fr)}.keyfig{height:110px;order:-1}}
+.acts2{margin-top:8px}.acts2 .btn{min-height:38px;font-size:14px}
+.pw.shape .d{text-decoration:underline;text-underline-offset:4px}.pw.shape .s{outline:1.5px dashed currentColor;outline-offset:-1px;border-radius:3px}.pw.shape .u{text-decoration:overline}
+.pw.pos span{display:inline-flex;flex-direction:column;align-items:center;margin-right:2px}.pw.pos span::after{content:attr(data-i);font:11px/1 Inter,sans-serif;color:var(--mut);margin-top:2px;font-weight:400}
+body.big{font-size:18px}body.big .pw{font-size:clamp(28px,4.4vw,48px)}body.big .note,body.big .small{font-size:15px}
+body.rf,body.rf input,body.rf select,body.rf textarea,body.rf button{font-family:"Atkinson Hyperlegible",Inter,sans-serif}body.rf .pw,body.rf .mono,body.rf code,body.rf .list{font-family:"Atkinson Hyperlegible Mono","JetBrains Mono",monospace}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:50;transition:.25s;pointer-events:none;font-size:15px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<main>
+<section id="generate" class="band hero"><div class="wrap">
+ <h1>Cut a password for anything</h1>
+ <p class="lede">Random passwords, passphrases, memorable sentences, PINs, Wi-Fi keys, API tokens, usernames and more, all made with your browser's cryptographic random generator. Nothing you generate or type here leaves this page.</p>
+ <div class="trust"><span>Works offline</span><span>No tracking, no network calls</span><span>Unbiased crypto.getRandomValues</span><span>Open formula for every estimate</span><button type="button" class="btn" id="deskbtn" hidden style="min-height:36px;font-size:14px">Install as desktop app</button><button type="button" class="btn" id="desktray" hidden style="min-height:36px;font-size:14px">Turn on menu bar item and Alt+Shift+G</button></div>
+
+ <div class="modes scroll" role="tablist" aria-label="Generator type">
+  <button role="tab" data-mode="random" aria-selected="true">Random</button>
+  <button role="tab" data-mode="passphrase">Passphrase</button>
+  <button role="tab" data-mode="memorable">Memorable</button>
+  <button role="tab" data-mode="pronounce">Pronounceable</button>
+  <button role="tab" data-mode="pin">PIN</button>
+  <button role="tab" data-mode="unlock">Unlock pattern</button>
+  <button role="tab" data-mode="pattern">Pattern</button>
+  <button role="tab" data-mode="wifi">Wi-Fi</button>
+  <button role="tab" data-mode="keys">Keys &amp; tokens</button>
+  <button role="tab" data-mode="keypair">SSH &amp; key pairs</button>
+  <button role="tab" data-mode="seed">Seed phrase</button>
+  <button role="tab" data-mode="card">Password card</button>
+  <button role="tab" data-mode="username">Username</button>
+  <button role="tab" data-mode="security">Security answers</button>
+  <button role="tab" data-mode="master">Master-password</button>
+ </div>
+ <div class="mypre"><label for="pre-sel">My presets</label><select id="pre-sel"><option value="">Choose a saved preset…</option></select><input type="text" id="pre-name" placeholder="Name for current settings" maxlength="40"><button type="button" class="btn" id="pre-save">Save</button><button type="button" class="btn" id="pre-del">Delete</button></div>
+
+ <div class="out">
+  <div>
+   <div id="pw" class="pw" aria-live="polite"></div>
+   <ul id="list" class="list" hidden></ul>
+   <input type="text" id="pwedit" class="mono" hidden spellcheck="false" autocomplete="off" aria-label="Edit the password" style="margin-top:10px;font-size:18px">
+   <div class="meterrow"><div class="meter" aria-hidden="true"><i id="bar"></i></div><div class="bits"><b id="bits">0</b> bits · <span id="lbl">—</span></div></div>
+   <div class="headline" id="headline"></div>
+   <div class="note" id="extra"></div>
+   <div class="acts">
+    <button class="btn pri" id="regen" title="Shortcut: G"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Generate</button>
+    <button class="btn" id="copy" title="Shortcut: C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy</button>
+    <button class="btn" id="hide" aria-pressed="false">Hide</button>
+    <button class="btn" id="colors" aria-pressed="true">Colours</button>
+    <button class="btn" id="spellbtn" aria-pressed="false">Spell out</button>
+    <button class="btn" id="qrbtn" aria-pressed="false">QR code</button>
+    <button class="btn" id="speak">Read aloud</button>
+    <button class="btn" id="dl" hidden>Download</button>
+    <label class="qty">How many <input id="qty" type="number" min="1" max="10000" value="1" inputmode="numeric"></label>
+    <label class="qty"><input type="checkbox" id="autoclr" style="width:18px;height:18px;min-height:0;accent-color:var(--blue)"> Clear clipboard after 30 s</label>
+    <label class="qty" id="fmtwrap" hidden>Copy as <select id="fmt"><option value="lines">Lines</option><option value="csv">CSV</option><option value="json">JSON</option></select></label>
+    <span class="qty small" id="uniqnote" hidden>Every item in a batch is unique</span>
+   </div>
+   <div class="acts acts2">
+    <button class="btn" id="posbtn" aria-pressed="false">Character positions</button>
+    <button class="btn" id="bigbtn" aria-pressed="false">Larger text</button>
+    <button class="btn" id="fontbtn" aria-pressed="false">Readable font</button>
+    <button class="btn" id="shapebtn" aria-pressed="false">Shape cues</button>
+    <button class="btn" id="editbtn" aria-pressed="false">Edit it</button>
+    <button class="btn" id="wipe">Wipe this page</button>
+   </div>
+  </div>
+  <div><div class="keyfig"><svg id="key" role="img" aria-label="A key whose teeth are cut from the current password"></svg></div><div class="keycap" id="keycap">Every password cuts its own key</div></div>
+ </div>
+</div></section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;margin-top:-24px}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,26px);background:var(--card)}
+.panel[hidden]{display:none}
+.panel h3{margin-bottom:4px}.panel>p.mut{margin:0 0 14px;font-size:15px}
+.grp{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:10px}
+.grp>h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mut)}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 14px;align-items:center;margin-bottom:10px}
+.row>label:first-child,.row>span:first-child{font-size:15px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px}
+textarea{min-height:88px;resize:vertical}
+.rng{display:flex;gap:10px;align-items:center}.rng input[type=range]{flex:1;accent-color:var(--blue);min-height:44px}.rng input[type=number]{width:96px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;font-size:15px;background:var(--bg)}
+.chk input{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.chk:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.chk .mini{width:56px;min-height:32px;padding:2px 6px;font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.presets button{min-height:40px;border:1px dashed var(--line);background:none;border-radius:10px;padding:0 12px;cursor:pointer;font-size:14px}
+.presets button:hover{border-color:var(--blue);color:var(--blue)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.warn{font-size:14px;border-left:3px solid var(--rose);padding:6px 12px;margin:10px 0;background:color-mix(in srgb,var(--rose) 7%,transparent)}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px;font-size:14px;margin:8px 0}
+.legend code{color:var(--blue);font-weight:600}
+.siter{margin:0 0 14px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}.siter>label{display:block;font-size:15px;margin-bottom:6px;font-weight:600}
+pre.key{font-size:12px;max-height:180px;overflow:auto;background:var(--soft);padding:10px;border-radius:8px;white-space:pre-wrap;word-break:break-all;margin:6px 0}
+.kpo h4{margin:12px 0 0;font-size:14px}.kpo p{margin:0}
+.pcard table{border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:14px;color:#14110f;margin-top:8px}.pcard td,.pcard th{padding:3px 4px;text-align:center;border:0;font-weight:400;color:#14110f;font-size:14px}.pcard td.hl{outline:2px solid #1d2bd8;outline-offset:-2px;font-weight:700}.pcard tr:first-child th{color:var(--ink)}
+.seedgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-top:6px}.seedgrid span{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--ink)}.seedgrid i{color:var(--mut);font-style:normal;margin-right:6px;font-size:12px}
+.ulwrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}.ulwrap svg{width:180px;height:180px;flex:none}.ulwrap span{flex:1 1 200px}
+.fp{display:inline-flex;gap:6px;align-items:center}.fp i{width:22px;height:22px;border-radius:6px;display:inline-block}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap work">
+<div id="panels">
+
+<!-- RANDOM -->
+<form class="panel" data-mode="random">
+ <h3>Random password</h3><p class="mut">Characters drawn uniformly from the sets you choose. The strongest kind per character.</p>
+ <div class="siter"><label for="r-site">Match a site's rules</label><div class="rng"><input type="text" id="r-site" list="r-sites" placeholder="apple.com, or paste passwordrules text" spellcheck="false" autocomplete="off"><button type="button" class="btn" id="r-siteapply">Apply</button></div><datalist id="r-sites"></datalist><p class="note" id="r-sitestat">Knows the published rules of 478 sites (from Apple's password-manager-resources) and reads the <code>passwordrules</code> format, e.g. <code>minlength: 12; maxlength: 16; required: digit;</code></p></div>
+ <div class="row"><label for="r-len">Length</label><div class="rng"><input type="range" id="r-len" min="4" max="128" value="20"><input type="number" id="r-lenn" min="1" max="4096" value="20" aria-label="Length"></div></div>
+ <div class="row"><label for="r-target">Or aim for strength</label><select id="r-target"><option value="">Set length myself</option><option value="50">50 bits · low-value accounts</option><option value="72">72 bits · typical accounts</option><option value="80">80 bits · important accounts</option><option value="100">100 bits · banking, email</option><option value="128">128 bits · encryption-grade</option><option value="256">256 bits · paranoid</option></select></div>
+ <div class="grp"><h4>Characters, with minimum counts</h4><div class="chips">
+  <label class="chk"><input type="checkbox" id="r-up" checked> A–Z <input class="mini" type="number" id="r-upmin" min="0" max="64" value="1" aria-label="Minimum uppercase"></label>
+  <label class="chk"><input type="checkbox" id="r-lo" checked> a–z <input class="mini" type="number" id="r-lomin" min="0" max="64" value="1" aria-label="Minimum lowercase"></label>
+  <label class="chk"><input type="checkbox" id="r-di" checked> 0–9 <input class="mini" type="number" id="r-dimin" min="0" max="64" value="1" aria-label="Minimum digits"></label>
+  <label class="chk"><input type="checkbox" id="r-sy" checked> Symbols <input class="mini" type="number" id="r-symin" min="0" max="64" value="1" aria-label="Minimum symbols"></label>
+  <label class="chk"><input type="checkbox" id="r-sp"> Space</label>
+  <label class="chk"><input type="checkbox" id="r-ext"> Extended ASCII (¡ é ß ø ÿ…)</label>
+  <label class="chk"><input type="checkbox" id="r-emo"> Emoji</label>
+ </div>
+ <div class="row" style="margin-top:10px"><label for="r-add">Also choose from</label><div class="rng"><input type="text" id="r-add" class="mono" placeholder="Your own extra characters" spellcheck="false"><input class="mini" type="number" id="r-addmin" min="0" max="64" value="0" aria-label="Minimum from your extra characters" style="width:80px"></div></div>
+ <div class="row" style="margin-top:10px"><label for="r-script">Extra alphabet</label><select id="r-script"><option value="">None</option><option value="greek">Greek (αβγ…)</option><option value="cyr">Cyrillic (абв…)</option><option value="hira">Hiragana (あいう…)</option><option value="kata">Katakana (アイウ…)</option><option value="hebrew">Hebrew (אבג…)</option><option value="deva">Devanagari (अआइ…)</option></select></div></div>
+ <div class="row" style="margin-top:10px"><label for="r-sypre">Symbol set</label><select id="r-sypre"><option value="all">All 32 ASCII symbols</option><option value="common" selected>Common: !@#$%^&amp;*-_=+?</option><option value="safe">Widely accepted: !@#$%-_.</option><option value="url">URL- and shell-safe: -_.~</option><option value="custom">Custom…</option></select></div>
+ <div class="row"><label for="r-syset">Symbols used</label><input type="text" id="r-syset" class="mono" value="!@#$%^&amp;*-_=+?" spellcheck="false"></div>
+ <div class="grp"><h4>Exclude</h4><div class="chips">
+  <label class="chk"><input type="checkbox" id="r-sim"> Look-alikes (i l 1 L o 0 O I |)</label>
+  <label class="chk"><input type="checkbox" id="r-amb"> Ambiguous ({ } [ ] ( ) / \ ' " ` ~ , ; : . &lt; &gt;)</label>
+ </div>
+ <div class="row" style="margin-top:10px"><label for="r-exc">Never use</label><input type="text" id="r-exc" class="mono" placeholder="e.g. &amp;%" spellcheck="false"></div>
+ <div class="row"><label for="r-only">Use only these</label><input type="text" id="r-only" class="mono" placeholder="Overrides the sets above" spellcheck="false"></div></div>
+ <div class="grp"><h4>Rules some sites demand</h4><div class="chips">
+  <label class="chk"><input type="checkbox" id="r-uniq"> No character twice</label>
+  <label class="chk"><input type="checkbox" id="r-nocons"> No identical neighbours</label>
+  <label class="chk"><input type="checkbox" id="r-noseq"> No runs like abc or 321</label>
+  <label class="chk"><input type="checkbox" id="r-startl"> Start with a letter</label>
+  <label class="chk"><input type="checkbox" id="r-edges"> No symbol first or last</label>
+  <label class="chk"><input type="checkbox" id="r-easy"> Easy to type (no Shift on symbols)</label>
+  <label class="chk"><input type="checkbox" id="r-layout"> Same on QWERTY, QWERTZ &amp; AZERTY</label>
+  <label class="chk"><input type="checkbox" id="r-clean" checked> No rude words</label>
+  <label class="chk"><input type="checkbox" id="r-novowel"> No vowels (never spells words)</label>
+  <label class="chk">Max same in a row <input class="mini" type="number" id="r-maxcons" min="0" max="20" value="0" aria-label="Maximum identical characters in a row, 0 for no limit"></label>
+ </div></div>
+ <p class="note" id="r-pool"></p>
+ <div class="grp"><h4>Roll real dice instead</h4><p class="note" style="margin-top:0">Two dice per character: the first picks the row, the second the column of the table that appears when you type. Gives letters a–z and digits 0–9, 5.17 bits per character. Type pairs like <code>34 61 25</code>.</p><textarea id="r-rolls" class="mono" placeholder="Your dice pairs" style="margin-top:8px;min-height:64px"></textarea></div>
+ <div class="presets" style="margin-top:12px"><button type="button" data-rp="easysay">Easy to say (letters only)</button><button type="button" data-rp="easyread">Easy to read (no look-alikes)</button><button type="button" data-rp="all">All characters</button><button type="button" data-rp="alnum">Letters + digits</button><button type="button" data-rp="legacy8">Legacy 8-char</button></div>
+</form>
+
+<!-- PASSPHRASE -->
+<form class="panel" data-mode="passphrase" hidden>
+ <h3>Passphrase</h3><p class="mut">Random words from the EFF Diceware lists: long, strong and far easier to remember and type than random characters.</p>
+ <div class="presets"><button type="button" data-pp="classic">Two words + number</button><button type="button" data-pp="four">4 words</button><button type="button" data-pp="strong">6 words</button><button type="button" data-pp="xkpass">XKPasswd style</button><button type="button" data-pp="master">Master password (7 words)</button></div>
+ <div class="presets"><span class="note" style="margin:0 6px 0 0">XKPasswd-style:</span><button type="button" data-pp="xk-default">Default</button><button type="button" data-pp="xk-apple">Apple ID</button><button type="button" data-pp="xk-web16">Web 16</button><button type="button" data-pp="xk-web32">Web 32</button><button type="button" data-pp="xk-wifi">Wi-Fi 63</button><button type="button" data-pp="xk-ntlm">NTLM 14</button><button type="button" data-pp="xk-secq">Security question</button><button type="button" data-pp="xk-xkcd">XKCD</button></div>
+ <div class="row"><label for="p-target">Aim for strength</label><select id="p-target"><option value="">Set word count myself</option><option value="50">50 bits</option><option value="64">64 bits</option><option value="77">77 bits (6 EFF words)</option><option value="90">90 bits</option><option value="128">128 bits</option></select></div>
+ <div class="row"><label for="p-n">Words</label><div class="rng"><input type="range" id="p-n" min="2" max="20" value="5"><input type="number" id="p-nn" min="1" max="64" value="5" aria-label="Words"></div></div>
+ <div class="row"><label for="p-list">Word list</label><select id="p-list"><optgroup label="English"><option value="large">EFF long list · 7,776 words</option><option value="short">EFF short list · 1,296 easy words</option><option value="ennoun">Nouns · 7,776</option><option value="enadj">Adjectives · 1,296</option><option value="simple">Everyday words</option><option value="th-animal">Theme: animals</option><option value="th-object">Theme: things</option><option value="th-place">Theme: places</option><option value="th-colour">Theme: colours</option><option value="bip-english">BIP39 English · 2,048</option></optgroup><optgroup label="Other languages"><option value="de">Deutsch · 7,776</option><option value="de8k">Deutsch · 8,192</option><option value="fr">Français · 7,776</option><option value="es">Español · 8,192</option><option value="it">Italiano · 8,192</option><option value="ptbr">Português (Brasil) · 7,776</option><option value="ca">Català · 8,192</option><option value="bip-czech">Čeština · 2,048</option><option value="bip-portuguese">Português · 2,048</option><option value="bip-japanese">日本語 · 2,048</option><option value="bip-korean">한국어 · 2,048</option><option value="bip-chinese_simplified">中文 简体 · 2,048</option><option value="bip-chinese_traditional">中文 繁體 · 2,048</option></optgroup><optgroup label="Yours"><option value="custom">My own list…</option></optgroup></select></div>
+ <div class="row" id="p-customrow" hidden><label for="p-custom">Your words</label><div><textarea id="p-custom" placeholder="Paste words separated by spaces, commas or new lines. Any language works."></textarea><label class="note" style="display:block">Or load a .txt word list: <input type="file" id="p-file" accept=".txt,.csv,text/plain"></label></div></div>
+ <div class="row"><label for="p-struct">Structure</label><select id="p-struct"><option value="words">Random words</option><option value="adjnoun">Adjective, noun, adjective, noun… (easier to picture)</option></select></div>
+ <div class="row"><span>Word length</span><div class="rng"><input type="number" id="p-wmin" min="1" max="20" value="3" aria-label="Minimum letters per word"> to <input type="number" id="p-wmax" min="1" max="20" value="9" aria-label="Maximum letters per word"> letters</div></div>
+ <div class="row"><label for="p-sep">Separator</label><div class="rng"><select id="p-sep"><option value="-">Hyphen  -</option><option value=" ">Space</option><option value=".">Dot  .</option><option value="_">Underscore  _</option><option value=",">Comma  ,</option><option value="">None</option><option value="#d">Random digit</option><option value="#s">Random symbol</option><option value="#ds">Random digit or symbol</option><option value="#c">Custom</option></select><input type="text" id="p-sepc" value="+" style="width:80px" aria-label="Custom separator" hidden></div></div>
+ <div class="row"><label for="p-case">Capitalisation</label><select id="p-case"><option value="lower">lowercase</option><option value="cap" selected>Capitalise Each</option><option value="upper">UPPERCASE</option><option value="rand">Random per word</option><option value="alt">aLtErNaTe words</option><option value="one">One random word in CAPS</option><option value="invert">iNVERT (wORD)</option><option value="first">First word only</option></select></div>
+ <div class="row"><label for="p-dig">Add digits</label><div class="rng"><input type="number" id="p-dig" min="0" max="8" value="1" aria-label="Digit count"><select id="p-digpos" aria-label="Where the digits go"><option value="end">at the end</option><option value="start">at the start</option><option value="gap">in a random gap</option><option value="word">after every word</option><option value="both">at the start and the end</option></select></div></div>
+ <div class="row"><label for="p-sym">Add symbols</label><div class="rng"><input type="number" id="p-sym" min="0" max="8" value="0" aria-label="Symbol count"><input type="text" id="p-symset" class="mono" value="!@#$%&amp;*?" aria-label="Symbols to choose from"></div></div>
+ <div class="grp"><h4>Extras</h4><div class="chips">
+  <label class="chk"><input type="checkbox" id="p-pad"> Pad both ends <input class="mini" type="number" id="p-padn" min="1" max="6" value="2" aria-label="Padding length"></label>
+  <label class="chk"><input type="checkbox" id="p-padrand"> Different padding symbol each end</label>
+  <label class="chk">Pad to length <input class="mini" type="number" id="p-padto" min="0" max="128" value="0" aria-label="Pad or trim to this length, 0 for off"></label>
+  <label class="chk"><input type="checkbox" id="p-leet"> Light leetspeak (a→4, e→3…)</label>
+  <label class="chk"><input type="checkbox" id="p-dice"> Show dice rolls</label>
+ </div></div>
+ <div class="grp"><h4>Roll real dice instead</h4>
+  <p class="note" style="margin-top:0">Roll five dice per word (four for the short list) and type the results, e.g. <code>16655 52134 33221</code>. Nothing on this computer touches your randomness.</p>
+  <textarea id="p-rolls" class="mono" placeholder="Your dice rolls" style="margin-top:8px"></textarea>
+ </div>
+</form>
+
+<!-- MEMORABLE -->
+<form class="panel" data-mode="memorable" hidden>
+ <h3>Memorable &amp; meaningful</h3><p class="mut">Passwords you can picture: silly stories, a sentence only you know, or your own words mixed with random ones.</p>
+ <div class="row"><label for="m-kind">Style</label><select id="m-kind"><option value="story">Story phrase · a random scene you can picture</option><option value="sentence">Sentence → password · first letters of a sentence</option><option value="personal">My words + random · meaningful but unguessable</option><option value="rhyme">Rhyming pair · sing-song and sticky</option><option value="acro">Acrostic · words that spell a word you choose</option></select></div>
+ <div id="m-story">
+  <div class="row"><label for="m-tpl">Scene</label><select id="m-tpl"><option value="0">Adjective Animal Verb Adverb</option><option value="1">Number Adjective Animals Verb in Place</option><option value="2">Colour Object on the Place</option><option value="3">Name Verbs the Adjective Object</option><option value="4">Adjective Animal and Adjective Animal</option><option value="5">Full scene: Number Colour Animals Verb Object in Place</option></select></div>
+  <div class="row"><label for="m-sep">Joined with</label><select id="m-sep"><option value="">Nothing (CamelCase)</option><option value="-">Hyphens</option><option value=" ">Spaces</option><option value=".">Dots</option><option value="_">Underscores</option></select></div>
+  <div class="row"><label for="m-dig">Digits at end</label><input type="number" id="m-dig" min="0" max="6" value="2"></div>
+  <div class="chips"><label class="chk"><input type="checkbox" id="m-sym" checked> End with a symbol</label><label class="chk"><input type="checkbox" id="m-lower"> lowercase</label></div>
+ </div>
+ <div id="m-sentence" hidden>
+  <div class="row"><label for="m-sent">Your sentence</label><textarea id="m-sent">My 2 cats ate 3 tacos at Joe's place in 2019!</textarea></div>
+  <p class="note small" style="margin-top:-4px">Sample sentence: replace it with one of your own. A good one is personal, odd and never posted online.</p>
+  <div class="chips" style="margin-top:8px"><label class="chk"><input type="checkbox" id="m-subs" checked> Swap words for symbols (and→&amp;, at→@, to→2, for→4)</label><label class="chk"><input type="checkbox" id="m-keepnum" checked> Keep whole numbers</label><label class="chk"><input type="checkbox" id="m-keeppunct" checked> Keep punctuation</label></div>
+  <div class="presets" style="margin-top:10px"><button type="button" id="m-suggest">Invent a sentence for me</button></div>
+ </div>
+ <div id="m-personal" hidden>
+  <div class="row"><label for="m-words">Your words</label><input type="text" id="m-words" value="banjo, Tahoe"></div>
+  <p class="note small" style="margin-top:-4px">Sample words. Use things that mean something to you but that nobody could look up: not names, birthdays, pets or teams.</p>
+  <div class="row" style="margin-top:10px"><label for="m-rand">Random words added</label><input type="number" id="m-rand" min="1" max="8" value="3"></div>
+  <div class="row"><label for="m-psep">Joined with</label><select id="m-psep"><option value="-">Hyphens</option><option value="">Nothing</option><option value=" ">Spaces</option><option value=".">Dots</option><option value="#d">Random digits</option></select></div>
+  <div class="chips"><label class="chk"><input type="checkbox" id="m-pshuf" checked> Shuffle order</label><label class="chk"><input type="checkbox" id="m-pcap" checked> Capitalise</label><label class="chk"><input type="checkbox" id="m-pdig" checked> Add 2 digits</label><label class="chk"><input type="checkbox" id="m-psym" checked> Add a symbol</label><label class="chk"><input type="checkbox" id="m-pleet"> Leetspeak your words</label></div>
+  <p class="note">Strength counts only the random parts: your own words are assumed guessable.</p>
+ </div>
+ <div id="m-acro" hidden>
+  <div class="row"><label for="m-aword">Spell out</label><input type="text" id="m-aword" value="SUMMER" maxlength="24"></div>
+  <p class="note small" style="margin-top:-4px">Sample word. Each letter starts a random word, so "SUMMER" might become Salad-Unwind-Mosaic-Mumble-Enjoy-Rocket. The word you pick is assumed known; only the random words count.</p>
+  <div class="row" style="margin-top:10px"><label for="m-asep">Joined with</label><select id="m-asep"><option value="-">Hyphens</option><option value="">Nothing (CamelCase)</option><option value=" ">Spaces</option><option value=".">Dots</option></select></div>
+  <div class="chips"><label class="chk"><input type="checkbox" id="m-adig" checked> Add 2 digits</label><label class="chk"><input type="checkbox" id="m-asym" checked> Add a symbol</label></div>
+ </div>
+ <div id="m-rhyme" hidden>
+  <div class="row"><label for="m-rpairs">Rhyming pairs</label><input type="number" id="m-rpairs" min="1" max="4" value="2"></div>
+  <div class="chips"><label class="chk"><input type="checkbox" id="m-rdig" checked> Add 2 digits</label><label class="chk"><input type="checkbox" id="m-rsym" checked> Add a symbol</label></div>
+ </div>
+</form>
+
+<!-- PRONOUNCEABLE -->
+<form class="panel" data-mode="pronounce" hidden>
+ <h3>Pronounceable</h3><p class="mut">Made-up words built from syllables. Easy to read aloud over the phone or type from a card.</p>
+ <div class="row"><label for="n-len">Length</label><div class="rng"><input type="range" id="n-len" min="6" max="64" value="16"><input type="number" id="n-lenn" min="4" max="256" value="16" aria-label="Length"></div></div>
+ <div class="row"><label for="n-style">Format</label><select id="n-style"><option value="free">Free syllables</option><option value="apple">Apple / 1Password style: xxxxxx-xxxxxx-xxxxxx</option></select></div>
+ <div class="row"><label for="n-flav">Sounds like</label><select id="n-flav"><option value="en">English</option><option value="jp">Japanese (ka, shi, tsu)</option><option value="it">Italian (bella, tutto)</option><option value="hw">Hawaiian (aloha, kai)</option><option value="fn">Fantasy (thrandil, mor)</option><option value="sl">Slavic (zdrav, kolya)</option></select></div>
+ <div class="row"><label for="n-cap">Capitals</label><select id="n-cap"><option value="none">none</option><option value="first">First letter</option><option value="syl" selected>Start of each chunk</option><option value="rand">Random letters</option></select></div>
+ <div class="row"><label for="n-dig">Digits</label><input type="number" id="n-dig" min="0" max="10" value="2"></div>
+ <div class="row"><label for="n-sym">Symbols</label><input type="number" id="n-sym" min="0" max="10" value="1"></div>
+ <div class="chips"><label class="chk"><input type="checkbox" id="n-hyph" checked> Split into chunks with hyphens</label><label class="chk"><input type="checkbox" id="n-simple"> Simple syllables only (ba, ko, mi)</label></div>
+</form>
+
+<!-- PIN -->
+<form class="panel" data-mode="pin" hidden>
+ <h3>PIN</h3><p class="mut">Numeric codes that avoid the patterns thieves try first.</p>
+ <div class="row"><label for="pin-len">Digits</label><div class="rng"><input type="range" id="pin-len" min="3" max="16" value="6"><input type="number" id="pin-lenn" min="3" max="64" value="6" aria-label="Digits"></div></div>
+ <div class="grp"><h4>Avoid</h4><div class="chips">
+  <label class="chk"><input type="checkbox" id="pin-common" checked> Well-known common PINs</label>
+  <label class="chk"><input type="checkbox" id="pin-seq" checked> Runs (1234, 9876)</label>
+  <label class="chk"><input type="checkbox" id="pin-rep" checked> Repeats (1111, 1212, 123123)</label>
+  <label class="chk"><input type="checkbox" id="pin-date" checked> Years and dates (1987, 0412)</label>
+  <label class="chk"><input type="checkbox" id="pin-kp" checked> Keypad shapes (2580, 1397)</label>
+  <label class="chk"><input type="checkbox" id="pin-uniq"> Any repeated digit</label>
+ </div></div>
+ <p class="note">Avoidance shrinks the pool slightly; the bits shown account for it.</p>
+</form>
+
+<!-- PATTERN -->
+<form class="panel" data-mode="pattern" hidden>
+ <h3>Pattern &amp; regex</h3><p class="mut">Describe the exact shape, one letter per character, or write a regular expression. Ideal for strict or odd site rules and test data.</p>
+ <div class="row"><label for="pt-syn">Syntax</label><select id="pt-syn"><option value="pat">Keysmith pattern</option><option value="re">Regular expression</option></select></div>
+ <div class="chips" style="margin-bottom:10px"><label class="chk"><input type="checkbox" id="pt-perm"> Shuffle the result (keeps the counts, hides the shape)</label></div>
+ <div class="row"><label for="pt-pat">Pattern</label><input type="text" id="pt-pat" class="mono" value="Cvccvc-dddd-Cvccvc" spellcheck="false"></div>
+ <div class="presets"><button type="button" data-pt="uuuu-dddd-llll">uuuu-dddd-llll</button><button type="button" data-pt="Wsdd">Word + symbol + 2 digits</button><button type="button" data-pt="W-W-W-dd">Three words</button><button type="button" data-pt="hhhh:hhhh:hhhh:hhhh">Hex groups</button><button type="button" data-pt="A{16}">16 alphanumerics</button><button type="button" data-pt="u[aeiou]l{5}d{3}s">Custom sets</button></div>
+ <div class="legend">
+  <span><code>u</code> uppercase</span><span><code>l</code> lowercase</span><span><code>L</code> any letter</span><span><code>d</code> digit</span><span><code>s</code> symbol</span><span><code>a</code> lower + digit</span><span><code>A</code> letter + digit</span><span><code>U</code> upper + digit</span><span><code>h</code> hex lower</span><span><code>H</code> hex upper</span><span><code>v</code> vowel</span><span><code>c</code> consonant</span><span><code>C</code> Consonant</span><span><code>V</code> Vowel</span><span><code>x</code> any printable</span><span><code>w</code> word</span><span><code>W</code> Word</span><span><code>[abc]</code> one of these</span><span><code>{n}</code> repeat previous</span><span><code>\u</code> literal u</span>
+ </div>
+ <p class="note">Any other character is copied as it is.</p>
+ <div class="presets" id="pt-reex"><span class="note" style="margin:0 6px 0 0">Regex examples:</span><button type="button" data-re="[A-Z]{3}-\d{4}-[a-z]{3}">[A-Z]{3}-\d{4}-[a-z]{3}</button><button type="button" data-re="(cat|dog|fox)[0-9]{2}[!?#]">(cat|dog|fox)[0-9]{2}[!?#]</button><button type="button" data-re="[a-zA-Z0-9]{12,16}">[a-zA-Z0-9]{12,16}</button><button type="button" data-re="[^aeiou\s]{10}">[^aeiou\s]{10}</button></div>
+ <p class="note">Regex supports classes <code>[a-z]</code> and <code>[^…]</code>, <code>\d \w \s .</code>, groups, <code>|</code>, and <code>? * + {n} {n,m}</code>; open-ended repeats stop at 8 extra.</p>
+</form>
+
+<!-- KEYS -->
+<form class="panel" data-mode="keys" hidden>
+ <h3>Keys &amp; tokens</h3><p class="mut">Secrets for Wi-Fi, servers, apps and code, in the exact format each expects.</p>
+ <div class="row"><label for="k-fmt">Format</label><select id="k-fmt">
+  <optgroup label="Wi-Fi &amp; network"><option value="wpa">WPA2 / WPA3 passphrase (63 chars, max)</option><option value="wpa20">Wi-Fi password, easy to type (20)</option><option value="wep64">WEP 64-bit key (10 hex)</option><option value="wep128">WEP 128-bit key (26 hex)</option><option value="wep152">WEP 152-bit key (32 hex)</option><option value="wep256">WEP 256-bit key (58 hex)</option><option value="mac">Random MAC address</option></optgroup>
+  <optgroup label="Encodings"><option value="hex" selected>Hex</option><option value="b64">Base64</option><option value="b64url">Base64url</option><option value="b32">Base32 (RFC 4648)</option><option value="b58">Base58 (Bitcoin alphabet)</option><option value="b62">Base62</option><option value="dec">Decimal digits</option><option value="b36">Base36 (0–9, a–z)</option><option value="z85">Base85 (Z85)</option><option value="oct">Octal</option><option value="bin">Binary</option></optgroup>
+  <optgroup label="Identifiers"><option value="uuid4">UUID v4</option><option value="uuid7">UUID v7 (time-ordered)</option><option value="ulid">ULID</option><option value="nanoid">Nano ID (21)</option></optgroup>
+  <optgroup label="Developer secrets"><option value="api">API key with prefix</option><option value="jwt">JWT / HMAC secret</option><option value="aes">AES key (hex)</option><option value="django">Django SECRET_KEY</option><option value="totp">TOTP / 2FA secret + otpauth link</option><option value="recovery">Recovery codes (xxxx-xxxx)</option><option value="env">.env bundle (8 app secrets)</option></optgroup>
+ </select></div>
+ <div class="row" id="k-bitsrow"><label for="k-bits">Strength</label><select id="k-bits"><option value="64">64 bits</option><option value="96">96 bits</option><option value="128" selected>128 bits</option><option value="160">160 bits</option><option value="192">192 bits</option><option value="256">256 bits</option><option value="384">384 bits</option><option value="512">512 bits</option></select></div>
+ <div class="row" id="k-prefrow" hidden><label for="k-prefix">Prefix</label><input type="text" id="k-prefix" class="mono" value="sk_live_"></div>
+ <div class="row" id="k-issrow" hidden><label for="k-iss">Issuer and account</label><div class="rng"><input type="text" id="k-iss" value="MyApp" aria-label="Issuer"><input type="text" id="k-acct" value="me@example.com" aria-label="Account" style="width:auto;flex:1"></div></div>
+ <div class="chips"><label class="chk"><input type="checkbox" id="k-upper"> Uppercase hex</label><label class="chk"><input type="checkbox" id="k-group"> Group in fours</label></div>
+ <p class="note" id="k-note"></p>
+</form>
+
+<!-- USERNAME -->
+<form class="panel" data-mode="username" hidden>
+ <h3>Username &amp; email alias</h3><p class="mut">Unlinkable handles and throwaway addresses so accounts can't be tied together.</p>
+ <div class="row"><label for="u-style">Style</label><select id="u-style"><option value="adjnoun">Adjective + animal</option><option value="words">Two random words</option><option value="pron">Pronounceable</option><option value="chars">Random letters &amp; digits</option><option value="plus">Email plus-alias (you+abc@)</option><option value="catch">Catch-all alias (abc@yourdomain)</option><option value="addy">addy.io on-the-fly alias</option><option value="fastmail">Fastmail subdomain alias</option></select></div>
+ <div class="row" id="u-emailrow" hidden><label for="u-email">Your email</label><input type="text" id="u-email" value="you@example.com"></div>
+ <div class="row" id="u-addyrow" hidden><label for="u-addy">Your service username</label><input type="text" id="u-addy" value="yourname" spellcheck="false"></div>
+ <div class="row" id="u-domrow" hidden><label for="u-dom">Your domain</label><input type="text" id="u-dom" value="example.com"></div>
+ <div class="row"><label for="u-sep">Separator</label><select id="u-sep"><option value="">None</option><option value="_">Underscore</option><option value=".">Dot</option><option value="-">Hyphen</option></select></div>
+ <div class="row"><label for="u-dig">Digits</label><input type="number" id="u-dig" min="0" max="8" value="2"></div>
+ <div class="row"><label for="u-max">Max length</label><input type="number" id="u-max" min="4" max="64" value="20"></div>
+ <div class="chips"><label class="chk"><input type="checkbox" id="u-cap" checked> Capitalise</label></div>
+ <p class="note" id="u-note"></p>
+</form>
+
+<!-- SECURITY -->
+<form class="panel" data-mode="security" hidden>
+ <h3>Security question answers</h3><p class="mut">Real answers to "mother's maiden name" can be looked up. Give a random, made-up answer and keep it in your password manager.</p>
+ <div class="row"><label for="q-q">Question</label><select id="q-q"><option>What was your mother's maiden name?</option><option>What was the name of your first pet?</option><option>In what city were you born?</option><option>What was your first car?</option><option>What was the name of your elementary school?</option><option>What is your favourite food?</option><option>What street did you grow up on?</option><option>Who was your childhood best friend?</option><option>What was your first job?</option><option>Other (type below)</option></select></div>
+ <div class="row" id="q-customrow" hidden><label for="q-custom">Your question</label><input type="text" id="q-custom"></div>
+ <div class="row"><label for="q-style">Answer style</label><select id="q-style"><option value="fake">Plausible fake (e.g. Velvet Harbor)</option><option value="w3">Three random words</option><option value="w4">Four random words</option><option value="pron">Pronounceable nonsense</option><option value="rand">Random 20 characters</option></select></div>
+ <p class="note">Answers are often read aloud to phone support, so word styles work better than symbols.</p>
+ <div id="q-table"></div>
+</form>
+
+<!-- UNLOCK -->
+<form class="panel" data-mode="unlock" hidden>
+ <h3>Unlock pattern</h3><p class="mut">A random swipe pattern for 3×3 lock screens that follows the real rules: no dot twice, and no jumping over a dot you haven't used.</p>
+ <div class="row"><label for="ul-len">Dots</label><select id="ul-len"><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option></select></div>
+ <div class="chips">
+  <label class="chk"><input type="checkbox" id="ul-shape" checked> Avoid well-known shapes (L, Z, N, C, S, lines)</label>
+  <label class="chk"><input type="checkbox" id="ul-corner" checked> Don't start top-left (most people do)</label>
+  <label class="chk"><input type="checkbox" id="ul-knight"> Include a knight's-move jump</label>
+  <label class="chk"><input type="checkbox" id="ul-cross"> Must cross over itself</label>
+ </div>
+ <p class="note">Numbers read like a phone keypad: 1 2 3 on top, 7 8 9 at the bottom. Unlock patterns are weak compared with a PIN of the same effort; prefer a 6-digit PIN or a passphrase when your phone allows.</p>
+</form>
+
+<!-- WIFI -->
+<form class="panel" data-mode="wifi" hidden>
+ <h3>Wi-Fi network</h3><p class="mut">A strong network password and a QR code that phones scan to join, no typing.</p>
+ <div class="row"><label for="w-ssid">Network name</label><input type="text" id="w-ssid" value="Home Network" spellcheck="false"></div>
+ <div class="row"><label for="w-sec">Security</label><select id="w-sec"><option value="WPA">WPA2 / WPA3</option><option value="WEP">WEP (legacy, insecure)</option><option value="nopass">Open, no password</option></select></div>
+ <div class="row"><label for="w-style">Password</label><select id="w-style"><option value="rand20">Easy to type · 20 letters &amp; digits</option><option value="rand63">Maximum · 63 random characters</option><option value="phrase">Passphrase · 5 short words</option><option value="guest">Guest card · 4 short words + digits</option><option value="own">Use my own password</option></select></div>
+ <div class="row" id="w-ownrow" hidden><label for="w-own">Your password</label><input type="text" id="w-own" spellcheck="false" autocomplete="off"></div>
+ <div class="chips"><label class="chk"><input type="checkbox" id="w-hidden"> Hidden network</label></div>
+ <div class="presets" style="margin-top:12px"><button type="button" id="w-card">Download a printable Wi-Fi card (PNG)</button></div>
+ <p class="note">The QR code uses the standard <code>WIFI:</code> format read by iPhone and Android cameras. Sample network name: replace it with yours.</p>
+</form>
+
+<!-- KEYPAIR -->
+<form class="panel" data-mode="keypair" hidden>
+ <h3>SSH &amp; key pairs</h3><p class="mut">Real public/private key pairs made with your browser's Web Crypto, ready for SSH, Git hosting, servers or code signing.</p>
+ <div class="row"><label for="kp-alg">Algorithm</label><select id="kp-alg"><option value="ed25519">Ed25519 · recommended for SSH</option><option value="p256">ECDSA P-256</option><option value="p384">ECDSA P-384</option><option value="rsa2048">RSA 2048</option><option value="rsa3072">RSA 3072</option><option value="rsa4096">RSA 4096 (slow)</option></select></div>
+ <div class="row"><label for="kp-comment">Comment</label><input type="text" id="kp-comment" value="me@laptop" spellcheck="false"></div>
+ <p class="note">The private key is unencrypted. After saving it, add a passphrase with <code>ssh-keygen -p -f id_ed25519</code>, and set permissions with <code>chmod 600</code>. Downloads end in .txt; remove that ending.</p>
+</form>
+
+<!-- SEED -->
+<form class="panel" data-mode="seed" hidden>
+ <h3>Seed phrase (BIP39)</h3><p class="mut">A wallet recovery phrase with a correct BIP39 checksum, in any of the ten official word lists.</p>
+ <div class="row"><label for="s-n">Words</label><select id="s-n"><option value="12">12 words · 128 bits</option><option value="15">15 words · 160 bits</option><option value="18">18 words · 192 bits</option><option value="21">21 words · 224 bits</option><option value="24" selected>24 words · 256 bits</option></select></div>
+ <div class="row"><label for="s-lang">Language</label><select id="s-lang"><option value="english">English</option><option value="spanish">Español</option><option value="french">Français</option><option value="italian">Italiano</option><option value="portuguese">Português</option><option value="czech">Čeština</option><option value="japanese">日本語</option><option value="korean">한국어</option><option value="chinese_simplified">中文(简体)</option><option value="chinese_traditional">中文(繁體)</option></select></div>
+ <p class="warn">Anyone who sees these words controls the wallet. For real funds, let a hardware wallet generate the phrase, or use this page offline on a clean device, and write it on paper or metal, never in a screenshot or cloud note.</p>
+ <div class="grp"><h4>Check an existing phrase</h4><textarea id="s-check" placeholder="Paste a phrase to verify its checksum. Stays on this device." spellcheck="false" autocomplete="off"></textarea><p class="note" id="s-checkout"></p></div>
+</form>
+
+<!-- CARD -->
+<form class="panel" data-mode="card" hidden>
+ <h3>Password card</h3><p class="mut">A wallet-sized grid of random characters. Remember only a symbol, a colour and a direction; read the password off the card. Works with no phone or computer.</p>
+ <div class="row"><label for="c-seed">Card number</label><div class="rng"><input type="text" id="c-seed" class="mono" spellcheck="false"><button type="button" class="btn" id="c-new">New card</button></div></div>
+ <div class="row"><label for="c-len">Read this many</label><input type="number" id="c-len" min="4" max="24" value="10"></div>
+ <div class="chips"><label class="chk"><input type="checkbox" id="c-sym" checked> Include symbols</label><label class="chk"><input type="checkbox" id="c-digits"> Bottom half digits only (for PINs)</label></div>
+ <div class="presets" style="margin-top:12px"><button type="button" id="c-png">Download card (PNG)</button><button type="button" id="c-svg">Download card (SVG)</button></div>
+ <p class="note">Keep the card number somewhere safe: the same number always recreates the same card. The big output above shows an example read: row and column chosen at random, read left to right.</p>
+</form>
+
+<!-- MASTER -->
+<form class="panel" data-mode="master" hidden autocomplete="off">
+ <h3>Master-password (stateless)</h3><p class="mut">The same master password and site always give the same password, so nothing needs storing or syncing. Calculated with PBKDF2-SHA-256, 210,000 rounds, on this device.</p>
+ <div class="row"><label for="d-master">Master password</label><div class="rng"><input type="password" id="d-master" autocomplete="new-password" spellcheck="false"><span class="fp" id="d-fp" title="Fingerprint: the same master always shows the same colours, so you'll notice a typo"></span></div></div>
+ <div class="row"><label for="d-site">Site</label><input type="text" id="d-site" value="example.com" spellcheck="false"></div>
+ <div class="row"><label for="d-login">Login (optional)</label><input type="text" id="d-login" spellcheck="false"></div>
+ <div class="row"><label for="d-ctr">Version</label><input type="number" id="d-ctr" min="1" max="999" value="1"></div>
+ <div class="row"><label for="d-len">Length</label><input type="number" id="d-len" min="6" max="64" value="20"></div>
+ <div class="chips"><label class="chk"><input type="checkbox" id="d-up" checked> A–Z</label><label class="chk"><input type="checkbox" id="d-lo" checked> a–z</label><label class="chk"><input type="checkbox" id="d-di" checked> 0–9</label><label class="chk"><input type="checkbox" id="d-sy" checked> Symbols</label></div>
+ <p class="warn">The result is only as strong as your master password; use a 6+ word passphrase. Raise the version to rotate a single site. This scheme is Keysmith's own and is not compatible with LessPass or similar tools.</p>
+</form>
+</div>
+
+<style>
+.ana{display:flex;flex-direction:column;gap:16px}
+.ana .card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.ana h3{font-size:19px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}th{font-weight:600;color:var(--mut)}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.comp{display:grid;gap:6px}
+.comp div{display:grid;grid-template-columns:7em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px}
+.comp b{display:block;height:8px;border-radius:9px;background:var(--blue)}
+.comp span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.spell{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;font-size:14px}
+.spell span b{font-family:"JetBrains Mono",monospace;display:inline-block;min-width:1.4em}
+#qrbox svg{width:100%;max-width:240px;height:auto;display:block;margin:auto;background:#fff;border-radius:8px;padding:6px}
+.hist{list-style:none;padding:0;margin:0;max-height:260px;overflow:auto}
+.hist li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist li code{flex:1;overflow-wrap:anywhere}.hist button{border:0;background:none;color:var(--blue);cursor:pointer;padding:4px 6px;min-height:32px}
+.fb{font-size:14px;margin:6px 0 0;padding-left:18px}
+</style>
+<aside class="ana" aria-label="Analysis">
+ <div class="card"><h3>Time to crack</h3><table><thead><tr><th>Attacker</th><th style="text-align:right">Average time</th></tr></thead><tbody id="crack"></tbody></table><div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:10px"><label class="small">How the site stores it<select id="atk-hash"><option value="md5">MD5</option><option value="ntlm">NTLM (Windows)</option><option value="sha1">SHA-1</option><option value="sha512">SHA-512</option><option value="bc5">bcrypt, cost 5</option><option value="bc10" selected>bcrypt, cost 10</option><option value="bc12">bcrypt, cost 12</option><option value="wpa">Wi-Fi WPA2 capture</option><option value="zip">7-Zip archive</option><option value="tc">TrueCrypt volume</option></select></label><label class="small">Attacker hardware<select id="atk-hw"><option value="1">1 RTX 4090 (a gamer's PC)</option><option value="8" selected>8 GPUs (a cracking rig)</option><option value="1000">1,000 GPUs (rented cloud)</option><option value="1000000">1,000,000 GPUs (a nation)</option></select></label></div>
+   <p class="note small" id="atk-out"></p>
+   <p class="note small">Average time to guess, assuming the attacker knows exactly how it was generated. Speeds are published hashcat benchmarks for one RTX 4090 (MD5 163 billion/s, NTLM 300 billion/s, SHA-1 49 billion/s, SHA-512 7.2 billion/s, bcrypt cost 5 200,000/s), scaled up for more GPUs; WPA2 is approximate.</p></div>
+ <div class="card" id="qrcard" hidden><h3>Scan to phone</h3><div id="qrbox"></div><div class="presets" style="justify-content:center;margin-top:8px"><button type="button" id="qrsvg">Download SVG</button><button type="button" id="qrpng">Download PNG</button></div><p class="note small">Scan with your phone's camera to move this password without typing it. The code is drawn here; nothing is uploaded.</p></div>
+ <div class="card" id="spellcard" hidden><h3>Spelled out</h3><div id="spell" class="spell"></div></div>
+ <div class="card"><h3>Meets these policies</h3><table class="stack"><thead><tr><th>Policy</th><th>Requires</th><th>Result</th></tr></thead><tbody id="pol"></tbody></table><p class="note small">Defaults as each publisher documents them; your organisation may set stricter rules.</p></div>
+ <div class="card"><h3>What's inside</h3><div class="comp" id="comp"></div><div id="zx" class="note small"></div></div>
+ <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:6px">Recent <span style="display:flex;gap:6px"><button class="btn" id="hexport" style="min-height:36px;font-size:13px">Download</button><button class="btn" id="hclear" style="min-height:36px;font-size:13px">Clear</button></span></h3><input type="text" id="hsearch" placeholder="Search history" style="margin-bottom:8px;min-height:38px"><ul class="hist" id="hist"></ul><p class="note small">Kept only in this tab's memory; gone when you close it.</p></div>
+</aside>
+</div></section>
+
+<style>
+.sits{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:22px}
+.sit{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.sit:hover{border-color:var(--blue)}
+.sit b{font-size:16px}.sit span{font-size:14px;color:var(--mut)}.sit em{font-style:normal;font-size:13px;color:var(--blue);font-family:"JetBrains Mono",monospace}
+.secthead p{color:var(--mut);max-width:68ch;margin:8px 0 0}
+.alt{background:var(--soft)}
+</style>
+<section id="situations" class="band alt"><div class="wrap">
+ <div class="secthead"><h2>Pick your situation</h2><p>One tap sets every option for the job: what the password protects, how you'll type it, and what the site allows.</p></div>
+ <div class="wiz panel" style="margin-top:20px"><h3>Not sure? Answer three questions</h3>
+  <div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px">
+   <label>What is it for?<select id="wz-what"><option value="acct">An account my password manager fills in</option><option value="mem">Something I must remember (manager, computer, disk)</option><option value="wifi">Wi-Fi network</option><option value="pin">A PIN for a phone or card</option><option value="dev">A developer secret or API key</option><option value="wallet">A crypto wallet</option><option value="kid">A child's account</option></select></label>
+   <label>How will it be entered?<select id="wz-how"><option value="paste">Pasted or autofilled</option><option value="kb">Typed on a keyboard</option><option value="phone">Typed on a phone</option><option value="tv">With a TV remote or console pad</option><option value="voice">Read aloud to someone</option></select></label>
+   <label>Any limits from the site?<select id="wz-lim"><option value="none">None I know of</option><option value="16">16 characters at most</option><option value="nosym">No symbols allowed</option><option value="digits">Digits only</option></select></label>
+  </div>
+  <div class="presets"><button type="button" id="wz-go">Show me the best option</button></div><p class="note" id="wz-out"></p></div>
+ <div class="sits" id="sits"></div>
+</div></section>
+
+<style>
+.checkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:22px}
+@media(max-width:860px){.checkgrid{grid-template-columns:minmax(0,1fr)}}
+.score{display:flex;gap:6px;margin:14px 0 6px}.score i{flex:1;height:10px;border-radius:9px;background:var(--line)}
+.checks{list-style:none;padding:0;margin:10px 0 0;font-size:15px}
+.checks li{padding:6px 0 6px 28px;position:relative;border-bottom:1px solid var(--line)}
+.checks li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
+.checks li.no::before{content:"✕";color:var(--bad)}
+.big{font-family:Spectral,serif;font-size:clamp(28px,4vw,42px);line-height:1.1}
+</style>
+<section id="check" class="band"><div class="wrap">
+ <div class="secthead"><h2>Check a password you already use</h2><p>Analysed on this device with zxcvbn, the pattern-aware estimator built by Dropbox, plus the NIST SP 800-63B rules. What you type is never sent or stored.</p></div>
+ <div class="checkgrid">
+  <div class="panel">
+   <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="ck">Password to test</label><div class="rng"><input type="password" id="ck" autocomplete="off" spellcheck="false" placeholder="Type or paste"><button type="button" class="btn" id="ckshow" aria-pressed="false">Show</button></div></div>
+   <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="ckuser">Your name, email or username (optional)</label><input type="text" id="ckuser" placeholder="Flags passwords built from your own details" autocomplete="off"></div>
+   <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="ckrate">Your own attacker speed in guesses per second (optional)</label><input type="number" id="ckrate" min="1" placeholder="e.g. 300000000000"></div>
+   <div class="score" id="ckscore" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <div class="big" id="ckverdict">Waiting for a password</div>
+   <p class="mut" id="cksub" style="margin:6px 0 0"></p>
+   <ul class="checks" id="ckchecks"></ul>
+   <p class="note">To see whether it has appeared in a data breach, use <a href="https://haveibeenpwned.com/Passwords">Have I Been Pwned's password search</a>, which checks only a fragment of the password's hash.</p>
+  </div>
+  <div class="ana">
+   <div class="card"><h3>Time to crack</h3><table><thead><tr><th>Attacker</th><th style="text-align:right">Time</th></tr></thead><tbody id="ckcrack"></tbody></table></div>
+   <div class="card"><h3>Compare with another</h3><input type="password" id="ck2" placeholder="Second password" autocomplete="off" spellcheck="false"><div id="ckcmp" class="small" style="margin-top:8px"></div></div>
+   <div class="card"><h3>Patterns found</h3><div id="ckpat" class="small mut">Type a password to see how an attacker would break it into guessable pieces.</div><ul class="fb" id="ckfb"></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:1000px){.tools{grid-template-columns:minmax(0,1fr)}}
+.kv{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:6px 10px;align-items:start;font-size:13px;margin-top:10px}
+.kv code{font-size:12px;word-break:break-all}.kv button{border:0;background:none;color:var(--blue);cursor:pointer;padding:0 4px;min-height:28px}
+.mn{font-size:15px;line-height:1.8}.mn b{font-family:"JetBrains Mono",monospace;color:var(--blue)}
+</style>
+<style>
+.audtop{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}.tile b{display:block;font:500 30px/1.1 Spectral,serif}.tile span{font-size:13px;color:var(--mut)}
+.chipx{display:inline-block;font-size:12px;border-radius:99px;padding:2px 8px;margin:1px 3px 1px 0;border:1px solid var(--line)}.chipx.bad{border-color:var(--bad);color:var(--bad)}.chipx.ok{border-color:var(--ok);color:var(--ok)}
+#aud-table td{font-size:13px}#aud-table code{font-size:12px;word-break:break-all}
+</style>
+<section id="audit" class="band"><div class="wrap">
+ <div class="secthead"><h2>Audit all your passwords</h2><p>Load the CSV export from Bitwarden, 1Password, Chrome, Edge, Firefox, Safari, LastPass, Proton Pass, Dashlane or KeePassXC, or paste a list. Keysmith finds weak, reused and breached passwords, writes replacements that follow each site's rules, and gives you a fixed CSV to import back. Everything runs on this device and nothing is saved.</p></div>
+ <div class="panel" style="margin-top:20px">
+  <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><label>Password-manager export (.csv)<input type="file" id="aud-file" accept=".csv,text/csv,text/plain"></label><label>Or paste passwords, one per line, or CSV<textarea id="aud-paste" class="mono" spellcheck="false" autocomplete="off" style="min-height:64px"></textarea></label></div>
+  <div class="presets"><button type="button" id="aud-go">Run the audit</button><button type="button" id="aud-sample">Try with sample data</button><button type="button" id="aud-clear">Clear</button></div>
+  <div id="aud-sum"></div>
+  <div id="aud-res"></div>
+ </div>
+</div></section>
+
+<section id="tools" class="band alt"><div class="wrap">
+ <div class="secthead"><h2>Workbench</h2><p>Calculate strength, learn a password by heart, prepare it for code or storage, share it safely, split it among people you trust, and check the generator itself.</p></div>
+ <div class="tools">
+  <div class="panel"><h3>Entropy calculator</h3>
+   <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="ec-pool">Drawn from</label><select id="ec-pool"><option value="10">Digits (10)</option><option value="26">Lowercase (26)</option><option value="36">Lowercase + digits (36)</option><option value="52">Mixed-case letters (52)</option><option value="62">Letters + digits (62)</option><option value="94" selected>All printable ASCII (94)</option><option value="1296">EFF short words (1,296)</option><option value="7776">EFF long words (7,776)</option><option value="c">Custom pool size…</option></select></div>
+   <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><label>Pool <input type="number" id="ec-c" value="94" min="2"></label><label>Length <input type="number" id="ec-len" value="16" min="1" max="10000"></label></div>
+   <div class="big" id="ec-out">—</div><p class="mut small" id="ec-sub"></p>
+   <table style="margin-top:8px"><thead><tr><th>Length needed for</th><th style="text-align:right">80 bits</th><th style="text-align:right">128 bits</th></tr></thead><tbody id="ec-tab"></tbody></table>
+  </div>
+  <div class="panel"><h3>Hash &amp; encode</h3>
+   <textarea id="he-in" class="mono" placeholder="Text to hash" spellcheck="false"></textarea>
+   <div class="presets" style="margin-top:8px"><button type="button" id="he-use">Use current password</button></div>
+   <div class="kv" id="he-out"></div>
+   <p class="note small">For checksums and testing only. Never store passwords as plain hashes; use bcrypt, scrypt or Argon2.</p>
+  </div>
+  <div class="panel"><h3>Memorise it</h3>
+   <p class="mut small" style="margin:0 0 8px">A picture word for every character of the current password, then practise typing it from memory.</p>
+   <div class="mn" id="mn"></div>
+   <div class="row" style="grid-template-columns:minmax(0,1fr);margin-top:12px"><label for="pr-in">Type it from memory</label><input type="password" id="pr-in" autocomplete="off" spellcheck="false"></div>
+   <div class="acts" style="margin-top:4px"><button class="btn" id="pr-hide" aria-pressed="false">Hide password while I practise</button></div>
+   <p id="pr-out" class="note"></p>
+   <div class="grp"><h4>Learn it over a week</h4><p class="note" style="margin-top:0">Practise at growing intervals (10 minutes, 1 hour, 1 day, 3 days, 1 week), the method memory research favours. Only a salted, slow hash is kept in this browser, never the password.</p>
+    <div class="rng" style="margin-top:8px;flex-wrap:wrap"><input type="text" id="sr-label" style="flex:1 1 160px" placeholder="Label, e.g. Laptop login" maxlength="40"><button type="button" class="btn" id="sr-start">Start with the current password</button></div>
+    <div id="sr-list" style="margin-top:10px"></div></div>
+  </div>
+  <div class="panel"><h3>Mix in your own randomness</h3>
+   <p class="mut small" style="margin:0 0 8px">Like KeePass's entropy collector: wiggle the pointer over the box or mash keys in it. Your input is mixed with the browser's generator, so it can only add randomness, never remove it.</p>
+   <textarea id="mx-pad" placeholder="Move here, tap, or type anything" style="min-height:110px;cursor:crosshair" spellcheck="false" autocomplete="off"></textarea>
+   <div class="meter" style="margin-top:8px"><i id="mx-bar"></i></div>
+   <p class="note" id="mx-out">Nothing collected yet. The browser generator alone is already cryptographically strong.</p>
+  </div>
+  <div class="panel"><h3>Same thing in your terminal</h3>
+   <p class="mut small" style="margin:0 0 8px">Commands that make a comparable password on your own machine, updated for your current length. Every one uses the operating system's secure random source.</p>
+   <div class="kv" id="cli-out" style="grid-template-columns:7.5em minmax(0,1fr) auto"></div>
+  </div>
+  <div class="panel"><h3>Passwords for a list of sites</h3>
+   <p class="mut small" style="margin:0 0 8px">Setting up a new password manager or moving house online? List the sites, get a fitting password for each, following its published rules, and import the file in one go.</p>
+   <textarea id="bk-sites" class="mono" spellcheck="false" placeholder="One site per line, optionally with a username:&#10;apple.com, me@example.com&#10;github.com&#10;bankofamerica.com, alex" style="min-height:96px"></textarea>
+   <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:8px"><label>Default username<input type="text" id="bk-user" placeholder="me@example.com"></label><label>File format<select id="bk-fmt"><option value="chrome">Chrome, Edge, Safari, Proton, 1Password</option><option value="bitwarden">Bitwarden</option><option value="firefox">Firefox</option><option value="keepass">KeePassXC</option></select></label></div>
+   <div class="presets"><button type="button" id="bk-go">Make passwords</button><button type="button" id="bk-dl">Download CSV</button><button type="button" id="bk-copy">Copy CSV</button></div>
+   <div id="bk-out" class="small"></div>
+  </div>
+  <div class="panel"><h3>Emergency kit</h3>
+   <p class="mut small" style="margin:0 0 8px">A printable sheet for the one password you can't afford to lose, like the kits password managers give you. Store it with your important papers.</p>
+   <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><label>Account or service<input type="text" id="ek-svc" placeholder="e.g. Bitwarden"></label><label>Sign-in email or username<input type="text" id="ek-user" autocomplete="off"></label></div>
+   <label class="small">Recovery codes or secret key (optional)<textarea id="ek-codes" class="mono" spellcheck="false" autocomplete="off" style="min-height:56px"></textarea></label>
+   <div class="chips" style="margin-top:8px"><label class="chk"><input type="checkbox" id="ek-pw"> Print the current password on it (otherwise a blank line to write by hand)</label></div>
+   <div class="presets" style="margin-top:8px"><button type="button" id="ek-go">Download emergency kit (PNG)</button></div>
+  </div>
+  <div class="panel"><h3>Partial password helper</h3>
+   <p class="mut small" style="margin:0 0 8px">Banks often ask for "characters 2, 5 and 9". Type the positions and read them off without counting on your fingers.</p>
+   <input type="password" id="pp-in" placeholder="Password (leave empty to use the current one)" autocomplete="off" spellcheck="false">
+   <input type="text" id="pp-pos" placeholder="Positions, e.g. 2, 5, 9" style="margin-top:8px" inputmode="numeric">
+   <div id="pp-out" class="mn" style="margin-top:8px"></div>
+  </div>
+  <div class="panel"><h3>Random numbers, dice &amp; coins</h3>
+   <div class="row" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>From <input type="number" id="rn-min" value="1"></label><label>To <input type="number" id="rn-max" value="100"></label><label>How many <input type="number" id="rn-n" value="6" min="1" max="1000"></label></div>
+   <div class="chips"><label class="chk"><input type="checkbox" id="rn-uniq" checked> No repeats (lottery style)</label><label class="chk"><input type="checkbox" id="rn-sort"> Sort</label></div>
+   <div class="presets" style="margin-top:8px"><button type="button" id="rn-go">Pick numbers</button><button type="button" id="rn-coin">Flip a coin</button></div>
+   <div class="row" style="grid-template-columns:minmax(0,1fr);margin-top:6px"><label for="rn-dice">Dice notation</label><div class="rng"><input type="text" id="rn-dice" value="2d6+1" class="mono"><button type="button" class="btn" id="rn-roll">Roll</button></div></div>
+   <div id="rn-out" class="big" style="font-size:24px;overflow-wrap:anywhere"></div>
+  </div>
+  <div class="panel"><h3>Escape for code</h3>
+   <p class="mut small" style="margin:0 0 8px">Paste a password into a config file or script without breaking it.</p>
+   <input type="text" id="es-in" class="mono" placeholder="Text to escape" spellcheck="false" autocomplete="off">
+   <div class="presets" style="margin-top:8px"><button type="button" id="es-use">Use current password</button></div>
+   <div class="kv" id="es-out"></div>
+  </div>
+  <div class="panel"><h3>Hash for storage</h3>
+   <p class="mut small" style="margin:0 0 8px">Make the slow, salted hashes servers should store: Argon2id, bcrypt, scrypt, PBKDF2, plus Apache htpasswd lines.</p>
+   <div class="row" style="grid-template-columns:minmax(0,1fr)"><label for="hs-alg">Algorithm</label><select id="hs-alg"><option value="argon2id">Argon2id (OWASP first choice)</option><option value="bcrypt">bcrypt</option><option value="scrypt">scrypt</option><option value="pbkdf2">PBKDF2-SHA256</option><option value="htpasswd">htpasswd line (bcrypt)</option></select></div>
+   <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><label>Cost <select id="hs-cost"><option value="low">Fast (testing)</option><option value="std" selected>OWASP minimum</option><option value="high">Strong</option></select></label><label>User (htpasswd) <input type="text" id="hs-user" value="admin"></label></div>
+   <input type="password" id="hs-in" placeholder="Password to hash" autocomplete="off" spellcheck="false">
+   <div class="presets" style="margin-top:8px"><button type="button" id="hs-use">Use current password</button><button type="button" id="hs-go">Hash it</button></div>
+   <div class="kv" id="hs-out"></div>
+   <div class="grp"><h4>Verify a hash</h4><input type="text" id="hs-vhash" class="mono" placeholder="$argon2id$… or $2b$…" spellcheck="false"><div class="presets" style="margin-top:8px"><button type="button" id="hs-verify">Check password against it</button></div><p class="note" id="hs-vout"></p></div>
+  </div>
+  <div class="panel"><h3>Encrypt &amp; share</h3>
+   <p class="mut small" style="margin:0 0 8px">Lock a password with a share code (AES-256-GCM). Send the locked text one way and the code another; the recipient unlocks it here.</p>
+   <textarea id="en-in" class="mono" placeholder="Secret to lock" spellcheck="false" style="min-height:64px"></textarea>
+   <div class="row" style="grid-template-columns:minmax(0,1fr);margin-top:8px"><label for="en-code">Share code</label><div class="rng"><input type="text" id="en-code" class="mono" spellcheck="false"><button type="button" class="btn" id="en-newcode">New</button></div></div>
+   <div class="presets"><button type="button" id="en-use">Use current password</button><button type="button" id="en-go">Lock it</button></div>
+   <textarea id="en-out" class="mono" readonly placeholder="Locked text appears here" style="min-height:64px;margin-top:8px"></textarea>
+   <div id="en-qr" style="max-width:220px;margin-top:8px"></div>
+   <div class="grp"><h4>Unlock</h4><textarea id="de-in" class="mono" placeholder="Paste locked text (starts with KS1.)" spellcheck="false" style="min-height:64px"></textarea><input type="text" id="de-code" class="mono" placeholder="Share code" style="margin-top:8px" spellcheck="false"><div class="presets" style="margin-top:8px"><button type="button" id="de-go">Unlock</button></div><p class="note" id="de-out"></p></div>
+  </div>
+  <div class="panel"><h3>Split a secret</h3>
+   <p class="mut small" style="margin:0 0 8px">Shamir's secret sharing: cut a master password or seed phrase into shares so any few of them rebuild it, but fewer reveal nothing.</p>
+   <textarea id="sh-in" class="mono" placeholder="Secret to split" spellcheck="false" style="min-height:64px"></textarea>
+   <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:8px"><label>Shares <input type="number" id="sh-n" min="2" max="16" value="5"></label><label>Needed to rebuild <input type="number" id="sh-k" min="2" max="16" value="3"></label></div>
+   <div class="presets"><button type="button" id="sh-use">Use current password</button><button type="button" id="sh-go">Split</button></div>
+   <textarea id="sh-out" class="mono" readonly style="min-height:96px;margin-top:8px" placeholder="Shares appear here, one per line"></textarea>
+   <div class="grp"><h4>Rebuild</h4><textarea id="sc-in" class="mono" placeholder="Paste enough shares, one per line" spellcheck="false" style="min-height:64px"></textarea><div class="presets" style="margin-top:8px"><button type="button" id="sc-go">Rebuild secret</button></div><p class="note" id="sc-out"></p></div>
+  </div>
+  <div class="panel"><h3>Test the randomness</h3>
+   <p class="mut small" style="margin:0 0 8px">Draws a million characters with this page's generator and runs standard statistical checks, so you don't have to take "random" on trust.</p>
+   <div class="presets"><button type="button" id="rt-go">Run 1,000,000 draws</button></div>
+   <div id="rt-out" class="small"></div>
+  </div>
+  <div class="panel"><h3>Your settings</h3>
+   <p class="mut small" style="margin:0 0 8px">Settings and saved presets live only in this browser. Back them up or move them to another device. Passwords are never included.</p>
+   <div class="presets"><button type="button" id="st-export">Download settings (JSON)</button><button type="button" id="st-copy">Copy settings</button><button type="button" id="st-reset">Reset everything</button></div>
+   <div class="row" style="grid-template-columns:minmax(0,1fr);margin-top:8px"><label for="st-file">Restore from a file</label><input type="file" id="st-file" accept=".json,application/json"></div>
+   <p class="note" id="st-out"></p>
+  </div>
+
+ </div>
+</div></section>
+
+<style>
+.learn{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px 28px;margin-top:22px}
+.learn div h3{font-size:20px;margin-bottom:6px}.learn p{margin:0;color:var(--mut);font-size:15.5px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+<section id="learn" class="band"><div class="wrap">
+ <div class="secthead"><h2>What actually makes a password strong</h2><p>Strength comes from how it was made, not how messy it looks. These are the rules the estimates on this page follow.</p></div>
+ <div class="learn">
+  <div><h3>Length beats complexity</h3><p>Each extra random character multiplies the work. Sixteen random letters and digits (95 bits) outlast eight characters with every symbol (52 bits).</p></div>
+  <div><h3>Only randomness counts</h3><p>"P@ssw0rd!" looks complex but sits in every cracking list. Entropy measures choices made by a random generator, which is why your own words count for nothing here.</p></div>
+  <div><h3>Passphrases are the sweet spot</h3><p>Six EFF words give 77 bits and can be memorised in a day. Use them where you must type or remember: your password manager, computer login, disk encryption.</p></div>
+  <div><h3>Never reuse one</h3><p>Breaches leak billions of passwords; attackers replay them on other sites within hours. Unique passwords limit a breach to one account.</p></div>
+  <div><h3>Let a manager remember</h3><p>Bitwarden, 1Password, Proton Pass, KeePassXC and your browser's built-in manager can store random passwords for every site. Memorise just the master passphrase.</p></div>
+  <div><h3>Add a second factor</h3><p>An authenticator app, hardware key or passkey stops most account takeovers even when the password leaks. Prefer passkeys wherever a site offers them.</p></div>
+  <div><h3>What NIST recommends</h3><p>SP 800-63B: at least 8 characters (15 for single-factor), allow 64+, allow spaces and all characters, block known-breached passwords, and don't force periodic changes or composition rules.</p></div>
+  <div><h3>How the crack times work</h3><p>An attacker needs on average 2<sup>bits−1</sup> guesses. Rates range from 100 an hour (a locked-down login) to a trillion a second (a cracking rig against fast hashes).</p></div>
+  <div><h3>Prefer passkeys</h3><p>Where a site offers a passkey, use it: nothing to remember, nothing to phish, nothing for a breach to leak. Keep a strong password as the fallback.</p></div>
+  <div><h3>Guard seed phrases differently</h3><p>A wallet phrase is money, not a login. No password reset exists. Generate it offline, store it on paper or metal in two places, and never type it into a website.</p></div>
+  <div><h3>Why sites have odd rules</h3><p>Maximum lengths and banned symbols usually point to old systems. Match their rules exactly with the site lookup, and make up the lost strength with the longest length they allow.</p></div>
+  <div><h3>Share passwords carefully</h3><p>Never send a password and its username in the same message. Use your manager's sharing feature or the Encrypt &amp; share tool, sending the code by a different channel.</p></div>
+  <div><h3>Use it as a desktop app</h3><p>Use the Download button at the top to install Keysmith as its own app. You get a menu bar item and an Alt+Shift+G shortcut that copies a fresh password from anywhere.</p></div>
+  <div><h3>How this page makes randomness</h3><p>Every choice uses crypto.getRandomValues with rejection sampling, so no character is more likely than another. No Math.random, no server, no analytics.</p></div>
+ </div>
+</div></section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="wrap">Keysmith runs entirely in your browser. Word lists: EFF Diceware long and short lists (CC BY 3.0). Strength checks: zxcvbn by Dropbox (MIT). QR codes: qrcode-generator by Kazuhiko Arase (MIT). Site rules: Apple password-manager-resources (MIT). Seed words: BIP39 (MIT). Other-language word lists: diceware project (GPL/CC). Hashing: hash-wasm (MIT) and bcrypt.js (BSD). Breached-password list: the NCSC top 100,000 from Have I Been Pwned, via SecLists (MIT). Shortcuts: G generates, C copies.</div></footer>
+<dialog id="keyhelp" style="border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px;max-width:420px"><h3 style="margin-bottom:10px">Keyboard shortcuts</h3><table><tbody><tr><td><code>G</code></td><td>Generate</td></tr><tr><td><code>C</code></td><td>Copy</td></tr><tr><td><code>H</code></td><td>Hide or show</td></tr><tr><td><code>S</code></td><td>Spell out</td></tr><tr><td><code>Q</code></td><td>QR code</td></tr><tr><td><code>E</code></td><td>Edit the password</td></tr><tr><td><code>1</code>–<code>9</code></td><td>Switch to the first nine generator types</td></tr><tr><td><code>←</code> <code>→</code></td><td>Previous or next type (when the type row has focus)</td></tr><tr><td><code>/</code></td><td>Jump to the strength checker</td></tr><tr><td><code>?</code></td><td>This list</td></tr></tbody></table><div class="presets" style="margin-top:12px"><button type="button" id="keyclose">Close</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="words.js"></script>
+<script src="app.js"></script>
+<script src="qrcode.js" async onload="window.dispatchEvent(new Event('ks-qr'))"></script>
+<script src="siterules.js" async onload="window.dispatchEvent(new Event('ks-rules'))"></script>
+<script src="bip39.js" async onload="window.dispatchEvent(new Event('ks-bip'))"></script>
+<script src="lang.js" async onload="window.dispatchEvent(new Event('ks-lang'))"></script>
+<script src="hashwasm.js" async></script>
+<script src="breach.js" async onload="window.dispatchEvent(new Event('zx'))"></script>
+<script src="bcrypt.js" async></script>
+<script src="zxcvbn.js" async onload="window.dispatchEvent(new Event('zx'))"></script>
+<script>window.KIT_SITE={"name": "Keysmith Password Generator", "key": "keysmith", "tagline": "Strong passwords and passphrases, made on your device", "description": "Keysmith makes strong passwords, passphrases, PINs and keys on your device, and checks their strength against known breaches.", "chips": ["🔑 Passwords", "📝 Passphrases", "🛡️ Strength check", "📵 Works offline"], "share": "Keysmith makes strong passwords and passphrases right on your device. Try it free:", "freeNote": "Every generator and checker stays free for everyone."};</script><script src="/kit/shell.js?v=3"></script>
+</body>
+</html>

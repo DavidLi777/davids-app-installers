@@ -1,0 +1,10 @@
+app.js
+bcrypt.js
+bip39.js
+breach.js
+hashwasm.js
+lang.js
+qrcode.js
+siterules.js
+words.js
+zxcvbn.js

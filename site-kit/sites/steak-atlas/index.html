@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="The Steak Atlas"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#7a1424"><meta name="description" content="The Steak Atlas covers every beef cut, grade and breed, with a doneness calculator, cooking timers, recipes and a pantry finder."><meta property="og:title" content="The Steak Atlas — Every cut, grade and doneness, explained"><meta property="og:description" content="The Steak Atlas covers every beef cut, grade and breed, with a doneness calculator, cooking timers, recipes and a pantry finder."><meta property="og:url" content="https://steak-atlas.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://steak-atlas.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Steak Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference with a butcher-shop occasion feel
+   IDEA the butcher's wall chart: a cow divided into primals, every cut and recipe filed behind it
+   PICTURE large interactive cow diagram with clickable primal regions on a beef-red field
+   COLOUR beef red field, butcher-paper white, marbling blush, charcoal ink; doneness reds as data
+   TYPE Zilla Slab (shop-sign slab) + Inter
+   LAYOUT laptop: title across top, cow 62% / primal panel 38%; phone: title, cow, chips, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1f1517,#f3eae8);--mute:light-dark(#6a575a,#bba9ab);--red:light-dark(#9e1b2f,#e0526a);--band:light-dark(#9e1b2f,#4d1019);--blush:light-dark(#fbeceb,#221719);--line:light-dark(#ecd8d6,#3a2a2d);--card:light-dark(#ffffff,#1b1315);--char:light-dark(#241a1c,#0b0708)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Zilla Slab",Georgia,serif;line-height:1.08;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}h4{font-size:18px}
+p{margin:0 0 .8em}a{color:var(--red)}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;max-width:68ch;color:var(--mute)}
+.sm{font-size:13.5px;color:var(--mute)}
+.alt{background:var(--blush)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--red);background:var(--red);color:#fff;font-weight:600}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,.cc:focus-visible{outline:3px solid #e9a1ab;outline-offset:2px}
+select,input[type=text],input[type=number],input[type=date],input[type=search],textarea{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.chip[aria-pressed=true],.chip.on{background:var(--char);color:#fff;border-color:var(--char)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13.5px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+@media print{.top,#modal,#cookm,.filt,.trow,.btn,#map .pchips,.ctry{display:none!important}body{background:#fff;color:#000}.band{padding:12px 0;break-inside:avoid-page}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);text-align:left}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--char);color:#fff}
+.tbar{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font:700 22px "Zilla Slab",Georgia,serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand svg{width:30px;height:22px}
+.sbox{position:relative;flex:1 1 220px;max-width:420px}
+.sbox input{width:100%;background:#3a2d30;border-color:#4a3a3d;color:#fff}
+.sbox input::placeholder{color:#c9b8ba}
+#sres{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-height:60vh;overflow:auto;z-index:30}
+#sres button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 14px;min-height:44px;border-bottom:1px solid var(--line)}
+#sres button:hover,#sres button:focus{background:var(--blush)}
+#sres small{color:var(--mute)}
+.tact{display:flex;gap:8px;margin-left:auto}
+.tbtn{min-height:44px;min-width:44px;border-radius:10px;border:1px solid #4a3a3d;background:#2f2427;color:#fff;padding:0 12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+nav.secs{display:flex;gap:2px;overflow-x:auto;padding:0 max(5vw,16px) 8px;scrollbar-width:thin}
+nav.secs a{flex:none;color:#e9dadc;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+nav.secs a:hover{background:#3a2d30;color:#fff}
+@media(max-width:600px){.top{position:static}html{scroll-padding-top:12px}}
+</style>
+<header class="top">
+ <div class="tbar">
+  <a class="brand" href="#map"><svg viewBox="0 0 62 46" aria-hidden="true"><defs /> <path d="M 33.3 2 C 26.6 2 18.6 3.1 14 6 C 8.7 9.3 5 17 4 22 C 3 27 4.7 32.7 8 36 C 11.3 39.3 17.7 41.3 24 42 C 30.3 42.7 40.3 42.7 46 40 C 51.7 37.3 56.3 31.3 58 26 C 59.7 20.7 59.7 12 56 8 C 52.3 4 43 2.3 36 2 C 35.1 2 34.2 1.9 33.3 2 z M 32.8 6.9 C 33.5 6.9 34.3 7 35 7 C 40.7 7.3 48 8.8 51 12 C 54 15.2 54.3 22 53 26 C 51.7 30 47.7 34.2 43 36 C 38.3 37.8 30.2 37.7 25 37 C 19.8 36.3 14.7 34.5 12 32 C 9.3 29.5 8.2 25.7 9 22 C 9.8 18.3 12.7 12.5 17 10 C 20.8 7.8 27.4 6.9 32.8 6.9 z" fill="#fbeceb" stroke="#241a1c" stroke-width="1.6" /> <path d="M9 22C9.8 18.3 12.7 12.5 17 10C21.3 7.5 29.3 6.7 35 7C40.7 7.3 48 8.8 51 12C54 15.2 54.3 22 53 26C51.7 30 47.7 34.2 43 36C38.3 37.8 30.2 37.7 25 37C19.8 36.3 14.7 34.5 12 32C9.3 29.5 8.2 25.7 9 22Z" fill="#c42a42" stroke="#241a1c" stroke-width="1.4" /> <path d="M30 8L30 37" stroke="#241a1c" stroke-width="6" /> <path d="M30 8L30 37" stroke="#f2e9da" stroke-width="3" /> <path d="M22 9H38" stroke="#241a1c" stroke-width="6" stroke-linecap="round" /> <path d="M22 9H38" stroke="#f2e9da" stroke-width="3" stroke-linecap="round" /> <path d="M16 20C20 16 24 16 26 18" stroke="#fbeceb" stroke-width="1.6" fill="none" /></svg>The Steak Atlas</a>
+  <div class="sbox"><input id="gq" type="search" placeholder="Search cuts, recipes, terms…" autocomplete="off" aria-label="Search the encyclopedia"><div id="sres" hidden></div></div>
+  <div class="tact"><button class="tbtn" id="unitb" aria-label="Switch temperature unit">°F</button><a class="tbtn" href="#kitchen">My kitchen <span id="kc">0</span></a></div>
+ </div>
+ <nav class="secs" aria-label="Sections"><a href="#map">Cow map</a><a href="#cuts">All cuts</a><a href="#valuemap">Cut map chart</a><a href="#carcass">Carcass to plate</a><a href="#poster">Poster</a><a href="#compare">Compare</a><a href="#finder">Cut finder</a><a href="#quiz">Quiz</a><a href="#doneness">Doneness</a><a href="#simulator">Simulator</a><a href="#cook">Cook calculator</a><a href="#grillmaster">Grill master</a><a href="#tracker">Live tracker</a><a href="#methods">Methods</a><a href="#charts">Charts</a><a href="#recipes">Recipes</a><a href="#pantry">What can I make?</a><a href="#sauces">Sauces &amp; rubs</a><a href="#pairing">Pairing &amp; sides</a><a href="#grading">Grading</a><a href="#breeds">Breeds</a><a href="#aging">Aging</a><a href="#buying">Buying &amp; safety</a><a href="#troubleshoot">Troubleshooting</a><a href="#guides">Guides</a><a href="#calcs">Calculators</a><a href="#tools">Tools</a><a href="#nutrition">Nutrition</a><a href="#names">World names</a><a href="#science">Science</a><a href="#history">History</a><a href="#cultures">Cultures</a><a href="#glossary">Glossary</a><a href="#faq">FAQ</a><a href="#cheatsheet">Cheat sheet</a><a href="#kitchen">My kitchen</a><a href="#index">A–Z index</a><a href="#resources">Resources</a><a href="#ask" id="asknav">Ask the butcher</a></nav>
+</header>
+
+<style>
+#map{background:var(--band);color:#fff}
+#map h1{font-size:clamp(38px,5.4vw,60px);color:#fff;margin-bottom:.2em}
+#map .lead{color:#f6dadd;margin-bottom:20px}
+.mapg{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:start}
+.cowf{position:relative}
+#cow{width:100%;height:auto;display:block}
+#cow .rg{fill:#fbeceb;stroke:#b8394f;stroke-width:2.5;cursor:pointer;transition:fill .2s}
+#cow .rg:nth-child(even){fill:#f8e1df}
+#cow .ol{fill:none;stroke:#7c1424;stroke-width:4;stroke-linejoin:round;pointer-events:none}
+#cow .dec{pointer-events:none}
+#cow .lb.o{fill:#fff}
+#cow .rg:hover,#cow .rg:nth-child(even):hover{fill:#ffcfc9}
+#cow .rg.on,#cow .rg.on:hover{fill:#241a1c}
+#cow .tl{fill:#f6c7c4;stroke:#241a1c;stroke-dasharray:7 5;stroke-width:2.5}
+#cow .tl.on{fill:#241a1c;stroke:#fff}
+#cow .lb{font:700 23px "Zilla Slab",Georgia,serif;fill:#7c1424;pointer-events:none;text-anchor:middle}
+#cow .lb.on{fill:#fff}
+#cow .lb.s{font-size:17px}
+#cow .head{fill:#f3dcd9;stroke:#9e1b2f;stroke-width:3}
+#cow .leg{fill:#efd3d0;stroke:#9e1b2f;stroke-width:3}
+#cow .leg.back{fill:#d9b4b0}
+#cow .hoof{fill:#241a1c}
+#cow .eye{fill:#241a1c}
+#cow .tail{stroke:#efd3d0;stroke-width:8;fill:none;stroke-linecap:round}
+#cow .horn{stroke:#f6eee6;stroke-width:8;fill:none;stroke-linecap:round}
+.pchips{margin-top:10px}
+.ctry .chip{background:#7c1424;color:#fff;border-color:#c2505f}
+.ctry .chip[aria-pressed=true]{background:#241a1c;border-color:#241a1c}
+#cow .lb{dominant-baseline:middle}
+.art{display:block;width:100%;height:auto;max-height:110px}
+.cc .art{height:110px;max-height:none;margin:2px 0 4px}
+.pchips .chip{background:transparent;color:#fff;border-color:#d9727f}
+.pchips .chip[aria-pressed=true]{background:#fff;color:#7c1424;border-color:#fff}
+#pinfo{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+#pinfo h3{font-size:32px;color:var(--red)}
+.share{height:10px;background:var(--blush);border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.share i{display:block;height:100%;background:var(--red)}
+.hstats{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px;color:#f6dadd;margin-top:18px}
+.hstats b{font:700 22px "Zilla Slab",Georgia,serif;color:#fff;margin-right:4px}
+@media(max-width:860px){.mapg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#cow .lb{display:none}}
+</style>
+<section id="map" class="band">
+ <div class="wrap">
+  <h1>The Steak Atlas</h1>
+  <p class="lead">An encyclopedia of beef: every primal and cut, how to buy it, how to cook it, and what to make with it. Click any part of the steer to start.</p>
+  <div class="mapg">
+   <div>
+    <div class="chips ctry" id="ctry" role="group" aria-label="Butcher chart style"><button class="chip" data-ctry="us" aria-pressed="true">US chart</button><button class="chip" data-ctry="uk" aria-pressed="false">UK chart</button><button class="chip" data-ctry="fr" aria-pressed="false">French chart</button></div>
+    <p class="sm" id="cnote" style="color:#f6dadd;margin:8px 0 0"></p>
+    <div class="cowf">
+     <svg id="cow" viewBox="30 85 950 460" role="img" aria-label="Diagram of a steer divided into beef cuts"></svg>
+    </div>
+    <div class="chips pchips" id="pchips" role="group" aria-label="Choose a primal"></div>
+   </div>
+   <aside id="pinfo" aria-live="polite"></aside>
+  </div>
+  <div class="hstats" id="hstats"></div>
+ </div>
+</section>
+
+<style>
+.filt{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
+.filt label{flex:1 1 170px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
+.cc:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(80,10,20,.12)}
+.cch{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.cc h3{font-size:21px;margin:0}
+.pr{font-size:14px;color:var(--mute);margin:0}
+.money{color:var(--red);font-weight:700;letter-spacing:.05em}
+.star{border:0;background:none;font-size:22px;line-height:1;min-width:44px;min-height:44px;margin:-10px -10px 0 0;color:#c9b3b6}
+.star.on{color:#d4a017}
+.mt{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:center;gap:8px;font-size:13.5px;color:var(--mute)}
+.mt i{height:8px;background:var(--blush);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.mt b{display:block;height:100%;background:var(--red)}
+.ms{font-size:13.5px;margin:4px 0 0}
+.count{font-size:14px;color:var(--mute)}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+</style>
+<section id="cuts" class="band">
+ <div class="wrap">
+  <h2>Every cut, side by side</h2>
+  <p class="lead">Tenderness, flavor and marbling are rated 1 to 5; price runs from $ (bargain) to $$$$ (splurge). Tap a cut for its full profile, other names, and recipes.</p>
+  <div class="filt">
+   <label>Search<input id="cq" type="search" placeholder="e.g. bavette, onglet, zabuton"></label>
+   <label>Primal<select id="cp"><option value="">All primals</option></select></label>
+   <label>Cooking method<select id="cm"><option value="">Any method</option></select></label>
+   <label>Leanness<select id="cl"><option value="">Any</option><option value="lean">Lean or extra lean</option><option value="xl">Extra lean only</option></select></label>
+   <label>Sort by<select id="cs"><option value="n">Name</option><option value="t">Most tender</option><option value="f">Most flavor</option><option value="fat">Most marbling</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option></select></label>
+  </div>
+  <p class="count" id="ccount"></p>
+  <div class="grid g3" id="cgrid"></div>
+ </div>
+</section>
+
+
+
+<style>
+#vmfig{position:relative;min-height:440px}
+#vmfig svg{position:absolute;inset:0;width:100%;height:100%}
+#vmfig .dot{cursor:pointer;stroke:var(--bg);stroke-width:2}
+#vmfig .dot:hover,#vmfig .dot:focus{stroke:var(--ink);stroke-width:3}
+#vmfig text{font:13.5px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#vmtip{position:absolute;pointer-events:none;background:var(--char);color:#fff;padding:8px 10px;border-radius:8px;font-size:14px;max-width:220px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:8px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style>
+<section id="valuemap" class="band">
+ <div class="wrap">
+  <h2>The cut map: tenderness against flavor</h2>
+  <p class="lead">Every cut placed by how tender and how flavorful it is. Bigger dots are more marbled; color shows price. The best values sit top-right in the paler colors.</p>
+  <div class="box"><div id="vmfig"><svg id="vms" role="img" aria-label="Scatter chart of cuts by tenderness and flavor"></svg><div id="vmtip" hidden></div></div>
+  <div class="lg"><span><i style="background:#f0a3ad"></i>$ bargain</span><span><i style="background:#d9475d"></i>$$</span><span><i style="background:#9e1b2f"></i>$$$</span><span><i style="background:#3d0a12"></i>$$$$ splurge</span><span>Dot size: marbling</span></div></div>
+ </div>
+</section>
+
+<style>
+.cq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow b{display:block}
+.ybar{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
+.ybar span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden}
+@media(max-width:760px){.cq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="carcass" class="band">
+ <div class="wrap">
+  <h2>From carcass to plate</h2>
+  <p class="lead">How a whole steer is broken down: first into two sides, then quarters, then primals, subprimals and finally the cuts you buy.</p>
+  <div class="box"><h3>Where the weight goes</h3><p class="sm">A typical 1,300 lb grain-finished steer, approximate.</p>
+   <div class="ybar"><span style="width:44%;background:#9e1b2f">Retail cuts ~570 lb</span><span style="width:19%;background:#c96b7a">Fat & bone ~250 lb</span><span style="width:37%;background:#6b5a5d">Hide, organs, other ~480 lb</span></div>
+   <p class="sm">Hanging carcass weight is about 62% of live weight (~800 lb); roughly 70% of the carcass becomes retail cuts. Figures vary with breed, finish and trim.</p></div>
+  <div class="cq" id="carq" style="margin-top:16px"></div>
+ </div>
+</section>
+
+<style>
+.pst{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.pst .box h3{color:var(--red);display:flex;justify-content:space-between;align-items:baseline}
+.pcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pcuts button{border:0;background:none;padding:4px;border-radius:8px;cursor:pointer;font-size:13px;text-align:center;color:var(--ink)}
+.pcuts button:hover{background:var(--blush)}
+.pcuts .art{height:62px}
+</style>
+<section id="poster" class="band">
+ <div class="wrap">
+  <h2>The butcher's poster</h2>
+  <p class="lead">Every cut in the atlas on one wall chart, grouped by primal. Tap any cut for its full profile.</p><div class="trow" style="margin-bottom:14px"><button class="btn ghost dl" id="posterdl" hidden>Download poster (SVG)</button><span class="sm" id="posterm" style="align-self:center"></span></div>
+  <div class="pst" id="pst"></div>
+ </div>
+</section>
+<style>
+.cmpsel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+#cmpt td{min-width:150px}
+#cmpt th:first-child,#cmpt td:first-child{min-width:110px;color:var(--mute);font-weight:600;font-size:14px}
+@media(max-width:600px){.cmpsel{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="compare" class="band alt">
+ <div class="wrap">
+  <h2>Compare cuts side by side</h2>
+  <p class="lead">Pick up to three cuts to weigh tenderness, flavor, price and how to cook them.</p>
+  <div class="cmpsel"><label>Cut 1<select id="k1"></select></label><label>Cut 2<select id="k2"></select></label><label>Cut 3<select id="k3"></select></label></div>
+  <div class="scroll box" style="padding:6px 12px"><table id="cmpt"></table></div>
+ </div>
+</section>
+<style>
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px}
+.fq{display:grid;gap:14px}
+.res{display:grid;gap:10px}
+.ri{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.ri .rk{font:700 26px "Zilla Slab",Georgia,serif;color:var(--red);width:1.4em}
+.ri h4{margin:0}
+.ri p{margin:0;font-size:14px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="finder" class="band alt">
+ <div class="wrap">
+  <h2>Cut finder</h2>
+  <p class="lead">Tell it what matters tonight and it ranks every cut.</p>
+  <div class="fgrid">
+   <div class="box fq">
+    <div><b>What matters most?</b><div class="seg" id="fpri" role="group"><button class="chip" aria-pressed="true" data-v="bal">Balanced</button><button class="chip" aria-pressed="false" data-v="t">Tenderness</button><button class="chip" aria-pressed="false" data-v="f">Big flavor</button><button class="chip" aria-pressed="false" data-v="lean">Lean</button></div></div>
+    <div><b>Budget</b><div class="seg" id="fbud" role="group"><button class="chip" aria-pressed="false" data-v="1">$</button><button class="chip" aria-pressed="true" data-v="2">Up to $$</button><button class="chip" aria-pressed="false" data-v="3">Up to $$$</button><button class="chip" aria-pressed="false" data-v="4">Any</button></div></div>
+    <div><b>How will you cook?</b><div class="seg" id="fmet" role="group"><button class="chip" aria-pressed="true" data-v="any">Any</button><button class="chip" aria-pressed="false" data-v="g">Grill</button><button class="chip" aria-pressed="false" data-v="p">Pan</button><button class="chip" aria-pressed="false" data-v="s">Sous vide</button><button class="chip" aria-pressed="false" data-v="slow">Smoke or braise</button></div></div>
+   </div>
+   <div class="res" id="fres"></div>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.qz{max-width:760px}
+.qopts{display:grid;gap:8px;margin:14px 0}
+.qopts button{min-height:48px;text-align:left;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.qopts button.ok{background:#1f7a4a;color:#fff;border-color:#1f7a4a}
+.qopts button.no{background:#9e1b2f;color:#fff;border-color:#9e1b2f}
+.qbar{height:8px;background:var(--blush);border-radius:5px;overflow:hidden;margin:10px 0 16px}
+.qbar i{display:block;height:100%;background:var(--red)}
+</style>
+<section id="quiz" class="band">
+ <div class="wrap">
+  <h2>Test your steak knowledge</h2>
+  <p class="lead">Ten questions drawn from the atlas. A new mix every round.</p>
+  <div class="box qz" id="qz" aria-live="polite"></div>
+ </div>
+</section>
+<style>
+.dgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.dc{text-align:center}
+.dc svg{width:100%;height:auto;display:block}
+.dc h4{margin:6px 0 2px;font-size:18px}
+.dc .tp{font:700 24px "Zilla Slab",Georgia,serif;color:var(--red)}
+.dc p{font-size:13.5px;color:var(--mute);margin:0}
+@media(max-width:900px){.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="doneness" class="band">
+ <div class="wrap">
+  <h2>Doneness: pull it 5°F early</h2>
+  <p class="lead">Steaks keep cooking after they leave the heat. Pull at the first number; it coasts to the second as it rests. Use an instant-read thermometer in the thickest part, from the side.</p>
+  <div class="dgrid" id="dgrid"></div>
+  <div class="scroll" style="margin-top:24px"><table class="stack" id="dtab"></table></div>
+  <p class="sm" style="margin-top:10px">USDA recommends cooking whole beef steaks and roasts to 145°F (63°C) with a 3-minute rest, and ground beef to 160°F (71°C). Sous vide bath temperatures are the final temperature, since the steak cannot overshoot.</p>
+ </div>
+</section>
+
+
+<style>
+.simg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+#simsvg{width:100%;height:auto;display:block}
+.simv{font:700 clamp(40px,6vw,64px) "Zilla Slab",Georgia,serif;color:var(--red);line-height:1}
+input[type=range]{width:100%;accent-color:#9e1b2f;height:44px}
+@media(max-width:760px){.simg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="simulator" class="band">
+ <div class="wrap">
+  <h2>Doneness simulator</h2>
+  <p class="lead">Drag the center temperature and switch the method to see why the reverse sear and sous vide give edge-to-edge color, while a hot pan leaves a grey band.</p>
+  <div class="simg">
+   <div class="box"><svg id="simsvg" viewBox="0 0 400 230" role="img" aria-label="Cross-section of a steak at the chosen temperature"></svg><p class="sm" style="text-align:center;margin:4px 0 0">Cross-section of a 1.5 in steak</p></div>
+   <div>
+    <div class="simv" id="simt"></div><p id="siml" style="font-size:18px;font-weight:600;margin:6px 0"></p>
+    <label>Center temperature<input type="range" id="simr" min="100" max="170" value="132"></label>
+    <div class="seg" id="simm" role="group" style="margin-top:8px"><button class="chip" data-m="pan" aria-pressed="true">Hot pan</button><button class="chip" data-m="rev" aria-pressed="false">Reverse sear</button><button class="chip" data-m="sv" aria-pressed="false">Sous vide + sear</button></div>
+    <p class="sm" id="simd" style="margin-top:12px"></p>
+   </div>
+  </div>
+ </div>
+</section>
+<style>
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+.cin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cout .big{display:flex;flex-wrap:wrap;gap:12px 28px;margin-bottom:12px}
+.cout .big div{display:grid}
+.cout .big b{font:700 clamp(30px,4vw,44px) "Zilla Slab",Georgia,serif;color:var(--red);line-height:1}
+.cout .big span{font-size:13.5px;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.steps li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:10px;background:var(--blush)}
+.steps li.cur{background:var(--char);color:#fff}
+.steps li.done{opacity:.5;text-decoration:line-through}
+.timer{font:700 clamp(48px,8vw,76px) "Zilla Slab",Georgia,serif;font-variant-numeric:tabular-nums;line-height:1;margin:6px 0}
+.trow{display:flex;flex-wrap:wrap;gap:8px}
+.note{font-size:14px;padding:10px 12px;border-left:4px solid var(--red);background:var(--blush);border-radius:0 8px 8px 0}
+@media(max-width:820px){.cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cook" class="band alt">
+ <div class="wrap">
+  <h2>Cook calculator and timer</h2>
+  <p class="lead">Estimated times for a typical steak. Every grill and pan differs, so treat times as a guide and the thermometer as the judge.</p>
+  <div class="cg">
+   <div class="box">
+    <div class="cin">
+     <label>Thickness<select id="cth"></select></label>
+     <label>Doneness<select id="cdn"></select></label>
+     <label>Method<select id="cme"><option value="pan">Pan-sear</option><option value="grill">Grill, direct heat</option><option value="broil">Broiler</option><option value="reverse">Reverse sear</option><option value="sv">Sous vide</option></select></label>
+     <label>Starting from<select id="cst"><option value="fridge">Fridge</option><option value="room">Room temp (1 h out)</option><option value="frozen">Frozen</option></select></label>
+     <label>Heat source<select id="chs"><option value="1">Charcoal</option><option value="1.08">Gas grill</option><option value="0.95">Cast iron / induction</option><option value="1.15">Electric coil</option></select></label>
+     <label>Lid (grill)<select id="clid"><option value="1">Open</option><option value="0.88">Closed</option></select></label>
+     <label>Conditions<select id="ccond"><option value="1">Normal</option><option value="1.15">Cold or windy outside</option></select></label>
+     <label>Saved setups<select id="cpre"><option value="">Load a saved setup…</option></select></label>
+    </div>
+    <div class="trow" style="margin-top:12px"><button class="btn ghost" id="csave">Save this setup</button></div>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Measure thickness on screen</summary>
+     <p class="sm">First calibrate: drag the slider until the box matches the long side of a bank card (3.37 in / 85.6 mm). Then hold the steak's edge against the ruler.</p>
+     <label>Calibrate<input type="range" id="rcal" min="200" max="500" value="324"></label>
+     <div id="rcard" style="height:54px;border:3px dashed var(--red);border-radius:8px;margin:6px 0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute)">bank card width</div>
+     <div id="ruler" style="position:relative;height:60px;border-bottom:3px solid var(--ink);margin-top:10px;overflow:hidden"></div></details>
+    <div class="cout" style="margin-top:18px" id="cout"></div>
+   </div>
+   <div class="box">
+    <h3>Timer</h3>
+    <p class="sm" id="tlab">Load a plan from the calculator, or start a quick timer.</p>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center"><div class="timer" id="tclock">0:00</div><div><svg id="spy" viewBox="0 0 400 230" style="width:100%;height:auto;display:block" role="img" aria-label="Steak spy: estimated inside of the steak"></svg><p class="sm" id="spyl" style="margin:0;text-align:center">Steak spy</p></div></div>
+    <ul class="steps" id="tsteps"></ul>
+    <div class="trow"><button class="btn" id="tgo">Start</button><button class="btn ghost" id="tnext">Next step</button><button class="btn ghost" id="treset">Reset</button></div>
+    <div class="trow" style="margin-top:10px"><button class="chip" data-q="60">1 min</button><button class="chip" data-q="180">3 min</button><button class="chip" data-q="300">Rest 5 min</button><button class="chip" data-q="600">Rest 10 min</button></div>
+    <p class="sm" style="margin-top:10px">A short tone plays at each step change.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+
+<style>
+.tkg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:22px}
+#tkfig{position:relative;min-height:320px}#tkfig svg{position:absolute;inset:0;width:100%;height:100%}
+#tkfig text{font:13.5px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.eta{font:700 clamp(36px,5vw,56px) "Zilla Slab",Georgia,serif;color:var(--red);line-height:1}
+@media(max-width:820px){.tkg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tracker" class="band">
+ <div class="wrap">
+  <h2>Live cook tracker</h2>
+  <p class="lead">Smart-thermometer guidance with any thermometer: enter readings as you cook and it learns how fast your steak is heating, predicts when to pull it, alerts you, then times the rest and saves the cook with its graph.</p>
+  <div class="tkg">
+   <div class="box">
+    <div class="cv"><label>Cut<select id="tkc"></select></label><label>Target<select id="tkd"></select></label><label>Cooker temperature <span class="tku"></span><input id="tka" type="number" value="250"></label><label>Probe reading <span class="tku"></span><input id="tkr" type="number" placeholder="e.g. 95"></label></div>
+    <label style="margin-top:10px">Cook program<select id="tkp"><option value="">Single target (doneness)</option><option value="brisket">Texas brisket: smoke, wrap, rest</option><option value="ribs">Beef plate ribs</option><option value="chuck">Pulled chuck roast</option><option value="prime">Prime rib: low roast, rest, blast</option><option value="tri">Tri-tip: smoke then sear</option></select></label>
+    <ol class="steps" id="tkstages" style="margin-top:10px"></ol><button class="btn ghost" id="tknext" hidden>Next stage</button>
+    <div class="trow" style="margin-top:10px"><button class="btn" id="tkadd">Add reading</button><button class="btn ghost" id="tkpull">Pulled: start rest</button></div>
+    <div class="trow" style="margin-top:8px"><button class="btn ghost" id="tksave">Save to cook log</button><button class="btn ghost" id="tknew">New cook</button></div>
+    <p class="sm" id="tkmsg" style="margin-top:10px"></p>
+    <ul class="sl" id="tkl" style="max-height:180px;overflow:auto"></ul>
+   </div>
+   <div class="box"><div style="display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end"><div><div class="eta" id="tketa">–</div><span class="sm" id="tketal">time to pull</span></div><div><div class="eta" id="tkpt" style="font-size:32px"></div><span class="sm">pull at</span></div></div>
+    <p id="tkst" style="font-weight:600;margin:10px 0 6px"></p><div id="tkfig"><svg id="tkg" role="img" aria-label="Temperature over time"></svg></div></div>
+  </div>
+ </div>
+</section>
+<style>
+.gmrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.5fr) auto;gap:8px;align-items:end;margin-bottom:8px}
+.ev{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:8px 12px;border-radius:10px;background:var(--blush);margin-bottom:6px}
+.ev b{font-variant-numeric:tabular-nums}
+.ev.cur{background:var(--char);color:#fff}.ev.past{opacity:.45}
+@media(max-width:600px){.gmrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<section id="grillmaster" class="band">
+ <div class="wrap">
+  <h2>Grill master: cook several steaks at once</h2>
+  <p class="lead">Different thicknesses and doneness for everyone? Add each steak and get a single schedule so they all come off together.</p>
+  <div class="cg">
+   <div class="box"><div id="gml"></div><div class="trow" style="margin-top:8px"><button class="btn ghost" id="gmadd">Add a steak</button><select id="gmmeth" aria-label="Heat"><option value="1">Pan or grill, direct</option><option value="1.15">Broiler</option></select></div><p class="sm" style="margin-top:8px">Sample guests shown; edit names and steaks freely.</p></div>
+   <div class="box"><h3>Schedule</h3><div class="timer" id="gmclock">0:00</div><p class="sm" id="gmnow"></p><div id="gmev"></div><div class="trow"><button class="btn" id="gmgo">Start cooking</button><button class="btn ghost" id="gmrs">Reset</button></div></div>
+  </div>
+ </div>
+</section>
+<style>
+.mcard h3{color:var(--red)}
+.mcard ol{padding-left:1.2em;margin:0 0 10px}
+.mcard li{margin-bottom:4px}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px}
+.pc div{background:var(--blush);border-radius:8px;padding:8px 10px}
+</style>
+<section id="methods" class="band">
+ <div class="wrap">
+  <h2>Twelve ways to cook a steak</h2>
+  <p class="lead">Match the method to the cut: tender cuts want fast, high heat; tough, collagen-rich cuts want time and moisture.</p>
+  <div class="grid g2" id="mgrid"></div>
+ </div>
+</section>
+
+
+<style>
+.chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+</style>
+<section id="charts" class="band alt">
+ <div class="wrap">
+  <h2>Cooking charts</h2>
+  <p class="lead">Quick-reference times and temperatures. All times are estimates; your thermometer has the final word.</p>
+  <div class="chg">
+   <div class="box"><h3>Grilling or pan-searing: minutes per side</h3><p class="sm">Direct high heat, steak straight from the fridge. Flip once.</p><div class="scroll"><table id="chgrill"></table></div></div>
+   <div class="box"><h3>Grill heat: the hand test</h3><p class="sm">Hold your palm 5 in above the grate and count until it's too hot.</p><div class="scroll"><table class="stack" id="chhand"></table></div></div>
+   <div class="box"><h3>Smoking chart</h3><div class="scroll"><table class="stack" id="chsmoke"></table></div></div>
+   <div class="box"><h3>Roasting chart</h3><div class="scroll"><table class="stack" id="chroast"></table></div></div>
+   <div class="box"><h3>Sous vide: long cooks and tough cuts</h3><div class="scroll"><table class="stack" id="chsv"></table></div></div>
+   <div class="box"><h3>Smoking woods for beef</h3><div class="scroll"><table class="stack" id="chwood"></table></div></div>
+  </div>
+ </div>
+</section>
+<style>
+.rc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.rc:hover{box-shadow:0 8px 20px rgba(80,10,20,.12)}
+.rc .rh{background:var(--band);color:#fff;padding:16px;min-height:96px;display:flex;justify-content:space-between;gap:8px}
+.rc .rh h3{color:#fff;font-size:21px;margin:0}
+.rc .rh .star{color:#f2c7cd}
+.rc .rh .star.on{color:#ffd45a}
+.rc .ra{background:var(--blush);padding:8px 30px}.rc .ra .art{height:96px}
+.rc .rb{padding:12px 16px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+</style>
+<section id="recipes" class="band alt">
+ <div class="wrap">
+  <h2>Steak recipes from around the world</h2>
+  <p class="lead">Each recipe scales to your number of servings, converts temperatures, and can send its ingredients to your shopping list.</p>
+  <div class="filt">
+   <label>Search<input id="rq" type="search" placeholder="e.g. tartare, korean, brisket"></label>
+   <label>Cuisine<select id="rcu"><option value="">All cuisines</option></select></label>
+   <label>Cut<select id="rct"><option value="">Any cut</option></select></label>
+   <label>Tag<select id="rtag"><option value="">Any</option></select></label>
+   <label>Difficulty<select id="rlv"><option value="">Any</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+   <label>Time<select id="rti"><option value="9999">Any time</option><option value="30">30 min or less</option><option value="60">1 hour or less</option><option value="240">4 hours or less</option></select></label>
+  </div>
+  <p class="count" id="rcount"></p>
+  <div class="grid g3" id="rgrid"></div>
+ </div>
+</section>
+
+
+<section id="pantry" class="band">
+ <div class="wrap">
+  <h2>What can I make?</h2>
+  <p class="lead">Tell it what's in your fridge and pantry. It ranks every recipe by how much you already have, ignoring salt, pepper and oil, and adds the missing items to your list.</p>
+  <form id="pf" class="trow"><input type="text" id="pi" placeholder="Add an ingredient, e.g. flank steak" style="flex:1 1 260px" aria-label="Ingredient you have"><button class="btn">Add</button><button type="button" class="btn ghost" id="pclr">Clear</button></form>
+  <div class="chips" id="phave" style="margin:12px 0"></div>
+  <div class="grid g3" id="pres"></div>
+ </div>
+</section>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.sc h4{color:var(--red);margin-bottom:2px}
+.sc p{font-size:14.5px;margin:0 0 6px}
+.sc .k{font-size:13.5px;color:var(--mute)}
+</style>
+<section id="sauces" class="band">
+ <div class="wrap">
+  <h2>Sauces, butters, rubs and marinades</h2>
+  <p class="lead">A great steak needs only salt. These are for when you want more.</p>
+  <div class="tabs" id="stabs" role="group"></div>
+  <div class="grid g3" id="sgrid"></div>
+ </div>
+</section>
+
+<style>
+.pg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px}
+.sides h4{margin:12px 0 6px}
+@media(max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pairing" class="band alt">
+ <div class="wrap">
+  <h2>What to drink and serve alongside</h2>
+  <div class="pg">
+   <div class="box"><h3>Drink pairings</h3><p class="sm">Fatty cuts love tannin; lean cuts want softer reds; spicy marinades like fruit-forward wines.</p><div class="scroll"><table class="stack" id="ptab"></table></div></div>
+   <div class="box sides" id="sides"><h3>Steakhouse sides</h3></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.bms{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0}
+.bms figure{margin:0;text-align:center;font-size:13.5px}
+.bms svg{width:100%;height:auto;border-radius:10px;display:block}
+.bms b{display:block;font-size:14px}
+@media(max-width:600px){.bms{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section id="grading" class="band">
+ <div class="wrap">
+  <h2>Marbling and grading systems</h2>
+  <p class="lead">Grades mostly measure marbling: the white flecks of fat inside the muscle that melt into flavor and juiciness. The Japanese Beef Marbling Standard (BMS) runs from 1 to 12.</p>
+  <div class="bms" id="bms"></div>
+  <p class="sm">Approximate equivalents: USDA Select about BMS 1–2, Choice about 2–4, Prime about 4–7. Japanese A5 requires BMS 8–12.</p>
+  <div class="grid g2" id="ggrid" style="margin-top:18px"></div>
+ </div>
+</section>
+
+<section id="breeds" class="band alt">
+ <div class="wrap">
+  <h2>Breeds and famous beef</h2>
+  <p class="lead">Breed, feed and age shape flavor as much as the cut. Grain-finished cattle marble more; grass-fed beef is leaner, with yellower fat and a mineral taste.</p>
+  <div class="grid g3" id="bgrid"></div>
+ </div>
+</section>
+
+<style>
+.atl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:20px 0;position:relative}
+.atl div{padding:28px 10px 0;position:relative;border-top:6px solid var(--red)}
+.atl div:nth-child(n+4){border-top-color:#5c0f1b}
+.atl div::before{content:"";position:absolute;top:-13px;left:10px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid currentColor;color:var(--red)}
+.atl b{font:700 20px "Zilla Slab",Georgia,serif;display:block}
+.atl p{font-size:14px;color:var(--mute)}
+@media(max-width:760px){.atl{grid-template-columns:minmax(0,1fr)}.atl div{border-top:0;border-left:6px solid var(--red);padding:4px 0 10px 24px}.atl div::before{top:6px;left:-13px}}
+</style>
+<section id="aging" class="band">
+ <div class="wrap">
+  <h2>Aging: time is an ingredient</h2>
+  <p class="lead">Aging lets the meat's own enzymes break down muscle fibers. Dry aging also evaporates water, concentrating flavor and adding nutty, funky notes.</p>
+  <div class="atl" id="atl"></div>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th></th><th>Dry aging</th><th>Wet aging</th></tr></thead>
+   <tbody>
+    <tr><td data-l="">How</td><td data-l="Dry aging">Unwrapped on racks at about 34–38°F, 75–85% humidity, steady airflow</td><td data-l="Wet aging">Vacuum-sealed in its own juices, refrigerated</td></tr>
+    <tr><td data-l="">Typical time</td><td data-l="Dry aging">21–60 days, sometimes 120+</td><td data-l="Wet aging">7–28 days, often during shipping</td></tr>
+    <tr><td data-l="">Flavor</td><td data-l="Dry aging">Concentrated, beefy, nutty, blue-cheese notes</td><td data-l="Wet aging">Clean, bright, slightly metallic</td></tr>
+    <tr><td data-l="">Weight loss</td><td data-l="Dry aging">About 15–35% after evaporation and trimming the crust</td><td data-l="Wet aging">Minimal</td></tr>
+    <tr><td data-l="">Cost</td><td data-l="Dry aging">Higher</td><td data-l="Wet aging">Standard supermarket beef</td></tr>
+    <tr><td data-l="">At home</td><td data-l="Dry aging">Dedicated aging fridge, or breathable dry-aging bags; not on an open plate in a home fridge</td><td data-l="Wet aging">Leave sealed primal in the fridge until its use-by date</td></tr>
+   </tbody></table></div>
+  <p class="sm" style="margin-top:10px">Also worth knowing: koji aging (rubbing with koji mold for about 2–3 days mimics weeks of dry aging) and fat or tallow aging, a newer specialty technique.</p>
+ </div>
+</section>
+
+<style>
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.bg ul{padding-left:1.1em;margin:0}
+.bg li{margin-bottom:5px}
+.tool2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.outv{font:700 28px "Zilla Slab",Georgia,serif;color:var(--red)}
+.grain svg{width:100%;height:auto;display:block}
+</style>
+<section id="buying" class="band alt">
+ <div class="wrap">
+  <h2>Buying, storing and food safety</h2>
+  <div class="bg">
+   <div class="box"><h3>What to look for</h3><ul>
+    <li>Bright cherry red. Vacuum-packed beef looks purple until it meets air; that is normal.</li>
+    <li>Fine, evenly spread white marbling, not one thick vein.</li>
+    <li>Firm, white to creamy fat. Yellowish fat usually means grass-fed, not old.</li>
+    <li>Even thickness, at least 1 inch, so it can crust without overcooking.</li>
+    <li>Little liquid in the tray and a firm, not slimy, surface.</li>
+    <li>Ask the butcher for custom thickness or a whole subprimal to cut yourself.</li>
+   </ul></div>
+   <div class="box"><h3>Party planner</h3>
+    <div class="tool2"><label>Guests<input id="pg" type="number" min="1" max="200" value="6"></label><label>Appetite<select id="pa"><option value="6">Light (6 oz)</option><option value="8" selected>Normal (8 oz)</option><option value="12">Hearty (12 oz)</option></select></label><label>Cut style<select id="pb"><option value="1">Boneless</option><option value="1.6">Bone-in</option><option value="1.45">Whole brisket (raw weight)</option></select></label></div>
+    <div class="outv" id="pout"></div><p class="sm">Raw weight to buy. Bone-in and brisket allow for bone, trim and cooking loss.</p>
+   </div>
+   <div class="box"><h3>Dry-brine salt calculator</h3>
+    <div class="tool2"><label>Steak weight<input id="sw" type="number" min="1" value="16"></label><label>Unit<select id="su"><option value="28.35">oz</option><option value="453.6">lb</option><option value="1">g</option></select></label></div>
+    <div class="outv" id="sout"></div><p class="sm" id="sout2"></p>
+   </div>
+   <div class="box"><h3>Storage</h3><table>
+    <tr><td>Raw steaks, fridge (≤40°F)</td><td class="n">3–5 days</td></tr>
+    <tr><td>Ground beef, fridge</td><td class="n">1–2 days</td></tr>
+    <tr><td>Vacuum-sealed, fridge</td><td class="n">Until use-by</td></tr>
+    <tr><td>Steaks, freezer (0°F)</td><td class="n">4–12 months for quality</td></tr>
+    <tr><td>Cooked leftovers, fridge</td><td class="n">3–4 days</td></tr></table>
+    <p class="sm" style="margin-top:8px">Frozen beef stays safe indefinitely at 0°F; quality fades over time. Vacuum-seal to prevent freezer burn.</p></div>
+   <div class="box"><h3>Thawing</h3><ul>
+    <li><b>Fridge:</b> best. About 24 hours per 4–5 lb; steaks overnight.</li>
+    <li><b>Cold water:</b> sealed bag in cold water, change every 30 minutes; about 30 minutes per lb. Cook right away.</li>
+    <li><b>From frozen:</b> sear, then finish in a low oven (see FAQ).</li>
+    <li><b>Never</b> thaw on the counter or in warm water.</li></ul></div>
+   <div class="box"><h3>Food safety</h3><ul>
+    <li>USDA minimum for whole steaks and roasts: 145°F with a 3-minute rest.</li>
+    <li>Ground beef and burgers: 160°F.</li>
+    <li>Mechanically tenderized or injected steaks: cook to 145°F, since surface bacteria can be pushed inside.</li>
+    <li>Use separate boards and wash hands after handling raw meat.</li>
+    <li>Rare steak and tartare carry risk; higher for children, pregnant people, older adults and the immunocompromised.</li></ul></div>
+   <div class="box grain"><h3>Slicing against the grain</h3>
+    <svg viewBox="0 0 320 175" role="img" aria-label="Muscle fibers run left to right; dashed knife lines cut across them"><defs /> <path d="M14 80C14 61.3 17.3 39.7 40 30C62.7 20.3 111.7 21.3 150 22C188.3 22.7 246.7 22.7 270 34C293.3 45.3 290 72.3 290 90C290 107.7 293.3 130 270 140C246.7 150 188.3 149.7 150 150C111.7 150.3 62.7 153.7 40 142C17.3 130.3 14 98.7 14 80Z" fill="#7a1424" transform="translate(0 10)" stroke="#5e1220" stroke-width="5" stroke-linejoin="round" /> <path d="M14 80C14 61.3 17.3 39.7 40 30C62.7 20.3 111.7 21.3 150 22C188.3 22.7 246.7 22.7 270 34C293.3 45.3 290 72.3 290 90C290 107.7 293.3 130 270 140C246.7 150 188.3 149.7 150 150C111.7 150.3 62.7 153.7 40 142C17.3 130.3 14 98.7 14 80Z" fill="#c43a50" stroke="#5e1220" stroke-width="5" stroke-linejoin="round" /> <path d="M 76.3 22.9 C 68.5 23.5 61.3 24.4 54.8 25.7 L 234.2 25.7 C 220.9 24.2 206.2 23.4 191.6 22.9 L 76.3 22.9 z M 36.1 31.9 C 34.5 32.8 33 33.7 31.7 34.7 L 271.2 34.7 C 270.8 34.5 270.4 34.2 270 34 C 268.5 33.2 266.7 32.6 264.9 31.9 L 36.1 31.9 z M 25 40.9 C 24.2 41.8 23.5 42.7 22.8 43.7 L 281.9 43.7 C 281.2 42.7 280.4 41.8 279.5 40.9 L 25 40.9 z M 19.3 49.9 C 18.9 50.8 18.5 51.8 18.1 52.7 L 286.8 52.7 C 286.4 51.7 286 50.8 285.6 49.9 L 19.3 49.9 z M 16.2 58.9 C 15.9 59.8 15.7 60.8 15.5 61.7 L 289.1 61.7 C 288.9 60.8 288.8 59.8 288.6 58.9 L 16.2 58.9 z M 14.6 67.9 C 14.5 68.8 14.4 69.8 14.3 70.7 L 290 70.7 C 290 69.8 289.9 68.8 289.8 67.9 L 14.6 67.9 z M 14.1 76.9 C 14.1 77.8 14 78.8 14 79.7 L 290.1 79.7 C 290.1 78.8 290.1 77.8 290.1 76.9 L 14.1 76.9 z M 14.1 85.9 C 14.2 86.8 14.2 87.7 14.3 88.7 L 290 88.7 C 290 87.8 290 86.8 290.1 85.9 L 14.1 85.9 z M 14.8 94.9 C 14.9 95.8 15 96.8 15.1 97.7 L 290.1 97.7 C 290.1 96.8 290.1 95.8 290.1 94.9 L 14.8 94.9 z M 16.1 103.9 C 16.3 104.8 16.5 105.8 16.7 106.7 L 290.1 106.7 C 290.1 105.8 290.1 104.8 290.2 103.9 L 16.1 103.9 z M 18.3 112.9 C 18.6 113.8 18.9 114.8 19.2 115.7 L 289.2 115.7 C 289.3 114.8 289.5 113.8 289.6 112.9 L 18.3 112.9 z M 21.7 121.9 C 22.1 122.9 22.6 123.8 23.1 124.7 L 286.4 124.7 C 286.9 123.8 287.2 122.8 287.6 121.9 L 21.7 121.9 z M 27.1 130.9 C 27.8 131.9 28.5 132.8 29.3 133.7 L 279.9 133.7 C 280.9 132.8 281.8 131.9 282.6 130.9 L 27.1 130.9 z M 36.5 139.9 C 37.6 140.6 38.8 141.4 40 142 C 40.5 142.3 41.1 142.5 41.6 142.7 L 261.8 142.7 C 264.9 141.9 267.6 141 270 140 C 270.1 140 270.1 139.9 270.2 139.9 L 36.5 139.9 z M 66.4 148.9 C 91 151.9 123.1 150.2 150 150 C 167.4 149.9 188.8 149.8 209.3 148.9 L 66.4 148.9 z" fill="#f4b9c0" opacity=".85" /> <path d="M100 6V166" stroke="#241a1c" stroke-width="4" stroke-dasharray="9 7" /> <path d="M150 6V166" stroke="#241a1c" stroke-width="4" stroke-dasharray="9 7" /> <path d="M200 6V166" stroke="#241a1c" stroke-width="4" stroke-dasharray="9 7" /> <path d="M250 6V166" stroke="#241a1c" stroke-width="4" stroke-dasharray="9 7" /> <path d="M262 2L300 2C306 2 306 10 300 12L262 16Z" fill="#cfd6db" stroke="#241a1c" stroke-width="3" /> <path d="M300 4L318 4L318 12L300 12Z" fill="#241a1c" /></svg>
+    <p class="sm" style="margin-top:8px">Pink lines are muscle fibers; dashed lines are your knife. Cutting across them leaves short fibers that are easy to chew. Crucial for skirt, flank, hanger, tri-tip and brisket.</p></div>
+   <div class="box"><h3>Grass-fed vs grain-finished</h3><table>
+    <tr><th></th><th>Grass-fed</th><th>Grain-finished</th></tr>
+    <tr><td>Marbling</td><td>Lower</td><td>Higher</td></tr>
+    <tr><td>Fat color</td><td>Yellowish</td><td>White</td></tr>
+    <tr><td>Flavor</td><td>Mineral, grassy</td><td>Rich, buttery</td></tr>
+    <tr><td>Cooking</td><td>Cooks faster; aim rarer</td><td>More forgiving</td></tr></table></div>
+  </div>
+ </div>
+</section>
+
+
+<section id="troubleshoot" class="band">
+ <div class="wrap">
+  <h2>Troubleshooting</h2>
+  <p class="lead">What went wrong and how to fix it next time.</p>
+  <div class="scroll box" style="padding:6px 12px"><table class="stack" id="trt"></table></div>
+  <h3 style="margin-top:32px">Myths and facts</h3>
+  <div class="grid g2" id="myl"></div>
+ </div>
+</section>
+
+<style>
+.bt details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:10px;background:var(--card)}
+.bt summary{font-weight:700;min-height:48px;display:flex;align-items:center;cursor:pointer}
+.bt ol{margin:0 0 14px}
+</style>
+<section id="guides" class="band alt">
+ <div class="wrap">
+  <h2>Guides from the butcher's counter</h2>
+  <div class="grid g2">
+   <div class="bt"><h3>Butchery how-tos</h3><div id="btl"></div></div>
+   <div class="box"><h3>Label decoder</h3><table id="lblt"></table></div>
+   <div class="box"><h3>Cooking A5 wagyu</h3><ul id="wgl"></ul></div>
+   <div class="box"><h3>Using a thermometer</h3><ul id="thl"></ul></div>
+   <div class="box"><h3>Leftover steak ideas</h3><ul id="lol"></ul></div>
+   <div class="box"><h3>Buying responsibly</h3><ul id="sol"></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+</style>
+<section id="calcs" class="band">
+ <div class="wrap">
+  <h2>Kitchen calculators</h2>
+  <div class="grid g2">
+   <div class="box"><h3>True cost per serving</h3>
+    <div class="cv"><label>Price<input id="xp" type="number" min="0" step="0.01" value="18.99"></label><label>Per<select id="xu"><option value="1">lb</option><option value="2.2046">kg</option></select></label>
+    <label>Cut<select id="xc"><option value="0">Boneless steak</option><option value="0.3">Bone-in steak</option><option value="0.12">Untrimmed tenderloin</option><option value="0.45">Whole brisket (after cook)</option><option value="0.15">Roast</option><option value="0.5">Short ribs / oxtail</option></select></label><label>Portion (oz cooked)<input id="xo" type="number" min="1" value="8"></label></div>
+    <div class="outv" id="xout" style="margin-top:10px"></div><p class="sm" id="xout2"></p></div>
+   <div class="box"><h3>Unit converter</h3>
+    <div class="cv"><label>Value<input id="uv" type="number" value="135"></label><label>Convert<select id="uk"><option value="fc">°F to °C</option><option value="cf">°C to °F</option><option value="og">oz to g</option><option value="go">g to oz</option><option value="lk">lb to kg</option><option value="kl">kg to lb</option><option value="ic">in to cm</option><option value="ci">cm to in</option></select></label></div>
+    <div class="outv" id="uout" style="margin-top:10px"></div><p class="sm">Handy for recipes from other countries.</p></div>
+   <div class="box"><h3>Thawing planner</h3>
+    <div class="cv"><label>Weight<input id="tw" type="number" min="0.1" step="0.1" value="1.5"></label><label>Unit<select id="twu"><option value="1">lb</option><option value="2.2046">kg</option></select></label><label>Method<select id="twm"><option value="f">Refrigerator</option><option value="w">Cold water</option></select></label><label>Shape<select id="tws"><option value="s">Steaks, separated</option><option value="r">Roast or brisket</option></select></label></div>
+    <div class="outv" id="twout" style="margin-top:10px"></div><p class="sm" id="twout2"></p></div>
+   <div class="box"><h3>Dry-aging estimator</h3>
+    <div class="cv"><label>Starting weight<input id="dw" type="number" min="1" value="12"></label><label>Unit<select id="dwu"><option>lb</option><option>kg</option></select></label><label>Days<input id="dd" type="number" min="7" max="180" value="45"></label><label>Start date<input id="dsd" type="date"></label></div>
+    <div class="outv" id="dout" style="margin-top:10px"></div><p class="sm" id="dout2"></p></div>
+  </div>
+ </div>
+</section>
+<section id="tools" class="band">
+ <div class="wrap">
+  <h2>Tools of the trade</h2>
+  <div class="grid g3" id="tgrid"></div>
+ </div>
+</section>
+
+<section id="nutrition" class="band alt">
+ <div class="wrap">
+  <h2>Nutrition per 100 g</h2>
+  <p class="lead">Beef is rich in protein, iron, zinc and vitamin B12. Leaner cuts carry about half the calories of the most marbled ones.</p>
+  <div class="scroll box" style="padding:6px 12px"><table id="ntab"></table></div>
+  <p class="sm" style="margin-top:10px">Approximate values for cooked beef, lean and fat, based on typical USDA FoodData Central figures; actual values vary by grade, trim and cooking. A5 wagyu shown raw.</p>
+ </div>
+</section>
+
+<section id="names" class="band">
+ <div class="wrap">
+  <h2>The same cut, around the world</h2>
+  <p class="lead">Butchery differs by country, so names rarely line up exactly. A “sirloin” in London is a strip in New York, and a “porterhouse” in Sydney has no bone.</p>
+  <div class="scroll box" style="padding:6px 12px"><table id="ntab2"></table></div>
+  <p class="sm" style="margin-top:10px">Japanese names are romanized. “Near” marks a close but not identical cut. A dash means no common equivalent.</p>
+ </div>
+</section>
+
+
+<style>
+.lad{list-style:none;padding:0;margin:0;position:relative}
+.lad li{display:grid;grid-template-columns:6.5em 18px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0}
+.lad b{font:700 20px "Zilla Slab",Georgia,serif;color:var(--red);text-align:right;white-space:nowrap}
+.lad i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line)}
+</style>
+<section id="science" class="band">
+ <div class="wrap">
+  <h2>The science of steak</h2>
+  <p class="lead">What actually happens inside a steak as it heats, and why the techniques in this atlas work.</p>
+  <div class="grid g2">
+   <div class="box"><h3>Temperature ladder</h3><ul class="lad" id="lad"></ul></div>
+   <div class="grid" id="scl" style="gap:12px"></div>
+  </div>
+ </div>
+</section>
+<style>
+.hl{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.hl li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hl b{font:700 22px "Zilla Slab",Georgia,serif;color:var(--red);white-space:nowrap}
+@media(max-width:520px){.hl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section id="history" class="band alt">
+ <div class="wrap">
+  <h2>A short history of steak</h2>
+  <ul class="hl" id="hlist"></ul>
+ </div>
+</section>
+
+
+<section id="cultures" class="band">
+ <div class="wrap">
+  <h2>Steak cultures of the world</h2>
+  <div class="grid g3" id="cul"></div>
+ </div>
+</section>
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 28px}
+.gl div{padding:10px 0;border-bottom:1px solid var(--line)}
+.gl dt{font-weight:700}
+.gl dd{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 14px}
+.letters .chip{min-width:40px;padding:6px 10px}
+</style>
+<section id="glossary" class="band">
+ <div class="wrap">
+  <h2>Glossary</h2>
+  <div class="filt" style="margin-bottom:0"><label>Find a term<input id="glq" type="search" placeholder="e.g. stall, deckle, Maillard"></label></div>
+  <div class="letters" id="gll"></div>
+  <dl class="gl" id="gldl"></dl>
+ </div>
+</section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;font-size:17px}
+.faq p{color:var(--mute);max-width:75ch}
+</style>
+<section id="faq" class="band alt">
+ <div class="wrap faq">
+  <h2>Frequently asked questions</h2>
+  <div id="faql"></div>
+ </div>
+</section>
+
+<style>
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.sl{list-style:none;padding:0;margin:0 0 12px}
+.sl li{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sl input{width:22px;height:22px;flex:none}
+.sl span{flex:1}
+.sl li.d span{text-decoration:line-through;color:var(--mute)}
+.x{border:0;background:none;min-width:44px;min-height:44px;color:var(--mute);font-size:20px}
+.lf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.lf .w{grid-column:1/-1}
+.rate{color:#d4a017;letter-spacing:2px;white-space:nowrap}
+</style>
+
+<style>
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.cs .box{padding:14px}
+.cs table{font-size:14px}.cs td{padding:4px 6px}
+</style>
+<section id="cheatsheet" class="band">
+ <div class="wrap">
+  <h2>Steak cheat sheet</h2>
+  <p class="lead">Everything that matters on one screen. Copy it into your notes, or print this page.</p>
+  <div class="cs" id="csb"></div>
+  <div class="trow" style="margin-top:14px"><button class="btn" id="csc">Copy cheat sheet</button><button class="btn ghost dl" id="csdl" hidden>Download</button><span class="sm" id="csm" style="align-self:center"></span></div>
+ </div>
+</section>
+<section id="kitchen" class="band">
+ <div class="wrap">
+  <h2>My kitchen</h2>
+  <p class="lead" id="syncst">Your favorites, shopping list and cook log are saved in this browser. Sign in to sync them across devices.</p>
+  <div class="kg">
+   <div class="box"><h3>Favorites</h3><div id="kfav"></div></div>
+   <div class="box"><h3>Shopping list</h3><label style="display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500;margin-bottom:6px"><input type="checkbox" id="shst" checked style="width:22px;height:22px"> Hide pantry staples</label><ul class="sl" id="kshop"></ul>
+    <form id="shopf" class="trow"><input type="text" id="shopi" placeholder="Add an item" style="flex:1" aria-label="Add an item"><button class="btn">Add</button></form>
+    <div class="trow" style="margin-top:10px"><button class="btn ghost" id="shopc">Copy list</button><button class="btn ghost dl" id="shopdl" hidden>Download</button><button class="btn ghost" id="shopx">Clear checked</button></div><p class="sm" id="shopm"></p></div>
+   <div class="box"><h3>Weekly meal planner</h3><div id="kplan"></div><div class="trow" style="margin-top:10px"><button class="btn ghost" id="planshop">Add week to shopping list</button><button class="btn ghost" id="planclr">Clear week</button><button class="btn ghost dl" id="planics" hidden>Add to calendar (.ics)</button></div><p class="sm" id="planm"></p></div>
+   <div class="box"><h3>Back up or move your data</h3><p class="sm">Copy your favorites, list, log, plan and notes to paste into another browser.</p><textarea id="bk" rows="4" style="width:100%" aria-label="Backup data"></textarea><div class="trow" style="margin-top:8px"><button class="btn ghost" id="bkc">Copy backup</button><button class="btn ghost" id="bki">Restore from text</button></div><p class="sm" id="bkm"></p></div>
+   <div class="box"><h3>Cook log</h3>
+    <form id="logf" class="lf">
+     <label>Date<input type="date" id="ld"></label>
+     <label>Cut<select id="lc"></select></label>
+     <label>Method<select id="lm"></select></label>
+     <label>Doneness<select id="ldn"></select></label>
+     <label>Rating<select id="lr"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></label>
+     <label class="w">Notes<input type="text" id="ln" placeholder="Thickness, pull temp, what you'd change"></label>
+     <button class="btn w">Save cook</button>
+    </form>
+    <div id="klog"></div><div class="trow" style="margin-top:8px"><button class="btn ghost dl" id="logdl" hidden>Download log (CSV)</button></div></div>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.ix{columns:4 220px;column-gap:28px}
+.ix h4{break-after:avoid;margin:14px 0 4px;color:var(--red)}
+.ix button{display:block;border:0;background:none;padding:3px 0;text-align:left;font-size:15px;color:var(--ink);cursor:pointer;min-height:32px}
+.ix button small{color:var(--mute)}
+.ix button:hover{color:var(--red);text-decoration:underline}
+</style>
+<section id="index" class="band">
+ <div class="wrap">
+  <h2>A–Z index</h2>
+  <p class="lead">Every cut, recipe, sauce, breed and term in the atlas.</p>
+  <div class="ix" id="ixl"></div>
+ </div>
+</section>
+<section id="resources" class="band alt">
+ <div class="wrap">
+  <h2>Further reading and resources</h2>
+  <div class="grid g3" id="resl"></div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--char);color:#d9c9cb;font-size:14px}
+footer a{color:#fff}
+.fg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+</style>
+<footer class="band">
+ <div class="wrap fg">
+  <div><b style="font:700 22px 'Zilla Slab',Georgia,serif;color:#fff">The Steak Atlas</b><p style="margin-top:6px;max-width:52ch">A free reference to beef cuts, cooking and recipes. Cooking times are estimates; always check with a thermometer. Nutrition and pricing are approximate.</p></div>
+  <div><a href="#map">Back to the cow map</a></div>
+ </div>
+</footer>
+
+
+<style>
+#cookm{position:fixed;inset:0;z-index:60;background:var(--char);color:#fff;display:flex;flex-direction:column;padding:max(4vh,16px) max(5vw,16px)}
+#cookm[hidden]{display:none}
+#cookm h2{color:#f6dadd;font-size:20px}
+#cmstep{font:500 clamp(22px,3.4vw,36px)/1.35 Inter,sans-serif;flex:1;display:flex;align-items:center;max-width:900px}
+#cmclock{font:700 48px "Zilla Slab",Georgia,serif;font-variant-numeric:tabular-nums}
+#cookm .btn.ghost{color:#fff;border-color:#fff}
+</style>
+<div id="cookm" hidden role="dialog" aria-modal="true" aria-label="Cook mode"><h2 id="cmtitle"></h2><p class="sm" id="cmcount" style="color:#d9c9cb"></p><div id="cmstep"></div><div class="trow" style="align-items:center"><button class="btn ghost" id="cmprev">Previous</button><button class="btn" id="cmnext">Next step</button><button class="btn ghost" id="cmtim" hidden></button><span id="cmclock"></span><button class="btn ghost" id="cmspk" aria-pressed="false">Read aloud: off</button><button class="btn ghost" id="cmmic" hidden aria-pressed="false">Voice control: off</button><button class="btn ghost" id="cming">Ingredients</button><button class="btn ghost" id="cmx" style="margin-left:auto">Exit cook mode</button></div><div id="cmingl" hidden style="background:#3a2d30;border-radius:12px;padding:12px 16px;margin-top:12px;max-height:40vh;overflow:auto"></div><p class="sm" id="cmwl" style="color:#d9c9cb;margin-top:8px"></p><div hidden></div></div>
+
+<style>
+#askbtn{position:fixed;right:18px;bottom:18px;z-index:40;min-height:52px;padding:0 22px;border-radius:999px;border:0;background:var(--char);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px}
+#askbtn svg{width:22px;height:22px}
+#ask{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:56;background:var(--bg);box-shadow:-20px 0 50px rgba(0,0,0,.3);display:flex;flex-direction:column}
+#ask[hidden]{display:none}
+#askhd{background:var(--band);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#askhd h2{color:#fff;font-size:24px;margin:0}
+#askmsgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.am{max-width:92%;padding:10px 14px;border-radius:14px;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.am.u{align-self:flex-end;background:var(--char);color:#fff;border-bottom-right-radius:4px}
+.am.a{align-self:flex-start;background:var(--blush);border-bottom-left-radius:4px}
+.am img{max-width:100%;border-radius:10px;display:block}
+.am .lis{border:0;background:none;color:var(--red);font-weight:600;padding:4px 0 0;min-height:32px;cursor:pointer}
+#askf{border-top:1px solid var(--line);padding:12px;display:grid;gap:8px}
+#askin{width:100%;resize:none}
+#asksug .chip{font-size:14px;min-height:36px}
+</style>
+<button id="askbtn" hidden aria-label="Ask the butcher"><svg viewBox="0 0 24 24" aria-hidden="true"><defs /> <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>Ask the butcher</button>
+<aside id="ask" hidden role="dialog" aria-label="Ask the butcher">
+ <div id="askhd"><div><h2>Ask the butcher</h2><p class="sm" style="color:#f6dadd;margin:2px 0 0">An AI pitmaster that knows every cut and recipe in the atlas</p></div><button class="tbtn" id="askx" aria-label="Close">×</button></div>
+ <div id="askmsgs" aria-live="polite"></div>
+ <div id="askf">
+  <div class="chips" id="asksug"><button class="chip" data-q="What's the best steak for under $15 a pound?">Best value steak</button><button class="chip" data-q="How do I reverse sear a 2 inch ribeye?">Reverse sear a thick ribeye</button><button class="chip" data-q="I'm feeding 8 people on a charcoal grill. What should I buy and how much?">Feeding 8 on the grill</button><button class="chip" data-q="What can I substitute for skirt steak in carne asada?">Skirt steak substitute</button></div>
+  <textarea id="askin" rows="2" placeholder="Ask anything about steak…" aria-label="Your question"></textarea>
+  <div class="trow"><button class="btn" id="asksend">Ask</button><button class="btn ghost" id="askmic" hidden>Speak</button><button class="btn ghost" id="askph" hidden>Identify a cut from a photo</button><input type="file" id="askfile" accept="image/*" hidden><button class="btn ghost" id="askclr">New chat</button></div>
+ </div>
+</aside>
+<style>
+#modal{position:fixed;inset:0;z-index:50;background:rgba(20,8,10,.6);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+#modal[hidden]{display:none}
+.mdl{background:var(--bg);color:var(--ink);border-radius:18px;max-width:780px;width:100%;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.mhd{background:var(--band);color:#fff;padding:24px 24px 18px;border-radius:18px 18px 0 0}
+.mhd h2{color:#fff;margin:0 50px 6px 0;font-size:clamp(28px,4vw,40px)}
+.mhd p{margin:0;color:#f6dadd}
+.mbd{padding:20px 24px 26px}
+#mclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.facts div{background:var(--blush);border-radius:10px;padding:10px 12px}
+.facts span{display:block;font-size:13px;color:var(--mute)}
+.facts b{font-size:15.5px}
+.ing{list-style:none;padding:0;margin:0 0 16px}
+.ing li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.ing .q{font-weight:700;text-align:right;white-space:nowrap}
+.mst{padding-left:1.3em}
+.mst li{margin-bottom:8px}
+.serv{display:flex;align-items:center;gap:10px;margin:10px 0}
+.serv button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+.serv b{font:700 26px "Zilla Slab",Georgia,serif;min-width:2ch;text-align:center}
+</style>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mdl"><button id="mclose" aria-label="Close">×</button><div id="mbody"></div></div></div>
+
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="data_core.js"></script>
+<script>
+{
+const D=window.STEAK;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ld=(k,d)=>{try{const v=localStorage.getItem("sa_"+k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem("sa_"+k,JSON.stringify(v))}catch(e){}if(typeof schedSync==="function")schedSync()};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let unit=ld("unit","F"),favs=ld("favs",{c:[],r:[]}),shop=ld("shop",null),log=ld("log",null);
+if(!shop)shop=[{t:"2 ribeye steaks, 1.5 in",d:false},{t:"Unsalted butter",d:false},{t:"Fresh thyme",d:true}];
+if(!log)log=[{id:1,date:"2026-11-28",cut:"ribeye",m:"Reverse sear",dn:"Medium-rare",r:5,n:"Sample entry: 1.5 in Choice ribeye, pulled at 120°F, seared in tallow."},{id:2,date:"2026-11-21",cut:"outsideskirt",m:"Grill",dn:"Medium-rare",r:4,n:"Sample entry: carne asada marinade 6 h; slice thinner next time."}];
+const cutBy=Object.fromEntries(D.cuts.map(c=>[c.id,c])),recBy=Object.fromEntries(D.recipes.map(r=>[r.id,r])),priBy=Object.fromEntries(D.primals.map(p=>[p.id,p]));
+const C2=f=>Math.round((f-32)*5/9);
+const T=f=>unit==="F"?Math.round(f)+"°F":C2(f)+"°C";
+const U=s=>String(s).replace(/(\d+)(?:–(\d+))?°F/g,(m,a,b)=>unit==="F"?m:C2(+a)+(b?"–"+C2(+b):"")+"°C");
+const $$$=n=>"$".repeat(n);
+const meter=(l,v)=>`<div class="mt"><span>${l}</span><i><b style="width:${v*20}%"></b></i></div>`;
+const fmtT=m=>m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"");
+const isFav=(k,id)=>favs[k].includes(id);
+const star=(k,id)=>`<button class="star${isFav(k,id)?" on":""}" data-fav="${k}:${id}" aria-label="Save to favorites" aria-pressed="${isFav(k,id)}">★</button>`;
+
+/* hero */
+const BODY="m 813.1,111.1 c -141.9,15.4 -285.1,13.5 -427.4,5.7 -40.1,0.2 -81.7,4.2 -118.1,22.2 -33.3,-6.5 -70.4,-3.3 -101.3,11.6 -31.7,19.6 -57.4,47.3 -86.2,70.9 -23.7,17.3 -24.7,62.7 9.2,68.5 32.1,6.2 61.7,-13.5 93.1,-17.1 35.3,-20 28,27.8 44.8,47 13.8,23.5 34.7,50.8 55.8,62.5 24.1,4.9 43.9,19.9 37.6,49.4 1.9,27.4 1.7,54.8 2.5,82.2 13,0 26,0 39,0 0.4,-35.4 0.9,-71.4 11.5,-105.6 121.5,9.6 244,7.8 365.5,-0.6 25,-6.9 53.5,-1.5 64.7,24.7 C 815.9,457.9 810.9,486.8 814,514 c 12.7,0 25.3,0 38,0 1.6,-25.8 -1.8,-52.3 3.4,-77.6 10.5,-29.7 25.6,-62.7 29.8,-91 17.6,-50.6 26.7,-105.4 21,-158.8 -5.7,-45.8 -47,-79 -93,-75.5 z";
+const TAIL="M892 150C936 182 940 282 926 384L910 384C922 286 916 200 880 170Z";
+const US=[["head","M 229 135.9 C 207.3 136.6 185.6 141.3 166.3 150.6 C 134.5 170.2 108.8 197.9 80.1 221.5 C 56.4 238.7 55.4 284.2 89.2 290 C 121.3 296.2 150.9 276.5 182.3 272.9 C 194.7 265.8 201.8 267.2 206.5 272.7 L 236 150 L 236 136 C 233.7 135.9 231.4 135.8 229 135.9 z",150,262,["Head"],"s"],["chuck","M 385.7 116.8 C 345.6 117 304 120.9 267.6 139 C 257.3 137 246.7 136.1 236 136 L 236 150 L 206.5 272.7 C 211.7 278.7 214.2 289.5 217.5 300 L 405 300 L 405 117.7 C 398.6 117.4 392.1 117.1 385.7 116.8 z",318,215,["Chuck"]],["rib","M 405 117.7 L 405 282 L 530 282 L 530 122.2 C 488.3 121.4 446.6 119.9 405 117.7 z",468,200,["Rib"]],["shortloin","M 660 121.5 C 616.7 122.8 573.3 122.9 530 122.2 L 530 282 L 660 282 L 660 121.5 z",595,190,["Short","loin"]],["sirloin","M 783.9 113.8 C 742.7 117.6 701.4 120.2 660 121.5 L 660 282 L 775 282 L 783.9 113.8 z",720,190,["Sirloin"]],["round","M 821.7 110.9 C 818.8 110.8 816 110.9 813.1 111.1 C 803.4 112.2 793.7 113 783.9 113.8 L 775 282 L 760.6 405.3 C 778.7 405.7 795.7 413.7 803.8 432.5 C 815.9 457.9 810.9 486.8 814 514 L 852 514 C 853.6 488.2 850.2 461.7 855.4 436.4 C 865.9 406.7 881 373.6 885.1 345.4 C 902.7 294.8 911.8 240 906.1 186.6 C 900.8 143.6 864.1 111.8 821.7 110.9 z",842,262,["Round"]],["brisket","M 217.5 300 C 219.8 307.4 222.5 314.7 227.1 319.8 C 240.8 343.3 261.8 370.7 282.9 382.3 C 305 386.9 323.5 400 321.4 425 L 369.2 425 C 370.5 419.4 371.8 413.9 373.5 408.4 C 384 409.3 394.5 409.9 405 410.6 L 405 300 L 217.5 300 z",310,358,["Brisket"]],["plate","M 405 282 L 405 410.6 C 456.6 413.8 508.3 415.2 560 414.9 L 560 282 L 405 282 z",482,350,["Plate"]],["flank","M 560 282 L 560 414.9 C 619.8 414.5 679.5 412 739.1 407.8 C 746.1 405.9 753.4 405.1 760.6 405.3 L 775 282 L 560 282 z",662,348,["Flank"]],["shank","M 321.4 425 C 321.3 427.2 321 429.4 320.5 431.8 C 322.4 459.1 322.1 486.6 323 514 L 362 514 C 362.4 484.2 362.8 454.1 369.2 425 L 321.4 425 z",342,468,["Shank"],"sr"],["tail","U"+TAIL,956,300,["Tail"],"so"],["tenderloin","E650 262 115 16",650,263,["Tenderloin"],"s"]];
+let ctry="us",selR="rib";
+function usList(){return US.map(r=>({id:r[0],d:r[1],x:r[2],y:r[3],t:r[4],f:r[5]||"",n:priBy[r[0]].n}))}
+function regList(){
+ if(ctry==="us")return usList();
+ return D.regions[ctry].list.map(r=>({id:r[0],n:r[1],info:r[2],cuts:r[3],d:r[4],x:r[5][0],y:r[5][1],t:D.labels2[r[0]]||[r[1]],f:r[5][2]||""}));
+}
+let cowN=0;
+function cowSVG(L,sel,labels,mini){
+ const cid="bc"+(cowN++),hasTail=L.some(r=>r.id==="tail");
+ const at=r=>mini?`fill="${r.id===sel?"#9e1b2f":"#f8e4e1"}" stroke="#c9576a" stroke-width="2.5"`:`class="rg${r.d[0]==="E"?" tl":""}${r.id===sel?" on":""}" data-p="${r.id}"`;
+ const sh=r=>{if(r.d[0]==="E"){return `<path ${at(r)} d="${D.inkMisc.cow.tl_d}"${mini?' stroke-dasharray="6 4"':""}><title>${r.n}</title></path>`}return `<path ${at(r)} d="${r.d[0]==="U"?r.d.slice(1):r.d}"><title>${r.n}</title></path>`};
+ const clip=L.filter(r=>r.d[0]==="M"),un=L.filter(r=>r.d[0]!=="M");
+ const lbl=labels?L.map(r=>{const s=r.f.includes("s"),o=r.f.includes("o"),rot=r.f.includes("r");return r.t.map((t,i)=>{const y=(r.y+(i-(r.t.length-1)/2)*(s?19:25)).toFixed(0);return `<text class="lb${s?" s":""}${o?" o":""}${r.id===sel?" on":""}" data-p="${r.id}" x="${r.x}" y="${y}"${rot?` transform="rotate(-90 ${r.x} ${r.y})"`:""}>${t}</text>`}).join("")}).join(""):"";
+ const K=D.inkMisc.cow;return `<defs><clipPath id="${cid}"><path d="${BODY}"/></clipPath></defs><g class="dec">${K.back}${hasTail?"":K.tail}${K.body}</g><g clip-path="url(#${cid})">${clip.map(sh).join("")}</g><g class="dec">${K.front}</g>${un.map(sh).join("")}${lbl}`;
+}
+function renderMap(){
+ $("#cow").innerHTML=cowSVG(regList(),selR,true,false);
+ $("#pchips").innerHTML=regList().map(r=>`<button class="chip pchip" data-p="${r.id}" aria-pressed="false">${r.n}</button>`).join("");
+ $("#cnote").textContent=D.regions[ctry].note;
+ $$("#ctry .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ctry===ctry));
+}
+$("#ctry").addEventListener("click",e=>{const b=e.target.closest("[data-ctry]");if(!b)return;ctry=b.dataset.ctry;renderMap();selPrimal(ctry==="us"?"rib":regList()[4].id)});
+$("#hstats").innerHTML=`<span><b>${D.primals.length}</b>primals</span><span><b>${D.cuts.length}</b>cuts</span><span><b>${D.recipes.length}</b>recipes</span><span><b>${D.sauces.length}</b>sauces, rubs and marinades</span><span><b>${D.methods.length}</b>cooking methods</span>`;
+function selPrimal(p){
+ $$("#cow [data-p]").forEach(e=>e.classList.toggle("on",e.dataset.p===p));
+ $$(".pchip").forEach(e=>e.setAttribute("aria-pressed",e.dataset.p===p));selR=p;
+ if(ctry!=="us"){const r=regList().find(x=>x.id===p);if(!r)return;$("#pinfo").innerHTML=`<h3>${r.n}</h3><p class="sm">${D.regions[ctry].name} butchery</p><p>${U(r.info)}</p><h4>Matching cuts in this atlas</h4><div class="chips">${r.cuts.map(id=>`<button class="chip" data-cut="${id}">${cutBy[id].n}</button>`).join("")}</div>`;return}
+ const P=priBy[p],L=D.cuts.filter(c=>c.p===p);
+ $("#pinfo").innerHTML=`<h3>${P.n}</h3><div class="share"><i style="width:${Math.min(100,P.share*3.4)}%"></i></div><p class="sm">About ${P.share}% of carcass weight</p><p>${U(P.d)}</p><p><b>How to cook it:</b> ${U(P.how)}</p><h4>${L.length} cut${L.length>1?"s":""} from the ${P.n.toLowerCase()}</h4><div class="chips">${L.map(c=>`<button class="chip" data-cut="${c.id}">${c.n}</button>`).join("")}</div>`;
+}
+
+
+/* cut illustrations */
+let artN=0;
+function art(c){
+ if(D.inkArt&&D.inkArt[c.id])return `<svg class="art" viewBox="0 0 280 200" role="img" aria-label="Illustration of ${c.n}">${D.inkArt[c.id]}</svg>`;
+ return `<svg class="art" viewBox="0 0 280 200" aria-hidden="true"></svg>`;
+}
+
+/* ingredient intelligence */
+const AISLE=[["Meat & offal",/steak|beef|ribeye|brisket|tenderloin|sirloin|short rib|chuck|skirt|flank|picanha|tri-tip|tongue|cheek|oxtail|shank|marrow|heart|liver|kidney|tripe|bacon|prosciutto|chorizo|foie|anchov|ground|round|hanger|bavette|filet|\brib|strip|porterhouse|flap|vacío|entraña|asado|bones|tenderloin/i],["Produce",/onion|garlic|shallot|thyme|rosemary|parsley|cilantro|mint|tarragon|chive|scallion|lemon|lime|orange|potato|mushroom|bell pepper|jalapeño|ginger|tomato|arugula|lettuce|carrot|celery|pear|broccoli|basil|sprout|daikon|cucumber|cabbage|ají amarillo|oregano, fresh|herbs|fries/i],["Dairy & eggs",/butter|cream|milk|egg|cheese|provolone|parmigiano|parmesan|crème|yogurt|oaxaca/i],["Bakery",/roll|bun|tortilla|bread|brioche|sourdough|ciabatta|pastry|toast/i],["Wine & drinks",/wine(?! vinegar)|cognac|brandy|beer|stout|\bale\b|sake|madeira|shaoxing/i]];
+const aisleOf=t=>{for(const[a,re] of AISLE)if(re.test(t))return a;return "Pantry & spices"};
+const isStaple=t=>/\b(salt|pepper|oil|water)\b/i.test(t)&&!/bell pepper|peppercorn|jalapeño|chili|sesame|truffle|for frying|frying oil|shortening|ají/i.test(t)&&t.split(/[,(]/)[0].trim().split(" ").length<=4;
+const baseIt=t=>t.split(",")[0].replace(/\(.*?\)/g,"").trim().toLowerCase();
+const DAIRY=/butter|cream|milk|cheese|provolone|parmigiano|crème|yogurt|oaxaca|béarnaise/i;
+function tagsOf(r){const s=(r.n+" "+r.st.join(" ")).toLowerCase(),t=[];if(r.t<=30)t.push("quick");if(/grill|coals|embers/.test(s))t.push("grill");if(/smoker|smoke at|smoked|smoking|post oak|red oak/.test(s))t.push("smoker");if(/oven|roast at|bake|broil/.test(s))t.push("oven");if(!r.ing.some(x=>DAIRY.test(x[2])))t.push("dairyfree");if(r.c.some(id=>cutBy[id]&&cutBy[id].$<=1))t.push("budget");if(/tartare|carpaccio|tataki/i.test(r.n))t.push("raw");if(r.sv>=6)t.push("crowd");return t}
+const TAGN={quick:"30 minutes or less",grill:"On the grill",smoker:"Smoker",oven:"Oven",dairyfree:"Dairy-free",budget:"Budget cut",raw:"Raw or seared rare",crowd:"Feeds 6+"};
+const SWAPS=[[/cognac|brandy/i,"bourbon, or beef stock with a dash of vinegar"],[/shallot/i,"½ small onion plus a little garlic"],[/buttermilk/i,"milk with 1 tbsp lemon juice per cup"],[/asian pear/i,"apple, or kiwi (marinate under 2 h)"],[/crème fraîche/i,"sour cream"],[/heavy cream/i,"half-and-half with a little butter"],[/mirin|rice wine/i,"dry sherry or sake with a pinch of sugar"],[/fish sauce/i,"soy sauce with a squeeze of lime"],[/tarragon/i,"chervil, or basil with a pinch of fennel seed"],[/demi-glace/i,"reduced beef stock with a little gelatin"],[/madeira/i,"dry sherry or port"],[/ají panca/i,"ancho chili paste"],[/ají amarillo/i,"yellow bell pepper with a little habanero"],[/guajillo/i,"New Mexico or ancho chiles"],[/shaoxing/i,"dry sherry"],[/oyster sauce/i,"hoisin with a splash of soy"],[/foie gras/i,"pâté or sautéed mushrooms"],[/truffle/i,"truffle oil, or leave it out"],[/beef tallow/i,"avocado or peanut oil"],[/stout|\bale\b/i,"beef stock with 1 tsp molasses"],[/red wine(?! vinegar)/i,"beef stock with 1 tbsp red wine vinegar"],[/panko/i,"crushed crackers or dry breadcrumbs"],[/worcestershire/i,"soy sauce with a little vinegar and sugar"],[/kosher salt/i,"about half as much table salt"],[/prosciutto/i,"thin crêpes or blanched chard leaves"],[/gochujang/i,"sriracha with a little miso"],[/chipotle/i,"smoked paprika with a pinch of cayenne"]];
+const swapOf=t=>{for(const[re,s] of SWAPS)if(re.test(t))return s;return ""};
+function equipOf(r){const s=(r.n+" "+r.st.join(" ")).toLowerCase(),E=[];const add=(re,n)=>{if(re.test(s))E.push(n)};add(/pan|skillet|sear/,"Heavy skillet (cast iron)");add(/grill|coals|embers/,"Grill");add(/smoker|smoke at|smoked|smoking|post oak|red oak/,"Smoker");add(/oven|roast at|bake|broil/,"Oven");add(/braise|cover|dutch/,"Dutch oven");add(/wok/,"Wok");add(/water bath|sous vide/,"Sous vide circulator");add(/skewer/,"Skewers");add(/fry at|frying|fries/,"Deep pot and frying thermometer");add(/\brack\b/,"Wire rack and sheet pan");add(/\btie|twine|tied/,"Butcher's twine");add(/blend|pulse|purée/,"Blender or food processor");add(/butcher paper/,"Butcher paper");if(/\{\d+\}/.test(r.st.join(" ")))E.push("Instant-read thermometer");return E}
+let rUnit=ld("runit","us");
+function ingQ(q,u){if(!q)return u||"";if(rUnit==="metric"){const ml={cup:240,tbsp:15,tsp:5}[u],g={lb:453.6,oz:28.35}[u];if(ml){const v=q*ml;return v>=1000?(v/1000).toFixed(1)+" l":(v<10?Math.round(v):Math.round(v/5)*5)+" ml"}if(g){const v=q*g;return v>=1000?(v/1000).toFixed(2).replace(/0$/,"")+" kg":Math.round(v/5)*5+" g"}}return (fq(q)+" "+u).trim()}
+function addIng(x,f,src){shop.push({q:x[0]?x[0]*f:null,u:x[1],it:x[2],src,d:false,t:((x[0]?fq(x[0]*f):"")+" "+x[1]+" "+x[2]).replace(/\s+/g," ").trim()})}
+
+/* catalog */
+D.primals.forEach(p=>$("#cp").insertAdjacentHTML("beforeend",`<option value="${p.id}">${p.n}</option>`));
+Object.entries(D.M).forEach(([k,v])=>$("#cm").insertAdjacentHTML("beforeend",`<option value="${k}">${v}</option>`));
+function cutCard(c){return `<article class="cc" data-cut="${c.id}" tabindex="0"><div class="cch"><h3>${c.n}</h3>${star("c",c.id)}</div>${art(c)}<p class="pr">${priBy[c.p].n} · <span class="money">${$$$(c.$)}</span>${revBadge("cut:"+c.id)}</p>${meter("Tender",c.t)}${meter("Flavor",c.f)}${meter("Marbling",c.fat)}<p class="ms">${c.m.map(x=>D.M[x]).join(", ")}</p></article>`}
+function renderCuts(){
+ const q=$("#cq").value.trim().toLowerCase(),p=$("#cp").value,m=$("#cm").value,s=$("#cs").value;
+ const lf=$("#cl").value;let L=D.cuts.filter(c=>(!q||(c.n+" "+c.aka+" "+c.d).toLowerCase().includes(q))&&(!p||c.p===p)&&(!m||c.m.includes(m))&&(!lf||(lf==="xl"?D.lean[c.id]==="Extra lean":!!D.lean[c.id])));
+ const S={n:(a,b)=>a.n.localeCompare(b.n),t:(a,b)=>b.t-a.t||b.f-a.f,f:(a,b)=>b.f-a.f||b.t-a.t,fat:(a,b)=>b.fat-a.fat,pl:(a,b)=>a.$-b.$||b.t-a.t,ph:(a,b)=>b.$-a.$||b.t-a.t};
+ L.sort(S[s]);
+ $("#ccount").textContent=L.length+" of "+D.cuts.length+" cuts";
+ $("#cgrid").innerHTML=L.length?L.map(cutCard).join(""):`<div class="empty">No cuts match. Try another name or clear the filters.</div>`;
+}
+["#cq","#cp","#cm","#cs","#cl"].forEach(s=>$(s).addEventListener("input",renderCuts));
+
+/* finder */
+const fv={pri:"bal",bud:"2",met:"any"};
+function renderFinder(){
+ const sc=c=>fv.pri==="t"?c.t*2+c.f:fv.pri==="f"?c.f*2+c.t:fv.pri==="lean"?(6-c.fat)*2+c.t:c.t+c.f+(c.fat>=3?1:0)-c.$*0.3;
+ const okM=c=>fv.met==="any"||(fv.met==="slow"?c.m.some(x=>x==="b"||x==="sm"):c.m.includes(fv.met));
+ const L=D.cuts.filter(c=>c.$<=+fv.bud&&okM(c)).map(c=>[c,sc(c)]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ $("#fres").innerHTML=L.length?L.map(([c],i)=>`<div class="ri" data-cut="${c.id}" tabindex="0"><span class="rk">${i+1}</span><div><h4>${c.n}</h4><p>${priBy[c.p].n} · tender ${c.t}/5 · flavor ${c.f}/5 · ${c.m.map(x=>D.M[x]).slice(0,3).join(", ")}</p></div><span class="money">${$$$(c.$)}</span></div>`).join(""):`<div class="empty">Nothing fits that budget and method. Raise the budget or choose any method.</div>`;
+}
+[["#fpri","pri"],["#fbud","bud"],["#fmet","met"]].forEach(([s,k])=>$(s).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fv[k]=b.dataset.v;$$(s+" button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderFinder()}));
+
+/* doneness */
+function renderDone(){
+ const DK=["blue","rare","mediumrare","medium","mediumwell","welldone"];const ix=k=>{const x=D.inkX&&D.inkX[k];return x?`<svg viewBox="${x.vb}" aria-hidden="true" style="width:100%;height:auto;display:block">${x.s}</svg>`:""};
+ $("#dgrid").innerHTML=D.doneness.map((d,i)=>`<div class="dc">${ix("dn_"+DK[i])||`<svg viewBox="0 0 280 200" aria-hidden="true" style="width:100%;height:auto;display:block"></svg>`}<h4>${d.n}</h4><div class="tp">${T(d.pull)}</div><p>pull · rests to ${T(d.fin)}</p></div>`).join("");
+ const svb=[115,125,131,140,150,158];
+ $("#dtab").innerHTML=`<thead><tr><th>Doneness</th><th class="n">Pull at</th><th class="n">Final</th><th class="n">Sous vide bath</th><th>What you see</th></tr></thead><tbody>${D.doneness.map((d,i)=>`<tr><td data-l="Doneness"><b>${d.n}</b></td><td class="n" data-l="Pull at">${T(d.pull)}</td><td class="n" data-l="Final">${T(d.fin)}</td><td class="n" data-l="Sous vide bath">${T(svb[i])}</td><td data-l="What you see">${d.d}</td></tr>`).join("")}</tbody>`;
+}
+
+/* calculator */
+const TH=[0.75,1,1.25,1.5,2,2.5,3];
+$("#cth").innerHTML=TH.map(t=>`<option value="${t}"${t===1.5?" selected":""}>${t} in (${(t*2.54).toFixed(1)} cm)</option>`).join("");
+$("#cdn").innerHTML=D.doneness.map((d,i)=>`<option value="${i}"${i===2?" selected":""}>${d.n}</option>`).join("");
+let curPlan=[];
+function calc(){
+ const th=+$("#cth").value,di=+$("#cdn").value,me=$("#cme").value,st=$("#cst").value,d=D.doneness[di];
+ const sf0=st==="frozen"?1.5:st==="room"?0.85:1,hs=+$("#chs").value,lid=me==="grill"?+$("#clid").value:1,cond=me==="grill"||me==="reverse"?+$("#ccond").value:1,sf=me==="reverse"?sf0*cond:me==="sv"?sf0:sf0*hs*lid*cond;let steps=[],note="",pull=d.pull,fin=d.fin;
+ if(me==="pan"||me==="grill"||me==="broil"){
+  const side=[2,3,4,5,6,7][di]*Math.pow(th,1.4)*sf*(me==="broil"?1.15:me==="grill"?1.05:1);
+  const s=Math.max(45,Math.round(side*60/15)*15);
+  steps=[{l:me==="broil"?"Broil side 1":"Sear side 1",s},{l:"Flip, cook side 2",s},{l:"Rest",s:th>=1.5?480:300}];
+  if(th>1.5)note="Over 1.5 in, the outside can overcook before the center is ready. Consider the reverse sear.";
+  if(st==="frozen")note+=" From frozen: sear hard, then finish in a 275°F oven to temperature.";
+ }else if(me==="reverse"){
+  const low=Math.round(22*Math.pow(th,1.6)*[0.7,0.8,0.9,1,1.08,1.2][di]*sf);pull=d.fin-15;
+  steps=[{l:"Oven at 250°F until "+T(pull),s:low*60},{l:"Rest while the pan heats",s:300},{l:"Sear side 1",s:60},{l:"Sear side 2",s:60}];
+  if(th<1.25)note="The reverse sear shines on steaks 1.5 in and thicker; thin steaks are easier pan-seared.";
+ }else{
+  const b=[115,125,131,140,150,158][di];pull=b;fin=b;let m=th<=1?60:th<=1.5?90:th<=2?150:210;m=Math.round(m*(st==="frozen"?1.5:1));
+  steps=[{l:"Water bath at "+T(b),s:m*60},{l:"Pat dry and heat the pan",s:180},{l:"Sear side 1",s:50},{l:"Sear side 2",s:50}];
+  note="Steaks can hold in the bath up to about 4 hours past the minimum; texture softens after that.";
+ }
+ curPlan=steps;curPF=[pull,fin];const tot=Math.round(steps.reduce((a,x)=>a+x.s,0)/60);
+ $("#cout").innerHTML=`<div class="big"><div><b>${T(pull)}</b><span>${me==="sv"?"bath temperature":"pull temperature"}</span></div><div><b>${T(fin)}</b><span>final after rest</span></div><div><b>${fmtT(Math.max(1,tot))}</b><span>total, about</span></div></div><ul class="steps">${steps.map(x=>`<li><span>${U(x.l)}</span><b class="nw">${clock(x.s)}</b></li>`).join("")}</ul>${note?`<p class="note">${U(note)}</p>`:""}<button class="btn" id="cload">Load into timer</button>`;
+}
+["#cth","#cdn","#cme","#cst","#chs","#clid","#ccond"].forEach(s=>$(s).addEventListener("input",calc));
+
+/* timer */
+const clock=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+let tm={steps:[],i:0,left:0,run:false,end:0},actx=null,tick=null;
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.6);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.6)}catch(e){}}
+function loadT(steps){clearInterval(tick);tm={steps:steps.map(x=>({l:U(x.l),s:x.s})),i:0,left:steps[0]?steps[0].s:0,run:false,end:0};drawT()}
+function drawT(){
+ if(typeof drawSpy==="function")setTimeout(drawSpy,0);
+ $("#tclock").textContent=clock(tm.left);$("#tgo").textContent=tm.run?"Pause":"Start";
+ $("#tlab").textContent=tm.steps.length?(tm.i<tm.steps.length?"Now: "+tm.steps[tm.i].l:"Done. Slice and serve."):"Load a plan from the calculator, or start a quick timer.";
+ $("#tsteps").innerHTML=tm.steps.map((x,i)=>`<li class="${i<tm.i?"done":i===tm.i?"cur":""}"><span>${esc(x.l)}</span><b class="nw">${clock(x.s)}</b></li>`).join("");
+}
+function stepOn(){tm.i++;beep();if(tm.i>=tm.steps.length){tm.run=false;tm.left=0;clearInterval(tick)}else{tm.left=tm.steps[tm.i].s;tm.end=Date.now()+tm.left*1000}drawT()}
+$("#tgo").addEventListener("click",()=>{if(!tm.steps.length||tm.i>=tm.steps.length)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ if(tm.run){tm.run=false;clearInterval(tick)}else{tm.run=true;tm.end=Date.now()+tm.left*1000;clearInterval(tick);tick=setInterval(()=>{tm.left=(tm.end-Date.now())/1000;if(tm.left<=0)stepOn();else $("#tclock").textContent=clock(tm.left);drawSpy()},250)}drawT()});
+$("#tnext").addEventListener("click",()=>{if(tm.i<tm.steps.length)stepOn()});
+$("#treset").addEventListener("click",()=>loadT(tm.steps));
+$$("[data-q]").forEach(b=>b.addEventListener("click",()=>{loadT([{l:b.textContent,s:+b.dataset.q}]);$("#tgo").click()}));
+
+/* methods */
+function renderMethods(){$("#mgrid").innerHTML=D.methods.map(m=>`<div class="box mcard"><h3>${m.n}</h3><p class="sm"><b>Best for:</b> ${m.best}</p><ol>${m.how.map(x=>`<li>${U(x)}</li>`).join("")}</ol><div class="pc"><div><b>Pros.</b> ${m.pro}</div><div><b>Cons.</b> ${m.con}</div></div></div>`).join("")}
+
+/* recipes */
+Object.entries(TAGN).forEach(([k,v])=>$("#rtag").insertAdjacentHTML("beforeend",`<option value="${k}">${v}</option>`));
+D.cuts.filter(c=>D.recipes.some(r=>r.c.includes(c.id))).sort((a,b)=>a.n.localeCompare(b.n)).forEach(c=>$("#rct").insertAdjacentHTML("beforeend",`<option value="${c.id}">${c.n}</option>`));
+[...new Set(D.recipes.map(r=>r.cu))].sort().forEach(c=>$("#rcu").insertAdjacentHTML("beforeend",`<option>${c}</option>`));
+function recCard(r){return `<article class="rc" data-rec="${r.id}" tabindex="0"><div class="rh"><h3>${r.n}</h3>${star("r",r.id)}</div><div class="ra">${art(cutBy[r.c[0]])}</div><div class="rb"><span>${r.cu}</span><span class="nw">${fmtT(r.t)}</span><span>${r.lv}</span><span>Serves ${r.sv}</span>${revBadge("recipe:"+r.id)}${rn[r.id]&&rn[r.id].r?`<span class="rate">${"★".repeat(rn[r.id].r)}</span>`:""}<span>${r.c.map(id=>cutBy[id].n).slice(0,2).join(", ")}</span></div></article>`}
+function renderRecs(){
+ const tg=$("#rtag").value,q=$("#rq").value.trim().toLowerCase(),ct=$("#rct").value,cu=$("#rcu").value,lv=$("#rlv").value,ti=+$("#rti").value;
+ const L=D.recipes.filter(r=>(!q||(r.n+" "+r.cu+" "+r.c.map(id=>cutBy[id].n).join(" ")+" "+r.ing.map(x=>x[2]).join(" ")).toLowerCase().includes(q))&&(!tg||tagsOf(r).includes(tg))&&(!ct||r.c.includes(ct))&&(!cu||r.cu===cu)&&(!lv||r.lv===lv)&&r.t<=ti);
+ $("#rcount").textContent=L.length+" of "+D.recipes.length+" recipes";
+ $("#rgrid").innerHTML=L.length?L.map(recCard).join(""):`<div class="empty">No recipes match. Clear a filter to see more.</div>`;
+}
+["#rq","#rtag","#rct","#rcu","#rlv","#rti"].forEach(s=>$(s).addEventListener("input",renderRecs));
+const FR=[[0,""],[.25,"¼"],[1/3,"⅓"],[.5,"½"],[2/3,"⅔"],[.75,"¾"],[1,""]];
+function fq(q){if(!q)return "";if(q>=10)return String(Math.round(q));let w=Math.floor(q),f=q-w,best=FR[0];FR.forEach(x=>{if(Math.abs(x[0]-f)<Math.abs(best[0]-f))best=x});if(best[0]===1){w++;best=FR[0]}if(!w&&!best[1])return "pinch";return (w?w:"")+best[1]}
+
+/* sauces */
+const SK=["All","Sauce","Butter","Rub","Marinade"];let sk="All";
+$("#stabs").innerHTML=SK.map(k=>`<button class="chip" data-sk="${k}" aria-pressed="${k===sk}">${k==="All"?"All":k+"s"}</button>`).join("");
+function renderSauces(){$$("#stabs .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sk===sk));$("#sgrid").innerHTML=D.sauces.filter(s=>sk==="All"||s.k===sk).map(s=>`<div class="box sc" id="sauce-${s.n.replace(/\W+/g,"-").toLowerCase()}"><h4>${s.n}</h4><p class="k">${s.k} · pairs with ${s.pair}</p><p><b>You need:</b> ${s.i}</p><p>${U(s.m)}</p></div>`).join("")}
+$("#stabs").addEventListener("click",e=>{const b=e.target.closest("[data-sk]");if(b){sk=b.dataset.sk;renderSauces()}});
+
+/* pairing, sides, grading, breeds, aging, tools, nutrition, names, history, faq, resources */
+$("#ptab").innerHTML=`<thead><tr><th>Cut</th><th>Wine</th><th>Beer and more</th></tr></thead><tbody>${D.pair.map(p=>`<tr><td data-l="Cut"><b>${p[0]}</b></td><td data-l="Wine">${p[1]}</td><td data-l="Beer and more">${p[2]}</td></tr>`).join("")}</tbody>`;
+$("#sides").insertAdjacentHTML("beforeend",Object.entries(D.sides).map(([k,v])=>`<h4>${k}</h4><div class="chips">${v.map(x=>`<span class="chip">${x}</span>`).join("")}</div>`).join(""));
+const bl=["Select","Choice","Choice","Prime","Prime","Prime+","A4","A5","A5","A5","A5","A5"];
+function renderBms(){$("#bms").innerHTML=Array.from({length:12},(_,i)=>`<figure>${(D.inkX&&D.inkX["bms"+(i+1)])?`<svg viewBox="${D.inkX["bms"+(i+1)].vb}" aria-hidden="true">${D.inkX["bms"+(i+1)].s}</svg>`:`<svg viewBox="0 0 280 140" aria-hidden="true"></svg>`}<b>BMS ${i+1}</b>${bl[i]}</figure>`).join("");}
+renderBms();
+$("#ggrid").innerHTML=D.grading.map(g=>`<div class="box"><h3>${g.sys}</h3><table>${g.rows.map(r=>`<tr><td style="width:38%"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</table></div>`).join("");
+$("#bgrid").innerHTML=D.breeds.map(b=>`<div class="box"><h4>${b.n}</h4><p class="sm">${b.o}</p><p style="margin:0;font-size:15px">${b.d}</p></div>`).join("");
+$("#atl").innerHTML=D.aging.map(a=>`<div><b>${a.l}</b><p>${a.t}</p></div>`).join("");
+$("#tgrid").innerHTML=D.tools.map(t=>`<div class="box"><h4>${t[0]}</h4><p class="sm" style="margin:0">${t[1]}</p></div>`).join("");
+$("#ntab").innerHTML=`<thead><tr><th>Cut</th><th class="n">kcal</th><th class="n">Protein g</th><th class="n">Fat g</th><th class="n">Sat. fat g</th><th class="n">Iron mg</th></tr></thead><tbody>${D.nutrition.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td class="n">${v}</td>`).join("")}</tr>`).join("")}</tbody>`;
+$("#ntab2").innerHTML=`<thead><tr><th>Cut</th><th>USA</th><th>UK</th><th>France</th><th>Argentina / Spain</th><th>Australia</th><th>Japan</th></tr></thead><tbody>${D.names.map(r=>`<tr>${r.map((v,i)=>i?`<td>${v}</td>`:`<td><b>${v}</b></td>`).join("")}</tr>`).join("")}</tbody>`;
+$("#hlist").innerHTML=D.history.map(h=>`<li><b>${h[0]}</b><span>${h[1]}</span></li>`).join("");
+function renderFaq(){$("#faql").innerHTML=D.faq.map(f=>`<details><summary>${f[0]}</summary><p>${U(f[1])}</p></details>`).join("")}
+$("#resl").innerHTML=D.resources.map(r=>`<div class="box"><h4><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></h4><p class="sm" style="margin:0">${r[2]}</p><p class="sm" style="margin:4px 0 0;overflow-wrap:anywhere">${r[1].replace("https://","")}</p></div>`).join("");
+
+/* glossary */
+let gl="";
+const letters=[...new Set(D.glossary.map(g=>g[0][0].toUpperCase()))].sort();
+$("#gll").innerHTML=`<button class="chip" data-l="" aria-pressed="true">All</button>`+letters.map(l=>`<button class="chip" data-l="${l}" aria-pressed="false">${l}</button>`).join("");
+function renderGl(){const q=$("#glq").value.trim().toLowerCase();const L=D.glossary.filter(g=>(!gl||g[0][0].toUpperCase()===gl)&&(!q||(g[0]+" "+g[1]).toLowerCase().includes(q))).sort((a,b)=>a[0].localeCompare(b[0]));$("#gldl").innerHTML=L.length?L.map(g=>`<div><dt>${g[0]}</dt><dd>${U(g[1])}</dd></div>`).join(""):`<div class="empty">No terms found.</div>`}
+$("#gll").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;gl=b.dataset.l;$$("#gll .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGl()});
+$("#glq").addEventListener("input",renderGl);
+
+/* buying tools */
+function party(){const g=Math.max(0,+$("#pg").value||0),oz=g*(+$("#pa").value)*(+$("#pb").value),lb=oz/16;$("#pout").textContent=`${lb.toFixed(1)} lb · ${(oz*28.35/1000).toFixed(1)} kg`}
+function salt(){const g=Math.max(0,(+$("#sw").value||0)*(+$("#su").value)),s=g*0.01;$("#sout").textContent=`${s.toFixed(1)} g salt`;$("#sout2").textContent=`At 1% of weight: about ${(s/2.8).toFixed(1)} tsp Diamond Crystal kosher, ${(s/4.8).toFixed(1)} tsp Morton kosher, or ${(s/6).toFixed(1)} tsp table salt. Salt 45 minutes to 48 hours ahead.`}
+["#pg","#pa","#pb"].forEach(s=>$(s).addEventListener("input",party));["#sw","#su"].forEach(s=>$(s).addEventListener("input",salt));
+
+/* modal */
+let cur=null;
+function openM(html,focus){$("#mbody").innerHTML=html;setTimeout(()=>{if(typeof fillRev==="function")fillRev()},0);$("#modal").hidden=false;document.body.style.overflow="hidden";if(focus!==false)$("#mclose").focus()}
+function closeM(){$("#modal").hidden=true;document.body.style.overflow="";cur=null;if(/^#(cut|recipe)-/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+$("#mclose").addEventListener("click",closeM);
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden)closeM();if(e.key==="Enter"&&e.target.matches(".cc,.rc,.ri"))e.target.click()});
+function openCut(id){
+ const c=cutBy[id];if(!c)return;cur={t:"c",id};try{history.replaceState(null,"","#cut-"+id)}catch(e){}
+ const R=D.recipes.filter(r=>r.c.includes(id)),S=D.cuts.filter(x=>x.p===c.p&&x.id!==id);
+ openM(`<div class="mhd"><h2 id="mtitle">${c.n}</h2><p>${priBy[c.p].n} primal · also called ${c.aka}</p></div><div class="mbd">
+ <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:0 1 220px">${art(c)}</div><div style="flex:1 1 220px">${meter("Tender",c.t)}${meter("Flavor",c.f)}${meter("Marbling",c.fat)}</div>${star("c",c.id)}</div>
+ <div class="facts"><div><span>Best doneness</span><b>${U(c.dn)}</b></div><div><span>Typical thickness</span><b>${c.th}</b></div><div><span>Price</span><b class="money">${$$$(c.$)}</b></div><div><span>Cook it by</span><b>${c.m.map(x=>D.M[x]).join(", ")}</b></div>${D.imps[c.id]?`<div><span>IMPS/NAMP code</span><b>${D.imps[c.id]}</b></div>`:""}${D.lean[c.id]?`<div><span>USDA leanness</span><b>${D.lean[c.id]}</b></div>`:""}</div>
+ <p>${U(c.d)}</p><p class="note"><b>Butcher's tip:</b> ${U(c.tip)}</p>${cutExtra(c)}<div class="box" id="revbox" data-key="cut:${c.id}" style="margin-top:18px"></div>
+ ${R.length?`<h4 style="margin-top:18px">Recipes for this cut</h4><div class="chips">${R.map(r=>`<button class="chip" data-rec="${r.id}">${r.n}</button>`).join("")}</div>`:""}
+ ${S.length?`<h4 style="margin-top:18px">More from the ${priBy[c.p].n.toLowerCase()}</h4><div class="chips">${S.map(x=>`<button class="chip" data-cut="${x.id}">${x.n}</button>`).join("")}</div>`:""}
+ <div class="trow" style="margin-top:18px"><button class="btn" data-addshop="${esc(c.n)}">Add to shopping list</button><button class="btn ghost" data-logcut="${c.id}">Log a cook</button><button class="btn ghost" data-showmap="${c.p}">Show on cow map</button><button class="btn ghost" data-cmp="${c.id}">Compare</button><button class="btn ghost askit" data-askcut="${c.id}" ${SAMPLE?"":"hidden"}>Ask about this cut</button></div></div>`);
+}
+function openRec(id,serv,keep){
+ const r=recBy[id];if(!r)return;serv=serv||r.sv;cur={t:"r",id,serv};try{history.replaceState(null,"","#recipe-"+id)}catch(e){}const f=serv/r.sv;
+ openM(`<div class="mhd" style="display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h2 id="mtitle">${r.n}</h2><p>${r.cu} · ${fmtT(r.t)} · ${r.lv}</p></div><div style="width:150px;margin-right:44px">${art(cutBy[r.c[0]])}</div></div><div class="mbd">
+ <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><div class="serv"><button data-sv="-1" aria-label="Fewer servings">−</button><b>${serv}</b><button data-sv="1" aria-label="More servings">+</button><span class="sm">servings</span></div>${star("r",r.id)}</div>
+ <p class="sm">Best with: ${r.c.map(c=>`<a href="#" data-cut="${c}">${cutBy[c].n}</a>`).join(", ")}</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h4 style="margin:0">Ingredients</h4><div class="seg" role="group" aria-label="Units"><button class="chip" data-ru="us" aria-pressed="${rUnit==="us"}">US</button><button class="chip" data-ru="metric" aria-pressed="${rUnit==="metric"}">Metric</button></div></div><ul class="ing">${r.ing.map((x,i)=>{const sw=swapOf(x[2]);return `<li><span class="q"><label style="display:inline-flex;flex-direction:row;gap:6px;align-items:center;font-weight:700"><input type="checkbox" class="ick" style="width:18px;height:18px">${ingQ(x[0]?x[0]*f:null,x[1])}</label></span><span>${x[2]}${sw?`<br><small class="sm">Swap: ${sw}</small>`:""}</span></li>`}).join("")}</ul><h4>Equipment</h4><div class="chips">${equipOf(r).map(e=>`<span class="chip">${e}</span>`).join("")}</div><p class="sm" style="margin-top:8px">${tagsOf(r).map(t=>TAGN[t]).join(" · ")}</p></div>
+ <div><h4>Method</h4><ol class="mst">${r.st.map(s=>`<li>${U(s.replace(/\{(\d+)\}/g,(m,n)=>T(+n)))}</li>`).join("")}</ol></div></div>
+ <div class="trow" style="margin-top:12px"><button class="btn" data-cookmode="${r.id}">Start cook mode</button><button class="btn ghost" data-shoprec="${r.id}">Add ingredients to shopping list</button><button class="btn ghost" data-copyrec="${r.id}">Copy recipe</button><button class="btn ghost dl" data-dlrec="${r.id}" ${DL?"":"hidden"}>Download</button><button class="btn ghost askit" data-askrec="${r.id}" ${SAMPLE?"":"hidden"}>Ask about this recipe</button></div><p class="sm" id="rmsg" aria-live="polite"></p>${noteBlock(r.id)}<div class="box" id="revbox" data-key="recipe:${r.id}" style="margin-top:16px"></div></div>`,!keep);
+}
+function recText(r,serv){const f=serv/r.sv;return r.n+" (serves "+serv+")\n\nIngredients\n"+r.ing.map(x=>"- "+(fq(x[0]*f)+" "+x[1]).trim()+" "+x[2]).join("\n")+"\n\nMethod\n"+r.st.map((s,i)=>(i+1)+". "+U(s.replace(/\{(\d+)\}/g,(m,n)=>T(+n)))).join("\n")}
+async function copy(t,el){try{await navigator.clipboard.writeText(t);if(el)el.textContent="Copied to clipboard."}catch(e){if(el)el.textContent="Copy was blocked by the browser. Select and copy manually."}}
+
+/* kitchen */
+function saveAll(){sv("favs",favs);sv("shop",shop);sv("log",log);$("#kc").textContent=favs.c.length+favs.r.length}
+function renderKitchen(){
+ const fc=favs.c.filter(id=>cutBy[id]),fr=favs.r.filter(id=>recBy[id]);
+ $("#kfav").innerHTML=(fc.length||fr.length)?`${fc.length?`<p class="sm">Cuts</p><div class="chips">${fc.map(id=>`<button class="chip" data-cut="${id}">${cutBy[id].n}</button>`).join("")}</div>`:""}${fr.length?`<p class="sm" style="margin-top:12px">Recipes</p><div class="chips">${fr.map(id=>`<button class="chip" data-rec="${id}">${recBy[id].n}</button>`).join("")}</div>`:""}`:`<p class="sm">Tap the ★ on any cut or recipe to save it here.</p>`;
+ const hide=$("#shst")?$("#shst").checked:true,groups={},stp=[];shop.forEach((s,i)=>{if(hide&&s.it&&isStaple(s.it)){stp.push(i);return}const a=aisleOf(s.it||s.t),key=s.it?baseIt(s.it)+"|"+s.u:"#"+i;(groups[a]=groups[a]||{});(groups[a][key]=groups[a][key]||[]).push(i)});
+ const order=["Meat & offal","Produce","Dairy & eggs","Bakery","Pantry & spices","Wine & drinks"];
+ $("#kshop").innerHTML=shop.length?order.filter(a=>groups[a]).map(a=>`<li style="border:0;padding-top:12px"><b style="color:var(--red)">${a}</b></li>`+Object.values(groups[a]).map(ix=>{const S=ix.map(i=>shop[i]),f=S[0],all=S.every(s=>s.d),sumq=S.every(s=>s.q)?S.reduce((t,s)=>t+s.q,0):null,label=f.it?((sumq?ingQ(sumq,f.u)+" ":(f.u?f.u+" ":""))+f.it.split(",")[0]):f.t,src=[...new Set(S.map(s=>s.src).filter(Boolean))];return `<li class="${all?"d":""}"><input type="checkbox" data-sh="${ix.join(",")}" ${all?"checked":""} aria-label="Got it"><span>${esc(label)}${src.length?`<br><small class="sm">${esc(src.join(" · "))}</small>`:""}</span><button class="x" data-shx="${ix.join(",")}" aria-label="Remove">×</button></li>`}).join("")).join("")+(stp.length?`<li style="border:0"><span class="sm">${stp.length} pantry staple${stp.length>1?"s":""} hidden (salt, pepper, oil…)</span></li>`:""):`<li><span class="sm">Your list is empty. Add items or send a recipe here.</span></li>`;
+ const lg=[...log].sort((a,b)=>b.date.localeCompare(a.date));
+ $("#klog").innerHTML=lg.length?`<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Cut</th><th>Method</th><th>Rating</th><th></th></tr></thead><tbody>${lg.map(l=>`<tr><td data-l="Date" class="nw">${esc(l.date)}</td><td data-l="Cut"><b>${esc(cutBy[l.cut]?cutBy[l.cut].n:l.cut)}</b><br><span class="sm">${esc(l.dn)}${l.n?" · "+esc(U(l.n)):""}</span></td><td data-l="Method">${esc(l.m)}</td><td data-l="Rating" class="rate">${"★".repeat(+l.r||0)}${l.curve&&l.curve.length>1?`<svg viewBox="0 0 100 30" style="width:90px;height:28px;display:block"><path d="${l.curve.map((v,i)=>(i?"L":"M")+(i/(l.curve.length-1)*100).toFixed(1)+" "+(28-(v-Math.min(...l.curve))/Math.max(1,Math.max(...l.curve)-Math.min(...l.curve))*26).toFixed(1)).join("")}" fill="none" stroke="#9e1b2f" stroke-width="2.5"/></svg>`:""}</td><td data-l=""><button class="x" data-lgx="${l.id}" aria-label="Delete entry">×</button></td></tr>`).join("")}</tbody></table></div>`:`<p class="sm">No cooks logged yet.</p>`;
+ saveAll();
+}
+$("#lc").innerHTML=D.cuts.map(c=>`<option value="${c.id}">${c.n}</option>`).join("");
+$("#lm").innerHTML=D.methods.map(m=>`<option>${m.n}</option>`).join("");
+$("#ldn").innerHTML=D.doneness.map(d=>`<option${d.n==="Medium-rare"?" selected":""}>${d.n}</option>`).join("")+"<option>Braised / probe-tender</option>";
+$("#ld").value=today();
+$("#logf").addEventListener("submit",e=>{e.preventDefault();log.push({id:Date.now(),date:$("#ld").value||today(),cut:$("#lc").value,m:$("#lm").value,dn:$("#ldn").value,r:+$("#lr").value,n:$("#ln").value.trim()});$("#ln").value="";renderKitchen()});
+$("#shopf").addEventListener("submit",e=>{e.preventDefault();const v=$("#shopi").value.trim();if(v){shop.push({t:v,d:false});$("#shopi").value="";renderKitchen()}});
+$("#shopc").addEventListener("click",()=>{const g={};shop.filter(s=>!s.d&&!(s.it&&isStaple(s.it)&&$("#shst").checked)).forEach(s=>{const a=aisleOf(s.it||s.t);(g[a]=g[a]||[]).push(s.it?ingQ(s.q,s.u)+" "+s.it.split(",")[0]:s.t)});copy(Object.entries(g).map(([a,L])=>a.toUpperCase()+"\n"+L.map(x=>"- "+x.trim()).join("\n")).join("\n\n")||"(empty)",$("#shopm"))});
+$("#shst").addEventListener("change",renderKitchen);
+$("#shopx").addEventListener("click",()=>{shop=shop.filter(s=>!s.d);renderKitchen()});
+
+/* global search */
+function gsearch(){
+ const q=$("#gq").value.trim().toLowerCase(),box=$("#sres");if(q.length<2){box.hidden=true;return}
+ const h=s=>s.toLowerCase().includes(q);
+ const R=[...D.cuts.filter(c=>h(c.n+" "+c.aka)).slice(0,7).map(c=>`<button data-cut="${c.id}"><span>${c.n}</span><small>Cut · ${priBy[c.p].n}</small></button>`),
+  ...D.recipes.filter(r=>h(r.n+" "+r.cu)).slice(0,6).map(r=>`<button data-rec="${r.id}"><span>${r.n}</span><small>Recipe</small></button>`),
+  ...D.sauces.filter(s=>h(s.n)).slice(0,4).map(s=>`<button data-gosauce="${s.n.replace(/\W+/g,"-").toLowerCase()}"><span>${s.n}</span><small>${s.k}</small></button>`),
+  ...D.methods.filter(m=>h(m.n)).slice(0,3).map(m=>`<button data-go="methods"><span>${m.n}</span><small>Method</small></button>`),
+  ...D.breeds.filter(b=>h(b.n)).slice(0,3).map(b=>`<button data-go="breeds"><span>${b.n}</span><small>Breed</small></button>`),
+  ...D.glossary.filter(g=>h(g[0])).slice(0,5).map(g=>`<button data-gl="${esc(g[0])}"><span>${g[0]}</span><small>Glossary</small></button>`),
+  ...D.faq.filter(f=>h(f[0])).slice(0,3).map(f=>`<button data-go="faq"><span>${f[0]}</span><small>FAQ</small></button>`)];
+ box.innerHTML=R.length?R.join(""):`<p class="sm" style="padding:12px 14px;margin:0">No matches for “${esc(q)}”.</p>`;box.hidden=false;
+}
+$("#gq").addEventListener("input",gsearch);$("#gq").addEventListener("focus",gsearch);
+document.addEventListener("click",e=>{if(!e.target.closest(".sbox"))$("#sres").hidden=true});
+
+/* delegated clicks */
+document.addEventListener("click",e=>{
+ const t=e.target;let el;
+ if(el=t.closest("[data-fav]")){e.stopPropagation();const[k,id]=el.dataset.fav.split(":");favs[k]=isFav(k,id)?favs[k].filter(x=>x!==id):[...favs[k],id];$$(`[data-fav="${k}:${id}"]`).forEach(b=>{b.classList.toggle("on",isFav(k,id));b.setAttribute("aria-pressed",isFav(k,id))});renderKitchen();return}
+ if(el=t.closest("#cow [data-p], .pchip")){selPrimal(el.dataset.p);return}
+ if(el=t.closest("[data-cut]")){e.preventDefault();$("#sres").hidden=true;openCut(el.dataset.cut);return}
+ if(el=t.closest("[data-rec]")){e.preventDefault();$("#sres").hidden=true;openRec(el.dataset.rec);return}
+ if(el=t.closest("[data-sv]")){if(cur&&cur.t==="r"){openRec(cur.id,Math.max(1,Math.min(40,cur.serv+ +el.dataset.sv)),true)}return}
+ if(el=t.closest("[data-shoprec]")){const r=recBy[el.dataset.shoprec],f=cur.serv/r.sv;r.ing.forEach(x=>addIng(x,f,r.n));renderKitchen();$("#rmsg").textContent=r.ing.length+" items added to your shopping list.";return}
+ if(el=t.closest("[data-copyrec]")){copy(recText(recBy[el.dataset.copyrec],cur.serv),$("#rmsg"));return}
+ if(el=t.closest("[data-addshop]")){shop.push({t:el.dataset.addshop,d:false});renderKitchen();el.textContent="Added";return}
+ if(el=t.closest("[data-logcut]")){$("#lc").value=el.dataset.logcut;closeM();location.hash="kitchen";$("#ln").focus();return}
+ if(el=t.closest("[data-showmap]")){const p=el.dataset.showmap;closeM();if(ctry!=="us"){ctry="us";renderMap()}selPrimal(p);location.hash="map";return}
+ if(el=t.closest("[data-ru]")){rUnit=el.dataset.ru;sv("runit",rUnit);if(cur&&cur.t==="r")openRec(cur.id,cur.serv,true);renderKitchen();return}
+ if(el=t.closest(".ick")){el.closest("li").style.opacity=el.checked?.45:1;return}
+ if(el=t.closest("[data-cookmode]")){openCM(el.dataset.cookmode);return}
+ if(el=t.closest("[data-rr]")){const[id,v]=el.dataset.rr.split(":");rn[id]={r:+v,n:(rn[id]||{}).n||""};sv("rn",rn);$$(`[data-rr^="${id}:"]`).forEach((b,i)=>b.classList.toggle("on",i<+v));renderRecs();return}
+ if(el=t.closest("[data-cmp]")){const v=el.dataset.cmp;closeM();if(!["#k1","#k2","#k3"].some(s=>$(s).value===v)){$("#k3").value=$("#k2").value;$("#k2").value=$("#k1").value;$("#k1").value=v}renderCmp();location.hash="compare";return}
+ if(el=t.closest("[data-sh]")){el.dataset.sh.split(",").forEach(i=>shop[+i].d=el.checked);renderKitchen();return}
+ if(el=t.closest("[data-shx]")){el.dataset.shx.split(",").map(Number).sort((a,b)=>b-a).forEach(i=>shop.splice(i,1));renderKitchen();return}
+ if(el=t.closest("[data-lgx]")){log=log.filter(l=>String(l.id)!==el.dataset.lgx);renderKitchen();return}
+ if(el=t.closest("#cload")){loadT(curPlan);$("#tclock").scrollIntoView({block:"center"});return}
+ if(el=t.closest("[data-gl]")){$("#sres").hidden=true;$("#glq").value=el.dataset.gl;gl="";$$("#gll .chip").forEach((x,i)=>x.setAttribute("aria-pressed",i===0));renderGl();location.hash="glossary";return}
+ if(el=t.closest("[data-gosauce]")){$("#sres").hidden=true;if(!$("#modal").hidden)closeM();sk="All";renderSauces();const s=document.getElementById("sauce-"+el.dataset.gosauce);if(s)s.scrollIntoView({block:"center"});return}
+ if(el=t.closest("[data-go]")){$("#sres").hidden=true;location.hash=el.dataset.go;return}
+});
+
+
+/* compare */
+const kOpts=D.cuts.slice().sort((a,b)=>a.n.localeCompare(b.n)).map(c=>`<option value="${c.id}">${c.n}</option>`).join("");
+["#k1","#k2","#k3"].forEach((s,i)=>{$(s).innerHTML=(i===2?`<option value="">None</option>`:"")+kOpts;$(s).addEventListener("input",renderCmp)});
+$("#k1").value="ribeye";$("#k2").value="strip";$("#k3").value="filet";
+function renderCmp(){
+ const L=["#k1","#k2","#k3"].map(s=>cutBy[$(s).value]).filter(Boolean);
+ const row=(l,f)=>`<tr><td>${l}</td>${L.map(c=>`<td>${f(c)}</td>`).join("")}</tr>`;
+ $("#cmpt").innerHTML=`<thead><tr><th></th>${L.map(c=>`<th><a href="#" data-cut="${c.id}" style="font:700 19px 'Zilla Slab',Georgia,serif">${c.n}</a></th>`).join("")}</tr></thead><tbody>`+
+ row("Look",c=>`<div style="max-width:180px">${art(c)}</div>`)+row("Primal",c=>priBy[c.p].n)+row("Tenderness",c=>meter("",c.t))+row("Flavor",c=>meter("",c.f))+row("Marbling",c=>meter("",c.fat))+
+ row("Price",c=>`<span class="money">${$$$(c.$)}</span>`)+row("Best doneness",c=>U(c.dn))+row("Thickness",c=>c.th)+row("Cook by",c=>c.m.map(x=>D.M[x]).join(", "))+row("Also called",c=>c.aka)+row("Recipes",c=>D.recipes.filter(r=>r.c.includes(c.id)).length||"—")+`</tbody>`;
+}
+
+/* quiz */
+let qs=[],qi=0,qsc=0,qans=false;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function genQuiz(){
+ const out=shuf(D.quiz).slice(0,4).map(q=>({q:q[0],o:q[1],a:q[1][q[2]],x:q[3]}));
+ const main=D.cuts.filter(c=>!["head","tail"].includes(c.p));
+ shuf(main).slice(0,3).forEach(c=>{const P=priBy[c.p].n;const o=shuf([P,...shuf(D.primals.filter(p=>p.n!==P)).slice(0,3).map(p=>p.n)]);out.push({q:`Which primal does the ${c.n.toLowerCase()} come from?`,o,a:P,x:`${c.n}: ${c.d}`})});
+ shuf(main.filter(c=>c.aka)).slice(0,2).forEach(c=>{const al=c.aka.split(",")[0].replace(/\s*\(.*?\)/g,"").trim();const o=shuf([c.n,...shuf(main.filter(x=>x.id!==c.id)).slice(0,3).map(x=>x.n)]);out.push({q:`Which cut is also called “${al}”?`,o,a:c.n,x:`${c.n} is also known as ${c.aka}.`})});
+ const d=pick(D.doneness.slice(1,5));out.push({q:`About what temperature should you pull a steak for ${d.n.toLowerCase()}?`,o:shuf(D.doneness.slice(0,6).map(x=>T(x.pull))).slice(0,3).filter(v=>v!==T(d.pull)).concat(T(d.pull)).sort(),a:T(d.pull),x:`Pull at ${T(d.pull)}; it rests up to about ${T(d.fin)}.`});
+ qs=shuf(out);qi=0;qsc=0;qans=false;drawQ();
+}
+function drawQ(){
+ if(qi>=qs.length){const p=qsc/qs.length;$("#qz").innerHTML=`<h3>You scored ${qsc} of ${qs.length}</h3><p>${p===1?"Master butcher. Flawless.":p>=.7?"Pitmaster material. A few cuts to brush up on.":p>=.4?"Solid home cook. The cut guide will level you up.":"Fresh off the truck. Explore the cow map and try again."}</p><button class="btn" id="qre">New round</button>`;return}
+ const q=qs[qi];
+ $("#qz").innerHTML=`<p class="sm">Question ${qi+1} of ${qs.length} · score ${qsc}</p><div class="qbar"><i style="width:${qi/qs.length*100}%"></i></div><h3>${q.q}</h3><div class="qopts">${q.o.map(o=>`<button data-qo="${esc(o)}">${o}</button>`).join("")}</div><div id="qfb"></div>`;
+}
+$("#qz").addEventListener("click",e=>{
+ if(e.target.closest("#qre")){genQuiz();return}
+ if(e.target.closest("#qnx")){qi++;qans=false;drawQ();return}
+ const b=e.target.closest("[data-qo]");if(!b||qans)return;qans=true;const q=qs[qi],ok=b.dataset.qo===q.a;if(ok)qsc++;
+ $$("#qz [data-qo]").forEach(x=>{if(x.dataset.qo===q.a)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+ $("#qfb").innerHTML=`<p><b>${ok?"Correct.":"Not quite."}</b> ${U(q.x)}</p><button class="btn" id="qnx">${qi+1<qs.length?"Next question":"See score"}</button>`;
+});
+
+/* charts & guides */
+function renderCharts(){
+ const TH2=[0.75,1,1.25,1.5,2],cols=D.doneness.slice(1);
+ $("#chgrill").innerHTML=`<thead><tr><th>Thickness</th>${cols.map(d=>`<th class="n">${d.n.replace("Medium-","Med-")}</th>`).join("")}</tr></thead><tbody>${TH2.map(t=>`<tr><td class="nw">${t} in</td>${cols.map((d,i)=>{const m=[3,4,5,6,7][i]*Math.pow(t,1.4);return `<td class="n">${m<1.5?m.toFixed(1):Math.round(m)}</td>`}).join("")}</tr>`).join("")}</tbody>`;
+ const tb=(sel,heads,rows)=>{$(sel).innerHTML=`<thead><tr>${heads.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td data-l="${heads[i]}">${i?(unit==="F"?v:U(v.replace(/\s*\(\d+(?:–\d+)?°C\)/g,""))):`<b>${v}</b>`}</td>`).join("")}</tr>`).join("")}</tbody>`};
+ tb("#chhand",["Heat","Grate temp","Hand count","Use for"],D.charts.grill);
+ tb("#chsmoke",["Cut","Smoker","Target","Time"],D.charts.smoke);
+ tb("#chroast",["Cut","Oven","Target","Time"],D.charts.roast);
+ tb("#chsv",["Cut","Bath","Time","Result"],D.charts.sv);
+ tb("#chwood",["Wood","Flavor","Best for"],D.woods);
+ tb("#trt",["Problem","Likely cause","Fix"],D.trouble);
+ $("#lblt").innerHTML=D.labelsDec.map(l=>`<tr><td style="width:40%"><b>${l[0]}</b></td><td>${U(l[1])}</td></tr>`).join("");
+ $("#myl").innerHTML=D.myths.map(m=>`<div class="box"><p class="sm" style="margin:0">Myth</p><h4 style="text-decoration:line-through;text-decoration-color:var(--red)">${m[0]}</h4><p style="margin:0">${m[1]}</p></div>`).join("");
+ $("#wgl").innerHTML=D.wagyu.map(x=>`<li>${x}</li>`).join("");
+ $("#thl").innerHTML=D.thermo.map(x=>`<li>${U(x)}</li>`).join("");
+ $("#lol").innerHTML=D.leftovers.map(x=>`<li>${x}</li>`).join("");
+ $("#sol").innerHTML=D.sourcing.map(x=>`<li>${x}</li>`).join("");
+}
+$("#btl").innerHTML=D.butchery.map((b,i)=>`<details${i?"":" open"}><summary>${b.n}</summary><ol>${b.st.map(s=>`<li>${s}</li>`).join("")}</ol></details>`).join("");
+$("#cul").innerHTML=D.cultures.map(c=>`<div class="box"><h4>${c[0]}</h4><p class="sm">${c[1]}</p><p style="margin:0;font-size:15px">${c[2]}</p></div>`).join("");
+
+/* calculators */
+function cost(){const p=(+$("#xp").value||0)/(+$("#xu").value),loss=+$("#xc").value,oz=+$("#xo").value||8;const cooked=1/((1-loss)*0.8);const per=p*oz/16*cooked;$("#xout").textContent=`$${per.toFixed(2)} per serving`;$("#xout2").textContent=`Allows ${Math.round(loss*100)}% bone or trim loss plus about 20% cooking shrink. Edible cooked meat costs about $${(p*cooked).toFixed(2)} per lb. Currency follows your price.`}
+["#xp","#xu","#xc","#xo"].forEach(s=>$(s).addEventListener("input",cost));
+function conv(){const v=+$("#uv").value||0,k=$("#uk").value;const f={fc:[(v-32)*5/9,"°C"],cf:[v*9/5+32,"°F"],og:[v*28.35,"g"],go:[v/28.35,"oz"],lk:[v*.4536,"kg"],kl:[v/.4536,"lb"],ic:[v*2.54,"cm"],ci:[v/2.54,"in"]}[k];$("#uout").textContent=`${(Math.round(f[0]*10)/10).toLocaleString()} ${f[1]}`}
+["#uv","#uk"].forEach(s=>$(s).addEventListener("input",conv));
+
+/* deep links */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith("cut-")&&cutBy[h.slice(4)])openCut(h.slice(4));else if(h.startsWith("recipe-")&&recBy[h.slice(7)])openRec(h.slice(7))}
+window.addEventListener("hashchange",fromHash);
+
+
+/* value map */
+const pcol=["#f0a3ad","#d9475d","#9e1b2f","#3d0a12"];
+function drawVM(){
+ const s=$("#vms"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const m={l:W<520?34:54,r:16,t:16,b:46},cw=(W-m.l-m.r)/5,ch=(H-m.t-m.b)/5;
+ const x=v=>m.l+(v-.5)*cw,y=v=>H-m.b-(v-.5)*ch;
+ let g="";for(let i=1;i<=5;i++)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><line x1="${m.l}" x2="${W-m.r}" y1="${y(i)}" y2="${y(i)}" stroke="var(--line)"/><text x="${x(i)}" y="${H-m.b+18}" text-anchor="middle">${i}</text><text x="${m.l-10}" y="${y(i)+5}" text-anchor="end">${i}</text>`;
+ g+=`<text x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">Tenderness, 1 to 5</text><text transform="translate(13 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle">Flavor, 1 to 5</text>`;
+ const grp={};D.cuts.forEach(c=>{(grp[c.t+","+c.f]=grp[c.t+","+c.f]||[]).push(c)});
+ const best=D.cuts.slice().sort((a,b)=>(b.t+b.f-b.$*1.2)-(a.t+a.f-a.$*1.2)).slice(0,4).map(c=>c.id);
+ let d="",lb="";
+ Object.values(grp).forEach(L=>L.forEach((c,i)=>{const n=L.length,a=i/n*2*Math.PI-Math.PI/2,rr=n>1?Math.min(Math.min(cw,ch)*.36,6+n*4):0,cx=x(c.t)+Math.cos(a)*rr,cy=y(c.f)+Math.sin(a)*rr,r=3.5+c.fat*1.5;
+  d+=`<circle class="dot" tabindex="0" data-cut="${c.id}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${pcol[c.$-1]}"><title>${c.n}</title></circle>`;
+  if(W>=520&&best.includes(c.id))lb+=`<text x="${(cx+r+4).toFixed(0)}" y="${(cy+4).toFixed(0)}" style="fill:var(--ink);font-weight:600">${c.n}</text>`}));
+ s.innerHTML=g+d+lb;
+}
+const vmro=new ResizeObserver(drawVM);vmro.observe($("#vms"));
+$("#vms").addEventListener("mousemove",e=>{const dt=e.target.closest(".dot"),tip=$("#vmtip");if(!dt){tip.hidden=true;return}const c=cutBy[dt.dataset.cut],r=$("#vmfig").getBoundingClientRect();tip.innerHTML=`<b>${c.n}</b><br>${priBy[c.p].n} · ${$$$(c.$)} · tender ${c.t} · flavor ${c.f} · marbling ${c.fat}`;tip.style.left=Math.max(0,Math.min(e.clientX-r.left+14,r.width-230))+"px";tip.style.top=(e.clientY-r.top+14)+"px";tip.hidden=false});
+$("#vms").addEventListener("mouseleave",()=>$("#vmtip").hidden=true);
+
+/* doneness simulator */
+let simM="pan";
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const mixc=(a,b,t)=>{const A=hx(a),B=hx(b);return "rgb("+A.map((v,i)=>Math.round(v+(B[i]-v)*Math.max(0,Math.min(1,t)))).join(",")+")"};
+const dcol=t=>{const L=[[100,"#6e1430"],[115,"#8e1b33"],[125,"#b0182f"],[135,"#d33a52"],[145,"#e2788a"],[152,"#c99a92"],[162,"#9a7d72"],[200,"#866a5e"]];if(t<=L[0][0])return L[0][1];for(let i=1;i<L.length;i++)if(t<=L[i][0])return mixc(L[i-1][1],L[i][1],(t-L[i-1][0])/(L[i][0]-L[i-1][0]));return L[L.length-1][1]};
+const dname=t=>t<118?"Blue":t<128?"Rare":t<139?"Medium-rare":t<147?"Medium":t<156?"Medium-well":"Well done";
+function paintFrame(svg,key,T0,mode){if(!svg.dataset.f){svg.innerHTML=D.inkMisc.frame[key];svg.dataset.f=1}const edge=mode==="pan"?205:mode==="rev"?T0+14:T0+3,k=mode==="pan"?1.6:mode==="rev"?5:12,N=30;for(let i=0;i<N;i++){const tt=T0+(edge-T0)*Math.pow(1-i/N,k),c=dcol(tt);svg.querySelectorAll(".bt"+i+",.bb"+i).forEach(el=>{el.style.fill=c})}}
+function drawSim(){
+ const T0=+$("#simr").value;paintFrame($("#simsvg"),"sim",T0,simM);
+ $("#simt").textContent=T(T0);$("#siml").textContent=dname(T0)+" at the center";
+ $("#simd").textContent={pan:"High heat from the start overcooks the outer layers before the center arrives: a wide grey-brown band forms under the crust.",rev:"Gentle low-oven heat brings the whole steak up evenly, then a 1-minute sear adds crust with only a thin band.",sv:"The water bath holds the whole steak at exactly the target, so color runs edge to edge; the final sear adds a hairline of crust."}[simM];
+}
+$("#simr").addEventListener("input",drawSim);
+$("#simm").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;simM=b.dataset.m;$$("#simm .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSim()});
+
+/* grill master */
+let gm=ld("gm",null)||[{n:"Alex",th:1.5,di:2},{n:"Sam",th:1,di:4},{n:"Jordan",th:2,di:1}];
+let gmT={run:false,start:0,t:0,last:-1},gmTick=null;
+const gmSide=s=>Math.max(45,Math.round([2,3,4,5,6,7][s.di]*Math.pow(s.th,1.4)*(+$("#gmmeth").value)*60/15)*15);
+function gmEvents(){const L=gm.map(s=>({s,side:gmSide(s)}));const mx=Math.max(0,...L.map(x=>x.side*2));const ev=[];
+ L.forEach(({s,side})=>{const st=mx-side*2;ev.push({t:st,l:`Put on ${s.n||"steak"}'s ${s.th} in steak (${D.doneness[s.di].n.toLowerCase()})`});ev.push({t:st+side,l:`Flip ${s.n||"steak"}'s steak`})});
+ ev.push({t:mx,l:"Take every steak off; rest 5 minutes"});ev.push({t:mx+300,l:"Slice and serve"});
+ return ev.sort((a,b)=>a.t-b.t)}
+function renderGM(){
+ $("#gml").innerHTML=gm.map((s,i)=>`<div class="gmrow"><label>Name<input type="text" value="${esc(s.n)}" data-gmi="${i}" data-gk="n"></label><label>Thickness<select data-gmi="${i}" data-gk="th">${TH.map(t=>`<option value="${t}"${t===s.th?" selected":""}>${t} in</option>`).join("")}</select></label><label>Doneness<select data-gmi="${i}" data-gk="di">${D.doneness.map((d,j)=>`<option value="${j}"${j===s.di?" selected":""}>${d.n}</option>`).join("")}</select></label><button class="x" data-gmx="${i}" aria-label="Remove steak">×</button></div>`).join("")||`<p class="sm">Add a steak to begin.</p>`;
+ drawGMev();sv("gm",gm);
+}
+function drawGMev(){const ev=gmEvents();$("#gmev").innerHTML=gm.length?ev.map((e,i)=>`<div class="ev${gmT.run||gmT.t?(e.t<=gmT.t?(i===gmT.last?" cur":" past"):""):""}"><b>${clock(e.t)}</b><span>${esc(e.l)}</span></div>`).join(""):"";
+ $("#gmclock").textContent=clock(gmT.t);const nx=ev.find(e=>e.t>gmT.t);$("#gmnow").textContent=gm.length?(nx?`Next at ${clock(nx.t)}: ${nx.l}`:(gmT.t?"All done. Enjoy.":"")):"";$("#gmgo").textContent=gmT.run?"Pause":gmT.t?"Resume":"Start cooking"}
+$("#gml").addEventListener("input",e=>{const el=e.target.closest("[data-gmi]");if(!el)return;const s=gm[+el.dataset.gmi],k=el.dataset.gk;s[k]=k==="n"?el.value:+el.value;sv("gm",gm);drawGMev()});
+$("#gml").addEventListener("click",e=>{const b=e.target.closest("[data-gmx]");if(b){gm.splice(+b.dataset.gmx,1);renderGM()}});
+$("#gmadd").addEventListener("click",()=>{gm.push({n:"Guest "+(gm.length+1),th:1.25,di:2});renderGM()});
+$("#gmmeth").addEventListener("input",drawGMev);
+$("#gmgo").addEventListener("click",()=>{if(!gm.length)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ if(gmT.run){gmT.run=false;clearInterval(gmTick)}else{gmT.run=true;gmT.start=Date.now()-gmT.t*1000;clearInterval(gmTick);gmTick=setInterval(()=>{gmT.t=(Date.now()-gmT.start)/1000;const ev=gmEvents();let li=-1;ev.forEach((e,i)=>{if(e.t<=gmT.t)li=i});if(li!==gmT.last){gmT.last=li;beep()}if(gmT.t>=ev[ev.length-1].t){gmT.run=false;clearInterval(gmTick)}drawGMev()},500)}drawGMev()});
+$("#gmrs").addEventListener("click",()=>{clearInterval(gmTick);gmT={run:false,start:0,t:0,last:-1};drawGMev()});
+
+/* cook mode */
+let cm=null,cmTick=null;
+const durOf=s=>{const m=s.match(/(\d+(?:\.\d+)?)(?:–\d+(?:\.\d+)?)?\s*(minutes?|min|hours?|h)\b/);if(!m)return 0;return Math.round(+m[1]*(m[2][0]==="h"?3600:60))};
+function drawCM(){const r=recBy[cm.id],s=U(r.st[cm.i].replace(/\{(\d+)\}/g,(m,n)=>T(+n)));$("#cmtitle").textContent=r.n;$("#cmcount").textContent=`Step ${cm.i+1} of ${r.st.length}`;$("#cmstep").textContent=s;$("#cmprev").disabled=cm.i===0;$("#cmnext").textContent=cm.i+1<r.st.length?"Next step":"Finish";const d=durOf(s);$("#cmtim").hidden=!d;$("#cmtim").textContent=d?`Start ${clock(d)} timer`:"";$("#cmtim").dataset.d=d;say(s)}
+function openCM(id){cm={id,i:0};keepAwake();$("#cmingl").hidden=true;closeM();$("#cookm").hidden=false;document.body.style.overflow="hidden";clearInterval(cmTick);$("#cmclock").textContent="";drawCM();$("#cmnext").focus()}
+function closeCM(){try{wl&&wl.release();TTS&&TTS.stop();speechSynthesis&&speechSynthesis.cancel();if(dictOn&&dictMode==="cook"){dictOn=false;DICT.stop().catch(()=>{})}}catch(e){}wl=null;$("#cookm").hidden=true;document.body.style.overflow="";clearInterval(cmTick);cm=null}
+$("#cmnext").addEventListener("click",()=>{const r=recBy[cm.id];if(cm.i+1<r.st.length){cm.i++;drawCM()}else closeCM()});
+$("#cmprev").addEventListener("click",()=>{if(cm.i>0){cm.i--;drawCM()}});
+$("#cmx").addEventListener("click",closeCM);
+$("#cmtim").addEventListener("click",()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}const end=Date.now()+(+$("#cmtim").dataset.d)*1000;clearInterval(cmTick);cmTick=setInterval(()=>{const l=(end-Date.now())/1000;$("#cmclock").textContent=clock(l);if(l<=0){clearInterval(cmTick);beep();setTimeout(beep,700);$("#cmclock").textContent="Time!"}},250)});
+document.addEventListener("keydown",e=>{if(!cm)return;if(e.key==="Escape")closeCM();if(e.key==="ArrowRight")$("#cmnext").click();if(e.key==="ArrowLeft")$("#cmprev").click()});
+
+
+let wl=null,speak=false;
+async function keepAwake(){try{if(navigator.wakeLock){wl=await navigator.wakeLock.request("screen");$("#cmwl").textContent="Screen will stay awake while cook mode is open."}else $("#cmwl").textContent=""}catch(e){$("#cmwl").textContent="Tip: this browser can't keep the screen awake here; raise your screen timeout."}}
+function say(t){try{if(!speak)return;if(TTS){TTS.speak(String(t).slice(0,2000)).catch(()=>{});return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1;speechSynthesis.speak(u)}catch(e){}}
+$("#cmspk").addEventListener("click",()=>{speak=!speak;$("#cmspk").textContent="Read aloud: "+(speak?"on":"off");$("#cmspk").setAttribute("aria-pressed",speak);if(speak)say($("#cmstep").textContent)});
+$("#cming").addEventListener("click",()=>{const L=$("#cmingl");L.hidden=!L.hidden;if(!L.hidden){const r=recBy[cm.id];L.innerHTML=r.ing.map(x=>`<div style="display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:4px 0"><b>${ingQ(x[0],x[1])}</b><span>${x[2]}</span></div>`).join("")}});
+
+/* recipe notes */
+let rn=ld("rn",{});
+function noteBlock(id){const n=rn[id]||{r:0,n:""};return `<div class="box" style="margin-top:16px"><h4>Your notes</h4><div class="trow" role="group" aria-label="Your rating">${[1,2,3,4,5].map(i=>`<button class="star${i<=n.r?" on":""}" data-rr="${id}:${i}" aria-label="${i} star${i>1?"s":""}" style="margin:0">★</button>`).join("")}</div><textarea id="rnt" data-rn="${id}" rows="3" style="width:100%;margin-top:6px" placeholder="What you changed, how it turned out">${esc(n.n)}</textarea></div>`}
+document.addEventListener("input",e=>{const t=e.target.closest("[data-rn]");if(t){const id=t.dataset.rn;rn[id]={r:(rn[id]||{}).r||0,n:t.value};sv("rn",rn)}});
+
+/* meal planner */
+let plan=ld("plan",null)||{Tuesday:"carne-asada",Saturday:"tomahawk-rs"};
+const recOpts=D.recipes.slice().sort((a,b)=>a.n.localeCompare(b.n));
+function renderPlan(){$("#kplan").innerHTML=D.week.map(d=>`<div style="display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:6px"><b>${d}</b><select data-pd="${d}" aria-label="${d} recipe"><option value="">No steak night</option>${recOpts.map(r=>`<option value="${r.id}"${plan[d]===r.id?" selected":""}>${r.n}</option>`).join("")}</select>${plan[d]?`<button class="chip" data-rec="${plan[d]}">Open</button>`:"<span></span>"}</div>`).join("");sv("plan",plan)}
+$("#kplan").addEventListener("change",e=>{const s=e.target.closest("[data-pd]");if(s){if(s.value)plan[s.dataset.pd]=s.value;else delete plan[s.dataset.pd];renderPlan()}});
+$("#planshop").addEventListener("click",()=>{let n=0;Object.values(plan).forEach(id=>{const r=recBy[id];if(r)r.ing.forEach(x=>{addIng(x,1,r.n);n++})});renderKitchen();$("#planm").textContent=n?n+" ingredients added to your shopping list.":"Pick some recipes first."});
+$("#planclr").addEventListener("click",()=>{plan={};renderPlan()});
+
+/* backup */
+$("#bkc").addEventListener("click",()=>{const t=JSON.stringify({favs,shop,log,plan,rn,gm});$("#bk").value=t;copy(t,$("#bkm"))});
+$("#bki").addEventListener("click",()=>{try{const o=JSON.parse($("#bk").value);if(o.favs&&o.favs.c&&o.favs.r)favs=o.favs;if(Array.isArray(o.shop))shop=o.shop;if(Array.isArray(o.log))log=o.log;if(o.plan)plan=o.plan;if(o.rn)rn=o.rn;if(Array.isArray(o.gm))gm=o.gm;sv("rn",rn);renderKitchen();renderPlan();renderGM();renderCuts();renderRecs();$("#bkm").textContent="Restored."}catch(e){$("#bkm").textContent="That text isn't a valid backup."}});
+
+/* thaw & dry-age */
+function thaw(){const w=(+$("#tw").value||0)*(+$("#twu").value),m=$("#twm").value,r=$("#tws").value==="r";let hrs;
+ if(m==="f")hrs=r?Math.max(12,w/4.5*24):Math.min(24,Math.max(10,w*10));else hrs=Math.max(.5,w*.5)*(r?1.2:1);
+ $("#twout").textContent=hrs<2?`about ${Math.round(hrs*60)} minutes`:`about ${Math.round(hrs)} hours`;
+ $("#twout2").textContent=U(m==="f"?"In the fridge at 40°F or below. Thawed beef keeps 3–5 more days.":"Sealed bag fully submerged; change the water every 30 minutes and cook right away.")}
+["#tw","#twu","#twm","#tws"].forEach(s=>$(s).addEventListener("input",thaw));
+function dry(){const w=+$("#dw").value||0,d=Math.max(0,+$("#dd").value||0),loss=Math.min(45,8+d*.4),u=$("#dwu").value;const sd=$("#dsd").value?new Date($("#dsd").value+"T12:00"):new Date();const rd=new Date(sd.getTime()+d*864e5);
+ $("#dout").textContent=`${(w*(1-loss/100)).toFixed(1)} ${u} to cook`;$("#dout2").textContent=`Estimated ${Math.round(loss)}% lost to evaporation and trimming the crust. Ready about ${rd.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"})}. Age whole bone-in subprimals, not individual steaks.`}
+["#dw","#dwu","#dd","#dsd"].forEach(s=>$(s).addEventListener("input",dry));
+$("#dsd").value=today();
+
+/* richer cut profile */
+function miniCow(p){return `<svg viewBox="30 85 950 460" role="img" aria-label="Where the cut sits on the steer" style="width:100%;height:auto;display:block;background:var(--blush);border-radius:10px">${cowSVG(usList(),p,false,true)}</svg>`}
+function subsOf(c){return D.cuts.filter(x=>x.id!==c.id).map(x=>[x,Math.abs(x.t-c.t)*1.2+Math.abs(x.f-c.f)+Math.abs(x.fat-c.fat)*.8+Math.abs(x.$-c.$)*.6-x.m.filter(m=>c.m.includes(m)).length*.35]).sort((a,b)=>a[1]-b[1]).slice(0,4).map(a=>a[0])}
+function pairsOf(c){const k=c.n.toLowerCase().split(" ")[0],P=priBy[c.p].n.toLowerCase();let s=D.sauces.filter(x=>{const p=x.pair.toLowerCase();return p.includes(k)||p.includes(P)}).slice(0,4);if(s.length<3)s=s.concat(D.sauces.filter(x=>["Garlic herb butter","Chimichurri","Classic SPG","Red wine jus"].includes(x.n)&&!s.includes(x))).slice(0,4);
+ const w=D.pair.find(r=>r[0].toLowerCase().includes(k))||[0,c.fat>=4?"Cabernet Sauvignon, Syrah":c.fat<=2?"Malbec, Pinot Noir":"Merlot, Rioja, Chianti",c.fat>=4?"Stout":"Amber ale"];return {s,w}}
+function cutExtra(c){const P=pairsOf(c);return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px"><div><h4>Where it comes from</h4>${miniCow(c.p)}${D.muscle[c.id]?`<p class="sm" style="margin-top:6px"><b>Muscle:</b> ${D.muscle[c.id]}</p>`:""}</div><div><h4>Good substitutes</h4><div class="chips">${subsOf(c).map(x=>`<button class="chip" data-cut="${x.id}">${x.n}</button>`).join("")}</div><h4 style="margin-top:14px">Serve it with</h4><p style="font-size:15px;margin:0 0 6px"><b>Drink:</b> ${P.w[1]}; ${P.w[2]}</p><div class="chips">${P.s.map(x=>`<button class="chip" data-gosauce="${x.n.replace(/\W+/g,"-").toLowerCase()}">${x.n}</button>`).join("")}</div></div></div>`}
+
+
+/* carcass */
+function renderCarcass(){$("#carq").innerHTML=D.carcass.map(q=>`<div class="box"><div class="qh"><h3>${q.n}</h3><span class="sm">about ${q.s}% of the side</span></div>${q.p.map(id=>{const P=priBy[id],L=D.cuts.filter(c=>c.p===id);return `<div class="prow"><div><b>${P.n}</b><span class="sm">~${P.share}% of carcass</span><div class="share"><i style="width:${Math.min(100,P.share*3.4)}%"></i></div></div><div class="chips">${L.map(c=>`<button class="chip" data-cut="${c.id}">${c.n}</button>`).join("")}</div></div>`}).join("")}</div>`).join("")+`<div class="box" style="grid-column:1/-1"><div class="qh"><h3>Head, tail and offal</h3><span class="sm">variety meats</span></div><div class="chips">${D.cuts.filter(c=>["head","tail","offal"].includes(c.p)).map(c=>`<button class="chip" data-cut="${c.id}">${c.n}</button>`).join("")}</div></div>`}
+/* index */
+function renderIndex(){const items=[...D.cuts.map(c=>({n:c.n,k:"cut",a:`data-cut="${c.id}"`})),...D.recipes.map(r=>({n:r.n,k:"recipe",a:`data-rec="${r.id}"`})),...D.sauces.map(s=>({n:s.n,k:s.k.toLowerCase(),a:`data-gosauce="${s.n.replace(/\W+/g,"-").toLowerCase()}"`})),...D.breeds.map(b=>({n:b.n,k:"breed",a:`data-go="breeds"`})),...D.glossary.map(g=>({n:g[0],k:"term",a:`data-gl="${esc(g[0])}"`}))].sort((a,b)=>a.n.localeCompare(b.n));
+ const by={};items.forEach(i=>{const l=i.n[0].toUpperCase();(by[l]=by[l]||[]).push(i)});$("#ixl").innerHTML=Object.keys(by).sort().map(l=>`<h4>${l}</h4>${by[l].map(i=>`<button ${i.a}>${i.n} <small>${i.k}</small></button>`).join("")}`).join("")}
+/* cheat sheet */
+function csData(){return [["Pull temperatures",D.doneness.map(d=>[d.n,T(d.pull)+" → "+T(d.fin)])],["1 in steak, hot pan",[["Rare","3 min per side"],["Medium-rare","4 min per side"],["Medium","5 min per side"],["Rest","5 min"]]],["Rules of thumb",[["Dry brine","1% salt by weight, 45 min–48 h"],["Thicker than 1.5 in","Reverse sear"],["Lean cuts","No past medium"],["Thin cuts","Slice across the grain"],["Portion","6–8 oz boneless"]]],["Food safety (USDA)",[["Steaks & roasts",T(145)+" + 3 min rest"],["Ground beef",T(160)],["Fridge, raw steak","3–5 days"],["Leftovers","3–4 days"]]],["Best value cuts",[["Flat iron","$$, tender"],["Chuck eye","$, ribeye-like"],["Denver","$, marbled"],["Picanha","$$, big flavor"],["Tri-tip","$$, feeds a crowd"]]],["Splurge cuts",[["Ribeye cap","most flavorful"],["Porterhouse","two steaks in one"],["Filet mignon","most tender"],["A5 wagyu","3–4 oz per person"]]]]}
+function renderCheat(){$("#csb").innerHTML=csData().map(([t,rows])=>`<div class="box"><h4>${t}</h4><table>${rows.map(r=>`<tr><td>${r[0]}</td><td class="n" style="white-space:normal">${r[1]}</td></tr>`).join("")}</table></div>`).join("")}
+$("#csc").addEventListener("click",()=>copy("STEAK CHEAT SHEET\n\n"+csData().map(([t,rows])=>t.toUpperCase()+"\n"+rows.map(r=>"- "+r[0]+": "+r[1]).join("\n")).join("\n\n"),$("#csm")));
+
+
+/* presets */
+let presets=ld("presets",[{n:"Weeknight ribeye",v:["1.25","2","pan","fridge","0.95","1","1"]},{n:"Thick reverse sear",v:["2","2","reverse","fridge","1","1","1"]}]);
+const PK=["#cth","#cdn","#cme","#cst","#chs","#clid","#ccond"];
+function renderPre(){$("#cpre").innerHTML=`<option value="">Load a saved setup…</option>`+presets.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join("");sv("presets",presets)}
+$("#cpre").addEventListener("change",()=>{const p=presets[+$("#cpre").value];if(!p)return;PK.forEach((s,i)=>$(s).value=p.v[i]);calc()});
+$("#csave").addEventListener("click",()=>{const n=`${$("#cth").value} in ${D.doneness[+$("#cdn").value].n.toLowerCase()}, ${$("#cme").selectedOptions[0].text.toLowerCase()}`;presets.push({n,v:PK.map(s=>$(s).value)});renderPre();$("#cpre").value=String(presets.length-1)});
+/* ruler */
+function drawRuler(){const ppi=(+$("#rcal").value)/3.37;$("#rcard").style.width=$("#rcal").value+"px";$("#rcard").style.maxWidth="100%";let s="";for(let i=0;i*ppi/8<1200;i++){const x=i*ppi/8,big=i%8===0,mid=i%4===0;s+=`<div style="position:absolute;bottom:0;left:${x}px;width:2px;height:${big?40:mid?26:14}px;background:var(--ink)"></div>`+(big?`<span style="position:absolute;left:${x+4}px;top:0;font-size:13px">${i/8} in</span>`:"")}$("#ruler").innerHTML=s;sv("ppi",$("#rcal").value)}
+$("#rcal").value=ld("ppi","324");$("#rcal").addEventListener("input",drawRuler);
+/* steak spy */
+function drawSpy(){if(!$("#spy"))return;const me=$("#cme").value,mode=me==="reverse"?"rev":me==="sv"?"sv":"pan";if(!tm.steps.length){paintFrame($("#spy"),"spy",38,"sv");$("#spyl").textContent="Steak spy: starts with the timer";return}
+ const cookIdx=tm.steps.map((s,i)=>/rest/i.test(s.l)?-1:i).filter(i=>i>=0),total=cookIdx.reduce((a,i)=>a+tm.steps[i].s,0)||1;let el=0;tm.steps.forEach((s,i)=>{if(/rest/i.test(s.l))return;if(i<tm.i)el+=s.s;else if(i===tm.i)el+=s.s-tm.left});
+ const restNow=tm.i<tm.steps.length&&/rest/i.test(tm.steps[tm.i].l);let T0=38+(curPF[0]-38)*Math.pow(Math.min(1,el/total),1.25);if(restNow||tm.i>=tm.steps.length)T0=curPF[0]+(curPF[1]-curPF[0])*(tm.i>=tm.steps.length?1:Math.min(1,1-tm.left/tm.steps[tm.i].s));
+ paintFrame($("#spy"),"spy",T0,mode);$("#spyl").textContent=`Steak spy: about ${T(T0)} at the center`}
+let curPF=[130,135];
+/* live tracker */
+let tk=ld("tk",null);
+function tkSample(){const now=Date.now();return {cut:"ribeye",di:2,ta:250,rd:[[0,40],[5,61],[10,79],[15,94],[20,106]].map(([m,v])=>({t:now-(20-m)*60000,v})),sample:true,pulled:false}}
+if(!tk)tk=tkSample();
+const toF=v=>unit==="F"?v:v*9/5+32;
+$("#tkc").innerHTML=D.cuts.map(c=>`<option value="${c.id}">${c.n}</option>`).join("");$("#tkd").innerHTML=D.doneness.map((d,i)=>`<option value="${i}">${d.n}</option>`).join("");
+
+const PROGS={brisket:[{l:"Smoke until the bark sets",ta:250,until:165},{l:"Wrap in butcher paper, cook at 275°F",ta:275,until:203},{l:"Rest wrapped in a cooler",min:120}],ribs:[{l:"Smoke",ta:275,until:203},{l:"Rest",min:60}],chuck:[{l:"Smoke",ta:250,until:165},{l:"Cover and cook at 275°F",ta:275,until:205},{l:"Rest, then pull apart",min:45}],prime:[{l:"Low roast",ta:225,until:120},{l:"Rest",min:30},{l:"Blast at 500°F for the crust",min:8}],tri:[{l:"Smoke or indirect heat",ta:225,until:120},{l:"Sear over direct heat",min:4},{l:"Rest",min:10}]};
+function tkT(){if(tk.prog&&PROGS[tk.prog]){const st=PROGS[tk.prog][tk.si||0];if(!st)return {done:true,pull:999,ta:tk.ta};return st.until?{pull:st.until,ta:st.ta,l:st.l}:{time:st.min,l:st.l,pull:999,ta:tk.ta}}return {pull:D.doneness[tk.di].pull,ta:tk.ta}}
+function tkStages(){const P=tk.prog&&PROGS[tk.prog];$("#tknext").hidden=!P;$("#tkstages").innerHTML=P?P.map((s,i)=>`<li class="${i<(tk.si||0)?"done":i===(tk.si||0)?"cur":""}"><span>${i+1}. ${U(s.l)}</span><b class="nw">${s.until?"to "+T(s.until):s.min+" min"}</b></li>`).join(""):""}
+function tkAdvance(){const P=PROGS[tk.prog];if(!P)return;tk.si=(tk.si||0)+1;tk.ss=tk.rd.length;beep();const st=P[tk.si];if(st&&st.min){loadT([{l:st.l,s:st.min*60}]);$("#tgo").click();$("#tkmsg").textContent=`Stage ${tk.si+1}: ${st.l}. Timer started in the cook calculator.`}else if(st){$("#tkmsg").textContent=`Stage ${tk.si+1}: ${U(st.l)}. Set the cooker to ${T(st.ta)}.`}else $("#tkmsg").textContent="Program complete. Slice and serve.";drawTk()}
+function tkFit(){const R=tk.rd.slice(tk.ss||0),tg=tkT();if(R.length<2||tg.time||tg.done)return null;const t0=R[0].t,T0=R[0].v,Ta=tg.ta,pull=tg.pull;const xs=R.map(r=>(r.t-t0)/60000);
+ if(Ta>Math.max(...R.map(r=>r.v))+5){let num=0,den=0;R.forEach((r,i)=>{const y=Math.log((Ta-r.v)/(Ta-T0));num+=xs[i]*y;den+=xs[i]*xs[i]});const k=-num/den;if(k>0&&pull<Ta){const tE=-Math.log((Ta-pull)/(Ta-T0))/k;return {k,t0,T0,Ta,tE,f:x=>Ta-(Ta-T0)*Math.exp(-k*x)}}}
+ const n=R.length,a=R[Math.max(0,n-3)],b=R[n-1],rate=(b.v-a.v)/((b.t-a.t)/60000||1);if(rate<=0)return null;const tE=xs[n-1]+(pull-b.v)/rate;return {t0,T0,tE,f:x=>b.v+(x-xs[n-1])*rate}}
+function drawTk(){
+ $$(".tku").forEach(e=>e.textContent="(°"+unit+")");$("#tkc").value=tk.cut;$("#tkd").value=tk.di;$("#tka").value=Math.round(unit==="F"?tk.ta:(tk.ta-32)*5/9);
+ const tg=tkT(),pull=tg.pull,fin=tk.prog?tg.pull:D.doneness[tk.di].fin,R=tk.rd,fit=tkFit(),last=R[R.length-1];$("#tkpt").textContent=tg.time?tg.time+" min":tg.done?"Done":T(pull);tkStages();$("#tkp").value=tk.prog||"";if(tk.prog&&tg.ta)$("#tka").value=Math.round(unit==="F"?tg.ta:(tg.ta-32)*5/9);
+ const s=$("#tkg"),W=s.clientWidth,H=s.clientHeight;
+ $("#tkl").innerHTML=R.map((r,i)=>`<li><span>${new Date(r.t).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})}</span><b class="nw">${T(r.v)}</b><button class="x" data-tkx="${i}" aria-label="Remove reading">×</button></li>`).join("")||`<li><span class="sm">No readings yet. Insert the probe into the thickest part and add the first reading.</span></li>`;
+ if(tg.time){$("#tketa").textContent="Timer";$("#tketal").textContent=U(tg.l);$("#tkst").textContent="Time-based stage: follow the timer in the cook calculator, then tap Next stage."}
+ else if(tg.done){$("#tketa").textContent="Done";$("#tketal").textContent="program complete";$("#tkst").textContent=""}
+ else if(tk.pulled){$("#tketa").textContent="Resting";$("#tketal").textContent="see the timer";$("#tkst").textContent=`Pulled at ${T(last?last.v:pull)}; expect about ${T(fin)} after the rest.`}
+ else if(last&&last.v>=pull&&!tk.prog){$("#tketa").textContent="Pull now";$("#tketal").textContent="target reached";$("#tkst").textContent="It has reached the pull temperature. Take it off the heat and tap Pulled."}
+ else if(fit){const rem=fit.tE-(last.t-fit.t0)/60000;$("#tketa").textContent=rem<1?"<1 min":fmtT(Math.round(rem));$("#tketal").textContent="time to pull, about "+new Date(last.t+rem*60000).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});const j=Math.max(0,R.length-3),rF=(R[R.length-1].v-R[j].v)/Math.max(.1,(R[R.length-1].t-R[j].t)/60000);$("#tkst").textContent=`Rising about ${(unit==="F"?rF:rF*5/9).toFixed(1)}°${unit} per minute.`}
+ else{$("#tketa").textContent="–";$("#tketal").textContent="add two or more readings";$("#tkst").textContent=""}
+ $("#tkmsg").textContent=tk.sample?"Sample cook shown: a 1.5 in ribeye in a 250°F oven. Tap New cook to start your own.".replace("250°F",T(250)):"";
+ if(!W||!R.length){s.innerHTML="";return}
+ const pullG=pull>900?(R.length?Math.max(...R.map(r=>r.v)):150):pull;const m={l:46,r:16,t:14,b:34},xs=R.map(r=>(r.t-R[0].t)/60000),xmax=Math.max(10,(fit&&!tk.pulled?Math.max(fit.tE,xs[xs.length-1]):xs[xs.length-1])*1.12+2),ymin=Math.min(...R.map(r=>r.v))-8,ymax=Math.max((fin>900?pullG:fin)+10,...R.map(r=>r.v+5));
+ const X=v=>m.l+v/xmax*(W-m.l-m.r),Y=v=>H-m.b-(v-ymin)/(ymax-ymin)*(H-m.t-m.b);
+ let g="";const step=xmax>90?30:xmax>40?10:5;for(let v=0;v<=xmax;v+=step)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${v} min</text>`;
+ const ys=Math.ceil((ymax-ymin)/5/10)*10||10;for(let v=Math.ceil(ymin/ys)*ys;v<=ymax;v+=ys)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+5}" text-anchor="end">${T(v).replace(/°[FC]/,"°")}</text>`;
+ if(pull<900)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(pull)}" y2="${Y(pull)}" stroke="var(--red)" stroke-dasharray="6 4" stroke-width="2"/><text x="${W-m.r-4}" y="${Y(pull)-6}" text-anchor="end" style="fill:var(--red)">${tk.prog?"stage target":"pull"} ${T(pull)}</text>`;
+ if(fit&&!tk.pulled&&last.v<pull){let pth="";const x0=xs[xs.length-1],off=(R[tk.ss||0]?(R[tk.ss||0].t-R[0].t)/60000:0);fit.tE+=off;for(let i=0;i<=30;i++){const x=x0+(fit.tE-x0)*i/30;pth+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(Math.min(pull,fit.f(x-off))).toFixed(1)}g+=`<path d="${pth}" fill="none" stroke="var(--mute)" stroke-width="2.5" stroke-dasharray="5 5"/><circle cx="${X(fit.tE)}" cy="${Y(pull)}" r="6" fill="var(--red)"/>`}
+ g+=`<path d="${R.map((r,i)=>(i?"L":"M")+X(xs[i]).toFixed(1)+" "+Y(r.v).toFixed(1)).join("")}" fill="none" stroke="var(--red)" stroke-width="3.5"/>`+R.map((r,i)=>`<circle cx="${X(xs[i])}" cy="${Y(r.v)}" r="4.5" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`).join("");
+ s.innerHTML=g;sv("tk",tk)}
+const tkro=new ResizeObserver(drawTk);tkro.observe($("#tkg"));
+$("#tkadd").addEventListener("click",()=>{const v=parseFloat($("#tkr").value);if(isNaN(v)){$("#tkr").focus();return}if(tk.sample){tk={cut:$("#tkc").value,di:+$("#tkd").value,ta:toF(+$("#tka").value),rd:[],pulled:false,prog:$("#tkp").value,si:0,ss:0}}const F=toF(v);tk.rd.push({t:Date.now(),v:F});$("#tkr").value="";try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}const tg=tkT();if(tk.prog&&!tg.time&&!tg.done&&F>=tg.pull){tkAdvance();return}if(!tk.prog&&F>=tg.pull){beep();setTimeout(beep,600)}drawTk()});
+$("#tkr").addEventListener("keydown",e=>{if(e.key==="Enter")$("#tkadd").click()});
+["#tkc","#tkd","#tka"].forEach(s=>$(s).addEventListener("change",()=>{tk.cut=$("#tkc").value;tk.di=+$("#tkd").value;tk.ta=toF(+$("#tka").value);drawTk()}));
+$("#tkl").addEventListener("click",e=>{const b=e.target.closest("[data-tkx]");if(b){tk.rd.splice(+b.dataset.tkx,1);drawTk()}});
+$("#tkpull").addEventListener("click",()=>{tk.pulled=true;drawTk();const th=D.cuts.find(c=>c.id===tk.cut);loadT([{l:"Rest",s:/roast|brisket|rib|tenderloin/i.test(th.n)?1200:420}]);$("#tgo").click();$("#tkmsg").textContent="Rest timer started in the cook calculator."});
+$("#tksave").addEventListener("click",()=>{if(!tk.rd.length){$("#tkmsg").textContent="Add readings first.";return}const R=tk.rd,dur=Math.round((R[R.length-1].t-R[0].t)/60000);log.push({id:Date.now(),date:today(),cut:tk.cut,m:"Tracked cook",dn:D.doneness[tk.di].n,r:5,n:`${R.length} readings over ${dur} min, last ${Math.round(R[R.length-1].v)}°F, cooker ${Math.round(tk.ta)}°F.`,curve:R.map(r=>Math.round(r.v))});renderKitchen();$("#tkmsg").textContent="Saved to your cook log in My kitchen."});
+$("#tknew").addEventListener("click",()=>{tk={cut:$("#tkc").value,di:+$("#tkd").value,ta:toF(+$("#tka").value),rd:[],pulled:false,prog:$("#tkp").value,si:0,ss:0};drawTk();$("#tkr").focus()});
+$("#tkp").addEventListener("change",()=>{if(tk.sample)tk={cut:$("#tkc").value,di:+$("#tkd").value,ta:toF(+$("#tka").value),rd:[],pulled:false};tk.prog=$("#tkp").value;tk.si=0;tk.ss=tk.rd.length;tk.sample=false;const pc={brisket:"brisketflat",ribs:"dinoribs",chuck:"chuckroast",prime:"primerib",tri:"tritip"}[tk.prog];if(pc)tk.cut=pc;drawTk()});
+$("#tknext").addEventListener("click",tkAdvance);
+/* poster & science */
+function renderPoster(){const groups=[...US.map(r=>r[0]).filter(id=>!["head","tail"].includes(id)&&D.cuts.some(c=>c.p===id)),"head","tail","offal"];$("#pst").innerHTML=groups.map(id=>{const P=priBy[id],L=D.cuts.filter(c=>c.p===id);return `<div class="box"><h3>${P.n}<span class="sm">${L.length} cut${L.length>1?"s":""}</span></h3><div class="pcuts">${L.map(c=>`<button data-cut="${c.id}">${art(c)}${c.n}</button>`).join("")}</div></div>`}).join("")}
+function renderScience(){const lo=100,hi=300;$("#lad").innerHTML=D.ladder.map(([t,x])=>`<li><b>${T(t)}</b><i style="background:${dcol(Math.min(t,175))}"></i><span>${x}</span></li>`).join("");$("#scl").innerHTML=D.science.map(s=>`<div class="box"><h4>${s.t}</h4><p style="margin:0;font-size:15px">${U(s.b)}</p></div>`).join("")}
+
+
+/* pantry finder */
+let have=ld("have",["ribeye","garlic","butter","thyme","potatoes"]);
+function renderPantry(){$("#phave").innerHTML=have.map((x,i)=>`<button class="chip on" data-hv="${i}" aria-label="Remove ${esc(x)}">${esc(x)} ×</button>`).join("")||`<span class="sm">Nothing added yet.</span>`;sv("have",have);
+ const hv=have.map(x=>x.toLowerCase());const R=D.recipes.map(r=>{const need=r.ing.filter(x=>!isStaple(x[2]));const got=need.filter(x=>hv.some(hh=>x[2].toLowerCase().includes(hh)||hh.includes(baseIt(x[2]))));return {r,need,got,miss:need.filter(x=>!got.includes(x)),p:need.length?got.length/need.length:0}}).filter(o=>o.got.length).sort((a,b)=>b.p-a.p||a.miss.length-b.miss.length).slice(0,12);
+ $("#pres").innerHTML=R.length?R.map(o=>`<div class="box"><h4>${o.r.n}</h4><div class="share"><i style="width:${Math.round(o.p*100)}%"></i></div><p class="sm">You have ${o.got.length} of ${o.need.length} ingredients${o.miss.length?`. Missing: ${o.miss.slice(0,5).map(x=>x[2].split(",")[0]).join(", ")}${o.miss.length>5?"…":""}`:". You have everything."}</p><div class="trow"><button class="chip" data-rec="${o.r.id}">Open recipe</button>${o.miss.length?`<button class="chip" data-addmiss="${o.r.id}">Add missing to list</button>`:""}</div></div>`).join(""):`<div class="empty">No matches yet. Add a cut or a few ingredients.</div>`}
+$("#pf").addEventListener("submit",e=>{e.preventDefault();const v=$("#pi").value.trim();if(v&&!have.includes(v.toLowerCase())){have.push(v.toLowerCase());$("#pi").value="";renderPantry()}});
+$("#pclr").addEventListener("click",()=>{have=[];renderPantry()});
+$("#phave").addEventListener("click",e=>{const b=e.target.closest("[data-hv]");if(b){have.splice(+b.dataset.hv,1);renderPantry()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-addmiss]");if(!b)return;const r=recBy[b.dataset.addmiss],hv=have.map(x=>x.toLowerCase());r.ing.filter(x=>!isStaple(x[2])&&!hv.some(hh=>x[2].toLowerCase().includes(hh)||hh.includes(baseIt(x[2])))).forEach(x=>addIng(x,1,r.n));renderKitchen();b.textContent="Added to list"});
+
+
+/* ===== platform capabilities ===== */
+const use=n=>(window.hostAI&&window.hostAI.use)?window.hostAI.use(n).catch(()=>null):Promise.resolve(null);
+var SAMPLE=null,TTS=null,DICT=null,DL=null,DB=null,USR=null,UID=null,REV={},syncOn=false,syncT=null,lastSync="",dictMode="ask";
+function revStats(key){const L=[];for(const[u,items] of Object.entries(REV)){const r=items&&items[key];if(r&&r.s)L.push({u,s:r.s,t:r.t||"",ts:r.ts||0})}L.sort((a,b)=>b.ts-a.ts);return {L,avg:L.length?L.reduce((a,b)=>a+b.s,0)/L.length:0}}
+function revBadge(key){if(typeof REV==="undefined")return "";const st=revStats(key);return st.L.length?` · <span class="rate" title="Community rating">★ ${st.avg.toFixed(1)}</span> <span class="sm">(${st.L.length})</span>`:""}
+async function fillRev(){const box=$("#revbox");if(!box)return;const key=box.dataset.key;if(!DB||!UID){box.innerHTML=`<h4>Community ratings</h4><p class="sm" style="margin:0">Ratings and reviews from other cooks appear here when you open the atlas signed in.</p>`;return}
+ const st=revStats(key),mine=(REV[UID]||{})[key]||{s:0,t:""};let names={};try{names=await USR.profiles(st.L.map(r=>r.u))}catch(e){}
+ if(!$("#revbox")||$("#revbox").dataset.key!==key)return;
+ box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h4 style="margin:0">Community ratings</h4><span>${st.L.length?`<span class="rate">${"★".repeat(Math.round(st.avg))}</span> <b>${st.avg.toFixed(1)}</b> <span class="sm">from ${st.L.length} cook${st.L.length>1?"s":""}</span>`:`<span class="sm">No ratings yet. Be the first.</span>`}</span></div>
+ <div style="margin-top:10px">${st.L.filter(r=>r.t).slice(0,8).map(r=>`<div style="border-top:1px solid var(--line);padding:8px 0"><b class="rvn" data-u="${esc(r.u)}"></b> <span class="rate">${"★".repeat(r.s)}</span><p style="margin:2px 0 0;font-size:15px" class="rvt"></p></div>`).join("")}</div>
+ <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:10px"><b>Your rating</b><div class="trow" role="group" aria-label="Your rating">${[1,2,3,4,5].map(i=>`<button class="star${i<=mine.s?" on":""}" data-rv="${i}" aria-label="${i} star${i>1?"s":""}" style="margin:0">★</button>`).join("")}</div><textarea id="rvtext" rows="2" style="width:100%;margin-top:6px" maxlength="600" placeholder="Optional: how did it go? Tips for others?"></textarea><div class="trow" style="margin-top:6px"><button class="btn" id="rvsave">${mine.s?"Update review":"Post review"}</button>${mine.s?`<button class="btn ghost" id="rvdel">Delete mine</button>`:""}</div><p class="sm" id="rvmsg">Your rating and review are visible, with your name, to everyone who can open this page.</p></div>`;
+ $("#rvtext").value=mine.t||"";box.dataset.s=mine.s;
+ const withText=st.L.filter(r=>r.t).slice(0,8);$$("#revbox .rvn").forEach((el,i)=>{const r=withText[i];el.textContent=(names[r.u]&&names[r.u].name)||"A cook";});$$("#revbox .rvt").forEach((el,i)=>el.textContent=withText[i].t);
+}
+document.addEventListener("click",async e=>{
+ const s=e.target.closest("[data-rv]");if(s){const v=+s.dataset.rv;$("#revbox").dataset.s=v;$$("#revbox [data-rv]").forEach(b=>b.classList.toggle("on",+b.dataset.rv<=v));return}
+ if(e.target.closest("#rvsave")){const box=$("#revbox"),v=+box.dataset.s;if(!v){$("#rvmsg").textContent="Pick a star rating first.";return}const mine=Object.assign({},REV[UID]||{});mine[box.dataset.key]={s:v,t:$("#rvtext").value.trim().slice(0,600),ts:Date.now()};$("#rvmsg").textContent="Saving…";try{await DB.collection("reviews").doc(UID).set({items:mine});$("#rvmsg").textContent="Posted. Thanks for sharing."}catch(err){$("#rvmsg").textContent="Couldn't save: you may only have view access to this page."}return}
+ if(e.target.closest("#rvdel")){const box=$("#revbox"),mine=Object.assign({},REV[UID]||{});delete mine[box.dataset.key];try{await DB.collection("reviews").doc(UID).set({items:mine})}catch(err){}return}
+});
+/* kitchen sync */
+function kitchenData(){return {favs,shop,log,plan,rn,gm,have,presets}}
+function applyKitchen(d){if(!d)return;if(d.favs&&d.favs.c)favs=d.favs;if(Array.isArray(d.shop))shop=d.shop;if(Array.isArray(d.log))log=d.log;if(d.plan)plan=d.plan;if(d.rn)rn=d.rn;if(Array.isArray(d.gm))gm=d.gm;if(Array.isArray(d.have))have=d.have;if(Array.isArray(d.presets))presets=d.presets;renderKitchen();renderPlan();renderGM();renderPantry();renderPre();renderCuts();renderRecs()}
+function schedSync(){if(!syncOn)return;clearTimeout(syncT);syncT=setTimeout(async()=>{const s=JSON.stringify(kitchenData());if(s===lastSync)return;try{await DB.collection("data/users/"+UID).doc("kitchen").set(JSON.parse(s));lastSync=s}catch(e){}},1500)}
+async function startSync(){try{const ref=DB.collection("data/users/"+UID).doc("kitchen"),snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache&&!snap.exists)return;if(snap.exists){lastSync=JSON.stringify(snap.data());applyKitchen(snap.data())}syncOn=true;schedSync();$("#syncst").textContent="Your favorites, shopping list, cook log, meal plan and notes sync to your account, so they follow you to any device."}catch(e){}}
+/* downloads */
+async function dl(filename,data,msgEl){if(!DL)return;try{await DL.save({filename,data})}catch(err){if(msgEl)msgEl.textContent=err&&err.code==="declined"?"Download cancelled.":"Download isn't available here."}}
+function icsOf(){const days={Monday:1,Tuesday:2,Wednesday:3,Thursday:4,Friday:5,Saturday:6,Sunday:0},now=new Date(),pad=n=>String(n).padStart(2,"0");let ev="";Object.entries(plan).forEach(([d,id])=>{const r=recBy[id];if(!r)return;const dt=new Date(now);dt.setDate(now.getDate()+((days[d]-now.getDay()+7)%7));const ds=`${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}`;ev+=`BEGIN:VEVENT\r\nUID:${id}-${ds}@steak-atlas\r\nDTSTAMP:${ds}T120000\r\nDTSTART:${ds}T180000\r\nDTEND:${ds}T190000\r\nSUMMARY:Steak night: ${r.n}\r\nDESCRIPTION:${(r.ing.map(x=>(ingQ(x[0],x[1])+" "+x[2]).trim()).join("\\n")).replace(/[,;]/g,m=>"\\"+m)}\r\nEND:VEVENT\r\n`});return "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//The Steak Atlas//EN\r\n"+ev+"END:VCALENDAR\r\n"}
+function posterSVG(){const groups=[...US.map(r=>r[0]).filter(id=>!["head","tail"].includes(id)&&D.cuts.some(c=>c.p===id)),"head","tail","offal"];let y=110,body="";const cw=170,ch=150,cols=8;groups.forEach(id=>{const L=D.cuts.filter(c=>c.p===id);body+=`<text x="40" y="${y}" font-family="Georgia,serif" font-size="34" font-weight="700" fill="#9e1b2f">${esc(priBy[id].n)}</text>`;y+=16;L.forEach((c,i)=>{const x=40+(i%cols)*cw,yy=y+Math.floor(i/cols)*ch;const a=D.inkArt&&D.inkArt[c.id];body+=a?`<svg x="${x}" y="${yy}" width="${cw-10}" height="${(cw-10)*200/280}" viewBox="0 0 280 200">${a}</svg>`:"";body+=`<text x="${x+(cw-10)/2}" y="${yy+ch-22}" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#241a1c">${esc(c.n)}</text>`});y+=Math.ceil(L.length/cols)*ch+40});return `<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="${y}" viewBox="0 0 1440 ${y}"><rect width="1440" height="${y}" fill="#fff"/><text x="40" y="62" font-family="Georgia,serif" font-size="48" font-weight="700" fill="#241a1c">The Steak Atlas: every cut</text>${body}</svg>`}
+$("#shopdl").addEventListener("click",()=>{const g={};shop.filter(s=>!s.d).forEach(s=>{const a=aisleOf(s.it||s.t);(g[a]=g[a]||[]).push(s.it?(ingQ(s.q,s.u)+" "+s.it.split(",")[0]).trim():s.t)});dl("steak-shopping-list.txt",Object.entries(g).map(([a,L])=>a.toUpperCase()+"\n"+L.map(x=>"[ ] "+x).join("\n")).join("\n\n")||"(empty)",$("#shopm"))});
+$("#csdl").addEventListener("click",()=>dl("steak-cheat-sheet.txt","STEAK CHEAT SHEET\n\n"+csData().map(([t,rows])=>t.toUpperCase()+"\n"+rows.map(r=>"- "+r[0]+": "+r[1]).join("\n")).join("\n\n"),$("#csm")));
+$("#planics").addEventListener("click",()=>{if(!Object.keys(plan).length){$("#planm").textContent="Pick some recipes first.";return}dl("steak-nights.ics",icsOf(),$("#planm"))});
+$("#logdl").addEventListener("click",()=>dl("steak-cook-log.csv","date,cut,method,doneness,rating,notes\n"+log.map(l=>[l.date,cutBy[l.cut]?cutBy[l.cut].n:l.cut,l.m,l.dn,l.r,l.n].map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n")));
+$("#posterdl").addEventListener("click",()=>{if(!D.inkArt){$("#posterm").textContent="Drawings are still loading; try again in a moment.";return}dl("steak-atlas-poster.svg",posterSVG(),$("#posterm"))});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dlrec]");if(b){const r=recBy[b.dataset.dlrec];dl(r.id+".txt",recText(r,cur&&cur.serv||r.sv),$("#rmsg"))}});
+/* Ask the butcher */
+let chat=[];
+const INSTR=()=>`You are "the butcher", an expert butcher and pitmaster assistant inside The Steak Atlas, a steak encyclopedia website. Help with beef cuts, buying, grading, cooking methods, doneness, food safety, recipes, sauces, sides and pairings. Be practical and concise: under 170 words unless the user asks for more. Use plain text: short paragraphs, "- " bullets and **bold** for key numbers. Use the tools to look up the atlas's own cut and recipe data and prefer it; mention the atlas cut or recipe name so the user can open it (you may call open_in_atlas when the user asks to see something). Give temperatures as ${unit==="F"?"°F (with °C in brackets)":"°C (with °F in brackets)"}. For safety, USDA recommends 145°F (63°C) plus a 3-minute rest for whole cuts and 160°F (71°C) for ground beef. Prices vary by region: speak in relative terms. If a question isn't about food or cooking, briefly steer back to steak.`;
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^- /gm,"• ").replace(/\n/g,"<br>");
+const findCut=q=>{q=String(q||"").toLowerCase().trim();return D.cuts.find(c=>c.id===q||c.n.toLowerCase()===q)||D.cuts.find(c=>c.n.toLowerCase().includes(q)||q.includes(c.n.toLowerCase()))||D.cuts.find(c=>c.aka.toLowerCase().includes(q))};
+const TOOLS=[
+ {name:"lookup_cut",description:"Look up a beef cut in the atlas by name or alias. Returns its profile.",inputSchema:{type:"object",properties:{name:{type:"string"}},required:["name"]},execute:({name})=>{const c=findCut(name);if(!c)return {found:false,known_cuts:D.cuts.map(x=>x.n).slice(0,70)};return {found:true,id:c.id,name:c.n,primal:priBy[c.p].n,also_called:c.aka,tenderness_1to5:c.t,flavor_1to5:c.f,marbling_1to5:c.fat,price_1to4:c.$,methods:c.m.map(x=>D.M[x]),best_doneness:c.dn,thickness:c.th,description:c.d,tip:c.tip,imps:D.imps[c.id]||null,usda_lean:D.lean[c.id]||null,muscle:D.muscle[c.id]||null,recipes:D.recipes.filter(r=>r.c.includes(c.id)).map(r=>r.n)}}},
+ {name:"search_recipes",description:"Search the atlas's recipes by keyword, cut, cuisine or method.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},execute:({query})=>{const q=String(query||"").toLowerCase();return D.recipes.filter(r=>(r.n+" "+r.cu+" "+r.c.map(id=>cutBy[id].n).join(" ")+" "+r.st.join(" ")).toLowerCase().includes(q)).slice(0,8).map(r=>({id:r.id,name:r.n,cuisine:r.cu,minutes:r.t,level:r.lv,serves:r.sv,cuts:r.c.map(id=>cutBy[id].n)}))}},
+ {name:"get_recipe",description:"Get one recipe's ingredients and steps by id.",inputSchema:{type:"object",properties:{id:{type:"string"}},required:["id"]},execute:({id})=>{const r=recBy[id];if(!r)throw new Error("No recipe with that id");return {name:r.n,serves:r.sv,ingredients:r.ing.map(x=>(ingQ(x[0],x[1])+" "+x[2]).trim()),steps:r.st.map(s=>U(s.replace(/\{(\d+)\}/g,(m,n)=>T(+n))))}}},
+ {name:"doneness_chart",description:"The atlas doneness chart with pull and final temperatures.",inputSchema:{type:"object",properties:{}},execute:()=>D.doneness.map(d=>({level:d.n,pull:T(d.pull),final:T(d.fin)}))},
+ {name:"open_in_atlas",description:"Open a cut or recipe page in the atlas for the user.",inputSchema:{type:"object",properties:{kind:{type:"string",enum:["cut","recipe"]},id:{type:"string"}},required:["kind","id"]},execute:({kind,id})=>{if(kind==="cut"&&cutBy[id]){openCut(id);return "opened"}if(kind==="recipe"&&recBy[id]){openRec(id);return "opened"}throw new Error("Unknown id")}},
+ {name:"add_to_shopping_list",description:"Add items to the user's shopping list.",inputSchema:{type:"object",properties:{items:{type:"array",items:{type:"string"}}},required:["items"]},execute:({items})=>{(items||[]).slice(0,30).forEach(t=>shop.push({t:String(t).slice(0,120),d:false}));renderKitchen();return "added "+(items||[]).length}}
+];
+function bubble(cls,html){const d=document.createElement("div");d.className="am "+cls;d.innerHTML=html;$("#askmsgs").appendChild(d);$("#askmsgs").scrollTop=1e9;return d}
+function askOpen(prefill){$("#ask").hidden=false;if(!chat.length&&!$("#askmsgs").children.length)bubble("a","Hi! Ask me anything about steak: which cut to buy, how to cook it, what went wrong last time, or snap a photo of a cut and I'll identify it.");if(prefill){$("#askin").value=prefill;$("#askin").focus()}else $("#askin").focus()}
+let askBusy=false;
+async function ask(q,img){if(!SAMPLE||askBusy)return;q=q.trim();if(!q&&!img)return;askBusy=true;$("#asksend").disabled=true;
+ if(img){const u=URL.createObjectURL(img);bubble("u",`<img src="${u}" alt="Your photo">`+(q?"<br>"+esc(q):""))}else bubble("u",esc(q));
+ chat.push({role:"user",content:img?(q||"")+" [The user attached a photo of meat. Identify which beef cut it most likely is, using lookup_cut to confirm against the atlas. Say how confident you are and which visual clues you used (shape, bone, grain, fat cap, marbling), then the best way to cook it. If it isn't raw beef, say so.]":q});
+ const out=bubble("a","Thinking…");const conv=chat.map((m,i)=>i===0&&m.role==="user"?{role:"user",content:INSTR()+"\n\nUser: "+m.content}:m);
+ try{const res=await SAMPLE(conv,Object.assign({tools:TOOLS,cache:false,modelTier:"default",onText:({text})=>{out.innerHTML=md(text);$("#askmsgs").scrollTop=1e9}},img?{images:[img]}:{}));chat.push({role:"assistant",content:res.text});out.innerHTML=md(res.text)+(TTS||window.speechSynthesis?`<br><button class="lis">Listen</button>`:"");out.querySelector(".lis")&&out.querySelector(".lis").addEventListener("click",()=>{speak=true;say(res.text.replace(/\*\*/g,""));speak=$("#cmspk").getAttribute("aria-pressed")==="true"})}
+ catch(err){chat.pop();const c=err&&err.code;out.textContent=c==="not_granted"?"The butcher isn't available for this page.":c==="rate_limited"?"Lots of questions right now. Give it a minute and try again.":"Something went wrong. Try asking again.";if(c==="not_granted"){$("#askbtn").hidden=true}}
+ askBusy=false;$("#asksend").disabled=false}
+$("#askbtn").addEventListener("click",()=>askOpen());$("#asknav").addEventListener("click",e=>{e.preventDefault();if(SAMPLE)askOpen();else alertNo()});
+function alertNo(){location.hash="faq"}
+$("#askx").addEventListener("click",()=>{$("#ask").hidden=true});
+$("#asksend").addEventListener("click",()=>{const q=$("#askin").value;$("#askin").value="";ask(q)});
+$("#askin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#asksend").click()}});
+$("#asksug").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(b)ask(b.dataset.q)});
+$("#askclr").addEventListener("click",()=>{chat=[];$("#askmsgs").innerHTML="";askOpen()});
+$("#askph").addEventListener("click",()=>$("#askfile").click());
+$("#askfile").addEventListener("change",()=>{const f=$("#askfile").files[0];if(f){const q=$("#askin").value;$("#askin").value="";ask(q,f)}$("#askfile").value=""});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-askcut]"),r=e.target.closest("[data-askrec]");if(c){closeM();askOpen(`Tell me more about ${cutBy[c.dataset.askcut].n}: how should I cook it tonight?`)}if(r){closeM();askOpen(`I'm making ${recBy[r.dataset.askrec].n}. `)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#ask").hidden)$("#ask").hidden=true});
+/* dictation */
+function setupDict(){DICT.onPartial(({text})=>{if(dictMode==="ask")$("#askin").placeholder=text||"Listening…"});
+ DICT.onFinal(({text})=>{if(dictMode==="ask"){$("#askin").value=($("#askin").value+" "+text).trim();return}const t=text.toLowerCase();if(!cm)return;if(/next|done|ok/.test(t))$("#cmnext").click();else if(/back|previous/.test(t))$("#cmprev").click();else if(/repeat|again|say/.test(t)){speak=true;say($("#cmstep").textContent)}else if(/timer|start/.test(t)&&!$("#cmtim").hidden)$("#cmtim").click();else if(/ingredient/.test(t))$("#cming").click();else if(/exit|close|stop cook/.test(t))closeCM()});
+ DICT.onState(({state})=>{const on=state==="listening";$("#askmic").textContent=on&&dictMode==="ask"?"Stop":"Speak";$("#cmmic").textContent="Voice control: "+(on&&dictMode==="cook"?"on":"off");$("#cmmic").setAttribute("aria-pressed",on&&dictMode==="cook");if(!on)$("#askin").placeholder="Ask anything about steak…"})}
+let dictOn=false;function toggleDict(mode){if(!DICT)return;if(dictOn&&dictMode===mode){dictOn=false;DICT.stop().catch(()=>{});return}dictMode=mode;dictOn=true;DICT.start().catch(err=>{dictOn=false;if(err&&err.code==="not_granted"){$("#askmic").hidden=true;$("#cmmic").hidden=true}})}
+$("#askmic").addEventListener("click",()=>toggleDict("ask"));
+$("#cmmic").addEventListener("click",()=>{toggleDict("cook");$("#cmwl").textContent='Say "next", "back", "repeat", "start timer", "ingredients" or "exit".'});
+/* light up */
+use("sample").then(s=>{SAMPLE=s;if(!s)return;$("#askbtn").hidden=false;$$(".askit").forEach(b=>b.hidden=false);try{s.limits().then(l=>{$("#askph").hidden=!(l&&l.images)}).catch(()=>{})}catch(e){}});
+use("tts").then(t=>{TTS=t});
+use("dictation").then(d=>{DICT=d;if(d){$("#askmic").hidden=false;$("#cmmic").hidden=false;setupDict()}});
+use("downloads").then(d=>{DL=d;$$(".dl").forEach(b=>b.hidden=!d)});
+Promise.all([use("db"),use("user")]).then(async([db,u])=>{DB=db;USR=u;if(!db||!u)return;try{UID=await u.id()}catch(e){return}if(!UID)return;
+ db.collection("reviews").onSnapshot(q=>{REV={};q.docs.forEach(d=>{const v=d.data();REV[d.id]=(v&&v.items)||{}});fillRev();renderCuts();renderRecs()},()=>{});startSync();fillRev()});
+
+/* units */
+function renderUnits(){$("#unitb").textContent=unit==="F"?"°F":"°C";renderDone();renderCharts();renderCmp();renderCheat();drawTk();renderScience();drawSim();drawGMev();thaw();dry();if(qs.length)drawQ();calc();renderMethods();renderSauces();renderFaq();renderGl();renderKitchen();const p=$("#pinfo h3");if(p){const id=$(".pchip[aria-pressed=true]");if(id)selPrimal(id.dataset.p)}if(cur){cur.t==="c"?openCut(cur.id):openRec(cur.id,cur.serv,true)}}
+$("#unitb").addEventListener("click",()=>{unit=unit==="F"?"C":"F";sv("unit",unit);renderUnits()});
+
+$$("section.band:not(#map)").forEach((s,i)=>s.classList.toggle("alt",i%2===1));renderMap();selPrimal("rib");renderCuts();genQuiz();cost();conv();renderGM();renderPlan();renderCarcass();renderIndex();renderPantry();renderPre();drawRuler();renderPoster();renderFinder();renderRecs();party();salt();renderUnits();loadT([]);fromHash();
+function applyInk(){if(!D.inkX)return;const g=$(".grain svg");if(g&&D.inkX.grain){g.setAttribute("viewBox",D.inkX.grain.vb);g.innerHTML=D.inkX.grain.s}const l=$(".brand svg");if(l&&D.inkX.logo){l.setAttribute("viewBox",D.inkX.logo.vb);l.innerHTML=D.inkX.logo.s}renderCuts();renderRecs();renderDone();renderBms();renderCmp();renderPoster();if(cur&&cur.t==="c")openCut(cur.id)}
+const s3=document.createElement("script");s3.src="data3.js";s3.onload=applyInk;document.body.appendChild(s3);
+}
+</script>
+<script>window.KIT_SITE={"name": "The Steak Atlas", "key": "steak-atlas", "tagline": "Every cut, grade and doneness, explained", "description": "The Steak Atlas covers every beef cut, grade and breed, with a doneness calculator, cooking timers, recipes and a pantry finder.", "chips": ["🥩 Every cut", "🌡️ Doneness calculator", "⏱️ Cooking timers", "🍳 Recipes"], "share": "The Steak Atlas explains every cut of steak and how to cook it perfectly. Try it free:", "freeNote": "Every guide, calculator and recipe stays free for everyone."};</script><script src="/kit/shell.js?v=3"></script>
+</body>
+</html>

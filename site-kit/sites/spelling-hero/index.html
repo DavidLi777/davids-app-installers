@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Spelling Hero"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2a1a05"><meta name="description" content="Spelling Hero is a spelling game with endless levels, a spelling bee, games, word lists, review and awards, for every age."><meta property="og:title" content="Spelling Hero — Spelling games and practice that never run out"><meta property="og:description" content="Spelling Hero is a spelling game with endless levels, a spelling bee, games, word lists, review and awards, for every age."><meta property="og:url" content="https://spelling-hero.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://spelling-hero.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spelling Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;800&family=Lexend:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="od.css">
+<style>
+/* VOICE: warm, playful, encouraging - a hive that cheers you on
+   IDEA: a spelling-bee stage inside a honeycomb; every word is a cell to fill
+   PICTURE: the pronouncer hexagon with the bee, honey bars for progress, a hive map of infinite levels
+   COLOUR and TYPE: honey yellow field, deep comb-brown ink, coral sting accent; Baloo 2 + Nunito
+   LAYOUT: top bar, one central stage column, cards in a wrapping grid that stacks below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#fff9ea,#17110a);--panel:light-dark(#ffffff,#241a0e);--panel2:light-dark(#fff1c9,#2f2211);--ink:light-dark(#2a1a05,#fdf1d6);--mute:light-dark(#7a6243,#c7b08a);--honey:#ffc531;--honey2:light-dark(#f5a300,#ffb627);--comb:light-dark(#2a1a05,#ffc531);--coral:light-dark(#d93a49,#ff6b78);--ok:light-dark(#11795b,#4fd1a5);--line:light-dark(#ecd9a8,#3d2e17);--shadow:light-dark(0 2px 0 #e5c981,0 2px 0 #0a0603);--font:'Nunito';--size:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--size)/1.55 var(--font),system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.disp{font-family:'Baloo 2',var(--font),sans-serif;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.nomotion *{animation:none!important;transition:none!important}
+body.contrast{--line:var(--ink);--mute:var(--ink)}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--honey);color:#2a1a05;border-bottom:3px solid #2a1a05}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font:800 24px/1 'Baloo 2',sans-serif;text-decoration:none;color:inherit;margin-right:auto}
+.logo svg{width:38px;height:38px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#fff6dc;border:2px solid #2a1a05;border-radius:99px;padding:2px 10px;font-weight:800;font-size:14px;white-space:nowrap;cursor:pointer}
+.pill svg{width:16px;height:16px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:auto;padding:0 max(3vw,12px) 8px;scrollbar-width:none}
+nav.tabs a{flex:none;padding:6px 12px;border-radius:10px;text-decoration:none;color:#2a1a05;font-weight:800;font-size:15px}
+nav.tabs a.on{background:#2a1a05;color:var(--honey)}
+main{max-width:1240px;margin:auto;padding:clamp(16px,3vw,36px) max(3vw,12px) 80px}
+.load{display:grid;place-items:center;min-height:60vh;text-align:center;gap:12px}
+.lbar{width:min(360px,80vw);height:14px;border:2px solid var(--comb);border-radius:99px;overflow:hidden}.lbar i{display:block;height:100%;width:2%;background:var(--honey2);transition:width .2s}
+</style>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#home" aria-label="Spelling Hero home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="#2a1a05"/><path d="M32 9 52 20.5v23L32 55 12 43.5v-23Z" fill="#ffc531"/><ellipse cx="25" cy="24" rx="7" ry="5" fill="#fff" opacity=".9" transform="rotate(-25 25 24)"/><ellipse cx="38" cy="23" rx="7" ry="5" fill="#fff" opacity=".9" transform="rotate(25 38 23)"/><ellipse cx="32" cy="36" rx="11" ry="9" fill="#ffb000" stroke="#2a1a05" stroke-width="2.5"/><path d="M27 28.5v15M33 27v18" stroke="#2a1a05" stroke-width="3"/><circle cx="39" cy="34" r="1.8" fill="#2a1a05"/></svg>Spelling Hero</a>
+    <div class="pills" id="pills"></div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#home">Home</a><a href="#levels">Levels</a><a href="#games">Games</a><a href="#bee">Spelling Bee</a><a href="#hive">Hive</a><a href="#review">Review</a><a href="#learn">Learn</a><a href="#lists">Lists</a><button type="button" id="morebtn" aria-expanded="false" aria-controls="morepanel">More ▾</button><button type="button" id="findbtn" aria-label="Search games, pages and words (Ctrl+K)">Search ⌘K</button>
+  </nav>
+  <div id="morepanel" hidden><a href="#coach">Bee Coach</a><a href="#mastery">Mastery Hive</a><a href="#notebook">Notebook</a><a href="#party">Party</a><a href="#online">Online</a><a href="#words">Words</a><a href="#stats">Stats</a><a href="#awards">Awards</a><a href="#shop">Shop</a><a href="#avatar">My bee</a><a href="#teach">Teach</a><a href="#prefs">Options</a><a href="#help">Help</a></div>
+</header>
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:14px;border:2.5px solid var(--comb);background:var(--honey);color:#2a1a05;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--comb);text-decoration:none;transition:transform .08s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--comb)}
+.btn.ghost{background:var(--panel)}.btn.ghost{color:var(--ink)}
+.btn.coral{background:var(--coral);color:#fff}.btn.sm{min-height:36px;padding:4px 12px;font-size:15px;border-radius:11px}
+.btn.big{font-size:22px;min-height:60px;padding:10px 30px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn svg{width:20px;height:20px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.g2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mute{color:var(--mute)}.small{font-size:14px}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;background:var(--panel2);font-size:13px;font-weight:800;white-space:nowrap}
+.mode{display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;border:2px solid var(--line);background:var(--panel);border-radius:20px;padding:16px;box-shadow:var(--shadow);transition:transform .12s}
+.mode:hover{transform:translateY(-2px);border-color:var(--honey2)}
+.mode .ic{width:46px;height:46px}
+.mode b{font:800 20px/1.1 'Baloo 2',sans-serif}
+.mode span{font-size:15px;color:var(--mute)}
+.sec{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{margin:0}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}
+select,input[type=text],input[type=number],input[type=search],textarea{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);font-size:16px}
+textarea{min-height:110px;width:100%}
+input[type=range]{accent-color:var(--honey2);width:100%}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+.toggle input{width:22px;height:22px;accent-color:var(--honey2)}
+.meter{height:12px;border-radius:99px;background:var(--panel2);overflow:hidden;border:1.5px solid var(--line)}.meter i{display:block;height:100%;background:var(--honey2);border-radius:99px}
+table{border-collapse:collapse;width:100%}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast div{background:var(--comb);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:800;box-shadow:0 6px 20px #0004;animation:pop .3s}
+@keyframes pop{from{transform:translateY(12px) scale(.9);opacity:0}}
+.modal{position:fixed;inset:0;background:#0007;z-index:60;display:grid;place-items:center;padding:16px}
+.modal .card{width:min(560px,100%);max-height:88vh;overflow:auto}
+</style>
+<main id="app"><div class="load"><div><h2>Warming up the hive…</h2><p class="mute" id="loadtxt">Loading word bank…</p></div><div class="lbar"><i id="loadbar"></i></div></div></main>
+<style>
+/* play screen */
+.play{max-width:860px;margin:auto;display:flex;flex-direction:column;gap:14px}
+.play>.btn{align-self:flex-start}
+.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:800}
+.hud .grow{flex:1}
+.lives svg{width:24px;height:24px}
+.tbar{height:8px;flex-basis:100%;border-radius:99px;background:var(--panel2);overflow:hidden}.tbar i{display:block;height:100%;width:100%;background:var(--coral)}
+.stage{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--honey);color:#2a1a05;border:3px solid #2a1a05;border-radius:26px;padding:clamp(14px,3vw,28px);box-shadow:0 5px 0 #2a1a05}
+.speak{width:clamp(120px,22vw,170px);aspect-ratio:1/1.1;border:0;cursor:pointer;background:none;padding:0;position:relative;display:grid;place-items:center}
+.speak svg.hx{position:absolute;inset:0;width:100%;height:100%}
+.speak .lab{position:relative;display:flex;flex-direction:column;align-items:center;font-weight:800;color:#2a1a05;gap:2px}
+.speak .lab svg{width:52px;height:52px}
+.speak.talk svg.hx{animation:pulse .6s infinite alternate}
+@keyframes pulse{to{transform:scale(1.05)}}
+.prompt{font-size:18px}.prompt .big{font:800 clamp(26px,5vw,40px)/1.1 'Baloo 2',sans-serif;letter-spacing:.06em;word-break:break-word}
+.tiles{display:flex;gap:6px;flex-wrap:wrap}.tiles span,.tiles button{display:grid;place-items:center;min-width:40px;height:44px;padding:0 8px;background:#fff6dc;border:2px solid #2a1a05;border-radius:10px;font:800 22px 'Baloo 2';text-transform:lowercase;color:#2a1a05}
+.tiles button{cursor:pointer}.tiles button.used{opacity:.3}
+.asks{display:flex;gap:6px;flex-wrap:wrap}
+.ask{min-height:40px;padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:var(--panel);font-weight:700;font-size:15px;cursor:pointer}
+.ask.on{border-color:var(--honey2);background:var(--panel2)}
+.info{display:grid;gap:6px}.info p{margin:0;padding:8px 12px;border-left:4px solid var(--honey2);background:var(--panel);border-radius:0 12px 12px 0}
+.answer{display:flex;flex-direction:column;gap:10px}
+.boxes{display:flex;gap:4px;flex-wrap:wrap;min-height:10px}.boxes span{width:clamp(24px,5vw,38px);height:clamp(32px,6vw,46px);border-bottom:4px solid var(--line);display:grid;place-items:center;font:800 clamp(18px,3.6vw,28px) 'Baloo 2'}
+.boxes span.f{border-color:var(--honey2)}
+#inp{font:800 clamp(22px,4vw,32px) 'Baloo 2',sans-serif;letter-spacing:.08em;padding:10px 16px;border-radius:16px;border:3px solid var(--comb);background:var(--panel);width:100%;text-transform:lowercase}
+.fb{min-height:10px}
+.res{border-radius:20px;padding:16px;border:3px solid}
+.res.ok{border-color:var(--ok)}.res.no{border-color:var(--coral)}
+.res h3{font-size:26px}.res.ok h3{color:var(--ok)}.res.no h3{color:var(--coral)}
+.diff{font:800 26px 'Baloo 2';letter-spacing:.06em;word-break:break-all}.diff .m{color:var(--coral);text-decoration:underline}.diff .x{color:var(--coral);text-decoration:line-through;opacity:.8}.diff .g{color:var(--ok)}
+.kb{display:flex;flex-direction:column;gap:5px;align-items:center}.kb div{display:flex;gap:4px}
+.kb button{width:clamp(28px,8vw,46px);height:46px;border-radius:9px;border:2px solid var(--line);background:var(--panel);font-weight:800;cursor:pointer}
+.kb button.w{width:auto;padding:0 12px}
+@media(max-width:600px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}.tiles{justify-content:center}}
+/* hive */
+.hivebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.hivebox{grid-template-columns:1fr}}
+.comb{width:min(320px,86vw);margin:auto;display:block}
+.comb g{cursor:pointer}.comb g:active path{transform:scale(.94)}
+.comb path{transform-box:fill-box;transform-origin:center;transition:transform .08s}
+.hword{text-align:center;font:800 32px 'Baloo 2';min-height:46px;letter-spacing:.05em;text-transform:lowercase}
+.hword .c{color:var(--honey2)}
+.found{columns:3 110px;padding:12px;border:2px solid var(--line);border-radius:16px;min-height:120px;background:var(--panel)}
+.found div{break-inside:avoid;padding:2px 0;cursor:pointer;text-transform:capitalize}.found div.pg{font-weight:800;color:var(--honey2)}
+/* map */
+.map{display:flex;flex-direction:column-reverse;gap:0;align-items:center;padding:10px 0}
+.node{width:86px;height:96px;display:grid;place-items:center;position:relative;cursor:pointer;border:0;background:none;padding:0}
+.node svg{position:absolute;inset:0;width:100%;height:100%}
+.node b{position:relative;font:800 24px 'Baloo 2'}
+.node small{position:absolute;bottom:-4px;font-size:13px;font-weight:800;letter-spacing:1px}
+.node.lock{opacity:.4;cursor:default}
+.link{width:6px;height:26px;background:var(--line);border-radius:3px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:8px}
+.bars i{flex:1;background:var(--honey2);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.ach{display:flex;gap:12px;align-items:center}.ach:not(.got) svg{filter:grayscale(1);opacity:.5}.ach:not(.got) b{color:var(--mute)}.ach svg{width:48px;height:54px;flex:none}
+.wl{display:grid;gap:6px}.wl .w{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);cursor:pointer;flex-wrap:wrap}
+.wl .w b{font-size:18px}
+pre.ws{white-space:pre-wrap;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;max-height:420px;overflow:auto;font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:stretch}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero .cta{background:var(--honey);color:#2a1a05;border:3px solid #2a1a05;border-radius:28px;padding:clamp(18px,3vw,32px);box-shadow:0 5px 0 #2a1a05;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.hero .cta .btn{background:#2a1a05;color:var(--honey);border-color:#2a1a05;box-shadow:none;align-self:flex-start}
+.hero .cta .row,.hero .cta h1,.hero .cta p{position:relative;z-index:1}
+.hero .cta svg.bg{position:absolute;right:-30px;bottom:-30px;width:240px;opacity:.9;pointer-events:none}
+.ring{width:110px;height:110px}
+.wotd .big{font:800 34px 'Baloo 2'}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+</style>
+
+<style>
+.ws-grid{display:grid;gap:3px;user-select:none;max-width:560px}.ws-grid button{aspect-ratio:1;border:1.5px solid var(--line);background:var(--panel);border-radius:7px;font:800 clamp(13px,2.6vw,20px) 'Baloo 2';text-transform:uppercase;cursor:pointer;padding:0}
+.ws-grid button.fd{background:var(--honey);color:#2a1a05}.ws-grid button.sel{outline:3px solid var(--coral)}
+.cw{display:grid;gap:0;width:max-content}.cw .cb{width:34px;height:34px}.cc{position:relative;width:34px;height:34px}.cc span{position:absolute;top:1px;left:3px;font-size:9px;font-weight:800;pointer-events:none}.cc input{width:34px;height:34px;border:1.5px solid var(--comb);border-radius:0;text-align:center;font:800 18px 'Baloo 2';text-transform:uppercase;background:var(--panel);padding:0;margin:-.75px}
+.cc input.hl{background:var(--panel2)}.cc input.bad{background:#ffd3d3;color:#900}.cc input.rev{color:var(--coral)}
+.five{display:grid;gap:6px;max-width:360px;margin:auto;width:100%}.ft{aspect-ratio:1;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font:800 28px 'Baloo 2';text-transform:uppercase}
+.ft.g,.kb button.g{background:#2f9e6e;color:#fff;border-color:#2f9e6e}.ft.y,.kb button.y{background:#e7b416;color:#2a1a05;border-color:#e7b416}.ft.b,.kb button.b{background:#8a8172;color:#fff;border-color:#8a8172}
+.gg{display:grid;gap:6px;max-width:340px;margin:auto}.gg button{aspect-ratio:1;font:800 26px 'Baloo 2';border:2.5px solid var(--comb);border-radius:14px;background:var(--panel2);cursor:pointer}.gg button.sel{background:var(--honey);color:#2a1a05}
+.mm{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.mm button{min-height:90px;border-radius:16px;border:2.5px solid var(--comb);background:var(--honey);color:#2a1a05;font:800 20px 'Baloo 2';cursor:pointer}.mm button.up{background:var(--panel);color:var(--ink)}.mm button.dn{opacity:.5}.mm button svg{width:34px;height:34px}
+.drip{position:relative;height:min(60vh,460px);border:3px solid var(--comb);border-radius:20px;overflow:hidden;background:linear-gradient(var(--panel),var(--panel2))}.drop{position:absolute;top:0;padding:4px 12px;border-radius:99px;background:var(--honey);color:#2a1a05;font:800 20px 'Baloo 2';border:2px solid #2a1a05;white-space:nowrap}.drop.pop{transform:scale(1.4)!important;opacity:0;transition:.25s}
+.proof{font-size:22px;line-height:2}.proof button{font:inherit;border:0;background:none;border-bottom:2px dotted var(--mute);cursor:pointer;padding:0 2px;color:inherit}.proof button.on{background:var(--coral);color:#fff;border-radius:6px}
+.chat{max-height:320px;overflow:auto;display:grid;gap:8px;margin-bottom:10px}.chat p{margin:0;padding:8px 12px;border-radius:14px;background:var(--panel2);max-width:90%}.chat p.me{justify-self:end;background:var(--honey);color:#2a1a05}
+.sw{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--comb);cursor:pointer}
+#mic.on{background:var(--coral);color:#fff}
+body.ovl main{background:transparent}
+canvas.hw{width:100%;height:220px;border:2.5px dashed var(--comb);border-radius:16px;background:var(--panel);touch-action:none}
+</style>
+<style>
+.cal{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;min-width:690px}.cal i{border-radius:3px;background:var(--panel2)}.cal i.l1{background:#ffe08a}.cal i.l2{background:#ffc531}.cal i.l3{background:#f5a300}.cal i.l4{background:#b86e00}
+body.kid{--size:20px}body.kid .btn{min-height:56px;font-size:20px;border-radius:18px}body.kid .ask{min-height:48px;font-size:17px}body.kid #tabs a[href="#online"],body.kid #tabs a[href="#teach"],body.kid #tabs a[href="#words"],body.kid #tabs a[href="#stats"],body.kid #tabs a[href="#review"],body.kid #tabs a[href="#party"]{display:none}body.kid .tiles button{min-width:52px;height:56px;font-size:28px}
+</style>
+<style>
+nav.tabs button{flex:none;padding:6px 12px;border-radius:10px;border:0;background:none;color:#2a1a05;font-weight:800;font-size:15px;cursor:pointer}nav.tabs button.on{background:#2a1a05;color:var(--honey)}#findbtn{margin-left:auto;background:#fff6dc!important;border:2px solid #2a1a05!important}
+#morepanel{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 10px;display:flex;flex-wrap:wrap;gap:4px}#morepanel[hidden]{display:none}#morepanel a{padding:6px 12px;border-radius:10px;text-decoration:none;color:#2a1a05;font-weight:800;font-size:15px;background:#fff6dc}#morepanel a.on{background:#2a1a05;color:var(--honey)}
+.pal{display:grid;gap:4px;max-height:50vh;overflow:auto;margin-top:10px}.pal button{text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;display:flex;gap:10px;align-items:center}.pal button.sel{border-color:var(--honey2);background:var(--panel2)}.pal small{color:var(--mute);margin-left:auto}
+.mhive{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.mhive button{border:0;background:none;padding:0;cursor:pointer;position:relative;aspect-ratio:1/1.08}.mhive svg{width:100%;height:100%}
+#ruler{position:fixed;left:0;right:0;height:46px;background:rgba(255,197,49,.18);border-top:2px solid rgba(42,26,5,.35);border-bottom:2px solid rgba(42,26,5,.35);pointer-events:none;z-index:40;top:40%}
+kbd{border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;font-size:13px;background:var(--panel)}
+</style>
+<style>mark{background:#ffd3d3;color:#900;border-radius:4px;padding:0 2px}mark.vw{background:#fff0b3;color:#7a5200}@media(max-width:600px){nav.tabs{flex-wrap:wrap;overflow:visible}nav.tabs #findbtn{margin-left:0}.hud{font-size:14px}.stage{padding:14px}}</style>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lockd{background:repeating-linear-gradient(45deg,var(--panel),var(--panel) 10px,var(--panel2) 10px,var(--panel2) 20px)}h2.h3{font-size:20px}</style>
+<div id="ruler" hidden></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+<script src="app.js"></script>
+<script>window.KIT_SITE={"name": "Spelling Hero", "key": "spelling-hero", "tagline": "Spelling games and practice that never run out", "description": "Spelling Hero is a spelling game with endless levels, a spelling bee, games, word lists, review and awards, for every age.", "chips": ["🐝 Spelling bee", "🎮 Games", "📝 Word lists", "🏆 Awards"], "share": "Spelling Hero makes spelling practice a game with levels that never run out. Try it free:", "freeNote": "Every level, game and list stays free for everyone."};</script><script src="/kit/shell.js?v=3"></script>
+</body>
+</html>

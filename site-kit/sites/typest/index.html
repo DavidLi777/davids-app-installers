@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="typest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2638d9"><meta name="description" content="typest teaches touch typing from your first key to 120 WPM, with courses, an adaptive trainer, training programs and 24 arcade games."><meta property="og:title" content="typest — Type anything, fast"><meta property="og:description" content="typest teaches touch typing from your first key to 120 WPM, with courses, an adaptive trainer, training programs and 24 arcade games."><meta property="og:url" content="https://typest.base44.app/"><meta property="og:type" content="website"><meta property="og:image" content="https://typest.base44.app/icons/icon-512.png"><meta name="twitter:card" content="summary">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>typest — type anything, fast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful arcade energy with the calm precision of a good instrument.
+   IDEA: a keyboard is a toy box — every section is a keycap you can press.
+   PICTURE: a live, glowing keyboard that types by itself; then the typing line itself.
+   COLOUR and TYPE: cobalt field, keycap white, coral accent, sunny yellow support; Rubik + JetBrains Mono.
+   LAYOUT: sticky nav, full-width cobalt hero, then tool-first views that open mid-use. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0c0e22);--panel:light-dark(#f2f3fb,#151936);--panel2:light-dark(#e6e8f7,#1d2246);
+ --ink:light-dark(#15172b,#eef0ff);--mute:light-dark(#5a5f80,#9aa0c8);--line:light-dark(#d9dcef,#2a3060);
+ --co:light-dark(#2638d9,#4150dd);--co2:light-dark(#1a2aa8,#2c39b0);--cot:light-dark(#2638d9,#8d98ff);--coral:light-dark(#f2365c,#ff5577);--sun:#ffcf3d;
+ --ok:light-dark(#1f9d55,#3ad07f);--bad:light-dark(#e0263f,#ff5a6e);--cap:light-dark(#ffffff,#22274f);--capb:light-dark(#c9cde6,#0a0c1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px}
+a{color:var(--cot)}button,select,input,textarea{font:inherit;color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}pre{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="top">
+ <h1 class="sr">typest — typing courses, tests, trainer and games</h1>
+ <a class="logo" href="#home" aria-label="typest home"><span>t</span><span>y</span><span>p</span><span>e</span><span>s</span><span>t</span></a>
+ <nav class="nav" id="nav" aria-label="Main">
+  <a class="pri" href="#learn" data-v="learn">Courses</a><a class="pri" href="#practice" data-v="practice">Practice</a><a class="pri" href="#train" data-v="train">Trainer</a><a class="pri" href="#games" data-v="games">Games</a><a class="pri" href="#stats" data-v="stats">Progress</a>
+  <div class="more"><button id="moreBtn" aria-expanded="false" aria-controls="moreMenu"><span class="lbl-d">More</span><span class="lbl-m">Menu</span> ▾</button>
+   <div class="menu" id="moreMenu" hidden>
+    <a class="mpri" href="#learn" data-v="learn">Courses</a><a class="mpri" href="#practice" data-v="practice">Practice</a><a class="mpri" href="#train" data-v="train">Trainer</a><a class="mpri" href="#games" data-v="games">Games</a><a class="mpri" href="#stats" data-v="stats">Progress</a>
+    <a href="#today" data-v="today">Today's plan</a><a href="#programs" data-v="programs">Training programs</a><a href="#story" data-v="story">Story mode</a><a href="#race" data-v="race">Online race</a><a href="#books" data-v="books">Books &amp; files</a><a href="#classes" data-v="classes">Classes</a><a href="#reference" data-v="reference">Reference</a><a href="#prefs" data-v="prefs">Preferences</a>
+    <button id="palBtn">Search everything <kbd>Ctrl K</kbd></button>
+   </div></div>
+ </nav>
+ <div class="me" id="me" title="Your level and daily streak"></div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+ <div class="hero band">
+  <div class="wrap hero-grid">
+   <div class="hero-copy">
+    <h1>Type anything, fast.</h1>
+    <p class="lead">Courses from your very first key to 120&nbsp;WPM, an adaptive trainer, training programs, deep references, and twenty-four arcade games that never run out of levels. Every layout, every keyboard.</p>
+    <div class="row">
+     <a class="btn big sun" href="#learn">Start the course</a>
+     <a class="btn big ghost" href="#practice">Take a speed test</a>
+     <a class="btn big ghost" href="#games">Play games</a>
+    </div>
+    <p class="small" id="heroLayout"></p>
+   </div>
+   <div class="hero-kb" aria-hidden="true"><div id="heroKb"></div><div class="hero-line" id="heroLine"></div></div>
+  </div>
+ </div>
+ <div class="band wrap">
+  <div class="tri">
+   <a class="tile" href="#learn"><b>17 units · 5 stages</b><span>Orientation to expert: home row, reaches, capitals, punctuation, numbers, symbols, numpad, code, accents and endurance — built for whichever layout you use.</span></a>
+   <a class="tile" href="#train"><b>Adaptive trainer</b><span>Unlocks letters one at a time as you master them and keeps drilling the keys that slow you down.</span></a>
+   <a class="tile" href="#programs"><b>Training programs</b><span>Day-by-day plans: touch typing in 21 days, speed boost, accuracy, numpad, coding, languages and a daily warm-up.</span></a>
+   <a class="tile" href="#games"><b>24 games · 13 keyboard setups</b><span>Shooters, racers, rhythm, puzzles and more. Every game works with home row, one hand, numpad, symbols, code and every layout.</span></a>
+   <a class="tile" href="#reference"><b>Reference library</b><span>Layouts, key tester, shortcuts, special characters, ASCII, ergonomics, history, glossary and links.</span></a>
+  <a class="tile" href="#practice"><b>Speed test lab</b><span>Time, words, quotes, passages, code, zen, custom, data entry and dictation, 16 funbox modifiers, 2-player versus, replays, slowest-word analysis and certificates.</span></a>
+  </div>
+  <h2 class="mt">Today</h2>
+  <div class="today" id="homeToday"></div>
+  <h2 class="mt">Games with infinite levels</h2>
+  <div class="ggrid" id="homeGames"></div>
+ </div>
+</section>
+
+<!-- COURSES -->
+<section class="view" id="v-learn">
+ <div class="band wrap">
+  <div class="head-row"><div><h2>Courses</h2><p class="mute" id="learnSub"></p></div>
+   <label class="pill">Layout <select id="learnLayout"></select></label></div>
+  <div class="stages scroll" id="stages"></div>
+  <div id="units"></div>
+ </div>
+</section>
+
+<!-- LESSON / RUN -->
+<section class="view" id="v-run">
+ <div class="band wrap">
+  <div class="head-row"><div><p class="mute small" id="runCrumb"></p><h2 id="runTitle"></h2><p id="runTip" class="mute"></p></div>
+   <div class="row"><button class="btn ghost" id="runBack">Back</button><button class="btn" id="runRestart">Restart</button></div></div>
+  <div id="runHost"></div>
+ </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" id="v-practice">
+ <div class="band wrap">
+  <div class="modebar" id="modebar"></div>
+  <div id="custBox" class="cust" hidden>
+   <textarea id="custText" rows="4" placeholder="Paste or write any text to practise. It is remembered on this device."></textarea>
+   <div class="row"><button class="btn" id="custUse">Use this text</button><label><input type="checkbox" id="custShuffle"> Shuffle words</label></div>
+  </div>
+  <div id="pracHost"></div>
+  <p class="small mute center">Tab or Esc restarts · Ctrl+Backspace deletes a word · Click the text if typing doesn't register</p>
+ </div>
+</section>
+
+<!-- TRAINER -->
+<section class="view" id="v-train">
+ <div class="band wrap">
+  <div class="head-row"><div><h2>Adaptive trainer</h2><p class="mute">New letters unlock when every unlocked key reaches the target speed with 95% accuracy. Weakest keys appear most.</p></div>
+   <div class="row"><select id="trMode" aria-label="Trainer mode"><option value="adaptive">Adaptive letters</option><option value="review">Mistake review (spaced repetition)</option><option value="weak">Weakest keys</option><option value="bigram">Bigrams &amp; trigrams</option><option value="numpad">Numpad</option><option value="numbers">Number row</option><option value="symbols">Symbols</option><option value="caps">Capitals</option><option value="accents">Accents</option></select>
+   <label class="pill">Target <input id="trTarget" type="number" min="15" max="200" step="5" value="35"> WPM</label></div></div>
+  <div class="keystrip" id="keystrip"></div>
+  <div id="trainHost"></div>
+ </div>
+</section>
+
+<!-- GAMES -->
+<section class="view" id="v-games">
+ <div class="band wrap" id="gamesList">
+  <div class="head-row"><div><h2>Games</h2><p class="mute">24 games. Every one runs on every keyboard configuration and never ends — levels keep climbing as long as you do.</p></div>
+   <div class="row"><a class="btn coral" href="#race">Online race (live)</a><a class="btn sun" href="#story">Story mode</a></div></div>
+  <div id="gameHub"></div>
+  <div class="ggrid" id="gameGrid"></div>
+ </div>
+ <div class="stagewrap" id="stageWrap" hidden>
+  <div class="stagebar"><button class="btn ghost" id="gBack">All games</button><b id="gName"></b><span class="mute small" id="gCfgLabel"></span><button class="btn ghost" id="gPause">Pause</button></div>
+  <div class="stage" id="stage"><canvas id="gc"></canvas>
+   <div class="overlay" id="gOver"></div>
+  </div>
+  <input class="ghostin" id="gIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Game input">
+ </div>
+</section>
+
+<!-- ONLINE RACE -->
+<section class="view" id="v-race"><div class="band wrap" id="raceBody"></div></section>
+<!-- STORY -->
+<section class="view" id="v-story"><div class="band wrap" id="storyBody"></div></section>
+
+<section class="view" id="v-pricing"><div class="band wrap" id="pricingBody"></div></section>
+<section class="view" id="v-donate"><div class="band wrap" id="donateBody"></div></section>
+<section class="view" id="v-account"><div class="band wrap" id="accountBody"></div></section>
+<section class="view" id="v-developer"><div class="band wrap" id="developerBody"></div></section>
+<section class="view" id="v-gifts"><div class="band wrap" id="giftsBody"></div></section>
+<section class="view" id="v-gift"><div class="band wrap" id="giftBody"></div></section>
+<section class="view" id="v-page"><div class="band wrap" id="pageBody"></div></section>
+<section class="view" id="v-today"><div class="band wrap" id="todayBody"></div></section>
+<section class="view" id="v-books"><div class="band wrap" id="booksBody"></div></section>
+<section class="view" id="v-classes"><div class="band wrap" id="classesBody"></div></section>
+
+<!-- PROGRAMS -->
+<section class="view" id="v-programs">
+ <div class="band wrap" id="progBody"></div>
+</section>
+
+<!-- REFERENCE -->
+<section class="view" id="v-reference">
+ <div class="band wrap">
+  <h2>Reference &amp; resources</h2>
+  <div class="tabs scroll" id="refTabs"></div>
+  <div id="refBody"></div>
+ </div>
+</section>
+
+<!-- STATS -->
+<section class="view" id="v-stats">
+ <div class="band wrap" id="statsBody"></div>
+</section>
+
+<!-- PREFS -->
+<section class="view" id="v-prefs">
+ <div class="band wrap"><h2>Preferences</h2><p class="mute">Saved on this device. Your layout choice drives courses, the trainer, the on-screen keyboard and every game.</p><div id="prefsBody" class="prefs"></div></div>
+</section>
+</main>
+
+<footer class="foot band">
+ <div class="wrap foot-grid">
+  <div><a class="logo sm" href="#home"><span>t</span><span>y</span><span>p</span><span>e</span><span>s</span><span>t</span></a><p class="small">Type anything, fast. Progress is stored only in this browser.</p></div>
+  <div><b>Learn</b><a href="#learn">Courses</a><a href="#train">Trainer</a><a href="#practice">Speed test</a><a href="#programs">Programs</a></div>
+  <div><b>Play</b><a href="#games">All games</a><a href="#race">Online race</a><a href="#story">Story mode</a><a href="#challenge-daily">Daily challenge</a></div>
+  <div><b>Know</b><a href="#reference">Layouts &amp; keys</a><a href="#stats">Your progress</a><a href="#prefs">Preferences</a></div>
+ </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="srLive" class="sr" aria-live="assertive"></div>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
+
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="core.js"></script>
+<script src="games.js"></script>
+<script src="games2.js"></script>
+<script src="extras.js"></script>
+<script src="online.js"></script>
+<script src="more.js"></script>
+<script src="v4.js"></script>
+<script src="v5.js"></script>
+<script src="v6.js"></script>
+<script src="backend.js"></script>
+<script src="biz.js"></script>
+<script src="gift.js"></script>
+<script src="site.js"></script>
+<script src="i18n.js"></script>
+<script>window.KIT_SITE={"name": "typest", "key": "typest", "tagline": "Type anything, fast", "description": "typest teaches touch typing from your first key to 120 WPM, with courses, an adaptive trainer, training programs and 24 arcade games.", "chips": ["⌨️ Courses", "🎯 Adaptive trainer", "🎮 24 games", "🏅 Certificates"], "welcome": false, "share": "typest teaches touch typing with courses, a trainer and 24 games. Try it free:", "freeNote": "Speed tests, the trainer and 8 games stay free for everyone."};</script><script src="/kit/shell.js?v=3"></script>
+</body>
+</html>

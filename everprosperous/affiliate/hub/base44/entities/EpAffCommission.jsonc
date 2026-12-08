@@ -1,0 +1,109 @@
+{
+  "name": "EpAffCommission",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string"
+    },
+    "affiliate_code": {
+      "type": "string"
+    },
+    "app_slug": {
+      "type": "string"
+    },
+    "app_name": {
+      "type": "string"
+    },
+    "plan_tier": {
+      "type": "string"
+    },
+    "billing_cycle": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "subscription_id": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "gross_cents": {
+      "type": "number"
+    },
+    "discount_cents": {
+      "type": "number"
+    },
+    "tax_cents": {
+      "type": "number"
+    },
+    "amount_paid_cents": {
+      "type": "number"
+    },
+    "refunded_cents": {
+      "type": "number"
+    },
+    "net_cents": {
+      "type": "number"
+    },
+    "rate": {
+      "type": "number"
+    },
+    "commission_cents": {
+      "type": "number"
+    },
+    "original_commission_cents": {
+      "type": "number"
+    },
+    "clawback_cents": {
+      "type": "number"
+    },
+    "clawback_applied": {
+      "type": "boolean"
+    },
+    "paid_at": {
+      "type": "string"
+    },
+    "hold_until": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "payout_id": {
+      "type": "string"
+    },
+    "synced_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

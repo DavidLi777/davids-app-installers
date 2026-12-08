@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Partner Portal — EverProsperous</title>
+<meta name="robots" content="noindex">
+<script>/* sign-in token returned in the URL (same as the main page) */(function(){try{var u=new URL(location.href),q=u.searchParams,t=q.get('access_token');if(t&&/^[A-Za-z0-9._-]{20,4096}$/.test(t)){localStorage.setItem('base44_access_token',t);localStorage.setItem('token',t)}if(q.get('clear_access_token')==='true'){localStorage.removeItem('base44_access_token');localStorage.removeItem('token')}if(q.has('access_token')||q.has('clear_access_token')){['access_token','clear_access_token','from_url','app_id','app_base_url','functions_version'].forEach(function(k){q.delete(k)});history.replaceState(null,'',u.pathname+(q.toString()?'?'+q:'')+u.hash)}}catch(e){}})();</script>
+<script src="/ep-aff-content.js"></script>
+<script src="/ep-aff.js" defer></script>
+<style>
+:root{--bg:#FFFFFF;--line:#E5E7EB;--ink:#0F172A;--mute:#475569;--soft:#F8FAFC;--blue:#2563EB;--blued:#1D4ED8;--ok:#15803D;--warn:#B45309;--bad:#B91C1C}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}h1,h2,h3{line-height:1.2;margin:0}h1{font-size:clamp(24px,3.4vw,34px)}h2{font-size:20px}h3{font-size:16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:20}
+.top{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--ink)}.logo i{width:30px;height:30px;border-radius:8px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.sp{flex:1}.who{color:var(--mute);font-size:13.5px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:1px solid transparent;background:none;color:var(--mute);padding:8px 12px;border-radius:9px;font:600 14px Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
+nav.tabs button.on{background:#EFF6FF;color:var(--blued);border-color:#DBEAFE}
+main{padding:24px 0 60px}section.tab{display:none}section.tab.on{display:block}
+.card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:clamp(14px,2.4vw,22px)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 15px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;min-height:40px}
+.btn:hover{border-color:#CBD5E1}.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover{background:var(--blued)}.btn.sm{padding:6px 11px;font-size:13px;min-height:32px}.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label.f{display:grid;gap:5px;font-size:13.5px;font-weight:600;color:var(--ink)}
+input,select,textarea{font:15px Inter,system-ui,sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;width:100%;min-height:40px}
+textarea{resize:vertical;line-height:1.5}input:focus,select:focus,textarea:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}
+.mute{color:var(--mute)}.small{font-size:13px}.k{font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.kpi b{display:block;font-size:24px;margin-top:2px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;background:#fff}
+.pill.ok{color:var(--ok);border-color:#BBF7D0;background:#F0FDF4}.pill.warn{color:var(--warn);border-color:#FDE68A;background:#FFFBEB}.pill.bad{color:var(--bad);border-color:#FECACA;background:#FEF2F2}.pill.blue{color:var(--blued);border-color:#BFDBFE;background:#EFF6FF}
+.legal{border:1px solid var(--line);border-radius:12px;max-height:420px;overflow:auto;padding:18px 20px;background:#fff;font-size:14px}
+.legal h3{margin:16px 0 6px;font-size:15px}.legal p{margin:0 0 9px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;background:var(--soft)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}.tw table th:first-child,.tw table td:first-child{padding-left:12px}
+.msg{display:none;border-radius:10px;padding:10px 12px;font-size:14px}.msg.show{display:block}.msg.bad{background:#FEF2F2;color:var(--bad);border:1px solid #FECACA}.msg.ok{background:#F0FDF4;color:var(--ok);border:1px solid #BBF7D0}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.chk input{width:18px;height:18px;min-height:0;margin-top:2px;flex:none}
+.script{white-space:pre-wrap;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}details+details{margin-top:10px}summary{cursor:pointer;font-weight:700}
+.sig{font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:28px;color:#0B3B8C}
+.center{text-align:center}.hide{display:none!important}
+.lnk{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.badgebox{display:grid;place-items:center;border:1px dashed var(--line);border-radius:12px;padding:12px;background:var(--soft)}.badgebox svg{max-width:100%;height:auto}
+@media (max-width:560px){.top .who{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><a class="logo" href="/"><i>EP</i><span id="siteName">EverProsperous</span></a><span class="sp"></span><span class="who" id="who"></span><a class="btn sm" id="authBtn" href="#">Sign in</a></div>
+ <nav class="tabs" id="tabs" aria-label="Partner Portal sections">
+  <button data-t="program" class="on">Program</button><button data-t="join">Agreement &amp; Sign-Up</button><button data-t="dash">My Partner Dashboard</button><button data-t="tax">Tax Info (W-9 / W-8BEN)</button><button data-t="kit">Study &amp; Promo Kit</button><button data-t="handouts">Customer Handouts</button>
+ </nav>
+</div></header>
+<main class="wrap">
+
+<!-- PROGRAM -->
+<section class="tab on" id="t-program"><div class="grid g2">
+ <div class="card"><span class="pill blue">Partner Program · 30% recurring</span><h1 style="margin:12px 0 10px">Earn 30% of net subscription revenue across all 16 EverProsperous sites</h1>
+  <p class="mute">Recommend fifteen focused business tools — and the EverProsperous Business Studios hub that lists them — to the businesses you already work with. You earn 30% of what your referrals actually pay for Web memberships and gift cards, every month they stay subscribed.</p>
+  <ul class="mute" style="padding-left:18px"><li>One link works everywhere: <b>?ref=yourcode</b> is remembered for <b>60 days</b> on every EverProsperous site, and the hub passes it on to all 15 apps.</li><li>Commissions are booked from real Stripe payments: amount paid − sales tax − refunds.</li><li>30-day refund hold, then monthly payouts of $50+ by PayPal, Wise or bank transfer.</li><li>Signed online contract, W-9 / W-8BEN tax vault and full payout history in your dashboard.</li></ul>
+  <div class="row" style="margin-top:14px"><button class="btn pri" data-go="join">Read &amp; sign the Agreement</button><button class="btn" data-go="kit">Study &amp; Promo Kit</button></div></div>
+ <div class="card"><h2>Commission calculator</h2><p class="mute small">Uses the exact plan prices. Yearly = 10 × monthly (2 months free).</p>
+  <div class="grid" style="gap:10px"><label class="f">App &amp; plan<select id="cApp"></select></label>
+  <label class="f">Billing<select id="cCyc"><option value="m">Monthly</option><option value="y">Yearly (10× monthly)</option></select></label>
+  <label class="f">Paying businesses you refer: <span id="cNv">20</span><input type="range" id="cN" min="1" max="200" value="20" style="padding:0;min-height:28px"></label>
+  <div class="grid g2" style="gap:10px"><div class="note kpi"><span class="k">Per month</span><b id="cM">—</b></div><div class="note kpi"><span class="k">Per year</span><b id="cY">—</b></div></div>
+  <p class="mute small" id="cF"></p></div></div>
+</div>
+ <div class="card" style="margin-top:16px"><h2 style="margin-bottom:10px">Exact plan prices (all 15 standalone apps)</h2><div class="tw"><table><thead><tr><th>App</th><th>Plan 1</th><th>Plan 2</th><th>Ideal buyer</th></tr></thead><tbody id="priceRows"></tbody></table></div>
+ <p class="mute small" style="margin:10px 0 0">EverProsperous Business Studios (the hub) has no plans — it accepts donations of $25, $50, $100 or any amount from $1 to $10,000. Donations are not taxed and never earn commission. Sales tax may be added at checkout on memberships and gift cards. Gift cards cost exactly 1 month or 1 year of the chosen plan.</p></div>
+</section>
+
+<!-- JOIN -->
+<section class="tab" id="t-join">
+ <div class="grid g2" style="align-items:start">
+ <div class="card"><h2 id="agTitle">Independent Affiliate Partner Agreement</h2><p class="mute small" style="margin:6px 0 12px">Version <span id="agVer"></span> · please read the full Agreement before signing.</p><div class="legal" id="agText" tabindex="0"></div></div>
+ <div class="card" id="signCard"><h2>Sign electronically</h2>
+  <div id="signNeedAuth" class="note hide" style="margin-top:12px">Sign in or create a free account first — your partner record is tied to your EverProsperous account. <div class="row" style="margin-top:10px"><a class="btn pri" data-auth="in" href="#">Sign in</a><a class="btn" data-auth="up" href="#">Create account</a></div></div>
+  <div id="signDone" class="hide" style="margin-top:12px"></div>
+  <form id="signForm" class="grid hide" style="gap:12px;margin-top:12px" novalidate>
+   <label class="f">Full legal name<input id="sLegal" autocomplete="name" maxlength="120" required></label>
+   <label class="f">Business / entity name <span class="mute" style="font-weight:500">(optional)</span><input id="sEntity" autocomplete="organization" maxlength="160"></label>
+   <fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 12px"><legend class="k" style="padding:0 6px">Country of tax residence</legend><label class="chk"><input type="radio" name="ct" value="US" checked> United States (Form W-9)</label><label class="chk" style="margin-top:6px"><input type="radio" name="ct" value="INTL"> International (Form W-8BEN / W-8BEN-E)</label><label class="f hide" id="sCountryW" style="margin-top:8px">Country<input id="sCountry" maxlength="80" autocomplete="country-name"></label></fieldset>
+   <div class="grid g2" style="gap:10px"><label class="f">Payout email (PayPal / Wise)<input id="sPayout" type="email" autocomplete="email" maxlength="190"></label><label class="f">Payout method<select id="sMethod"><option value="paypal">PayPal Payouts</option><option value="wise">Wise</option><option value="bank">Bank transfer</option></select></label></div>
+   <label class="f">Preferred referral code <span class="mute" style="font-weight:500">(optional, 3–32 letters/numbers)</span><input id="sCode" maxlength="32" placeholder="e.g. brightline" autocapitalize="off"></label>
+   <label class="f">Typed electronic signature — type your full legal name<input id="sSig" class="sig" style="font-size:22px" maxlength="120" autocomplete="off"></label>
+   <label class="chk"><input type="checkbox" id="sAgree"> <span>I have read and agree to the EverProsperous Independent Affiliate Partner Agreement, and I agree that my typed name is my legal electronic signature.</span></label>
+   <div class="msg" id="sMsg"></div>
+   <button class="btn pri" id="sBtn" type="submit">Sign Agreement &amp; Activate My Referral Code</button>
+   <p class="mute small" style="margin:0">On signing you receive a Contract Certificate ID and a UTC timestamp. Your copy is always available in your Partner Dashboard.</p>
+  </form></div>
+ </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="tab" id="t-dash"><div id="dashBody"></div></section>
+
+<!-- TAX -->
+<section class="tab" id="t-tax"><div class="grid g2" style="align-items:start">
+ <div class="card"><h2>Submit Tax Info (W-9 / W-8BEN declaration)</h2><p class="mute small">Payouts stay locked until your tax form is verified. For your security, enter <b>only the last 4 characters</b> of your tax ID — never your full SSN, EIN or foreign tax number. Then email the signed official IRS form to <a href="mailto:davidsapplicationstore@gmail.com?subject=Partner%20tax%20form">davidsapplicationstore@gmail.com</a>.</p>
+  <div id="taxNeed" class="note hide">Sign the Partner Agreement first.</div>
+  <form id="taxForm" class="grid hide" style="gap:12px" novalidate>
+   <label class="f">Form<select id="tForm"><option value="W-9">Form W-9 — U.S. person or entity</option><option value="W-8BEN">Form W-8BEN — non-U.S. individual</option><option value="W-8BEN-E">Form W-8BEN-E — non-U.S. entity</option></select></label>
+   <label class="f">Legal tax name (exactly as on your tax return)<input id="tName" maxlength="160"></label>
+   <label class="f">Tax classification<select id="tClass"></select></label>
+   <label class="f" id="tCountryW">Country of tax residence<input id="tCountry" maxlength="80"></label>
+   <label class="f">Last 4 characters of your tax ID (SSN / EIN / foreign TIN)<input id="tLast4" maxlength="4" inputmode="text" autocomplete="off" placeholder="1234" style="max-width:140px"></label>
+   <label class="chk"><input type="checkbox" id="tCert"> <span>I confirm this information is correct and I will email the signed official IRS form.</span></label>
+   <div class="msg" id="tMsg"></div><button class="btn pri" type="submit">Submit tax declaration</button>
+  </form></div>
+ <div class="card"><h3>Official IRS forms</h3><p class="mute small">Download, complete and sign the form that applies to you, then email the PDF.</p>
+  <div class="grid" style="gap:8px"><a class="btn" href="https://www.irs.gov/pub/irs-pdf/fw9.pdf" target="_blank" rel="noopener">Form W-9 (PDF) ↗</a><a class="btn" href="https://www.irs.gov/pub/irs-pdf/fw8ben.pdf" target="_blank" rel="noopener">Form W-8BEN (PDF) ↗</a><a class="btn" href="https://www.irs.gov/pub/irs-pdf/fw8bene.pdf" target="_blank" rel="noopener">Form W-8BEN-E (PDF) ↗</a><a class="btn pri" href="mailto:davidsapplicationstore@gmail.com?subject=Partner%20tax%20form%20(W-9%20%2F%20W-8BEN)&body=Attached%3A%20my%20signed%20tax%20form.%20Referral%20code%3A%20">Email my signed form</a></div>
+  <div id="taxStatus" style="margin-top:14px"></div>
+  <p class="mute small" style="margin-top:12px">U.S. partners paid $600 or more in a calendar year receive Form 1099-NEC. This page is general information, not tax advice.</p></div>
+</div></section>
+
+<!-- KIT -->
+<section class="tab" id="t-kit"><div id="kitGate" class="note hide" style="margin-bottom:14px"></div><div id="kitBody">
+ <div class="card"><div class="row" style="justify-content:space-between"><h2>Affiliate Training Guide</h2><input id="mSearch" placeholder="Search the guide…" style="max-width:280px"></div><div id="modules" style="margin-top:12px"></div></div>
+ <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;align-items:end"><h2>15-App Promotional Swipe Vault</h2><label class="f" style="min-width:min(100%,300px)">App<select id="swApp"></select></label></div><div id="swipe" style="margin-top:12px"></div></div>
+ <div class="card" style="margin-top:16px"><h2>Brand badges &amp; 16:9 promo cards</h2><p class="mute small">Copyright-safe vector artwork. Download as SVG or PNG, or copy the embed code — your link is built in.</p><div class="grid g3" id="badges" style="margin-top:10px"></div></div>
+</div></section>
+
+<!-- HANDOUTS -->
+<section class="tab" id="t-handouts"><div id="hoGate" class="note hide" style="margin-bottom:14px"></div><div class="card"><h2>Customer Handouts &amp; Buyer Pitch Sheets</h2><p class="mute small">Clean one-page sheets to email or hand to business owners. Each one carries your referral link and QR code automatically. Use “Print / Save as PDF”.</p><div class="grid g3" id="handouts" style="margin-top:12px"></div></div></section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var money=function(c){return '$'+(Math.round(c)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var usd=function(d){return '$'+Number(d).toLocaleString('en-US',{minimumFractionDigits:d%1?2:0,maximumFractionDigits:2})};
+var LIB=JSON.parse(JSON.stringify(window.EP_AFF_DEFAULTS||{})), ME=null, P=null, DATA=null, RULES={rate:.3,hold_days:30,min_payout_cents:5000};
+function tok(){try{return localStorage.getItem('base44_access_token')||''}catch(e){return ''}}
+function hdr(){var h={'Content-Type':'application/json'},t=tok();if(t)h.Authorization='Bearer '+t;return h}
+function api(body){return fetch('/api/ep-partner',{method:'POST',headers:hdr(),credentials:'same-origin',body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok){var e=new Error(j.error||('Error '+r.status));e.status=r.status;throw e}return j})})}
+function toast(m){if(window.EPAFF)EPAFF.toast(m);else alert(m)}
+function copy(t,m){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(m||'Copied')},function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(m||'Copied')}catch(e){toast('Select the text and copy it')}a.remove()})}
+function login(mode){location.href='/'+(mode==='up'?'register':'login')+'?returnTo='+encodeURIComponent(location.pathname+location.hash)}
+function msg(el,t,ok){el.textContent=t;el.className='msg show '+(ok?'ok':'bad')}
+var site='';
+
+/* ---------- tabs ---------- */
+function go(t){$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});$$('section.tab').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);window.scrollTo(0,0)}
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(b)go(b.dataset.t)});
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}var a=e.target.closest('[data-auth]');if(a){e.preventDefault();login(a.dataset.auth)}});
+
+/* ---------- links ---------- */
+function linkFor(base,code,param){try{var u=new URL(base);u.searchParams.set(param||'ref',code);return u.toString()}catch(e){return base+'?ref='+code}}
+function myLink(app){return P?linkFor(app?app.url:LIB.hub,P.code):(app?app.url:LIB.hub)}
+function fill(s,app,link){var p1=app.plans[0],p2=app.plans[1];var map={APP:app.name,TAG_LOWER:app.tag.charAt(0).toLowerCase()+app.tag.slice(1),PLAN1:p1.name,P1:p1.price,PLAN2:p2.name,P2:p2.price,Y1:p1.price*10,Y2:p2.price*10,POINT1:app.points[0],POINT2:app.points[1],POINT3:app.points[2],BUYER:app.buyer,BUYER_SHORT:'businesses like yours',TASK:app.task,OBSERVATION:app.observation,DEMO:app.demo,PARTNER:P?(P.legal_name+(P.entity_name?', '+P.entity_name:'')):'[Your name]'};return String(s).replace(/\{([A-Z0-9_]+)\}/g,function(m,k){return k in map?map[k]:'['+k.replace(/_/g,' ').toLowerCase()+']'}).replace(/\[YOUR_LINK\]/g,link)}
+
+/* ---------- QR (loaded on demand) ---------- */
+var qrP=null;function qrLib(){if(window.qrcode)return Promise.resolve();if(qrP)return qrP;qrP=new Promise(function(res,rej){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});return qrP}
+function qrSvg(text,size){var q=qrcode(0,'M');q.addData(text);q.make();var n=q.getModuleCount(),c=size/(n+8),d='';for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))d+='M'+((k+4)*c).toFixed(2)+' '+((r+4)*c).toFixed(2)+'h'+c.toFixed(2)+'v'+c.toFixed(2)+'h-'+c.toFixed(2)+'z';return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+size+' '+size+'" width="'+size+'" height="'+size+'"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#0F172A"/></svg>'}
+
+/* ---------- print helper ---------- */
+function printDoc(title,body){var w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px/1.55 Inter,system-ui,Arial,sans-serif;color:#0F172A;background:#fff;margin:0}.pg{max-width:780px;margin:0 auto;padding:40px 44px}h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:22px 0 6px}h3{font-size:15px;margin:16px 0 4px}p{margin:0 0 9px}table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #E5E7EB;padding:8px 10px;text-align:left;vertical-align:top}th{background:#F8FAFC}.mute{color:#475569}.box{border:1px solid #E5E7EB;border-radius:12px;padding:14px 16px;margin:14px 0}.sig{font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:30px;color:#0B3B8C}.bar{height:6px;background:#2563EB;border-radius:3px;margin-bottom:22px}.row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.np{position:sticky;top:0;background:#fff;border-bottom:1px solid #E5E7EB;padding:10px;text-align:center}.np button{background:#2563EB;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}@media print{.np{display:none}.pg{padding:0}}</style></head><body><div class="np"><button onclick="print()">Print / Save as PDF</button></div><div class="pg"><div class="bar"></div>'+body+'</div></body></html>');w.document.close()}
+function agreementHtml(){var c=LIB.contract;return '<h1>'+esc(c.title)+'</h1><p class="mute">Contract version '+esc(RULES.contract_version||'')+'</p><p>'+esc(c.intro)+'</p>'+c.sections.map(function(s){return '<h3>'+esc(s.h)+'</h3>'+s.p.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}).join('')+'<p class="mute">'+esc(c.closing)+'</p>'}
+function certificateHtml(p){return agreementHtml()+'<div class="box"><h2 style="margin-top:0">Electronic Signature Certificate — Partner Copy</h2><table><tr><th>Contract Certificate ID</th><td>'+esc(p.contract_id)+'</td></tr><tr><th>Signed (UTC)</th><td>'+esc(new Date(p.signed_at).toISOString().replace('T',' ').slice(0,19))+' UTC</td></tr><tr><th>Partner legal name</th><td>'+esc(p.legal_name)+'</td></tr><tr><th>Business / entity</th><td>'+esc(p.entity_name||'—')+'</td></tr><tr><th>Country of tax residence</th><td>'+esc(p.country||(p.country_type==='US'?'United States':''))+'</td></tr><tr><th>Referral code</th><td>'+esc(p.code)+'</td></tr><tr><th>Payout email</th><td>'+esc(p.payout_email)+'</td></tr><tr><th>Signed on</th><td>'+esc(p.signed_site||'EverProsperous')+'</td></tr><tr><th>Typed electronic signature</th><td><span class="sig">'+esc(p.signature)+'</span></td></tr></table><p class="mute">For EverProsperous: David Li · davidsapplicationstore@gmail.com</p></div>'}
+
+/* ---------- program tab ---------- */
+function renderProgram(){
+ var opts=LIB.apps.map(function(a,i){return a.plans.map(function(p,j){return '<option value="'+i+':'+j+'">'+esc(a.short)+' — '+esc(p.name)+' ($'+p.price+'/mo)</option>'}).join('')}).join('');
+ $('#cApp').innerHTML=opts;
+ var calc=function(){var v=$('#cApp').value.split(':'),a=LIB.apps[+v[0]],p=a.plans[+v[1]],n=+$('#cN').value,y=$('#cCyc').value==='y';$('#cNv').textContent=n;var per=y?p.price*10/12:p.price;var m=n*per*(RULES.rate||.3);$('#cM').textContent=usd(Math.round(m*100)/100);$('#cY').textContent=usd(Math.round(m*12*100)/100);$('#cF').textContent=n+' × '+a.short+' '+p.name+' at '+(y?'$'+(p.price*10)+'/yr':'$'+p.price+'/mo')+' × 30%. Estimates only — no earnings are guaranteed; real commissions use the amount actually paid after discounts, excluding tax and refunds.'};
+ ['cApp','cCyc','cN'].forEach(function(id){$('#'+id).addEventListener('input',calc)});calc();
+ $('#priceRows').innerHTML=LIB.apps.map(function(a){var c=function(p){return '<b>'+esc(p.name)+'</b><br>$'+p.price+'/mo · $'+(p.price*10)+'/yr'};return '<tr><td><a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.short)+'</a><br><span class="mute small">'+esc(a.tag)+'</span></td><td>'+c(a.plans[0])+'</td><td>'+c(a.plans[1])+'</td><td class="mute small">'+esc(a.buyer)+'</td></tr>'}).join('');
+}
+
+/* ---------- agreement ---------- */
+function renderAgreement(){var c=LIB.contract;$('#agTitle').textContent=c.title;$('#agVer').textContent=RULES.contract_version||'';$('#agText').innerHTML='<p>'+esc(c.intro)+'</p>'+c.sections.map(function(s){return '<h3>'+esc(s.h)+'</h3>'+s.p.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')}).join('')+'<p class="mute">'+esc(c.closing)+'</p>'}
+function renderSign(){
+ $('#signNeedAuth').classList.toggle('hide',!!(ME&&ME.signedIn));
+ $('#signForm').classList.toggle('hide',!(ME&&ME.signedIn)||!!P);
+ var d=$('#signDone');d.classList.toggle('hide',!P);
+ if(P)d.innerHTML='<div class="note" style="border-color:#BBF7D0;background:#F0FDF4"><b style="color:#15803D">Agreement signed — your referral code is active.</b><table style="margin-top:8px"><tr><th>Contract Certificate ID</th><td>'+esc(P.contract_id)+'</td></tr><tr><th>Signed (UTC)</th><td>'+esc(new Date(P.signed_at).toISOString().replace('T',' ').slice(0,19))+'</td></tr><tr><th>Referral code</th><td class="lnk">'+esc(P.code)+'</td></tr></table><div class="row" style="margin-top:10px"><button class="btn pri" id="printMine">View / Print My Signed Contract Copy (PDF)</button><button class="btn" data-go="dash">Open My Partner Dashboard</button></div></div>';
+ var pm=$('#printMine');if(pm)pm.onclick=function(){printDoc('Signed Partner Agreement — '+P.contract_id,certificateHtml(P))};
+ if(ME&&ME.signedIn&&!P){if(!$('#sPayout').value)$('#sPayout').value=ME.email||'';if(!$('#sLegal').value&&ME.name)$('#sLegal').value=ME.name}
+}
+$$('input[name=ct]').forEach(function(r){r.addEventListener('change',function(){$('#sCountryW').classList.toggle('hide',$('input[name=ct]:checked').value==='US')})});
+$('#signForm').addEventListener('submit',function(e){e.preventDefault();var m=$('#sMsg'),b=$('#sBtn');
+ var body={action:'sign',legal_name:$('#sLegal').value,entity_name:$('#sEntity').value,country_type:$('input[name=ct]:checked').value,country:$('#sCountry').value,payout_email:$('#sPayout').value,payout_method:$('#sMethod').value,preferred_code:$('#sCode').value,signature:$('#sSig').value,agree:$('#sAgree').checked};
+ if(!body.agree){msg(m,'Tick the box to confirm you agree.');return}
+ b.disabled=true;api(body).then(function(r){P=r.partner;msg(m,'Signed. Contract '+P.contract_id+' · code '+P.code,true);toast('Welcome aboard — your referral code is active');return load()}).catch(function(er){msg(m,er.message);if(er.status===401)login()}).finally(function(){b.disabled=false})});
+
+/* ---------- dashboard ---------- */
+var ST={pending:['Pending (30-day hold)','warn'],cleared:['Cleared','ok'],paid:['Paid','blue'],reversed:['Reversed (refund)','bad'],blocked_self:['Self-referral (not eligible)','bad']};
+function renderDash(){
+ var el=$('#dashBody');
+ if(!ME||!ME.signedIn){el.innerHTML='<div class="card center"><h2>Sign in to see your Partner Dashboard</h2><p class="mute">Your dashboard is tied to your EverProsperous account.</p><div class="row" style="justify-content:center"><a class="btn pri" data-auth="in" href="#">Sign in</a><a class="btn" data-auth="up" href="#">Create account</a></div></div>';return}
+ if(!P){el.innerHTML='<div class="card center"><h2>You are not a partner yet</h2><p class="mute">Read and sign the Agreement to activate your referral code.</p><button class="btn pri" data-go="join">Read &amp; sign the Agreement</button></div>';return}
+ var b=DATA.balances||{},g=DATA.gate||{ok:false,reasons:[]},hub=linkFor(LIB.hub,P.code),here=linkFor(location.origin+'/',P.code);
+ var tax={missing:['Missing tax form','bad'],submitted:['Submitted — awaiting verification','warn'],w9_verified:['W-9 verified','ok'],w8_verified:['W-8BEN verified','ok']}[P.tax_status]||['—',''];
+ el.innerHTML='<div class="grid g4"><div class="card kpi"><span class="k">Pending (30-day hold)</span><b>'+money(b.pending||0)+'</b></div><div class="card kpi"><span class="k">Cleared balance</span><b>'+money(b.payable||0)+'</b></div><div class="card kpi"><span class="k">Paid this year</span><b>'+money(b.ytd_paid||0)+'</b></div><div class="card kpi"><span class="k">Lifetime earned</span><b>'+money(b.lifetime||0)+'</b><span class="mute small">'+(b.sales||0)+' referred payments</span></div></div>'+
+ '<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2>Payout status</h2>'+(g.ok?'<span class="pill ok">Ready for the next monthly payout</span>':'<span class="pill warn">Payout locked</span>')+'</div>'+(g.ok?'<p class="mute">Cleared balances of $50.00+ are paid in the first week of each month to '+esc(P.payout_email)+'.</p>':'<p class="mute">'+g.reasons.map(esc).join(' · ')+'</p>')+'<p class="small">Contract: <span class="pill ok">Signed '+esc(P.contract_id)+'</span> &nbsp; Tax form: <span class="pill '+tax[1]+'">'+tax[0]+'</span> '+(/verified/.test(P.tax_status)?'':'<a href="#tax" data-go="tax">Submit tax info →</a>')+'</p></div>'+
+ '<div class="card" style="margin-top:16px"><h2>Your referral links</h2><p class="mute small">Tracked for 60 days on every EverProsperous site (last click wins). The hub passes your code to all 15 apps.</p><div class="grid" style="gap:10px;margin-top:8px">'+
+ '<label class="f">Build a link<div class="row"><select id="lkDest" style="flex:1;min-width:200px"><option value="'+esc(LIB.hub)+'">EverProsperous Business Studios (hub — all 15 apps)</option>'+LIB.apps.map(function(a){return '<option value="'+esc(a.url)+'">'+esc(a.name)+'</option>'}).join('')+'</select><select id="lkParam" style="width:auto"><option value="ref">?ref=</option><option value="via">?via=</option></select></div></label>'+
+ '<div class="row"><input id="lkOut" class="lnk" readonly style="flex:1;min-width:220px"><button class="btn" id="lkCopy">Copy</button><button class="btn" id="lkQr">QR code</button></div><div id="lkQrBox"></div></div></div>'+
+ '<div class="card" style="margin-top:16px"><h2>Commissions</h2><p class="mute small">30% of amount paid − sales tax − refunds. Each commission clears 30 days after the customer’s payment.</p><div class="tw" style="margin-top:8px"><table><thead><tr><th>Date</th><th>App</th><th>Plan</th><th>Net revenue</th><th>Commission</th><th>Status</th></tr></thead><tbody>'+((DATA.commissions||[]).map(function(c){var s=ST[c.status]||[c.status,''];return '<tr><td>'+esc((c.paid_at||'').slice(0,10))+'</td><td>'+esc(c.app_name)+'</td><td>'+esc(c.plan_tier)+' · '+esc(c.billing_cycle)+'</td><td>'+money(c.net_cents)+'</td><td><b>'+money(c.commission_cents)+'</b>'+(c.clawback_cents?'<br><span class="small" style="color:#B91C1C">−'+money(c.clawback_cents)+' refund claw-back</span>':'')+'</td><td><span class="pill '+s[1]+'">'+esc(s[0])+'</span>'+(c.status==='pending'?'<br><span class="mute small">clears '+esc((c.hold_until||'').slice(0,10))+'</span>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6" class="mute">No referred payments yet. Share your link to get started.</td></tr>')+'</tbody></table></div></div>'+
+ '<div class="grid g2" style="margin-top:16px"><div class="card"><h2>Payouts</h2><div class="tw" style="margin-top:8px"><table><thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Reference</th></tr></thead><tbody>'+((DATA.payouts||[]).map(function(p){return '<tr><td>'+esc((p.paid_at||'').slice(0,10))+'</td><td><b>'+money(p.amount_cents)+'</b></td><td>'+esc(p.method)+'</td><td class="small">'+esc(p.reference||p.payout_id)+'</td></tr>'}).join('')||'<tr><td colspan="4" class="mute">No payouts yet.</td></tr>')+'</tbody></table></div>'+
+ '<form id="poForm" class="grid" style="gap:10px;margin-top:14px"><b>Payout details</b><div class="grid g2" style="gap:10px"><label class="f">Payout email<input id="poEmail" type="email" value="'+esc(P.payout_email)+'"></label><label class="f">Method<select id="poMethod"><option value="paypal">PayPal Payouts</option><option value="wise">Wise</option><option value="bank">Bank transfer</option></select></label></div><div class="msg" id="poMsg"></div><button class="btn" type="submit" style="justify-self:start">Save payout details</button></form></div>'+
+ '<div class="card"><h2>My signed contract</h2><table style="margin-top:8px"><tr><th>Certificate ID</th><td>'+esc(P.contract_id)+'</td></tr><tr><th>Signed (UTC)</th><td>'+esc(new Date(P.signed_at).toISOString().replace('T',' ').slice(0,19))+'</td></tr><tr><th>Signature</th><td><span class="sig" style="font-size:22px">'+esc(P.signature)+'</span></td></tr><tr><th>Referral code</th><td class="lnk">'+esc(P.code)+'</td></tr><tr><th>Status</th><td>'+esc(P.status)+'</td></tr></table><button class="btn pri" id="printMine2" style="margin-top:12px">View / Print My Signed Contract Copy (PDF)</button></div></div>';
+ $('#poMethod').value=P.payout_method||'paypal';
+ var upd=function(){$('#lkOut').value=linkFor($('#lkDest').value,P.code,$('#lkParam').value);$('#lkQrBox').innerHTML=''};$('#lkDest').onchange=upd;$('#lkParam').onchange=upd;upd();
+ $('#lkCopy').onclick=function(){copy($('#lkOut').value,'Referral link copied')};
+ $('#lkQr').onclick=function(){qrLib().then(function(){$('#lkQrBox').innerHTML='<div class="badgebox" style="margin-top:8px">'+qrSvg($('#lkOut').value,220)+'</div>'},function(){toast('QR library could not load')})};
+ $('#printMine2').onclick=function(){printDoc('Signed Partner Agreement — '+P.contract_id,certificateHtml(P))};
+ $('#poForm').onsubmit=function(e){e.preventDefault();api({action:'payout_settings',payout_email:$('#poEmail').value,payout_method:$('#poMethod').value}).then(function(r){P=r.partner;msg($('#poMsg'),'Saved',true)}).catch(function(er){msg($('#poMsg'),er.message)})};
+}
+
+/* ---------- tax ---------- */
+var CLS={'W-9':['Individual / sole proprietor or single-member LLC','C Corporation','S Corporation','Partnership','Trust / estate','LLC taxed as C corporation','LLC taxed as S corporation','LLC taxed as partnership','Other'],'W-8BEN':['Individual (non-U.S. person)'],'W-8BEN-E':['Corporation','Partnership','Disregarded entity','Trust','Other entity']};
+function setCls(){var f=$('#tForm').value;$('#tClass').innerHTML=CLS[f].map(function(c){return '<option>'+esc(c)+'</option>'}).join('');$('#tCountryW').classList.toggle('hide',f==='W-9')}
+$('#tForm').addEventListener('change',setCls);setCls();
+function renderTax(){
+ var ok=!!P;$('#taxNeed').classList.toggle('hide',ok);$('#taxForm').classList.toggle('hide',!ok);
+ if(!ok){$('#taxStatus').innerHTML='';return}
+ if(!$('#tName').value)$('#tName').value=P.tax_legal_name||P.legal_name||'';
+ if(P.tax_form_type){$('#tForm').value=P.tax_form_type;setCls();if(P.tax_classification)$('#tClass').value=P.tax_classification}else if(P.country_type==='INTL'){$('#tForm').value='W-8BEN';setCls()}
+ if(!$('#tCountry').value)$('#tCountry').value=P.tax_country||P.country||'';
+ var t={missing:['No tax form on file','bad'],submitted:['Submitted — awaiting verification','warn'],w9_verified:['W-9 verified','ok'],w8_verified:['W-8BEN verified','ok']}[P.tax_status]||['—',''];
+ $('#taxStatus').innerHTML='<div class="note"><b>Status:</b> <span class="pill '+t[1]+'">'+t[0]+'</span>'+(P.tax_form_type?'<br><span class="small mute">'+esc(P.tax_form_type)+' · '+esc(P.tax_legal_name)+' · TIN '+esc(P.tin_last4||'')+(P.tax_submitted_at?' · submitted '+esc(P.tax_submitted_at.slice(0,10)):'')+'</span>':'')+'</div>';
+}
+$('#taxForm').addEventListener('submit',function(e){e.preventDefault();var m=$('#tMsg');var l4=$('#tLast4').value.replace(/[^A-Za-z0-9]/g,'');
+ if(l4.length!==4){msg(m,'Enter exactly the last 4 characters of your tax ID — never the full number.');return}
+ api({action:'tax',form:$('#tForm').value,tax_legal_name:$('#tName').value,classification:$('#tClass').value,country:$('#tCountry').value,tin_last4:l4,certify:$('#tCert').checked}).then(function(r){P=r.partner;$('#tLast4').value='';msg(m,'Submitted. Now email the signed official IRS form to davidsapplicationstore@gmail.com.',true);renderTax();renderDash()}).catch(function(er){msg(m,er.message)})});
+
+/* ---------- study & promo kit ---------- */
+function renderModules(){var q=($('#mSearch').value||'').toLowerCase();
+ $('#modules').innerHTML=LIB.modules.map(function(m){var ls=m.lessons.filter(function(l){return !q||(m.title+' '+l.h+' '+l.body).toLowerCase().indexOf(q)>=0});if(!ls.length)return '';return '<details'+(q?' open':'')+'><summary>'+esc(m.title)+' <span class="mute small" style="font-weight:500">— '+esc(m.summary)+'</span></summary>'+ls.map(function(l){return '<h3 style="margin:14px 0 4px">'+esc(l.h)+'</h3><p style="margin:0" class="mute">'+esc(l.body)+'</p>'}).join('')+'</details>'}).join('')||'<p class="mute">No lessons match.</p>'}
+$('#mSearch').addEventListener('input',renderModules);
+function renderSwipe(){var a=LIB.apps[+$('#swApp').value||0],link=myLink(a),S=LIB.scripts;
+ var block=function(title,text,id){return '<div style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3>'+esc(title)+'</h3><button class="btn sm" data-copy="'+id+'">Copy Script</button></div><div class="script" id="'+id+'" style="margin-top:6px">'+esc(text)+'</div></div>'};
+ $('#swipe').innerHTML='<div class="grid g2"><div class="note"><span class="k">Quick spec card</span><h3 style="margin:6px 0">'+esc(a.name)+'</h3><p class="mute small" style="margin:0 0 8px">'+esc(a.value)+'</p><table><tr><th>'+esc(a.plans[0].name)+'</th><td>$'+a.plans[0].price+'/mo · $'+a.plans[0].price*10+'/yr</td></tr><tr><th>'+esc(a.plans[1].name)+'</th><td>$'+a.plans[1].price+'/mo · $'+a.plans[1].price*10+'/yr</td></tr></table></div><div class="note"><span class="k">Top 3 selling points</span><ol style="margin:6px 0 10px;padding-left:18px">'+a.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ol><span class="k">Ideal buyer</span><p style="margin:4px 0 8px">'+esc(a.buyer)+'</p><span class="k">Your link</span><p class="lnk" style="margin:4px 0 0">'+esc(link)+'</p></div></div>'+
+ (P?'':'<p class="note" style="margin-top:12px">Sign the Agreement to have your personal link filled in automatically. Until then scripts show the plain link.</p>')+
+ block('Cold outreach email','Subject: '+fill(S.email.subject,a,link)+'\n\n'+fill(S.email.body,a,link),'sw1')+block('LinkedIn / X post',fill(S.post.body,a,link),'sw2')+block('Short-form video hook (TikTok / Reels / Shorts)',fill(S.hook.body,a,link),'sw3')+
+ '<h3 style="margin:16px 0 0">Objection-handling replies</h3>'+S.objections.map(function(o,i){return block(o.q,fill(o.a,a,link),'swo'+i)}).join('')}
+$('#swipe').addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b)copy($('#'+b.dataset.copy).textContent,'Script copied')});
+$('#swApp').addEventListener('change',renderSwipe);
+
+function badgeSvg(b,link){var w=520,h=150;return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+esc(b.text)+'"><rect x="1" y="1" width="'+(w-2)+'" height="'+(h-2)+'" rx="22" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><rect x="24" y="27" width="96" height="96" rx="22" fill="#2563EB"/><path d="M72 50l8 16 18 2.6-13 12.7 3 17.7-16-8.4-16 8.4 3-17.7-13-12.7 18-2.6z" fill="#FFFFFF"/><text x="142" y="70" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="700" fill="#0F172A">'+esc(b.text)+'</text><text x="142" y="104" font-family="Inter,Arial,sans-serif" font-size="19" fill="#475569">'+esc(b.sub)+'</text></svg>'}
+function cardSvg(a,link){var W=1600,H=900;var wrap=function(t,n){var w=t.split(' '),L=[],c='';w.forEach(function(x){if((c+' '+x).trim().length>n){L.push(c.trim());c=x}else c+=' '+x});if(c.trim())L.push(c.trim());return L};var v=wrap(a.tag,30);
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="#FFFFFF"/><rect x="0" y="0" width="'+W+'" height="14" fill="#2563EB"/><rect x="70" y="80" width="88" height="88" rx="20" fill="#2563EB"/><text x="114" y="138" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="36" font-weight="800" fill="#fff">EP</text><text x="182" y="138" font-family="Inter,Arial,sans-serif" font-size="40" font-weight="700" fill="#0F172A">'+esc(a.name)+'</text>'+v.map(function(l,i){return '<text x="70" y="'+(330+i*92)+'" font-family="Inter,Arial,sans-serif" font-size="78" font-weight="800" fill="#0F172A">'+esc(l)+'</text>'}).join('')+'<text x="70" y="'+(360+v.length*92)+'" font-family="Inter,Arial,sans-serif" font-size="36" fill="#475569">Free to start · '+esc(a.plans[0].name)+' $'+a.plans[0].price+'/mo · '+esc(a.plans[1].name)+' $'+a.plans[1].price+'/mo</text><rect x="70" y="720" width="'+Math.min(1460,90+link.length*19)+'" height="96" rx="48" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="2"/><text x="115" y="782" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="600" fill="#1D4ED8">'+esc(link.replace(/^https:\/\//,''))+'</text></svg>'}
+function dlSvg(svg,name,png){if(!png){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download=name+'.svg';a.click();return}var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;var x=c.getContext('2d');x.scale(2,2);x.drawImage(img,0,0);c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';a.click()})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+var ART=[];
+function renderBadges(){var hub=myLink(null),sel=LIB.apps[+$('#swApp').value||0];ART=[];
+ LIB.badges.forEach(function(b){ART.push({name:'everprosperous-'+b.id+'-badge',svg:badgeSvg(b,hub),link:hub,title:b.text})});
+ ART.push({name:'everprosperous-'+sel.slug+'-16x9',svg:cardSvg(sel,myLink(sel)),link:myLink(sel),title:sel.name+' — 16:9 promo card'});
+ ART.push({name:'everprosperous-hub-16x9',svg:cardSvg({name:'EverProsperous Business Studios',tag:'Fifteen zero-bloat business tools. Pay only for what you use.',plans:[{name:'Tools from',price:12},{name:'up to',price:69}]},hub),link:hub,title:'Hub — 16:9 promo card'});
+ $('#badges').innerHTML=ART.map(function(x,i){return '<div class="card" style="padding:12px"><b class="small">'+esc(x.title)+'</b><div class="badgebox" style="margin:8px 0">'+x.svg+'</div><div class="row"><button class="btn sm" data-dl="'+i+'">SVG</button><button class="btn sm" data-png="'+i+'">PNG</button><button class="btn sm" data-emb="'+i+'">Copy embed code</button></div></div>'}).join('')}
+$('#badges').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+(b.dataset.dl||b.dataset.png||b.dataset.emb),x=ART[i];if(b.dataset.dl)dlSvg(x.svg,x.name);else if(b.dataset.png)dlSvg(x.svg,x.name,true);else copy('<a href="'+x.link+'" rel="sponsored noopener" target="_blank" style="display:inline-block;max-width:100%">'+x.svg.replace('<svg ','<svg style="max-width:100%;height:auto" ')+'</a>','Embed code copied')});
+$('#swApp').addEventListener('change',renderBadges);
+
+/* ---------- handouts ---------- */
+function handoutHtml(id,qr,link){var H=LIB.handouts,foot='<div class="box row"><div>'+qr+'</div><div><b>Try it free:</b><br><span style="font:14px monospace;overflow-wrap:anywhere">'+esc(link)+'</span><br><span class="mute">Recommended by '+esc(P?(P.entity_name||P.legal_name):'your EverProsperous partner')+' (independent partner — may earn a commission).</span></div></div>';
+ if(id==='A'){var h=H.A;return '<h1>'+esc(h.title)+'</h1><p class="mute">'+esc(h.subtitle)+'</p><p>'+esc(h.intro)+'</p><table><tr><th></th><th>Typical all-in-one suite</th><th>EverProsperous standalone tools</th></tr>'+h.rows.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td><b>'+esc(r[2])+'</b></td></tr>'}).join('')+'</table><h2>Exact EverProsperous prices</h2><table><tr><th>Tool</th><th>Plan 1</th><th>Plan 2</th></tr>'+LIB.apps.map(function(a){return '<tr><td>'+esc(a.short)+'</td><td>'+esc(a.plans[0].name)+' $'+a.plans[0].price+'/mo</td><td>'+esc(a.plans[1].name)+' $'+a.plans[1].price+'/mo</td></tr>'}).join('')+'</table><p class="mute">'+esc(h.footer)+'</p>'+foot}
+ if(id==='B'){var b=H.B;return '<h1>'+esc(b.title)+'</h1><p class="mute">'+esc(b.subtitle)+'</p><p>'+esc(b.intro)+'</p>'+b.points.map(function(p){return '<h3>'+esc(p.h)+'</h3><p>'+esc(p.p)+'</p>'}).join('')+'<p class="mute">'+esc(b.footer)+'</p>'+foot}
+ var ind=H.C.industries[+id.slice(1)];return '<h1>'+esc(ind.name)+': quick-start guide</h1><p class="mute">'+esc(H.C.subtitle)+'</p><p>'+esc(ind.intro)+'</p><table><tr><th>Bottleneck solved</th><th>Tool</th><th>Price</th></tr>'+ind.apps.map(function(s){var a=LIB.apps.find(function(x){return x.slug===s});return a?'<tr><td>'+esc(a.value.split('. ')[0])+'.</td><td><b>'+esc(a.name)+'</b></td><td>Free to start · '+esc(a.plans[0].name)+' $'+a.plans[0].price+'/mo</td></tr>':''}).join('')+'</table>'+foot}
+function renderHandouts(){var list=[['A',LIB.handouts.A.title,'1-page buyer comparison'],['B',LIB.handouts.B.title,'Security & privacy one-pager']].concat(LIB.handouts.C.industries.map(function(x,i){return ['C'+i,x.name+' buyer guide','Industry quick-start sheet']}));
+ $('#handouts').innerHTML=list.map(function(h){return '<div class="card"><span class="pill">Handout '+esc(h[0].charAt(0))+'</span><h3 style="margin:8px 0 4px">'+esc(h[1])+'</h3><p class="mute small">'+esc(h[2])+'</p><button class="btn pri sm" data-ho="'+h[0]+'">Open / Print / Save as PDF</button></div>'}).join('')}
+$('#handouts').addEventListener('click',function(e){var b=e.target.closest('[data-ho]');if(!b)return;var link=myLink(null);qrLib().then(function(){return qrSvg(link,150)},function(){return ''}).then(function(q){printDoc('EverProsperous handout',handoutHtml(b.dataset.ho,q,link))})});
+
+function gateKit(){var msgTxt=P?'':'<b>Partner resources.</b> Sign the Partner Agreement to unlock personalized scripts, badges and handouts with your own referral link. <button class="btn sm pri" data-go="join" style="margin-left:6px">Join now</button>';$('#kitGate').innerHTML=msgTxt;$('#kitGate').classList.toggle('hide',!!P);$('#hoGate').innerHTML=msgTxt;$('#hoGate').classList.toggle('hide',!!P)}
+
+/* ---------- load ---------- */
+function header(){var a=$('#authBtn');if(ME&&ME.signedIn){$('#who').textContent=(ME.name||ME.email)+(P?' · Partner '+P.code:'');a.textContent='Back to site';a.href='/'}else{$('#who').textContent='';a.textContent='Sign in';a.href='#';a.onclick=function(e){e.preventDefault();login('in')}}}
+function renderAll(){header();renderSign();renderDash();renderTax();gateKit();renderSwipe();renderBadges();renderHandouts()}
+function load(){return api({action:'me'}).then(function(r){DATA=r;P=r.partner;if(r.rules)RULES=r.rules}).catch(function(e){DATA=null;P=null}).then(renderAll)}
+function merge(lib){if(!lib||typeof lib!=='object')return;Object.keys(lib).forEach(function(k){if(lib[k]!=null)LIB[k]=lib[k]})}
+var hereApp=LIB.apps.find(function(a){return location.hostname.indexOf('everprosperous-'+a.slug+'.')===0});site=hereApp?hereApp.name:'EverProsperous Business Studios';$('#siteName').textContent=site;document.title='Partner Portal — '+site;
+$('#swApp').innerHTML=LIB.apps.map(function(a,i){return '<option value="'+i+'">'+esc(a.name)+'</option>'}).join('');
+var here=LIB.apps.findIndex(function(a){return location.hostname.indexOf('everprosperous-'+a.slug+'.')===0});if(here>=0)$('#swApp').value=here;
+renderProgram();renderAgreement();renderModules();
+fetch('/api/ep-me',{headers:hdr(),credentials:'same-origin'}).then(function(r){return r.json()}).catch(function(){return {signedIn:false}}).then(function(me){ME=me;
+ return api({action:'content'}).then(function(c){merge(c.library);if(c.rules)RULES=c.rules;renderProgram();renderAgreement();renderModules()}).catch(function(){})}).then(function(){if(ME&&ME.signedIn)return load();renderAll()});
+var h=(location.hash||'').slice(1);if(['program','join','dash','tax','kit','handouts'].indexOf(h)>=0)go(h);
+})();
+</script>
+</body>
+</html>

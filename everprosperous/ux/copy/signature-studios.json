@@ -1,0 +1,106 @@
+[
+{
+"old": "Design one signature. Roll it out to the whole company.",
+"new": "Design one email signature — then give it to everyone in your company."
+},
+{
+"old": "Edit on the left, watch it render inside a real compose window on the right, then copy it straight into Gmail, Outlook or Apple Mail. Everything runs locally in your browser.",
+"new": "Edit on the left and see it inside a real email on the right. Then copy it straight into Gmail, Outlook or Apple Mail. Everything happens in your web browser."
+},
+{
+"old": "While typing in a text field, Ctrl/⌘+Z undoes the text itself; outside fields it undoes design changes.",
+"new": "Tip: Ctrl+Z (⌘+Z on Mac) undoes typing while you’re in a text box, and undoes design changes everywhere else."
+},
+{
+"old": "Team Bulk Rollout",
+"new": "Set Up the Whole Team"
+},
+{
+"old": "Lock the brand once, load your roster, and give every employee an approved signature — or a self-serve link that only lets them type their own details.",
+"new": "Set the company look once, add your staff list, and give every employee an approved signature — or send them a link where they can only type their own details."
+},
+{
+"old": "Master Brand Lock Controls",
+"new": "Company Look (set by the manager)"
+},
+{
+"old": "Edit the shared brand here or in the Studio. Ticked settings are locked: they are identical in every employee signature and can’t be changed through self-serve links.",
+"new": "Edit the company look here or in the designer. Ticked settings are fixed: they’re the same in every employee’s signature, and staff can’t change them."
+},
+{
+"old": "Banners show in signatures on Team Pro and Enterprise.",
+"new": "Banners appear in signatures on the Team Pro and Enterprise plans."
+},
+{
+"old": "Multi-Department Banner Presets",
+"new": "A Different Banner for Each Department"
+},
+{
+"old": "Give each department its own promotional banner — e.g. Sales books demos while Engineering recruits. Overrides the company banner for that department’s employees.",
+"new": "Give each department its own banner — for example, Sales promotes a demo while Engineering advertises open jobs. It replaces the company banner for that department’s staff."
+},
+{
+"old": "Generate Employee Self-Serve Rollout Link",
+"new": "Make a Fill-In Link for Staff"
+},
+{
+"old": "Your locked brand settings are encoded into the link itself — no server, no database. Employees who open it see a “Company Brand & Legal Disclaimer Locked by Admin” badge and can only type their own name, title, phone and email.",
+"new": "Your company settings are stored inside the link itself — nothing is kept on a server. Staff who open it see a note that the company look and legal text are set by the manager, and they can only type their own name, job title, phone and email."
+},
+{
+"old": "From one design to every inbox in three steps",
+"new": "From one design to everyone’s email in three steps"
+},
+{
+"old": "Built for IT admins, office managers and founders who need every signature consistent — without per-seat software.",
+"new": "Made for IT staff, office managers and owners who want every signature to match — without paying per person."
+},
+{
+"old": "Design & lock the brand",
+"new": "1. Design it and fix the company look"
+},
+{
+"old": "Pick one of six email-client-tested layouts, set colors, fonts, banner and disclaimer, then lock what employees can’t change.",
+"new": "Pick one of six layouts tested in all major email apps, set the colors, fonts, banner and legal text, then fix what employees can’t change."
+},
+{
+"old": "Load your team",
+"new": "2. Add your team"
+},
+{
+"old": "Type the roster, paste from a spreadsheet or upload a CSV. Parsing happens in your browser — nothing is uploaded.",
+"new": "Type your staff list, paste it from a spreadsheet, or add a spreadsheet file (CSV). It’s read in your browser — nothing is uploaded."
+},
+{
+"old": "Roll out in minutes",
+"new": "3. Share it in minutes"
+},
+{
+"old": "Send each person a self-serve link, or download the complete HTML kit. Step-by-step install guides cover every major email client.",
+"new": "Send each person their fill-in link, or download every signature at once. Step-by-step guides show how to add it in every major email app."
+},
+{
+"old": "Calculate How Much Your Company Saves Switching from Per-Seat Signature Tools",
+"new": "See how much you save compared with signature tools that charge per person"
+},
+{
+"old": "Traditional signature suites bill every user, every month. EverProsperous Signature Studios is one flat rate for the whole team.",
+"new": "Most signature software charges for every person, every month. EverProsperous Signature Studios is one flat price for the whole team."
+},
+{
+"old": "Legacy range assumes $2.00–$3.00 per user per month (midpoint $2.50 shown in bars). Impressions assume 22 working days a month. Estimates only.",
+"new": "How this is worked out: other tools cost about $2.00–$3.00 per person each month (the bars use $2.50). Emails seen assume 22 working days a month. Estimates only."
+},
+{
+"old": "Transparent B2B pricing",
+"new": "Clear pricing for businesses"
+},
+{
+"old": "Flat team pricing. No per-seat surprises.",
+"new": "One flat price for your team. No surprise per-person charges."
+},
+{
+"old": "Prices in USD. Annual plans billed upfront at 10× the monthly price (2 months free). Taxes calculated at checkout by the payment provider.",
+"new": "Prices in U.S. dollars. Yearly plans are paid up front at 10 × the monthly price (2 months free). Any tax is worked out at checkout by Stripe."
+}
+]

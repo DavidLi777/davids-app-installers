@@ -1,0 +1,82 @@
+[
+{
+"old": "Quotes your clients can customize, approve and pay from one link.",
+"new": "Send one link — your client picks options, approves and pays."
+},
+{
+"old": "Live Quote Studio",
+"new": "Build Your Quote"
+},
+{
+"old": "Sample proposal loaded — replace with your own details.",
+"new": "A sample quote is loaded — replace it with your own details."
+},
+{
+"old": "Saved Proposal Vault",
+"new": "Your Saved Quotes & Services"
+},
+{
+"old": "Your proposal templates and reusable service items live only in this browser. Export a backup any time — no cloud storage, nothing leaves your device.",
+"new": "Your saved quotes and services are kept only in this browser. Download a backup any time — nothing is stored online and nothing leaves your device."
+},
+{
+"old": "Every client receipt carries an approval code, which is also in the \"Email approval\" message they send you. Paste it here to record the approval — no server needed.",
+"new": "When a client approves, they get a receipt with an approval code (it’s also in the “Email approval” message they send you). Paste that code here to record the approval."
+},
+{
+"old": "Static PDF vs. interactive quote",
+"new": "A plain PDF vs. a quote your client can adjust"
+},
+{
+"old": "A PDF asks one question: yes or no. An interactive quote lets the client say \"yes, and…\" without another round of emails.",
+"new": "A PDF only lets a client say yes or no. With an adjustable quote they can say “yes, and add this…” without more back-and-forth emails."
+},
+{
+"old": "Calculate how much extra revenue interactive add-ons & tiered quotes unlock",
+"new": "See how much more you could earn with optional extras and package choices"
+},
+{
+"old": "Static PDFs offer one price and one answer: yes or no. Interactive quotes let clients add services and step up a tier on their own.",
+"new": "A PDF gives one price and one answer: yes or no. An adjustable quote lets clients add services or pick a bigger package by themselves."
+},
+{
+"old": "Model: closed revenue = proposals × close rate × average value. Lift = a conservative 22% average increase in closed deal size from clients selecting optional add-ons or a higher package. This is an illustrative estimate, not a guarantee — your results depend on your offers and clients.",
+"new": "How this is worked out: money won = quotes sent × share accepted × average value. The increase assumes clients spend about 22% more when they can add extras or pick a bigger package. It is an example, not a promise — your results depend on your offers and clients."
+},
+{
+"old": "Simple pricing that pays for itself with one add-on",
+"new": "Simple pricing — one extra sale pays for it"
+},
+{
+"old": "Start free with unlimited browser quotes. Upgrade when you want your own brand front and center.",
+"new": "Start free with unlimited quotes. Upgrade when you want your own logo and brand on every quote."
+},
+{
+"old": "Questions B2B teams ask before switching",
+"new": "Common questions"
+},
+{
+"old": "In your own browser's local storage. Shareable client links carry the proposal inside the link itself, so no proposal or client data is stored on external servers. Use \"Export Vault Backup (JSON)\" to keep your own copy.",
+"new": "In your own web browser on your device. When you share a link, the quote is stored inside the link itself, so no quote or client details are kept on outside servers. Use “Export Vault Backup (JSON)” to keep your own copy."
+},
+{
+"old": "It depends on your jurisdiction, your industry and your contract language. Many places recognise electronic acceptance, but rules vary. You are responsible for confirming that this method of acceptance is enforceable for your work — talk to a qualified attorney if you're unsure.",
+"new": "It depends on where you work, your industry and your contract wording. Many places accept online approval, but rules differ. Please check that it is valid for your work — ask a lawyer if you are not sure."
+},
+{
+"old": "Only what you allow: ticking optional add-ons and choosing one of your packages. Prices, quantities, scope and terms stay exactly as you wrote them.",
+"new": "Only what you allow: ticking optional extras and choosing one of your packages. Prices, amounts, the work included and the terms stay exactly as you wrote them."
+},
+{
+"old": "The proposal shows an expired notice and the approval button is replaced with a message to contact you. Change the expiration date and send a fresh link to reopen it.",
+"new": "The quote shows that it has expired, and instead of the approve button the client sees a message to contact you. Change the expiry date and send a new link to open it again."
+},
+{
+"old": "Yes. Plans are month-to-month or annual, and you can downgrade to the free Starter plan at any time. Your browser vault stays with you either way.",
+"new": "Yes. Pay monthly or yearly, and switch back to the free Starter plan whenever you like. Your saved quotes stay in your browser either way."
+},
+{
+"cfg": "value",
+"new": "Make quotes your clients can adjust: they pick packages and extras, see the total update, and approve from one simple link. Free to start; Pro adds your branding, saved quotes and package pricing."
+}
+]

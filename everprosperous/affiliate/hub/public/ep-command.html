@@ -6,7 +6,7 @@
 <title>Command Center — EverProsperous Business Studios</title>
 <meta name="robots" content="noindex,nofollow">
 <script>(function(){try{var u=new URL(location.href),q=u.searchParams,t=q.get('access_token');if(t&&/^[A-Za-z0-9._-]{20,4096}$/.test(t)){localStorage.setItem('base44_access_token',t);localStorage.setItem('token',t)}if(q.has('access_token')){['access_token','clear_access_token','from_url','app_id','app_base_url','functions_version'].forEach(function(k){q.delete(k)});history.replaceState(null,'',u.pathname+(q.toString()?'?'+q:'')+u.hash)}}catch(e){}})();</script>
-<script src="/ep-aff-content.js"></script>
+<script src="/ep-aff-content.js"></script><script src="/ep-ux-glossary.js" defer></script><script src="/ep-ux.js" defer></script>
 <style>
 :root{--line:#E5E7EB;--ink:#0F172A;--mute:#475569;--soft:#F8FAFC;--blue:#2563EB;--blued:#1D4ED8;--ok:#15803D;--warn:#B45309;--bad:#B91C1C}
 *{box-sizing:border-box}html,body{margin:0;background:#FFFFFF;color:var(--ink);font:14.5px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -44,20 +44,20 @@ pre.t{white-space:pre-wrap;font:13.5px/1.5 Inter,system-ui,sans-serif;border:1px
 <div class="gate" id="gate"><div class="card"><h1>Developer Command Center</h1><p class="mute" id="gateMsg">Checking your developer sign-in…</p><div class="row" style="justify-content:center"><a class="btn pri" id="gateIn" href="/login?returnTo=%2Fep-command.html">Sign in with the developer account</a><a class="btn" href="/">Back to the hub</a></div><p class="mute small" style="margin-top:12px">Partner names, payout emails, contracts and tax details are shown only to the hub’s admin account.</p></div></div>
 <header><div class="wrap">
  <div class="top"><b>EverProsperous Business Studios</b><span class="mute">· Developer Command Center</span><span class="sp"></span><span class="mute small" id="meName"></span><a class="btn" href="/?dev=console">Developer Console</a><a class="btn" href="/ep-partner.html" target="_blank">Partner Portal ↗</a></div>
- <nav id="tabs"><button data-t="port" class="on">Portfolio Financials (15 Apps)</button><button data-t="aff">Affiliate Payouts &amp; 1099-NEC Ledger</button><button data-t="vault">Contracts &amp; Tax Compliance Vault</button><button data-t="train">Affiliate Resource &amp; Training Vault</button><button data-t="golive">Live Stripe &amp; Webhook Go-Live Checklist</button></nav>
+ <nav id="tabs"><button data-t="port" class="on">Money overview (all apps)</button><button data-t="aff">Partners &amp; payouts</button><button data-t="vault">Contracts &amp; tax forms</button><button data-t="train">Training &amp; promo material</button><button data-t="golive">Stripe go-live checklist</button></nav>
 </div></header>
 <main class="wrap">
 
 <section class="tab on" id="t-port">
- <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1>Portfolio Financial &amp; Affiliate Command Center (All 15 Apps)</h1><div class="row"><button class="btn pri" id="pfRefresh">Refresh Live Endpoint Sync</button><button class="btn" id="pfImport">Import / Paste App Telemetry Packet</button><button class="btn" id="pfCsv">Export Full Portfolio Financial Report (CSV)</button></div></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><h1>Money overview — all 15 apps</h1><p class="mute small" style="margin:4px 0 0">Portfolio Financial &amp; Affiliate Command Center. Users, paying customers, revenue and donations for every site, in one place. Press “Refresh” for the latest numbers.</p></div><div class="row"><button class="btn pri" id="pfRefresh">Refresh numbers (Refresh Live Endpoint Sync)</button><button class="btn" id="pfImport">Import / Paste App Telemetry Packet</button><button class="btn" id="pfCsv">Export Full Portfolio Financial Report (CSV)</button></div></div>
  <div class="grid kpis" id="pfKpis"></div>
  <p class="mute small" id="pfNote" style="margin:10px 0"></p>
  <div class="tw"><table><thead><tr><th>App</th><th>Status</th><th>Registered users</th><th>Paid subscribers</th><th>Gross revenue (12 mo)</th><th>Net revenue (12 mo)</th><th>Gift cards</th><th>Donations</th><th>Partner commissions</th><th>Sync</th></tr></thead><tbody id="pfRows"><tr><td colspan="10" class="mute">Loading…</td></tr></tbody></table></div>
 </section>
 
 <section class="tab" id="t-aff">
- <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1>Master Affiliate Payout &amp; 1099-NEC Year-End Tax Ledger</h1><div class="row"><button class="btn pri" id="afSync">Sync from Stripe</button><button class="btn" id="afPaypal">Export PayPal Payouts Mass-Pay CSV</button><button class="btn" id="afWise">Export Wise Batch Transfer CSV</button><button class="btn" id="afCsv">Export ledger (CSV)</button></div></div>
- <div class="grid kpis" id="afKpis"></div><p class="mute small" id="afSyncNote" style="margin:10px 0"></p>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><h1>Partners &amp; payouts</h1><p class="mute small" style="margin:4px 0 0">Master Affiliate Payout &amp; 1099-NEC Year-End Tax Ledger — who earned what, who can be paid, and who needs a 1099-NEC tax form in January.</p></div><div class="row"><button class="btn pri" id="afSync">Sync from Stripe</button><button class="btn" id="afPaypal">Export PayPal Payouts Mass-Pay CSV</button><button class="btn" id="afWise">Export Wise Batch Transfer CSV</button><button class="btn" id="afCsv">Export ledger (CSV)</button></div></div>
+ <div class="note" style="margin-bottom:12px"><b>Monthly to-do (about 15 minutes, on the 1st):</b><ol style="margin:6px 0 0;padding-left:20px"><li>Press <b>Sync from Stripe</b> to bring in the latest sales.</li><li>Check new tax forms in <b>Contracts &amp; tax forms</b> and mark them verified.</li><li>Download the <b>PayPal</b> or <b>Wise</b> file below — it only includes partners who can be paid.</li><li>Upload it and send the money in your PayPal or Wise account.</li><li>Click <b>Mark Paid &amp; Log Payout Receipt</b> for each partner, and paste the PayPal/Wise reference.</li></ol><p class="mute small" style="margin:6px 0 0">January: send Form 1099-NEC to every U.S. partner marked red (paid $600+ last year).</p></div><div class="grid kpis" id="afKpis"></div><p class="mute small" id="afSyncNote" style="margin:10px 0"></p>
  <div class="tw"><table><thead><tr><th>Partner</th><th>Code</th><th>Signed contract</th><th>Tax form status</th><th>Net revenue generated</th><th>30% commission earned</th><th>Pending (30-day hold)</th><th>Cleared (payable)</th><th>YTD paid</th><th>Payout lock</th><th>Actions</th></tr></thead><tbody id="afRows"></tbody></table></div>
  <p class="small" style="margin:8px 0"><span class="pill warn">yellow row</span> U.S. partner at 75%+ of the $600 1099-NEC threshold · <span class="pill bad">red row</span> U.S. partner paid $600.00+ this year — Form 1099-NEC required next January.</p>
  <div class="card"><div class="row" style="justify-content:space-between"><h2>All commissions</h2><div class="row"><select id="cmF"><option value="">All statuses</option><option>pending</option><option>cleared</option><option>paid</option><option>reversed</option><option>blocked_self</option><option>void</option></select><button class="btn" id="cmCsv">Export commissions (CSV)</button></div></div><div class="tw" style="margin-top:10px;max-height:50vh"><table><thead><tr><th>Paid</th><th>Partner</th><th>App</th><th>Plan</th><th>Customer</th><th>Gross</th><th>Discount</th><th>Tax</th><th>Refunded</th><th>Net</th><th>Commission</th><th>Status</th><th>Hold until</th><th>Stripe ID</th></tr></thead><tbody id="cmRows"></tbody></table></div></div>
@@ -65,7 +65,7 @@ pre.t{white-space:pre-wrap;font:13.5px/1.5 Inter,system-ui,sans-serif;border:1px
 </section>
 
 <section class="tab" id="t-vault">
- <h1 style="margin-bottom:12px">Contracts &amp; Tax Compliance Vault</h1>
+ <h1>Contracts &amp; tax forms</h1><p class="mute small" style="margin:4px 0 12px">Contracts &amp; Tax Compliance Vault — every signed partner agreement, each partner’s tax form status, and blank templates you can print.</p>
  <div class="card"><div class="row" style="justify-content:space-between"><h2>Signed Partner Contracts Archive (all 16 sites)</h2><div class="row"><button class="btn" id="ctJson">Export All Signed Contracts (JSON)</button><button class="btn" id="ctCsv">Export All Signed Contracts (CSV)</button></div></div>
  <div class="tw" style="margin-top:10px"><table><thead><tr><th>Contract ID</th><th>Signed (UTC)</th><th>Partner</th><th>Entity</th><th>Account email</th><th>Signed on</th><th>Country</th><th>Code</th><th>Status</th><th></th></tr></thead><tbody id="ctRows"></tbody></table></div></div>
  <div class="card"><h2>Tax Form Collection &amp; Verification Manager</h2><p class="mute small">Partners submit a W-9 / W-8BEN declaration (legal name, classification, country, last 4 of the tax ID only — full numbers are never stored) in their portal, then email the signed IRS PDF to davidsapplicationstore@gmail.com. Verify the PDF, then set the status. <b>Payout Compliance Lock:</b> nobody can be paid until the contract is signed, the tax form is verified and the cleared balance is $50.00+.</p>
@@ -75,14 +75,14 @@ pre.t{white-space:pre-wrap;font:13.5px/1.5 Inter,system-ui,sans-serif;border:1px
 </section>
 
 <section class="tab" id="t-train">
- <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1>Affiliate Resource &amp; Training Vault</h1><div class="row"><button class="btn pri" id="trSave">Save to all 16 Partner Portals</button><button class="btn" id="trExport">Export JSON backup</button><button class="btn" id="trImport">Restore from JSON</button><button class="btn" id="trReset">Reset to defaults</button><a class="btn" href="/ep-partner.html#kit" target="_blank">Preview Partner Kit ↗</a></div></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><h1>Training &amp; promo material</h1><p class="mute small" style="margin:4px 0 0">Affiliate Resource &amp; Training Vault — edit what partners see in their portal. Press Save when done.</p></div><div class="row"><button class="btn pri" id="trSave">Save to all 16 Partner Portals</button><button class="btn" id="trExport">Export JSON backup</button><button class="btn" id="trImport">Restore from JSON</button><button class="btn" id="trReset">Reset to defaults</button><a class="btn" href="/ep-partner.html#kit" target="_blank">Preview Partner Kit ↗</a></div></div>
  <p class="mute small">Edit any study module, swipe script, app spec card, customer handout, the Agreement text or the go-live checklist. Placeholders in scripts: {APP} {PLAN1} {P1} {PLAN2} {P2} {Y1} {POINT1} {POINT2} {POINT3} {TASK} {PARTNER} and [YOUR_LINK] (the partner’s own tracked link). Saved on the hub; every Partner Portal loads it.</p>
  <div class="row" style="margin:8px 0"><label class="small mute">Section</label><select id="trSec"></select><span class="mute small" id="trState"></span></div>
  <div class="card ed" id="trEd"></div>
 </section>
 
 <section class="tab" id="t-golive">
- <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1>Live Stripe &amp; Affiliate Webhook Go-Live Checklist</h1><button class="btn pri" id="glPrint">Print checklist</button></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><h1>Stripe go-live checklist</h1><p class="mute small" style="margin:4px 0 0">Live Stripe &amp; Affiliate Webhook Go-Live Checklist — what to set up in Stripe, step by step.</p></div><button class="btn pri" id="glPrint">Print checklist</button></div>
  <div id="glBody"></div>
 </section>
 </main>
@@ -180,7 +180,7 @@ $('#trReset').onclick=function(){if(!confirm('Replace the editor contents with t
 /* ---------- go-live ---------- */
 function glHtml(){return lib().golive.map(function(s){return '<h2>'+esc(s.title)+'</h2><ol>'+s.items.map(function(i){return '<li>'+esc(i)+'</li>'}).join('')+'</ol>'}).join('')}
 function renderGL(){$('#glBody').innerHTML=lib().golive.map(function(s){return '<div class="card"><h2>'+esc(s.title)+'</h2><ol style="margin:8px 0 0;padding-left:20px">'+s.items.map(function(i){return '<li style="margin:6px 0">'+esc(i)+'</li>'}).join('')+'</ol></div>'}).join('')}
-$('#glPrint').onclick=function(){printDoc('Live Stripe & Affiliate Webhook Go-Live Checklist','<h1>Live Stripe &amp; Affiliate Webhook Go-Live Checklist</h1><p class="mute">EverProsperous Business Studios · '+D()+'</p>'+glHtml())};
+$('#glPrint').onclick=function(){printDoc('Live Stripe & Affiliate Webhook Go-Live Checklist','<div><h1>Stripe go-live checklist</h1><p class="mute small" style="margin:4px 0 0">Live Stripe &amp; Affiliate Webhook Go-Live Checklist — what to set up in Stripe, step by step.</p></div><p class="mute">EverProsperous Business Studios · '+D()+'</p>'+glHtml())};
 
 /* ---------- modal ---------- */
 function modal(title,html,onOk,onOpen){var bg=document.createElement('div');bg.className='modalbg';bg.innerHTML='<div class="modal" role="dialog" aria-modal="true"><h2>'+esc(title)+'</h2>'+html+'<div class="row" style="justify-content:flex-end"><button class="btn" data-c>Cancel</button><button class="btn pri" data-o>OK</button></div></div>';document.body.appendChild(bg);if(onOpen)onOpen(bg);bg.querySelector('[data-c]').onclick=function(){bg.remove()};bg.querySelector('[data-o]').onclick=function(){if(onOk(bg)!==false)bg.remove()};bg.onclick=function(e){if(e.target===bg)bg.remove()};var f=bg.querySelector('input,textarea,select');if(f)f.focus()}

@@ -1,0 +1,118 @@
+[
+{
+"old": "Know who has every laptop, camera and tool — in one click.",
+"new": "Always know who has each laptop, camera and tool."
+},
+{
+"old": "Check equipment in and out from a kiosk, print QR asset tags for every item and case, and keep a signed chain of custody. No account needed; your records stay private in this browser.",
+"new": "Sign equipment out and back in from one shared device, print QR code labels for every item and its case, and keep a signed record of who had what and when. No account needed; your records stay private in this browser."
+},
+{
+"old": "Equipment Directory",
+"new": "All Your Equipment"
+},
+{
+"old": "Calculate How Much Lost & Unreturned Gear Costs Your Team Every Year",
+"new": "See how much lost and unreturned equipment costs you each year"
+},
+{
+"old": "Most missing equipment isn't stolen — it simply never gets checked back in. Move the sliders to estimate what chain-of-custody check-outs, due dates and QR asset labels can protect.",
+"new": "Most missing equipment isn’t stolen — it just never gets returned. Move the sliders to estimate what sign-out records, return dates and QR labels could save."
+},
+{
+"old": "Assumes a conservative 4% annual shrinkage / loss rate for untracked company gear. Your results will vary.",
+"new": "This assumes 4% of untracked company equipment goes missing each year. Your results will vary."
+},
+{
+"old": "From untracked gear to zero-loss custody in three steps",
+"new": "From “where did it go?” to knowing where everything is, in three steps"
+},
+{
+"old": "Add or import your gear",
+"new": "1. Add your equipment"
+},
+{
+"old": "Add assets one at a time, load an industry preset, or bulk import a CSV of laptops, cameras or tools.",
+"new": "Add items one at a time, load a ready-made list for your industry, or bring in a whole spreadsheet (CSV) of laptops, cameras or tools."
+},
+{
+"old": "Tag everything with QR labels",
+"new": "2. Put a QR label on everything"
+},
+{
+"old": "Print 2\" × 1\" asset tags, 3\" × 2\" case stickers or 4\" × 3\" shelf cards. Tag the item and its case.",
+"new": "Print small 2\" × 1\" labels, 3\" × 2\" case stickers or 4\" × 3\" shelf cards. Label both the item and its case."
+},
+{
+"old": "Check out with accountability",
+"new": "3. Sign items out and back in"
+},
+{
+"old": "Log borrower, due date and condition, print a signed custody slip, and send polite return reminders.",
+"new": "Note who borrowed it, when it’s due back and what condition it’s in, print a signed sign-out slip, and send friendly return reminders."
+},
+{
+"old": "Built for teams that lend out equipment",
+"new": "Made for teams that lend out equipment"
+},
+{
+"old": "Clicking an industry loads its sample inventory into the current vault (Ctrl+Z to undo).",
+"new": "Clicking an industry adds its sample equipment list to your current list (press Ctrl+Z to undo)."
+},
+{
+"old": "Asset Tag Print Studio",
+"new": "Print QR Labels"
+},
+{
+"old": "Pick assets and a label size, then print a crisp sheet of QR tags. Scanning a tag on a phone opens that item's Asset Info & Quick Check-Out card.",
+"new": "Choose items and a label size, then print a sheet of QR labels. Scanning a label with a phone opens that item’s details and a quick sign-out button."
+},
+{
+"old": "Chain-of-Custody Activity Ledger",
+"new": "History: Who Had What, and When"
+},
+{
+"old": "Every check-out, return, condition flag and new asset in the current vault, timestamped. Import inventory in bulk or export reports and full backups.",
+"new": "Every sign-out, return, damage note and new item in your current list, with the date and time. Add many items at once, or download reports and full backups."
+},
+{
+"old": "Simple pricing for teams that can't afford lost gear",
+"new": "Simple pricing for teams that can’t afford to lose equipment"
+},
+{
+"old": "Start free. Upgrade when you outgrow 8 items or need multiple locations. Cancel anytime.",
+"new": "Start free. Upgrade when you have more than 8 items or need more than one location. Cancel any time."
+},
+{
+"old": "Questions from IT, ops & studio managers",
+"new": "Common questions"
+},
+{
+"old": "Strictly in this browser's local storage on the device you're using. Asset and borrower records are not transmitted to or stored on our servers.",
+"new": "Only in this web browser on the device you’re using. Equipment and borrower records are not sent to or stored on our servers."
+},
+{
+"old": "Your records are erased along with it. Export a JSON backup (Audit History & CSV) every week and keep it somewhere safe; you can restore it into any browser in seconds.",
+"new": "Your records are erased too. Download a backup file (from “Audit History & CSV”) every week and keep it somewhere safe; you can load it back into any browser in seconds."
+},
+{
+"old": "Each tag encodes a link with the asset's tag ID, name and serial. Scanning it opens a clean mobile card for that item. Live status and quick check-out work on the device that holds the vault; on other devices the card shows the printed details.",
+"new": "Each label holds a link with the item’s label number, name and serial number. Scanning it opens a simple page for that item on the phone. Live status and quick sign-out work on the device where your list is saved; on other devices the page shows the printed details."
+},
+{
+"old": "Today each browser keeps its own vaults. Teams typically run one kiosk device per equipment cage, or move a vault between devices with JSON export and restore.",
+"new": "Right now, each browser keeps its own lists. Teams usually keep one shared device where the equipment is stored, or move a list between devices with a backup file (download, then restore)."
+},
+{
+"old": "Pro Inventory removes the 8-item cap, branding and label limits and adds CSV import plus the full audit history. Operations & Multi-Site adds separate location vaults, printable custody hand-off receipts and the overdue reminder generator.",
+"new": "Pro Inventory removes the 8-item limit, the EverProsperous branding and label limits, and adds spreadsheet import plus the full history. Operations & Multi-Site adds separate lists for each location, printable hand-over receipts, and reminders for overdue items."
+},
+{
+"old": "Yes. Cancel anytime and keep access until the end of your billing period. Annual billing costs 10× the monthly price, so 2 months are free.",
+"new": "Yes. Cancel any time and keep access until the end of the period you paid for. Paying yearly costs 10 × the monthly price, so you get 2 months free."
+},
+{
+"cfg": "value",
+"new": "Keep track of equipment, tools and devices: sign them in and out, print QR labels, and see a full history of who had what. Free to start; paid plans add unlimited labels and more locations."
+}
+]

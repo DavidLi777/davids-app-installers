@@ -1,0 +1,90 @@
+[
+{
+"raw": "<span data-n>15</span> Zero-Bloat Web Tools Built for Modern Businesses",
+"new": "<span data-n>15</span> Simple Business Tools — Pay Only for the Ones You Use"
+},
+{
+"old": "Match your business to the right standalone tools",
+"new": "Find the right tools for your business"
+},
+{
+"old": "Choose the profile closest to how you work. We'll show the individual apps that fit, each with its own free tier and its own monthly price.",
+"new": "Pick the type of business closest to yours. We’ll show the apps that fit, each with its own free plan and its own monthly price."
+},
+{
+"old": "About our studio & engineering philosophy",
+"new": "About us & how we build"
+},
+{
+"old": "Most small businesses don't need a platform. They need a clean email signature for the team, a faster way to collect Google reviews, a quote a client can approve on their phone. So every tool here is built, priced and licensed on its own, runs in the browser, and can be tested before you spend anything.",
+"new": "Most small businesses don’t need a big all-in-one system. They need a neat email signature for the team, an easier way to get Google reviews, a quote a client can approve on their phone. So every tool here is made and priced on its own, works in your web browser, and can be tried before you spend anything."
+},
+{
+"old": "100% browser-local privacy",
+"new": "Private: your work stays on your device"
+},
+{
+"old": "Sensitive files, invoices and customer records stay on your device. Processing happens in your browser's memory, not on our servers.",
+"new": "Private files, invoices and customer records stay on your device. The work happens in your web browser, not on our servers."
+},
+{
+"old": "Instant zero-friction testing",
+"new": "Try any tool right away"
+},
+{
+"old": "Open any app and use it live before paying a dime. No signup wall, no sales demo, no credit card for the starter tier.",
+"new": "Open any app and use it before paying anything. No forced sign-up, no sales call, and no credit card for the free plan."
+},
+{
+"old": "Honest standalone pricing",
+"new": "Honest, simple pricing"
+},
+{
+"old": "Subscribe only to the exact tool your business needs. No forced bundles, no package upsells, no multi-app discounts that lock you in.",
+"new": "Pay only for the tool your business needs. No forced bundles, no pushy upgrades, and no package deals that tie you in."
+},
+{
+"old": "What changes when you buy one sharp tool instead of a platform.",
+"new": "What’s different when you buy one good tool instead of a big system."
+},
+{
+"old": "Buyer questions, answered plainly",
+"new": "Common questions, answered plainly"
+},
+{
+"old": "Upvote the standalone tools you'd use. Votes are saved in this browser; tap again to remove yours.",
+"new": "Vote for the new tools you’d use. Votes are saved in this browser; tap again to remove your vote."
+},
+{
+"old": "100% browser-side privacy",
+"new": "Private: your work stays on your device"
+},
+{
+"old": "Sensitive files, invoices and checklists stay on your device — zero external cloud databases.",
+"new": "Private files, invoices and checklists stay on your device — not in an online database."
+},
+{
+"old": "Strict standalone pricing",
+"new": "Each tool priced on its own"
+},
+{
+"old": "Subscribe only to the individual app you use — zero multi-app bundle discounts or forced packages.",
+"new": "Pay only for the apps you use — no bundles or forced packages."
+},
+{
+"old": "Zero-lock-in cancellation",
+"new": "Cancel any time"
+},
+{
+"old": "Cancel any standalone subscription anytime in one click.",
+"new": "Cancel any plan whenever you like, in one click."
+},
+{
+"cfg": "headline",
+"new": "15 simple business tools in one place."
+},
+{
+"cfg": "value",
+"new": "From email signatures and Google reviews to invoices, meeting plans and equipment tracking — every EverProsperous tool works right in your web browser, starts free, and is priced on its own, so you only pay for what you use."
+}
+]

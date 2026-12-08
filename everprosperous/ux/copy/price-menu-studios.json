@@ -1,0 +1,154 @@
+[
+{
+"old": "Your service menu, price-list & QR booking page — live in minutes",
+"new": "Your price list and booking page, online in minutes"
+},
+{
+"old": "Build a mobile price-list with durations, “starting at” prices and an add-on estimator. Share it as a link or QR code, print it for every mirror and counter, and send clients straight to your booking app.",
+"new": "Make a phone-friendly price list with how long each service takes, “starting at” prices, and a tool that adds up the cost. Share it as a link or QR code, print it for every mirror and counter, and send clients straight to your booking app."
+},
+{
+"old": "Live Service Studio",
+"new": "Build Your Price List"
+},
+{
+"old": "Sample menu shown — replace with your own services. Drag the handles or use the arrows to reorder; click a service to edit it.",
+"new": "A sample price list is shown — replace it with your own services. Drag the handles or use the arrows to change the order; click a service to edit it."
+},
+{
+"old": "Interactive Client Service Estimator",
+"new": "Cost Calculator for Clients"
+},
+{
+"old": "Clients tap “+ Add to Estimate” on services and add-ons, see a sticky total of estimated cost and appointment time, then tap “Book Selected Services”.",
+"new": "Clients tap “+ Add to Estimate” on the services and extras they want, see the total price and appointment length, then tap “Book Selected Services”."
+},
+{
+"old": "On Free you can try the estimator here in the preview. Clients see it on your shared menu with Studio & Pro.",
+"new": "On the free plan you can try the cost calculator here. With Studio & Pro, clients see it on the price list you share."
+},
+{
+"old": "Everything a service business needs to show prices clearly",
+"new": "Everything you need to show your prices clearly"
+},
+{
+"old": "One studio for your live mobile menu, printed QR cards, website button and every chair or branch.",
+"new": "One place for your online price list, printed QR cards, website button, and every stylist or location."
+},
+{
+"old": "Live mobile service menu",
+"new": "Online price list for phones"
+},
+{
+"old": "Category jump tabs, instant search, duration filter and a “Book Now” on every service — updating as you type.",
+"new": "Tabs for each category, quick search, a filter by appointment length, and a “Book Now” button on every service — all updated as you type."
+},
+{
+"old": "Client service estimator",
+"new": "Cost calculator for clients"
+},
+{
+"old": "Clients add services and add-ons, see total estimated cost and appointment time, then book them together.",
+"new": "Clients pick services and extras, see the total price and time, and book them all together."
+},
+{
+"old": "4″×6″ station cards, an 8.5″×11″ lobby price sheet and 8-up pocket referral cards with your live QR code.",
+"new": "Small 4″×6″ cards for each station, a letter-size (8.5″×11″) price sheet for the waiting area, and pocket-size cards (8 per page) for clients to pass on — all with your QR code."
+},
+{
+"old": "CSV bulk import & backups",
+"new": "Add from a spreadsheet & back up"
+},
+{
+"old": "Paste a whole price-list from a spreadsheet, or export CSV and JSON backups — all inside your browser.",
+"new": "Paste a whole price list from a spreadsheet, or download backup files (CSV or JSON) — all in your browser."
+},
+{
+"old": "Staff & branch menus",
+"new": "Price lists for each staff member or location"
+},
+{
+"old": "Up to 15 menus for specialists or locations, each with its own booking link, share link and QR code.",
+"new": "Up to 15 price lists for different staff or locations, each with its own booking link, share link and QR code."
+},
+{
+"old": "A floating corner pill or inline button for your homepage — one copy-and-paste snippet.",
+"new": "A button for your own website — copy and paste one short piece of code."
+},
+{
+"old": "Calculate How Many Extra Bookings & Add-Ons a Clear Digital Price-List Unlocks",
+"new": "See how many more bookings a clear online price list could bring"
+},
+{
+"old": "Every “how much is a balayage?” DM is a client who might not wait for the answer. Move the sliders to see what instant mobile pricing, clear durations and multi-service estimates can be worth to you.",
+"new": "Every “how much is a balayage?” message is a client who might not wait for an answer. Move the sliders to see what clear prices, times and a cost calculator could be worth to you."
+},
+{
+"old": "Model: monthly views (weekly × 52 ÷ 12) × a conservative 3.5% booking-conversion lift × your average ticket. An illustration for planning, not a guarantee of results.",
+"new": "How this is worked out: monthly views (weekly views × 52 ÷ 12) × a careful 3.5% rise in bookings × your average sale. An example for planning, not a promise."
+},
+{
+"old": "Simple, transparent pricing for every chair, clinic and crew",
+"new": "Simple, clear pricing for every salon, clinic and team"
+},
+{
+"old": "Start free with one live menu. Upgrade when you want unlimited services, print-ready cards with no watermark, and menus for every specialist or branch.",
+"new": "Start free with one price list. Upgrade for unlimited services, printable cards without the “made with” mark, and price lists for every staff member or location."
+},
+{
+"old": "Questions owners ask before switching",
+"new": "Common questions"
+},
+{
+"old": "No. Your QR code and link open a fast, mobile web page. Clients browse, search, build an estimate and tap your existing booking link — Square, Fresha, Calendly, Vagaro, a phone number or WhatsApp.",
+"new": "No. Your QR code and link open a fast web page on the client’s phone. They browse, search, add up a price and tap your usual booking link — Square, Fresha, Calendly, Vagaro, a phone number or WhatsApp."
+},
+{
+"old": "In your own browser. Your full menu is encoded inside the shareable link and QR code, so the client page rebuilds it on their phone with no database. Export a CSV or JSON backup any time.",
+"new": "In your own web browser. Your whole price list is stored inside the share link and QR code, so it opens on the client’s phone without any database. Download a backup file (CSV or JSON) any time."
+},
+{
+"old": "The link carries your menu as it was when you copied it. After price changes, copy the new link and update your bio link; for printed cards, point the QR at a stable page address you control (set it under Link settings) so a reprint is only needed when that address changes.",
+"new": "The link holds your price list as it was when you copied it. After you change prices, copy the new link and update the link in your social profile. For printed cards, point the QR code at a web address you own (set it under Link settings), so you only reprint if that address changes."
+},
+{
+"old": "Yes. Each service can be a fixed price, “From $X”, or a range “$X–$Y”, with an estimated duration. Estimates add ranges and starting-at prices honestly and remind clients the final quote is confirmed at booking.",
+"new": "Yes. Each service can have a fixed price, a “From $X” price, or a range like “$X–$Y”, plus how long it takes. Totals add these up fairly and remind clients the final price is confirmed when they book."
+},
+{
+"old": "On Multi-Chair & Multi-Branch you can keep up to 15 menus, each with its own booking link, shareable URL and QR code — plus a CSV of every link for your team.",
+"new": "On Multi-Chair & Multi-Branch you can keep up to 15 price lists, each with its own booking link, share link and QR code — plus a spreadsheet of every link for your team."
+},
+{
+"old": "The Print Studio draws each card from your live details at 300 dpi. Download a PNG or an exact-size PDF and print at 100% scale. Pocket cards come eight to a letter sheet with crop marks.",
+"new": "The print section makes each card from your details in sharp, print quality (300 dpi). Download an image (PNG) or an exact-size PDF and print at 100% size. Pocket cards come eight to a letter page, with lines to cut along."
+},
+{
+"old": "In-Shop Print Studio",
+"new": "Print Cards for Your Shop"
+},
+{
+"old": "Print-ready cards pulled live from your business name, tagline, logo, accent colour, booking button text and QR code. Downloads are 300 dpi PNG or exact-size PDF.",
+"new": "Ready-to-print cards made automatically from your business name, slogan, logo, color, booking button and QR code. Download as a sharp image (PNG) or an exact-size PDF."
+},
+{
+"old": "Styling Station Mirror / Reception Counter Card",
+"new": "Card for a Mirror or Front Desk"
+},
+{
+"old": "Full-Page Lobby & Window Price Sheet",
+"new": "Full-Page Price Sheet for the Waiting Area or Window"
+},
+{
+"old": "Technician / Stylist Pocket Referral Cards",
+"new": "Pocket Cards Staff Can Hand to Clients"
+},
+{
+"old": "Staff & Location Menu Dashboard",
+"new": "Price Lists for Each Staff Member & Location"
+},
+{
+"old": "Separate menus for each specialist or branch — each with its own booking link, shareable URL and QR code. Stored in this browser.",
+"new": "Separate price lists for each staff member or location — each with its own booking link, share link and QR code. Saved in this browser."
+}
+]

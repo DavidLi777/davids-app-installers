@@ -109,11 +109,11 @@ function balances(comms, payouts, year = new Date().getUTCFullYear()) {
 
 function payoutGate(a, b) {
   const reasons = [];
-  if (!a.contract_id || !a.signed_at) reasons.push("No signed contract");
-  if (!["w9_verified", "w8_verified"].includes(a.tax_status)) reasons.push("Tax form not verified");
-  if (b.payable < MIN_PAYOUT_CENTS) reasons.push("Cleared balance under $50.00");
+  if (!a.contract_id || !a.signed_at) reasons.push("Agreement not signed");
+  if (!["w9_verified", "w8_verified"].includes(a.tax_status)) reasons.push("Tax form not received or not checked yet");
+  if (b.payable < MIN_PAYOUT_CENTS) reasons.push("Less than $50 ready to be paid");
   if (a.status !== "active") reasons.push("Partner is " + (a.status || "inactive"));
-  if (!emailOk(a.payout_email)) reasons.push("No valid payout email");
+  if (!emailOk(a.payout_email)) reasons.push("No payout email");
   return { ok: reasons.length === 0, reasons };
 }
 

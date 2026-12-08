@@ -82,9 +82,9 @@
     d.className = "epaff-join";
     d.style.cssText = "border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-top:14px;background:#FFFFFF;color:#0F172A;font:14px/1.5 Inter,system-ui,sans-serif;display:grid;gap:10px";
     d.innerHTML = '<b style="font-size:16px">Join the EverProsperous Partner Program</b>' +
-      '<span style="color:#475569">Sign the Independent Affiliate Partner Agreement online, get your personal ?ref= link (tracked for 60 days on all 16 EverProsperous sites), and follow your commissions, payouts, contract and tax forms in your Partner Dashboard. 30% of net subscription revenue · 30-day refund hold · $50 minimum payout.</span>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="' + PORTAL + '" style="background:#2563EB;color:#fff;border-radius:9px;padding:10px 16px;font-weight:600;text-decoration:none">Join / Open My Partner Portal →</a>' +
-      '<a href="' + PORTAL + '#kit" style="border:1px solid #E5E7EB;color:#0F172A;border-radius:9px;padding:10px 16px;font-weight:600;text-decoration:none">Study &amp; Promo Kit</a></div>';
+      '<span style="color:#475569">Recommend our tools and earn <b>30% of every payment</b> from the customers you send us. Sign up online in about 2 minutes, get your own link, and see your sales and earnings in your dashboard. We pay monthly once you have $50 or more (each sale first waits 30 days in case of a refund).</span>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="' + PORTAL + '" style="background:#2563EB;color:#fff;border-radius:9px;padding:10px 16px;font-weight:600;text-decoration:none">Join for free / Open my Partner Portal →</a>' +
+      '<a href="' + PORTAL + '#kit" style="border:1px solid #E5E7EB;color:#0F172A;border-radius:9px;padding:10px 16px;font-weight:600;text-decoration:none">Training &amp; promo kit</a></div>';
     return d;
   }
   function enhancePartnerModals() {

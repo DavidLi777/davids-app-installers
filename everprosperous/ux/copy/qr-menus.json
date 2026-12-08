@@ -1,0 +1,110 @@
+[
+{
+"raw": "Your menu and price list, <em>live on every guest's phone</em> in minutes",
+"new": "Put your menu <em>on every guest’s phone</em> in minutes"
+},
+{
+"old": "Build a digital menu or service price list, flip items to Sold Out mid-service, and print matching table tents, window flyers and numbered table QR codes — all from one white-label studio that runs in your browser.",
+"new": "Make an online menu or price list, mark items “Sold Out” during service, and print matching table cards, window flyers and numbered table QR codes — all in one place, with only your brand on it, right in your web browser."
+},
+{
+"old": "Live Menu Studio",
+"new": "Build Your Menu"
+},
+{
+"old": "Everything front-of-house needs, in one studio",
+"new": "Everything your dining room needs, in one place"
+},
+{
+"old": "Each feature below is live in the studio above. Click to jump straight to it.",
+"new": "Each feature below works in the menu builder above. Click one to jump straight to it."
+},
+{
+"old": "Instant Sold Out toggles",
+"new": "One-tap “Sold Out” switch"
+},
+{
+"old": "Flip an item to Sold Out or Unavailable and every guest phone shows it on the next view. No reprints.",
+"new": "Mark an item Sold Out or Unavailable and every guest’s phone shows it the next time they look. No reprinting."
+},
+{
+"old": "Table tents & window flyers",
+"new": "Table cards & window flyers"
+},
+{
+"old": "4\"×6\" tent cards and 8.5\"×11\" flyers pull your logo, colour, Wi-Fi and featured items automatically.",
+"new": "Small 4\"×6\" table cards and letter-size (8.5\"×11\") flyers fill in your logo, color, Wi-Fi details and featured items automatically."
+},
+{
+"old": "Numbered table & station QR codes",
+"new": "QR codes for each numbered table"
+},
+{
+"old": "Print sheets for tables 1–50. Each code opens the menu with “You're seated at Table 7” at the top.",
+"new": "Print codes for tables 1–50. Each one opens the menu with “You’re seated at Table 7” (or the right number) at the top."
+},
+{
+"old": "CSV bulk import & backups",
+"new": "Add from a spreadsheet & back up"
+},
+{
+"old": "Paste a whole menu from a spreadsheet in seconds, and export CSV or JSON backups any time.",
+"new": "Paste a whole menu from a spreadsheet in seconds, and download backup files (CSV or JSON) any time."
+},
+{
+"old": "Multiple menus & branches",
+"new": "More than one menu or location"
+},
+{
+"old": "Brunch, happy hour, a second location — each with its own link, QR code and item list.",
+"new": "Brunch, happy hour, a second location — each gets its own link, QR code and list of items."
+},
+{
+"old": "Add a floating “View Live Menu & Prices” pill or inline button to your homepage with one snippet.",
+"new": "Add a “View Live Menu & Prices” button to your own website by pasting one short piece of code."
+},
+{
+"old": "Calculate How Much You Save Switching from Paper Menus & Price Lists",
+"new": "See how much you save compared with paper menus"
+},
+{
+"old": "Every price change on paper means another round of design, printing and laminating. Move the sliders to see your own numbers.",
+"new": "With paper, every price change means designing, printing and laminating again. Move the sliders to see your own numbers."
+},
+{
+"old": "Standard assumptions: $12 per printed & laminated menu (one per table, per update) plus a design & setup fee for each update. EverProsperous QR Menus Business Pro is a flat $19/month ($228/year). Adjust to your local print prices.",
+"new": "How this is worked out: $12 for each printed and laminated menu (one per table, every time prices change) plus a design fee each time. EverProsperous QR Menus Business Pro is a flat $19/month ($228/year). Change the numbers to match your local printing prices."
+},
+{
+"old": "Simple, transparent pricing for every counter",
+"new": "Simple, clear pricing"
+},
+{
+"old": "Start free with one live menu. Upgrade when you want print kits, photos, unlimited items or multiple locations.",
+"new": "Start free with one menu. Upgrade for printable kits, photos, unlimited items or more than one location."
+},
+{
+"old": "Ready to retire the laminator? Your first live menu is free.",
+"new": "Ready to stop reprinting menus? Your first online menu is free."
+},
+{
+"old": "Front-of-House Print Studio",
+"new": "Print Cards & Flyers for Your Dining Room"
+},
+{
+"old": "Pulls your business name, tagline, logo, accent colour, Wi-Fi and live QR code automatically. Prints at true physical size; PNGs are 300 DPI.",
+"new": "Your business name, slogan, logo, color, Wi-Fi details and QR code are filled in automatically. Prints at the exact real size; images are sharp print quality (300 DPI)."
+},
+{
+"old": "Menu & Location Portfolio",
+"new": "All Your Menus & Locations"
+},
+{
+"old": "Create, switch between, duplicate and back up every menu or branch. Each one has its own shareable link, QR code and item list. Stored locally in this browser.",
+"new": "Create, switch between, copy and back up every menu or location. Each one has its own share link, QR code and list of items. Saved in this browser."
+},
+{
+"old": "Digital menu display and print-formatting utility. Menu data is processed locally in your browser. Business owners remain responsible for prices, ingredient and allergen disclosures.",
+"new": "An online menu and printing tool. Your menu is created and kept in your web browser. Business owners are still responsible for correct prices, ingredients and allergy information."
+}
+]

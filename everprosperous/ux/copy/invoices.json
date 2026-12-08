@@ -1,0 +1,154 @@
+[
+{
+"old": "Invoices & estimates that format, calculate and send themselves",
+"new": "Make professional invoices and price quotes in minutes — the math is done for you"
+},
+{
+"old": "Pick a document, fill in the studio below and watch a print-ready sheet build itself. No sign-up, no server: everything stays in this browser.",
+"new": "Choose an invoice or an estimate, fill in the form below, and watch a ready-to-print page build itself. No sign-up needed, and everything stays in your web browser on this device."
+},
+{
+"old": "Invoice & Estimate Studio",
+"new": "Make Your Invoice or Estimate"
+},
+{
+"old": "Type on the left, watch the sheet redraw on the right.",
+"new": "Type on the left. The finished page updates on the right as you go."
+},
+{
+"old": "Tax applies only to items marked Taxable, after their share of the discount.",
+"new": "Tax is added only to items marked “Taxable”, after any discount is taken off."
+},
+{
+"old": "Clients click straight through to your processor. EverProsperous Invoices never touches funds.",
+"new": "Your client clicks the link and pays you directly through your payment service. EverProsperous Invoices never handles the money."
+},
+{
+"old": "Legal shield",
+"new": "Legal wording (optional)"
+},
+{
+"old": "Template wording only — not legal advice. Check what applies where you and your client do business.",
+"new": "Sample wording only — not legal advice. Check the rules where you and your client do business."
+},
+{
+"old": "Document footer badge",
+"new": "“Made with EverProsperous” badge"
+},
+{
+"old": "On the free Starter plan every document carries a small clickable badge:",
+"new": "On the free Starter plan, every document shows a small clickable badge:"
+},
+{
+"old": "This draft autosaves to this browser. Start over to clear the sheet (your vault is kept).",
+"new": "This draft saves automatically in this browser. “Start over” clears the page; your saved clients and items are kept."
+},
+{
+"old": "No sign-up, no server, no spreadsheet formatting. Three steps, all on one screen.",
+"new": "No sign-up and no fiddling with spreadsheets. Three steps, all on one screen."
+},
+{
+"old": "Pick Invoice or Estimate & load your client in seconds",
+"new": "1. Choose Invoice or Estimate and add your client"
+},
+{
+"old": "Toggle the document type, choose an industry preset, and drop in a saved client from your vault.",
+"new": "Pick the document type, choose a ready-made setup for your industry, and add a client you saved before."
+},
+{
+"old": "Customize line items, taxes & payment terms with live math",
+"new": "2. Add your work, prices, tax and payment terms"
+},
+{
+"old": "Quantities, per-item tax, discounts, deposits and due dates recalculate on every keystroke.",
+"new": "Quantities, tax, discounts, deposits and due dates are recalculated instantly as you type."
+},
+{
+"old": "Download a print-ready PDF or send a shareable client link",
+"new": "3. Download a PDF or send your client a link"
+},
+{
+"old": "Export a borderless letter-size PDF, or copy a link that opens a clean print-and-pay page.",
+"new": "Save a letter-size PDF, or copy a link that opens a clean page your client can print and pay from."
+},
+{
+"old": "Calculate How Much Time & Cash Flow Instant Invoicing Saves Your Business",
+"new": "See how much time and money faster invoicing saves you"
+},
+{
+"old": "Based on saving about 18 minutes per document versus formatting invoices by hand in Word or Excel.",
+"new": "Based on saving about 18 minutes per invoice compared with making it by hand in Word or Excel."
+},
+{
+"old": "Transparent pricing. Your data never leaves your browser.",
+"new": "Clear pricing. Your information stays in your browser."
+},
+{
+"old": "Start free forever. Upgrade when you want your brand front and center.",
+"new": "Free forever to start. Upgrade when you want your own logo and brand on every invoice."
+},
+{
+"old": "For small businesses, crews and multi-currency shops.",
+"new": "For small businesses, teams, and shops that bill in more than one currency."
+},
+{
+"old": "Questions buyers ask before switching",
+"new": "Common questions"
+},
+{
+"old": "No. Every document, your Client & Item Vault and your logo live only in this browser’s local storage on this device. Nothing is uploaded. Shareable client links carry the invoice inside the link itself, after the “#” mark, which browsers never send to a web server. Because the data is local, clearing your browser data erases it — export a vault backup from time to time.",
+"new": "No. Every document, your saved clients and items, and your logo are kept only in this web browser on this device. Nothing is uploaded. When you share a link with a client, the invoice is stored inside the link itself (after the “#”), which browsers never send to a web server. Because everything is on your device, clearing your browser data erases it — so download a backup now and then."
+},
+{
+"old": "Yes. Paste any https payment link — a Stripe Payment Link, PayPal.me, Square checkout or your bank’s portal — in Tab 3. It prints on the document and shows as a “Pay Online Now” button on the client link page. Payments go straight from your client to your processor; EverProsperous Invoices never touches funds.",
+"new": "Yes. In Tab 3, paste any payment link that starts with https — for example a Stripe Payment Link, PayPal.me, Square checkout or your bank’s payment page. It prints on the invoice and appears as a “Pay Online Now” button on the page your client opens. The money goes straight from your client to you; EverProsperous Invoices never handles it."
+},
+{
+"old": "No. EverProsperous Invoices does not look up tax rates. It applies the rate you enter to the items you mark as taxable, after their proportional share of any discount. You are responsible for using the correct rate and wording for your jurisdiction — check with your tax authority or accountant.",
+"new": "No. EverProsperous Invoices does not look up tax rates for you. It uses the rate you type, on the items you mark as taxable, after any discount. You are responsible for using the right rate and wording for where you do business — ask your tax office or accountant if unsure."
+},
+{
+"old": "Yes. Export opens your browser’s print dialog with every control hidden and the sheet set to US Letter with no margins. Choose “Save as PDF”. If your browser adds a date or URL header, turn off “Headers and footers” in the dialog; for A4 paper, choose “Fit to page”.",
+"new": "Yes. “Export” opens your browser’s print window with the page set to US Letter size. Choose “Save as PDF”. If a date or web address appears at the top, turn off “Headers and footers” in that window. For A4 paper, choose “Fit to page”."
+},
+{
+"old": "Nothing is deleted — it is all in your browser. Your saved clients and items stay readable and usable; you just can’t save more than two of each, and the free footer badge returns on new exports.",
+"new": "Nothing is deleted — it all stays in your browser. You can still see and use your saved clients and items; you just can’t save more than two of each, and new documents show the free badge again."
+},
+{
+"old": "The Small Business plan covers up to 10 seats. On any plan you can hand over a vault backup file so a colleague starts with the same clients and service catalog.",
+"new": "The Small Business plan covers up to 10 people. On any plan you can send a colleague your backup file so they start with the same clients and list of services."
+},
+{
+"old": "Client & Item Vault",
+"new": "Saved Clients & Items"
+},
+{
+"old": "Saved in this browser only — never on a server. Insert any record into the studio in one click.",
+"new": "Saved in this browser only, never on a server. Add any saved client or item to your invoice in one click."
+},
+{
+"old": "Own 100% of your data: export a JSON or CSV file, or import one from another device.",
+"new": "Your data is yours: download it as a backup (JSON) or spreadsheet (CSV) file, or load one from another device."
+},
+{
+"old": "The Small Business plan adds up to 10 seats. Each teammate can be chosen as “Prepared by” on a document.",
+"new": "The Small Business plan adds up to 10 people. Each teammate can be picked as “Prepared by” on a document."
+},
+{
+"old": "A browser-local invoice and estimate layout tool for freelancers, contractors and small firms. No accounts, no server storage, no payment handling.",
+"new": "An invoice and estimate maker for freelancers, contractors and small businesses that works in your web browser. Your documents are not stored on a server, and it never handles your money."
+},
+{
+"old": "Paid plans are billed through our reseller (e.g. Lemon Squeezy or Paddle), which acts as merchant of record. You can cancel at any time; access continues until the end of the paid period.",
+"new": "Paid plans are billed securely through Stripe at checkout, and you need a free account to buy one. You can cancel at any time; access continues until the end of the period you paid for."
+},
+{
+"old": "Your documents, Client & Item Vault, logo and settings are stored only in your browser’s local storage on your device. No sensitive financial records, client lists or invoice figures are stored on external servers.",
+"new": "Your documents, saved clients and items, logo and settings are stored only in your web browser on your device. Your financial records, client lists and invoice amounts are not stored on outside servers."
+},
+{
+"cfg": "value",
+"new": "Make clean invoices and price estimates, with tax and totals worked out for you, then send or print them right away. Free to start; Pro adds your logo, saved clients and team features."
+}
+]

@@ -1,0 +1,98 @@
+[
+{
+"old": "Timeboxed meetings that end on time — and every action item has an owner.",
+"new": "Meetings that end on time — and every task has someone responsible."
+},
+{
+"old": "Build the agenda, run the live topic timer, log decisions and tasks, then send the recap in one click. Everything stays in your browser.",
+"new": "Plan the meeting, use the timer for each topic, note decisions and tasks, then send a summary in one click. Everything stays in your web browser."
+},
+{
+"old": "Timeboxed agenda",
+"new": "Topics and time for each"
+},
+{
+"old": "Footer & compliance controls",
+"new": "Footer & company notice"
+},
+{
+"old": "Key decisions log",
+"new": "Decisions made"
+},
+{
+"old": "Action items",
+"new": "Tasks (who does what, by when)"
+},
+{
+"old": "1-click recap export",
+"new": "Send the summary in one click"
+},
+{
+"old": "Calculate How Much Payroll Time Timeboxed Agendas Save Your Team",
+"new": "See how much staff time shorter, focused meetings save"
+},
+{
+"old": "Assumes 15 wasted minutes shaved off every meeting through strict topic timeboxing and clear action-item ownership, at a conservative $55/hour blended team rate, over 50 working weeks.",
+"new": "How this is worked out: each meeting is 15 minutes shorter thanks to a time limit per topic and clear task owners, with staff time valued at $55 an hour, over 50 working weeks."
+},
+{
+"old": "Five complete, timeboxed B2B agendas. One click loads the topics, minutes, owners and talking points into the studio — synced with the preset menu up top.",
+"new": "Five complete, ready-made meeting plans. One click loads the topics, times, who leads each one and talking points into the planner — the same ones as in the menu at the top."
+},
+{
+"old": "Saved Series & Vault",
+"new": "Saved Meetings & Repeating Meetings"
+},
+{
+"old": "Your meeting archive lives only in this browser's local storage — no cloud copy, no server. Start the next session of any recurring meeting and every open action item carries over automatically.",
+"new": "Your past meetings are saved only in this web browser — no online copy. Start the next meeting in a series and every unfinished task moves over automatically."
+},
+{
+"old": "Add up to 15 facilitators. They appear in the host field, and the vault can be filtered by who ran each meeting. Rosters are stored only in this browser — export a template kit to share agendas across your department.",
+"new": "Add up to 15 people who run meetings. They appear in the “host” box, and saved meetings can be filtered by who ran them. The list is saved only in this browser — download a template file to share meeting plans with your department."
+},
+{
+"old": "Transparent pricing for teams that meet a lot",
+"new": "Clear pricing for teams that meet a lot"
+},
+{
+"old": "Start free forever. Upgrade when you want unlimited history, automatic task rollover and your own brand on the minutes.",
+"new": "Free forever to start. Upgrade for unlimited history, unfinished tasks moving to the next meeting automatically, and your own brand on the notes."
+},
+{
+"old": "Questions B2B teams ask",
+"new": "Common questions"
+},
+{
+"old": "Only in your own browser (localStorage). Nothing is sent to a server. Shareable links carry the agenda inside the link itself, so whoever holds the link can read it — share links only with the people who should see the content.",
+"new": "Only in your own web browser. Nothing is sent to a server. Share links hold the meeting plan inside the link itself, so anyone with the link can read it — only share it with people who should see it."
+},
+{
+"old": "No. EverProsperous Agendas is a meeting-outline and task-formatting utility. It never accesses your microphone or camera and never transcribes anything.",
+"new": "No. EverProsperous Agendas helps you plan meetings and list tasks. It never uses your microphone or camera and never records or writes down what people say."
+},
+{
+"old": "Save a snapshot after each meeting. Next week, click \"Start Next Session & Carry Over Open Action Items\" on the saved card: you get a fresh meeting dated today with the same agenda structure and attendees, reset timers, and every unchecked task imported into a highlighted \"Carried Over from Last Meeting\" group. Rollover is a Pro feature.",
+"new": "Save the meeting when it ends. Next time, click “Start Next Session & Carry Over Open Action Items” on the saved meeting: you get a new meeting dated today with the same topics and people, fresh timers, and every unfinished task in a highlighted “Carried Over from Last Meeting” group. Moving tasks over is a Pro feature."
+},
+{
+"old": "Yes. The .ics file follows the iCalendar standard (RFC 5545) and includes the title, start time, total duration, goal and the full timeboxed agenda. Each action item can also export its own due-date reminder.",
+"new": "Yes. The calendar file (.ics) works with all major calendar apps and includes the title, start time, length, goal and the full meeting plan. Each task can also be added to your calendar as a due-date reminder."
+},
+{
+"old": "It's deleted, because it only ever lived there. Use \"Export Meeting Archive Backup (JSON)\" regularly and keep the file somewhere safe; \"Import Backup\" restores it on any device.",
+"new": "It’s deleted, because it was only stored there. Use “Export Meeting Archive Backup (JSON)” now and then and keep the file somewhere safe; “Import Backup” brings it back on any device."
+},
+{
+"old": "Yes. Plans are month-to-month or annual (2 months free). Cancelling returns you to the free Starter plan; your locally stored meetings stay in your browser.",
+"new": "Yes. Pay monthly or yearly (2 months free). If you cancel, you go back to the free Starter plan, and your saved meetings stay in your browser."
+},
+{
+"old": "No. You are responsible for deciding what sensitive business information goes into agendas, for verifying task assignments and for following your organization's record-keeping rules. See the Terms & Confidentiality Disclaimer.",
+"new": "No. You decide what private business information to put in meeting plans, check who is assigned each task, and follow your company’s record-keeping rules. See the Terms & Confidentiality Disclaimer."
+},
+{
+"cfg": "value",
+"new": "Plan meetings with a time for each topic, run them with a live timer, note tasks with who does them and by when, and move unfinished tasks to the next meeting automatically. Free to start; Pro adds templates, saved meeting series and department tools."
+}
+]

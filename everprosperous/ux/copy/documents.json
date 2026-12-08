@@ -1,0 +1,182 @@
+[
+{
+"raw": "Merge, split, stamp and Bates-number PDFs <em>without uploading a byte.</em>",
+"new": "Combine, split, stamp and number PDF pages — <em>without uploading anything.</em>"
+},
+{
+"old": "A complete PDF workbench that runs entirely inside your browser’s memory. Confidential contracts, HR files and client invoices never leave this computer — not even for a second.",
+"new": "A complete set of PDF tools that works right in your web browser. Private contracts, HR files and client invoices never leave this computer — not even for a second."
+},
+{
+"old": "2 PDFs · 15 pages per merge · footer credit on stamps",
+"new": "Free plan: 2 PDFs and 15 pages per combine · a small credit line on stamps"
+},
+{
+"old": "Mode A: Merge & Reorder PDFs",
+"new": "Tool A: Combine PDFs and change page order"
+},
+{
+"old": "Mode B: Split, Extract & Delete Pages",
+"new": "Tool B: Split a PDF, pull out pages or delete pages"
+},
+{
+"old": "Several files are bundled into one .zip so you get a single download.",
+"new": "If there are several files, they come in one .zip file so you download just once."
+},
+{
+"old": "Mode C: Stamp & Watermark PDF",
+"new": "Tool C: Add a stamp or watermark (like “CONFIDENTIAL”)"
+},
+{
+"old": "Every queued PDF gets the same stamp, processed one after another in memory.",
+"new": "Every PDF in the list gets the same stamp, one after another."
+},
+{
+"old": "Number a whole folder of exhibits in one pass.",
+"new": "Number every page of a whole folder of files in one go."
+},
+{
+"old": "Mode E: Rotate Pages & Images-to-PDF Converter",
+"new": "Tool E: Turn pages the right way up, or make a PDF from photos"
+},
+{
+"old": "Fix sideways scans page by page, or turn photos of receipts and signed forms into one clean, letter-size PDF.",
+"new": "Fix sideways scans page by page, or turn photos of receipts and signed forms into one neat, letter-size PDF."
+},
+{
+"old": "Mode F: Inspect & Scrub Metadata",
+"new": "Tool F: See and remove hidden file details"
+},
+{
+"old": "See what a PDF says about you before it goes out the door — author, firm template, software, timestamps — then strip it locally.",
+"new": "Before you send a PDF, see the hidden details inside it — author, company template, software used, dates — and remove them on your computer."
+},
+{
+"old": "Title, Author, Subject, Keywords, Creator software, Producer, Creation & Modification dates, any custom Info fields, and the embedded XMP metadata stream. Page content is untouched.",
+"new": "What gets removed: title, author, subject, keywords, the software that made it, creation and edit dates, any custom info fields, and the hidden XMP details. The visible pages are not changed."
+},
+{
+"old": "How it works: three steps, zero uploads",
+"new": "How it works: three steps, nothing uploaded"
+},
+{
+"old": "Your browser reads each PDF or image straight into this tab’s memory with its built-in File API. Nothing is sent over the network.",
+"new": "Your browser opens each PDF or image right here in this tab. Nothing is sent over the internet."
+},
+{
+"old": "Process on your own computer",
+"new": "Work on it on your own computer"
+},
+{
+"old": "The bundled pdf-lib engine merges, splits, rotates, stamps, numbers and scrubs the file using your machine’s CPU, with a live preview as you adjust.",
+"new": "Built-in PDF tools (pdf-lib) combine, split, turn, stamp, number and clean the file using your own computer, with a live preview as you make changes."
+},
+{
+"old": "The finished PDF goes directly to your browser’s save dialog. Close the tab and the working copies are gone from memory.",
+"new": "The finished PDF goes straight to your browser’s save window. Close the tab and the working copies are gone."
+},
+{
+"old": "Built for teams who handle sensitive PDFs",
+"new": "Made for teams who handle private PDFs"
+},
+{
+"old": "Pick your role to jump straight to the tools you’ll use most.",
+"new": "Pick your job to go straight to the tools you’ll use most."
+},
+{
+"old": "Zero-upload, and you can check it yourself",
+"new": "Nothing is uploaded — and you can check it yourself"
+},
+{
+"old": "Most “free PDF” websites upload your file to their servers to process it. This studio does the work with JavaScript inside your own browser tab, so the document never travels anywhere.",
+"new": "Most “free PDF” websites send your file to their computers to work on it. This tool does the work inside your own browser tab, so the document never goes anywhere."
+},
+{
+"old": "Cloud PDF Websites (Uploads Your Files to External Servers)",
+"new": "Online PDF Websites (send your files to their computers)"
+},
+{
+"old": "Local Session Audit Console",
+"new": "Proof Panel: What Happened in This Session"
+},
+{
+"old": "Live counts for this browser session.",
+"new": "Live counts for this visit."
+},
+{
+"old": "Want independent proof? Open your browser’s developer tools → Network tab, then run any tool. You will see no request carrying your file.",
+"new": "Want to check for yourself? Open your browser’s developer tools and choose the Network tab, then use any tool. You will see that your file is never sent anywhere."
+},
+{
+"old": "Company Stamp Vault",
+"new": "Your Company’s Saved Stamps"
+},
+{
+"old": "Standardise how your office marks documents. Presets live in this browser’s local storage; export them as a JSON kit to set up every staff computer the same way — no cloud accounts.",
+"new": "Make every office document look the same. Your saved stamps are kept in this browser; download them as a small file (JSON) to set up every staff computer the same way — no online accounts needed."
+},
+{
+"old": "Calculate How Much Your Office Saves Switching from Per-Seat PDF Subscriptions",
+"new": "See how much your office saves compared with paying per person for PDF software"
+},
+{
+"old": "Assumptions: legacy per-seat PDF software at about $20 per user per month. Solo Pro covers one person at $120/year; Office & Legal Team covers up to 20 staff at $290/year (annual billing) (larger offices use one Team license per 20 staff). Time saved estimated at 2 minutes per document from skipping uploads, waiting on servers and repeating stamps file by file.",
+"new": "How this is worked out: typical PDF software costs about $20 per person each month. Solo Pro covers one person for $120 a year; Office & Legal Team covers up to 20 staff for $290 a year (bigger offices buy one Team plan per 20 staff). Time saved is about 2 minutes per document, from not uploading, not waiting and not stamping files one by one."
+},
+{
+"old": "One price for the office, not per person. Every plan processes files 100% locally.",
+"new": "One price for the whole office, not per person. On every plan, files are handled only on your own computer."
+},
+{
+"old": "Questions from IT, legal and office managers",
+"new": "Common questions"
+},
+{
+"old": "Yes. When you drop a PDF, the browser reads it into this tab’s memory. Merging, splitting, stamping, numbering and scrubbing run in JavaScript (the open-source pdf-lib library) on your own computer. The finished file is handed straight to your browser’s download. There is no server endpoint that accepts documents.",
+"new": "Yes. When you add a PDF, your browser opens it inside this tab. Combining, splitting, stamping, numbering and cleaning all run on your own computer (using the free, open-source pdf-lib tool). The finished file goes straight to your downloads. There is no server that accepts documents."
+},
+{
+"old": "Once the page and its libraries have loaded, every tool keeps working with Wi-Fi switched off. Bookmark the page; for long flights, load it once before take-off.",
+"new": "Once the page has fully loaded, every tool keeps working even with Wi-Fi off. Bookmark the page, and before a long flight, open it once before take-off."
+},
+{
+"old": "No. Encrypted PDFs are detected and refused with a clear message, so nothing is silently damaged. Open the file in your PDF reader with the password, use “Print → Save as PDF” to create an unlocked copy, then drop that copy here.",
+"new": "No. Password-protected PDFs are spotted and politely refused, so nothing gets damaged. Open the file in your PDF reader with the password, choose “Print → Save as PDF” to make an unlocked copy, then add that copy here."
+},
+{
+"old": "A legal convention that gives every page in a document production a unique sequential identifier, such as EXHIBIT-A-0001. EverProsperous Documents can continue the sequence across a whole batch of files so a production set is numbered consistently.",
+"new": "A legal way of numbering pages: every page in a set of documents gets its own running number, such as EXHIBIT-A-0001. EverProsperous Documents can keep the numbers going across many files, so the whole set is numbered in order."
+},
+{
+"old": "The limit is your computer’s memory. Typical office PDFs of a few hundred pages process in seconds. Very large scanned files (hundreds of MB) may be slow on older machines.",
+"new": "It depends on your computer’s memory. Normal office PDFs of a few hundred pages take seconds. Very large scans (hundreds of MB) may be slow on older computers."
+},
+{
+"old": "Save your watermark and Bates presets to the Company Stamp Vault, click “Export Stamp Presets (JSON)”, and send that small file to colleagues. They click “Import Presets” and get the identical stamps.",
+"new": "Save your watermark and page-numbering settings in “Your Company’s Saved Stamps”, click “Export Stamp Presets (JSON)”, and send that small file to colleagues. They click “Import Presets” and get exactly the same stamps."
+},
+{
+"old": "It removes the document information fields (title, author, subject, keywords, creator, producer, dates, custom fields) and the embedded XMP metadata stream. It does not change the visible page content, so review headers, footers, tracked-change remnants and comments in your source file before exporting.",
+"new": "It removes the hidden file details (title, author, subject, keywords, the software used, dates and custom fields) and the hidden XMP details. It does not change what you see on the pages, so check headers, footers, leftover tracked changes and comments in your original file before you save it."
+},
+{
+"old": "Free forever for small jobs. No account, no install, no server.",
+"new": "Free forever for small jobs. No account, nothing to install, nothing uploaded."
+},
+{
+"old": "Local PDF merger, splitter & watermarker for law firms, HR, accounting and consulting offices. Every file is processed in your own browser.",
+"new": "A PDF tool to combine, split and watermark files, for law firms, HR, accounting and consulting offices. Every file is handled in your own browser."
+},
+{
+"old": "Every paid plan (Solo Pro from $12/month) removes every limit: unlimited merges and page counts, batch stamping, custom watermark text and colors, Bates numbering, the Company Stamp Vault and spotless output with no footer credit.",
+"new": "Every paid plan (Solo Pro from $12/month) removes all limits: combine as many files and pages as you like, stamp many files at once, choose your own watermark words and colors, number pages (Bates numbering), save company stamps, and get clean files with no credit line."
+},
+{
+"old": "Managed IT providers (MSPs), legal-tech consultants and accountants earn 30% of every monthly payment from each firm or office they refer, for as long as the client stays subscribed. Your clients get a PDF tool their compliance team can approve in minutes, because documents never leave their computers.",
+"new": "IT support companies, legal-tech consultants and accountants earn 30% of every monthly payment from each office they refer, for as long as that office stays subscribed. Your clients get a PDF tool that is easy to approve, because documents never leave their computers."
+},
+{
+"cfg": "value",
+"new": "Combine, split, reorder, turn and watermark PDFs right in your web browser — your documents never leave your device. Free for everyday jobs; Pro adds working on many files at once and team plans."
+}
+]

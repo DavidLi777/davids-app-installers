@@ -1,0 +1,230 @@
+[
+{
+"old": "Every rep’s contact card, one scan from a client’s phone.",
+"new": "Share your contact details with one scan — for you and your whole team."
+},
+{
+"old": "Build a branded digital business card in minutes, then roll it out to your whole team with brand-locked self-serve links, a public team directory, print-ready QR badges, NFC tags and email signatures.",
+"new": "Make a digital business card with your branding in minutes. Then give it to your whole team: each person fills in their own details while the company look stays the same. Includes a public team directory, printable QR badges, tap-to-share (NFC) tags and email signatures."
+},
+{
+"old": "Everything your team needs to share contact details",
+"new": "Everything your team needs to share contact details"
+},
+{
+"old": "One card, every channel: link, QR, NFC, wallet pass, email signature, video calls and a public team directory.",
+"new": "One card, shared every way: a link, QR code, tap-to-share (NFC) tag, phone wallet pass, email signature, video calls and a public team directory."
+},
+{
+"old": "Live card studio",
+"new": "Card builder with live preview"
+},
+{
+"old": "Four white card layouts, headshot shapes, brand color, CTA, promo card and socials with a 60fps phone preview.",
+"new": "Four card layouts, photo shapes, your brand color, a main button (like “Book a call”), a promo card and social links, with a smooth phone preview."
+},
+{
+"old": "Save to Contacts (.vcf)",
+"new": "“Save to Contacts” button"
+},
+{
+"old": "Valid vCard 3.0 with name, title, company, phones, email, website, address, bio and headshot.",
+"new": "Saves your name, job title, company, phone numbers, email, website, address, short bio and photo straight into the other person’s contacts (standard vCard file)."
+},
+{
+"old": "Wallet pass preview",
+"new": "Phone wallet pass preview"
+},
+{
+"old": "See your scannable QR pass styled for Apple Wallet and Google Wallet.",
+"new": "See how your scannable QR pass looks in Apple Wallet and Google Wallet."
+},
+{
+"old": "Searchable public directory with department filters, per-rep card previews and contact downloads.",
+"new": "A searchable public list of your team, filtered by department, with each person’s card and a contact download."
+},
+{
+"old": "Admin brand-lock",
+"new": "Company branding the boss controls"
+},
+{
+"old": "Lock company name, logo, colors, address, website, theme and CTA, then send staff a self-serve link.",
+"new": "Fix the company name, logo, colors, address, website, design and main button, then send staff a link to fill in their own details."
+},
+{
+"old": "Bulk CSV roster",
+"new": "Add the whole team from a spreadsheet"
+},
+{
+"old": "Import employees from a spreadsheet locally, then export combined .vcf files and link & QR sheets.",
+"new": "Load your staff list from a spreadsheet on your computer, then download everyone’s contact files and printable link and QR sheets."
+},
+{
+"old": "Lockscreen wallpaper, 3″×4″ lanyard badge and 4″×6″ desk stand, print-ready at 300 dpi.",
+"new": "A phone lock-screen picture, a 3″×4″ lanyard badge and a 4″×6″ desk stand, all ready to print in sharp quality."
+},
+{
+"old": "Email-safe HTML signature plus a corner QR overlay for Zoom, Google Meet and Teams.",
+"new": "An email signature that works in every mail app, plus a QR code you can show in the corner of Zoom, Google Meet and Teams calls."
+},
+{
+"old": "Pick an industry preset or start blank. Every edit is undoable with Ctrl/⌘+Z.",
+"new": "Pick a ready-made design for your industry or start blank. You can undo any change with Ctrl+Z (⌘+Z on Mac)."
+},
+{
+"old": "Lock the brand, import the roster or send the self-serve link, and publish the directory.",
+"new": "Set the company branding, add your team (or send them the fill-in link), and publish the team directory."
+},
+{
+"old": "QR badges and desk stands, NFC tags, wallet pass, email signature and video-call overlay.",
+"new": "QR badges and desk stands, tap-to-share (NFC) tags, a phone wallet pass, an email signature and a QR code for video calls."
+},
+{
+"old": "Live Card Studio",
+"new": "Build Your Card"
+},
+{
+"old": "Edit on the left, watch the phone proof update instantly, then share by link, QR, NFC, wallet pass or email signature. Everything is processed in your browser.",
+"new": "Edit on the left and watch the phone preview update right away. Then share by link, QR code, tap-to-share tag, wallet pass or email signature. Everything happens in your web browser."
+},
+{
+"old": "Previewed and resized locally. Never uploaded to a server.",
+"new": "Shown and resized on your device. Never uploaded."
+},
+{
+"old": "Share links, QR codes and NFC tags point here. Card details ride along in the link, so nothing is stored on a server.",
+"new": "Share links, QR codes and tap-to-share tags open this address. Your card details are stored inside the link, so nothing is kept on a server."
+},
+{
+"old": "In this preview, links point to this page’s own preview address, so they work once you share the page (Share → anyone with the link). Enter your own site URL to switch every link, QR code and NFC tag to your domain.",
+"new": "Right now, links use this page’s own address. To use your own website instead, enter its address and every link, QR code and tag will switch to it."
+},
+{
+"old": "Opens visitor mode, the team directory or employee self-serve mode in place — useful for checking a link before you print it.",
+"new": "Shows what visitors, the team directory or staff will see — handy for checking a link before you print it."
+},
+{
+"old": "“Copy signature” pastes formatted into Gmail, Outlook and Apple Mail. Table-based, inline styles, no scripts.",
+"new": "“Copy signature” pastes it with its formatting into Gmail, Outlook and Apple Mail. It is built to display correctly in every mail app."
+},
+{
+"old": "Transparent PNG. Layer it on your virtual background, or upload it as the background in Zoom, Google Meet or Teams. Video apps mirror your self-view only; others see the QR the right way round.",
+"new": "A see-through image. Add it to your video background in Zoom, Google Meet or Teams. If it looks backwards to you, don’t worry — video apps flip only your own view; others see it the right way round."
+},
+{
+"old": "Company name, logo, colors, address, website, card theme and call-to-action are set by your admin and can’t be changed here.",
+"new": "The company name, logo, colors, address, website, design and main button are set by your manager and can’t be changed here."
+},
+{
+"old": "Calculate How Much Your Team Saves Switching from Paper Business Cards",
+"new": "See how much your team saves compared with paper business cards"
+},
+{
+"old": "Every title change, new hire and phone update means another box of cards. Slide to your team’s size and churn.",
+"new": "Every new job title, new hire or new phone number means another box of printed cards. Move the sliders to match your team’s size and how often things change."
+},
+{
+"old": "Assumptions: $65 per employee per year standard print spend; each update triggers a reprint at that cost plus a 25% rush-shipping premium; 250 cards per box; ~83,000 cards per pulpwood tree (8,333 letter sheets × 10-up). EverProsperous Business Card Studios cost uses the Team plan at $39/month per 25 members, billed monthly.",
+"new": "How this is worked out: about $65 per employee per year on printed cards; each change means a reprint at that cost plus 25% for fast shipping; 250 cards per box; about 83,000 cards per tree (8,333 letter sheets × 10 cards each). The EverProsperous cost uses the Team plan: $39/month for every 25 people, paid monthly."
+},
+{
+"old": "Simple B2B pricing. Start free, upgrade when your team does.",
+"new": "Simple pricing for businesses. Start free and upgrade when your team grows."
+},
+{
+"old": "No per-scan fees and no contracts. Annual billing costs 10× the monthly price, so 2 months are free.",
+"new": "No fees per scan and no contracts. Paying yearly costs 10 × the monthly price, so you get 2 months free."
+},
+{
+"old": "Questions B2B buyers ask",
+"new": "Common questions"
+},
+{
+"old": "In the browser you are using. Rosters, headshots and settings are processed and saved locally. Share links carry only the text fields needed to render a card, inside the URL itself.",
+"new": "In the web browser you are using. Staff lists, photos and settings are handled and saved on your device. Share links hold only the text needed to show a card, inside the link itself."
+},
+{
+"old": "Yes. Cards export as vCard 3.0 with name, title, organization, phones, email, website, address, bio and headshot — the format both platforms’ Contacts apps read.",
+"new": "Yes. Cards save as a standard contact file (vCard) with name, job title, company, phones, email, website, address, bio and photo — the format both iPhone and Android contacts apps read."
+},
+{
+"old": "No. Any modern iPhone or Android camera opens the link, and NFC tags open it with a tap on phones that support NFC reading.",
+"new": "No. Any recent iPhone or Android camera opens the link, and tap-to-share (NFC) tags open it with a tap on phones that support them."
+},
+{
+"old": "An admin sets the company name, logo, colors, address, website and CTA once, then shares a self-serve link. Staff who open it can only enter their own name, title, phone, email and headshot.",
+"new": "A manager sets the company name, logo, colors, address, website and main button once, then shares a fill-in link. Staff who open it can only enter their own name, job title, phone, email and photo."
+},
+{
+"old": "Plans are month-to-month or annual. Billing, refunds and cancellation run through the payment provider you connect (Lemon Squeezy or Paddle).",
+"new": "Pay monthly or yearly. Payments are handled securely by Stripe at checkout, and you can cancel any time."
+},
+{
+"old": "Each link contains a snapshot of the card. After a big change, copy a fresh link and rewrite your NFC tag or reprint the QR.",
+"new": "Each link holds a copy of the card as it was. After a big change, copy a new link and update your tap-to-share tag or reprint the QR code."
+},
+{
+"old": "Company Team Workspace",
+"new": "Team Setup"
+},
+{
+"old": "Lock your brand once, load the roster, publish a public team directory. All processing stays in this browser.",
+"new": "Set your company branding once, add your team, and publish a public team directory. Everything stays in this browser."
+},
+{
+"old": "Master Brand Lock",
+"new": "Company Branding (set by the manager)"
+},
+{
+"old": "Locked fields are enforced on every team card and in self-serve links.",
+"new": "These settings are used on every team card and can’t be changed by staff."
+},
+{
+"old": "Generate Employee Self-Serve Link",
+"new": "Make a Fill-In Link for Staff"
+},
+{
+"old": "Opens the studio in Employee Self-Serve Mode: locked company branding, and staff enter only their name, title, phone, email and headshot.",
+"new": "Opens the card builder for staff: the company branding is fixed, and staff enter only their name, job title, phone, email and photo."
+},
+{
+"old": "Sample roster shown — replace with your team. CSV columns: Full Name, Credentials, Job Title, Department, Direct Phone, Work Email, Booking URL. Files are read locally and never uploaded.",
+"new": "A sample team is shown — replace it with yours. Spreadsheet (CSV) columns: Full Name, Credentials, Job Title, Department, Direct Phone, Work Email, Booking URL. Files are read on your device and never uploaded."
+},
+{
+"old": "Public Team Contact Directory — live preview",
+"new": "Public Team Directory — preview"
+},
+{
+"old": "US Letter, 12 contacts per page at 300 dpi with cut lines. Each code opens that person’s card.",
+"new": "Letter-size pages with 12 people each, sharp print quality, with lines to cut along. Each code opens that person’s card."
+},
+{
+"old": "Offline Sharing Studio",
+"new": "Printed QR Cards & Tap-to-Share Tags"
+},
+{
+"old": "Print-ready QR pieces that pull your active card’s name, credentials, title, company, brand color and live QR automatically.",
+"new": "Ready-to-print QR items that fill in your card’s name, qualifications, job title, company, brand color and QR code automatically."
+},
+{
+"old": "Turn any $1 NFC tag into your smart card",
+"new": "Turn a $1 tap-to-share (NFC) sticker into your business card"
+},
+{
+"old": "Works with blank NTAG213/215/216 stickers, metal cards and keychains. Takes about 30 seconds.",
+"new": "Works with blank NFC stickers, metal cards and keychains (types NTAG213, 215 or 216). Takes about 30 seconds."
+},
+{
+"old": "NTAG213 holds about 132 characters, NTAG215 about 492, NTAG216 about 860. Long cards (lots of bio and socials) need a larger tag or a shorter bio.",
+"new": "Tag sizes: NTAG213 holds about 132 characters, NTAG215 about 492, NTAG216 about 860. A long card (lots of bio and social links) needs a bigger tag or a shorter bio."
+},
+{
+"old": "Digital business cards and team contact directories for brokerages, clinics, contractors and sales teams.",
+"new": "Digital business cards and team contact lists for real estate offices, clinics, contractors and sales teams."
+},
+{
+"cfg": "value",
+"new": "Design a professional digital business card, share it by link or QR code, and let people save your details straight to their phone. Free to start; Pro adds team branding and printable QR kits."
+}
+]

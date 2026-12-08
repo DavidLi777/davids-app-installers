@@ -1,0 +1,198 @@
+[
+{
+"old": "Build maintenance and safety checklists once, tape a QR placard on the equipment, and let staff tap Pass, Fail or N/A on any phone. Every Fail captures a corrective-action note, rolls into a repair work order and lands in a signed PDF log.",
+"new": "Make your maintenance and safety checklists once. Stick a QR code sign on the equipment, and staff scan it to tap Pass, Fail or N/A on any phone. Every Fail gets a note on how it will be fixed, becomes a repair to-do (work order), and is saved in a signed PDF record."
+},
+{
+"old": "Live Inspection Studio",
+"new": "Build & Test Your Checklist"
+},
+{
+"old": "Build the recurring checklist on the left. Run it on the right exactly as your technicians will see it on a phone or tablet.",
+"new": "Build your checklist on the left. On the right, try it exactly the way your staff will see it on a phone or tablet."
+},
+{
+"old": "Checklist Metadata",
+"new": "Checklist Details (name, place, inspector)"
+},
+{
+"old": "Bulk Import Checkpoints via CSV",
+"new": "Add Many Items at Once from a Spreadsheet (CSV)"
+},
+{
+"old": "Drag-or-Arrow Reorderable Inspection Sections & Checkpoints",
+"new": "Sections and Checklist Items (drag or use arrows to reorder)"
+},
+{
+"old": "Drag the ⋮⋮ handle or use the arrows. Each checkpoint has a Checkpoint Title, Inspection Guidance / Spec note, Response Type and Critical Safety Item flag.",
+"new": "Drag the ⋮⋮ handle or use the arrows to change the order. Each item has a title, a note on what to check (and the correct value), an answer type, and an optional “critical safety item” flag."
+},
+{
+"old": "Viral Footer Control",
+"new": "“Made with EverProsperous” Badge"
+},
+{
+"old": "From SOP binder to signed audit trail in four steps",
+"new": "From paper binder to signed digital records in four steps"
+},
+{
+"old": "The same checklist runs everywhere: in the studio, on a technician’s phone after a QR scan, in the PDF report and in the repair ticket.",
+"new": "One checklist works everywhere: in this builder, on a phone after scanning the QR code, in the PDF report and in the repair ticket."
+},
+{
+"old": "Group checkpoints into sections with spec notes, numeric ranges and critical safety flags, or paste 50+ SOP rows from a CSV.",
+"new": "Group items into sections, add the correct values or number ranges, and flag critical safety items. Or paste 50+ items at once from a spreadsheet (CSV)."
+},
+{
+"old": "Print QR station placards",
+"new": "Print QR code signs"
+},
+{
+"old": "Tape an 8.5\"×11\" wall placard in the mechanical room, or a 4\"×6\" sticker on the van dash, walk-in cooler or utility closet door.",
+"new": "Tape a letter-size (8.5\"×11\") sign on the wall of the mechanical room, or a small 4\"×6\" sticker on a van dashboard, walk-in cooler or closet door."
+},
+{
+"old": "Technicians tap Pass, Fail or N/A on any phone. Every Fail opens a corrective-action note with Minor, Urgent or Critical severity.",
+"new": "Staff tap Pass, Fail or N/A on any phone. Every Fail asks for a short note on the fix and how serious it is: Minor, Urgent or Critical."
+},
+{
+"old": "Signed logs land in a searchable archive, and failed items compile into a repair ticket for Slack, SMS or email.",
+"new": "Signed records are saved in a searchable history, and failed items are gathered into one repair ticket you can send by Slack, text message or email."
+},
+{
+"old": "Everything a recurring inspection program needs",
+"new": "Everything you need for regular inspections"
+},
+{
+"old": "Built for the people who own the boiler room, the walk-in, the fleet yard and the turnover schedule.",
+"new": "Made for the people in charge of the boiler room, the walk-in cooler, the vehicle fleet and room turnovers."
+},
+{
+"old": "60fps Pass / Fail / N/A runner",
+"new": "Fast Pass / Fail / N/A buttons"
+},
+{
+"old": "Large, thumb-sized buttons with instant color feedback and a live readiness score, completion ring and Pass, Fail and Flagged counts.",
+"new": "Big, thumb-sized buttons that change color right away, plus a live score, a progress ring and counts of Pass, Fail and Flagged items."
+},
+{
+"old": "A Fail tap expands an issue note with Minor, Urgent or Critical severity, and sign-off is blocked until every Fail has one.",
+"new": "Tapping Fail opens a note box with Minor, Urgent or Critical. The inspection can’t be signed until every Fail has a note."
+},
+{
+"old": "Spec readings that grade themselves",
+"new": "Readings that check themselves"
+},
+{
+"old": "Set a min and max on numeric checkpoints. Cooler temps, tire PSI and sanitizer ppm auto-pass or auto-fail as they are typed.",
+"new": "Set a lowest and highest allowed number. Cooler temperatures, tire pressure (PSI) and sanitizer strength (ppm) pass or fail automatically as you type them."
+},
+{
+"old": "Scan-to-inspect QR placards",
+"new": "Scan-to-start QR code signs"
+},
+{
+"old": "Print-ready 8.5\"×11\" wall placards and 4\"×6\" stickers with the full checklist packed into the QR code. No server or login needed.",
+"new": "Ready-to-print letter-size (8.5\"×11\") wall signs and 4\"×6\" stickers. The whole checklist is stored inside the QR code, so no server or sign-in is needed."
+},
+{
+"old": "Every inspection exports as a branded PDF with readings, corrective actions, severity, timestamp and the inspector’s typed signature.",
+"new": "Every inspection saves as a PDF with your logo, the readings, the fixes and how serious they were, the date and time, and the inspector’s typed signature."
+},
+{
+"old": "One click compiles every Fail into a dispatch-ready work order, sorted by severity, with copy, print and PDF options.",
+"new": "One click gathers every Fail into a repair to-do list (work order), most serious first, ready to copy, print or save as a PDF."
+},
+{
+"old": "Searchable signed archive",
+"new": "Searchable history of signed inspections"
+},
+{
+"old": "Filter completed inspections by facility, result or keyword, re-open any log, and export audit history to CSV.",
+"new": "Find past inspections by place, result or keyword, open any of them again, and download the full history as a spreadsheet (CSV)."
+},
+{
+"old": "CSV import & JSON backups",
+"new": "Spreadsheet import & backup files"
+},
+{
+"old": "Upload whole SOP binders in seconds and keep full JSON backups of every checklist and log you own.",
+"new": "Bring in a whole binder of procedures from a spreadsheet in seconds, and keep full backup files (JSON) of every checklist and record."
+},
+{
+"old": "Local-first privacy",
+"new": "Private: saved on your device"
+},
+{
+"old": "Inspection records are processed and stored in your browser. Nothing is uploaded to our servers.",
+"new": "Inspection records are created and saved in your web browser on this device. Nothing is uploaded to our servers."
+},
+{
+"old": "Start from a proven industry template",
+"new": "Start from a ready-made industry checklist"
+},
+{
+"old": "Each template ships with sections, guidance specs and critical safety flags. Load it in one click, then edit anything.",
+"new": "Each one comes with sections, notes on what to check, correct values and critical safety flags. Load it in one click, then change anything."
+},
+{
+"old": "Simple, transparent B2B pricing",
+"new": "Simple, clear pricing for businesses"
+},
+{
+"old": "Start free with one recurring checklist. Upgrade when you need unlimited checklists, QR station placards and an audit-ready archive.",
+"new": "Start free with one checklist. Upgrade when you need unlimited checklists, QR code signs and a full history ready for inspections and audits."
+},
+{
+"old": "Put your first QR inspection station on the wall today",
+"new": "Put your first QR checklist on the wall today"
+},
+{
+"old": "Load a template, print the placard and run tomorrow’s opening check from a phone. Free forever for one checklist.",
+"new": "Load a ready-made checklist, print the QR sign, and do tomorrow’s opening check from a phone. Free forever for one checklist."
+},
+{
+"old": "Four complete SOP inspection templates with guidance specs and critical safety flags. Load one into the studio in one click, then edit anything.",
+"new": "Four complete, ready-made inspection checklists with notes on what to check, correct values and critical safety flags. Load one into the builder in one click, then change anything."
+},
+{
+"old": "Saved in this browser. Starter keeps 1 checklist; Pro is unlimited; Multi-Site groups by facility or vehicle.",
+"new": "Saved in this browser. The free Starter plan keeps 1 checklist, Pro keeps unlimited checklists, and Multi-Site groups them by place or vehicle."
+},
+{
+"old": "Print scan-to-inspect placards for every machine, van and utility closet, and keep a searchable archive of every signed-off inspection in this browser.",
+"new": "Print QR code signs for every machine, van and closet, and keep a searchable history of every signed inspection in this browser."
+},
+{
+"old": "QR Inspection Placard Generator",
+"new": "QR Code Sign Maker"
+},
+{
+"old": "Set this to wherever you host EverProsperous Checklists. The full checklist is packed into the link, so no server is needed.",
+"new": "Enter the web address where EverProsperous Checklists opens for your staff. The whole checklist is stored in the link, so no server is needed."
+},
+{
+"old": "Download this app as one HTML file to put on your own website, intranet or any static host.",
+"new": "Download this app as a single file to put on your own website or company network."
+},
+{
+"old": "Recurring schedule & compliance status",
+"new": "Schedule: what’s done and what’s due"
+},
+{
+"old": "Every checklist and facility you run, with its last signed inspection and next due date.",
+"new": "Every checklist and place you look after, with the last signed inspection and the next due date."
+},
+{
+"old": "Completed Inspection Archive",
+"new": "History of Completed Inspections"
+},
+{
+"old": "Compare plans feature by feature",
+"new": "Compare plans side by side"
+},
+{
+"old": "Recurring maintenance and inspection checklists that run in the browser. Records stay on your device.",
+"new": "Maintenance and safety checklists that work in your web browser. Your records stay on your device."
+}
+]

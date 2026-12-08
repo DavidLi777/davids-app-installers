@@ -1,7 +1,7 @@
 /* EverProsperous · any screen, any orientation (same fit layer as the David's Application Store sites) */
 (function(){
   if (window.KIT_FIT) return;
-  var st=document.createElement('style');st.id='ep-fit-css';st.textContent="html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,video{max-width:100%}.ux-ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}.ux-ov>*{max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px);overflow:auto;overscroll-behavior:contain}@media (max-width:480px){.btn,.ux-b{white-space:normal;height:auto;text-align:center}}@media (min-width:2200px) and (min-height:1100px){body{zoom:1.2}}@media (min-width:3000px) and (min-height:1500px){body{zoom:1.5}}@media (min-width:3800px) and (min-height:2000px){body{zoom:1.8}}";document.head.appendChild(st);
+  var st=document.createElement('style');st.id='ep-fit-css';st.textContent="html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,video{max-width:100%}.ux-site-a,.ux-site a,a[href*=\"davidsapplicationstore\"]{overflow-wrap:anywhere;word-break:break-word;min-width:0}.ux-site,.ux-site>*{min-width:0}.ux-ov{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}.ux-ov>*{max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px);overflow:auto;overscroll-behavior:contain}@media (max-width:480px){.btn,.ux-b{white-space:normal;height:auto;text-align:center}}@media (min-width:2200px) and (min-height:1100px){body{zoom:1.2}}@media (min-width:3000px) and (min-height:1500px){body{zoom:1.5}}@media (min-width:3800px) and (min-height:2000px){body{zoom:1.8}}";document.head.appendChild(st);
   // ---- fit every screen: phones, tablets, desktops, TVs; portrait and landscape ----
   (function fit() {
     // One permissive viewport: full width, safe areas, pinch-zoom allowed, keyboard resizes content.
@@ -34,6 +34,15 @@
     function guard() {
       if (busy) return; busy = true;
       try {
+        // Tables wider than the screen scroll inside their own box instead of widening the page.
+        var VW = document.documentElement.clientWidth || window.innerWidth;
+        var tbs = document.getElementsByTagName("table");
+        for (var ti = 0; ti < tbs.length; ti++) {
+          var tb = tbs[ti], tr = tb.getBoundingClientRect();
+          if (tr.width > 0 && tr.right > VW + 1 && !tb.hasAttribute("data-ep-scroll")) {
+            tb.setAttribute("data-ep-scroll", ""); tb.style.display = "block"; tb.style.maxWidth = "100%"; tb.style.overflowX = "auto"; tb.style.webkitOverflowScrolling = "touch";
+          }
+        }
         var W = document.documentElement.clientWidth || window.innerWidth, H = window.innerHeight, M = 8;
         var all = [], walk = function (n, d) { for (var c = n.firstElementChild; c; c = c.nextElementSibling) { if (/^(SCRIPT|STYLE|LINK|META|SVG|CANVAS|VIDEO|svg)$/.test(c.tagName)) continue; all.push(c); if (d < 4 && all.length < 1500) walk(c, d + 1); } };
         if (document.body) walk(document.body, 1);

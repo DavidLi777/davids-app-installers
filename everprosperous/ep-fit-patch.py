@@ -11,9 +11,10 @@ if tags:
     for t in tags[1:]: s = s.replace(t, "", 1)
 else:
     s = re.sub(r"<head[^>]*>", lambda m: m.group(0) + "\n" + vp, s, count=1)
+s = s.replace("/ep-fit.js?v=1", "/ep-fit.js?v=2")
 if "/ep-fit.js" not in s:
     i = s.rfind("</body>")
     if i < 0: sys.exit("no </body>")
-    s = s[:i] + '<script src="/ep-fit.js?v=1" defer></script>\n' + s[i:]
+    s = s[:i] + '<script src="/ep-fit.js?v=2" defer></script>\n' + s[i:]
 open(p, "w").write(s)
 print("fit ok, viewport tags:", len(re.findall(r'<meta name="viewport"', s)))

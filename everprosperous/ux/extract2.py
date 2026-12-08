@@ -25,6 +25,16 @@ def keep(t):
     n = len(t.split())
     return (n >= 8 and grade(t) >= 9.5) or (n >= 3 and JARGON.search(t))
 out, seen = [], set()
+import urllib.request
+try:
+    SLUG = re.search(r'"slug": "([a-z-]+)"', open("src/lib/ep-stripe.server.js").read()).group(1)
+    SHA = sys.argv[2] if len(sys.argv) > 2 else "main"
+    for d in ("copy", "copy2"):
+        try:
+            for e in json.load(urllib.request.urlopen(f"https://raw.githubusercontent.com/DavidLi777/davids-app-installers/{SHA}/everprosperous/ux/{d}/{SLUG}.json", timeout=15)):
+                seen.add(re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", e.get("new", "")))).strip())
+        except Exception: pass
+except Exception: pass
 for m in re.finditer(r"<(h1|h2|h3|h4|p|li|dd|summary|figcaption|td)\b[^>]*>([\s\S]*?)</\1>", nos):
     inner = m.group(2).strip()
     if not inner or "<div" in inner or "<p" in inner or "<ul" in inner or "<li" in inner or "<input" in inner or "<button" in inner or "<select" in inner: continue

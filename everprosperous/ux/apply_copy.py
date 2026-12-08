@@ -34,13 +34,14 @@ for e in pairs:
     else: miss += 1; print("MISS:", old[:70])
 out = "".join(parts)
 if cfgs:
-    mm = re.search(r'(<script id="ux-cfg">window.UX_CFG=)(\{[\s\S]*?\})(;?\s*</script>)', out)
-    if mm:
-        c, end = json.JSONDecoder().raw_decode(mm.group(2))
+    k = out.find('<script id="ux-cfg">window.UX_CFG=')
+    if k >= 0:
+        st = k + len('<script id="ux-cfg">window.UX_CFG=')
+        c, end = json.JSONDecoder().raw_decode(out, st)
         for e in cfgs:
             if e["cfg"] in c: c[e["cfg"]] = e["new"]; done += 1
             else: miss += 1; print("MISS cfg:", e["cfg"])
-        out = out[:mm.start(2)] + json.dumps(c, ensure_ascii=False) + mm.group(2)[end:] + out[mm.end(2):]
+        out = out[:st] + json.dumps(c, ensure_ascii=False) + out[end:]
     else: print("no ux-cfg script"); miss += len(cfgs)
 open(p, "w", encoding="utf-8").write(out)
 print(f"applied {done}, missed {miss}")

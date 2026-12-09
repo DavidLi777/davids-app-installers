@@ -17,7 +17,7 @@ if [ "$APPID" = "6b163d9dafd7a72c06dfd0d2" ]; then
   get hub/src/routes/api/ep-aff.js src/routes/api/ep-aff.js
   get hub/src/routes/api/ep-aff-webhook.js src/routes/api/ep-aff-webhook.js
   get hub/public/ep-command.html public/ep-command.html
-  for e in EpAffiliate EpAffCommission EpAffPayout EpAffContent; do get hub/base44/entities/$e.jsonc base44/entities/$e.jsonc; done
+  for e in EpAffiliate EpAffCommission EpAffPayout EpAffContent EpAffBinding; do get hub/base44/entities/$e.jsonc base44/entities/$e.jsonc; done
 else
   get src/lib/ep-aff-hub.stub.js src/lib/ep-aff-hub.server.js
 fi

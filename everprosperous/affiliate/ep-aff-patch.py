@@ -31,6 +31,31 @@ if MARK not in s:
 else:
     print("checkout already patched")
 
+# EP-AFF-VIP: account lock-in + automatic VIP audience promo code (two-tier program).
+VIP = "EP-AFF-VIP"
+s = open(p).read()
+if VIP not in s:
+    s = must(s, 'import { refForCheckout } from "@/lib/ep-aff.server";', 'import { refForCheckout, refInfoForCheckout } from "@/lib/ep-aff.server";', "vip import")
+    s = must(s, '    const affCode = it.donation ? "" : await refForCheckout(body.ref, user.email, context);\n',
+      '    const affInfo = it.donation ? { code: "" } : await refInfoForCheckout(body.ref, user.email, context);\n'
+      '    const affCode = affInfo.code || "";\n', "vip ref")
+    s = must(s, '    if (await taxOn()) params["automatic_tax[enabled]"] = "true";\n',
+      f'    // {VIP}: VIP Top Influencer audience discount — applied automatically, so the buyer types nothing.\n'
+      '    if (affCode) {\n'
+      '      const extra = { ep_attribution: affInfo.via || "link", ep_tier: affInfo.tier || "", ep_promo_code: affInfo.promo_id ? affInfo.promo_code || "" : "" };\n'
+      '      for (const [k, v] of Object.entries(extra)) { params[`metadata[${k}]`] = v; if (it.mode === "subscription") params[`subscription_data[metadata][${k}]`] = v; else params[`payment_intent_data[metadata][${k}]`] = v; }\n'
+      '      if (affInfo.promo_id) { delete params.allow_promotion_codes; params["discounts[0][promotion_code]"] = affInfo.promo_id; }\n'
+      '    }\n'
+      '    if (await taxOn()) params["automatic_tax[enabled]"] = "true";\n', "vip discount")
+    s = must(s, '    const r = await stripe("/checkout/sessions", { method: "POST", params, idem: crypto.randomUUID() });\n',
+      '    let r = await stripe("/checkout/sessions", { method: "POST", params, idem: crypto.randomUUID() });\n'
+      '    if ((!r.ok || !r.j.url) && params["discounts[0][promotion_code]"]) { console.error("[ep-aff] VIP promo rejected, retrying without it", r.j?.error?.message); delete params["discounts[0][promotion_code]"]; params.allow_promotion_codes = "true"; affInfo.promo_id = ""; r = await stripe("/checkout/sessions", { method: "POST", params, idem: crypto.randomUUID() }); }\n', "vip retry")
+    s = must(s, '    return json({ url: r.j.url });\n', '    return json({ url: r.j.url, ...(affCode && affInfo.promo_id ? { vip_discount: { code: affInfo.promo_code, percent: affInfo.promo_pct || 0 } } : {}) });\n', "vip reply")
+    open(p, "w").write(s)
+    print("VIP checkout patched")
+else:
+    print("VIP checkout already patched")
+
 p = "public/index.html"
 s = open(p).read()
 TAG = '<script src="/ep-aff.js" defer></script><!-- EP-AFF -->'

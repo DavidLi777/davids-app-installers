@@ -79,6 +79,15 @@
     },
     "synced_at": {
       "type": "string"
+    },
+    "sub_status": {
+      "type": "string"
+    },
+    "promo_code": {
+      "type": "string"
+    },
+    "attribution": {
+      "type": "string"
     }
   },
   "required": [

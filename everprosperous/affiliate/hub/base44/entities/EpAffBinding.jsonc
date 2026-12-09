@@ -1,0 +1,44 @@
+{
+  "name": "EpAffBinding",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "bound_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "email",
+    "code"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

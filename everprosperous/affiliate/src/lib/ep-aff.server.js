@@ -50,6 +50,20 @@ export async function refForCheckout(ref, buyerEmail, context = null) {
   }
 }
 
+// Checkout: which partner gets this sale (newest link first, then the buyer's account), and does
+// that partner have a VIP audience promo code to apply automatically? Never the buyer's own code.
+export async function refInfoForCheckout(ref, buyerEmail, context = null) {
+  const code = cleanRef(ref);
+  const email = String(buyerEmail || "").toLowerCase();
+  try {
+    const r = await hubCall({ action: "resolve_ref", code, email, site: EP.slug, ...(isHub() ? {} : {}) }, 4000, context);
+    return r && r.code ? { code: r.code, via: r.via || "link", tier: r.tier || "standard", promo_id: r.promo_id || "", promo_code: r.promo_code || "", promo_pct: r.promo_pct || 0 } : { code: "" };
+  } catch (e) {
+    // Hub unreachable: keep the browser's tag (the hub re-checks self-referrals when it books), no discount.
+    return { code, via: "link", tier: "", promo_id: "", promo_code: "" };
+  }
+}
+
 const siteInfo = () => ({ slug: EP.slug, name: EP.name, appId: EP.appId, url: EP.canonical });
 const ipOf = (request) => request.headers.get("cf-connecting-ip") || (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "";
 
@@ -59,10 +73,10 @@ export async function handlePartner(request, context) {
   try {
     const body = await request.json().catch(() => ({}));
     const action = String(body.action || "");
-    const PUBLIC = ["content", "check_ref", "site_status"];
-    const PARTNER = ["me", "sign", "tax", "payout_settings"];
+    const PUBLIC = ["content", "check_ref", "site_status", "invite_info"];
+    const PARTNER = ["me", "sign", "tax", "payout_settings", "bind", "vip_token", "vip_apply"];
     if (!PUBLIC.includes(action) && !PARTNER.includes(action)) return json({ error: "Unknown action" }, 400);
-    delete body.__secret;
+    delete body.__secret; delete body.__internal;
     const user = await whoIs(context);
     if (!PUBLIC.includes(action) && !user) return json({ error: "Please sign in to your account first.", signIn: true }, 401);
     const as = user ? { id: String(user.id), email: String(user.email || "").toLowerCase(), name: String(user.full_name || ""), admin: user.role === "admin" } : null;

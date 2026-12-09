@@ -82,6 +82,72 @@
     },
     "notes": {
       "type": "string"
+    },
+    "tier": {
+      "type": "string"
+    },
+    "vip_status": {
+      "type": "string"
+    },
+    "vip_track": {
+      "type": "string"
+    },
+    "vip_token": {
+      "type": "string"
+    },
+    "vip_platform": {
+      "type": "string"
+    },
+    "vip_profile_url": {
+      "type": "string"
+    },
+    "vip_method": {
+      "type": "string"
+    },
+    "vip_proof_url": {
+      "type": "string"
+    },
+    "vip_samples": {
+      "type": "string"
+    },
+    "vip_commitment": {
+      "type": "string"
+    },
+    "vip_audience": {
+      "type": "string"
+    },
+    "vip_applied_at": {
+      "type": "string"
+    },
+    "vip_decided_at": {
+      "type": "string"
+    },
+    "vip_note": {
+      "type": "string"
+    },
+    "vip_promo_id": {
+      "type": "string"
+    },
+    "vip_promo_code": {
+      "type": "string"
+    },
+    "invite_token": {
+      "type": "string"
+    },
+    "invited_at": {
+      "type": "string"
+    },
+    "invite_used_at": {
+      "type": "string"
+    },
+    "vip_promo_pct": {
+      "type": "number"
+    },
+    "active_referrals": {
+      "type": "number"
+    },
+    "adult_confirmed": {
+      "type": "boolean"
     }
   },
   "required": [

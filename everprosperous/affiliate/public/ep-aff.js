@@ -1,6 +1,8 @@
 /* EverProsperous Partner Program — runs on all 16 EverProsperous sites.
    • 60-day referral capture from ?ref= / ?via= (localStorage + first-party cookie, last click wins)
    • self-referral blocking, referral pass-through on links between EverProsperous sites
+   • account lock-in (a signed-in visitor is linked to the newest partner link they used)
+   • VIP Top Influencer audience discount badge (the code is applied automatically at checkout)
    • referral code sent with Web (Stripe) checkout — the server adds it to Stripe metadata
    • Partner Program entry points, Developer Console “Sync to Hub” bar, ?hub_cmd developer links */
 (function () {
@@ -39,6 +41,23 @@
     return clean(rec.code);
   }
 
+  /* ---------- VIP audience discount (remembered with the referral) ---------- */
+  var VKEY = "ep_ref_vip";
+  function vipFor(code) { try { var v = JSON.parse(localStorage.getItem(VKEY) || "null"); return v && v.code === code && v.promo ? v : null; } catch (e) { return null; } }
+  function setVip(code, vip) { try { if (vip && vip.promo_code) localStorage.setItem(VKEY, JSON.stringify({ code: code, promo: vip.promo_code, pct: vip.percent || 0 })); else localStorage.removeItem(VKEY); } catch (e) {} }
+  function vipBar() {
+    var c = current(), v = c && vipFor(c);
+    var old = document.getElementById("epaff-vip");
+    if (!v) { if (old) old.remove(); return; }
+    if (old || sessionStorage.getItem("epaff_vip_x") === c) return;
+    var b = document.createElement("div"); b.id = "epaff-vip"; b.setAttribute("role", "status");
+    b.style.cssText = "position:relative;z-index:50;background:#EFF6FF;border-bottom:1px solid #BFDBFE;color:#1E3A8A;text-align:center;padding:8px 40px 8px 12px;font:500 13.5px/1.45 Inter,system-ui,sans-serif";
+    b.innerHTML = '<b style="font-weight:700">✓ VIP Partner Discount Applied</b> — <span></span> <button type="button" aria-label="Hide" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#1E3A8A;font-size:18px;cursor:pointer;line-height:1">×</button>';
+    b.querySelector("span").textContent = (v.pct ? v.pct + "% off" : "Your discount") + " with code " + v.promo + ". It’s added for you automatically at checkout — nothing to type.";
+    b.querySelector("button").onclick = function () { sessionStorage.setItem("epaff_vip_x", c); b.remove(); };
+    document.body.insertBefore(b, document.body.firstChild);
+  }
+
   /* ---------- capture ?ref= / ?via= (last click wins) ---------- */
   var q = new URLSearchParams(location.search);
   var incoming = clean(q.get("ref") || q.get("via"));
@@ -46,9 +65,18 @@
     save(incoming);
     // Validate with the hub: unknown codes are dropped; a signed-in partner using their own link is blocked.
     api("ep-partner", { action: "check_ref", code: incoming }).then(function (r) {
-      if (r && r.valid === false) { if (current() === incoming) drop(); }
-      else if (r && r.self) { if (current() === incoming) drop(); toast("That is your own partner link — purchases on your own account don’t earn commission."); }
+      if (r && r.valid === false) { if (current() === incoming) { drop(); setVip(incoming, null); } }
+      else if (r && r.self) { if (current() === incoming) drop(); setVip(incoming, null); toast("That is your own partner link — purchases on your own account don’t earn commission."); }
+      else if (r && r.valid) { setVip(incoming, r.vip); if (document.body) vipBar(); bind(true); }
     }).catch(function () {});
+  }
+
+  /* ---------- account lock-in: link a signed-in visitor to the newest partner link ---------- */
+  function bind(force) {
+    var c = current(); if (!c || !tok()) return;
+    var flag = "ep_ref_bound", day = new Date().toISOString().slice(0, 10);
+    try { if (!force && localStorage.getItem(flag) === c + "|" + day) return; } catch (e) {}
+    api("ep-partner", { action: "bind", code: c }).then(function (r) { if (r && r.__status === 200) { try { localStorage.setItem(flag, c + "|" + day); } catch (e) {} } }).catch(function () {});
   }
 
   /* ---------- send the code with Web (Stripe) checkout ---------- */
@@ -59,6 +87,10 @@
       if (url && /\/api\/ep-checkout(\?|$)/.test(url) && init && typeof init.body === "string") {
         var ref = current();
         if (ref) { var b = JSON.parse(init.body); if (b && typeof b === "object" && !b.ref) { b.ref = ref; init = Object.assign({}, init, { body: JSON.stringify(b) }); } }
+        return _fetch.apply(this, [input, init]).then(function (res) {
+          try { res.clone().json().then(function (j) { if (j && j.vip_discount && j.vip_discount.code) toast("VIP Partner Discount Applied: " + (j.vip_discount.percent ? j.vip_discount.percent + "% off with " : "") + j.vip_discount.code + " — opening secure checkout…", 2600); }).catch(function () {}); } catch (e) {}
+          return res;
+        });
       }
     } catch (e) {}
     return _fetch.apply(this, [input, init]);
@@ -82,8 +114,12 @@
     d.className = "epaff-join";
     d.style.cssText = "border:1px solid #E5E7EB;border-radius:12px;padding:16px;margin-top:14px;background:#FFFFFF;color:#0F172A;font:14px/1.5 Inter,system-ui,sans-serif;display:grid;gap:10px";
     d.innerHTML = '<b style="font-size:16px">Join the EverProsperous Partner Program</b>' +
-      '<span style="color:#475569">Recommend our tools and earn <b>30% of every payment</b> from the customers you send us. Sign up online in about 2 minutes, get your own link, and see your sales and earnings in your dashboard. We pay monthly once you have $50 or more (each sale first waits 30 days in case of a refund).</span>' +
+      '<span style="color:#475569">Recommend our tools and earn <b>25% of every payment</b> from the customers you send us — for as long as they keep paying. Sign up online in about 2 minutes, get your own link, and see your sales and earnings in your dashboard. We pay monthly once you have $50 or more (each sale first waits 30 days in case of a refund). Earnings are based on what the customer actually paid on our website, after discounts and refunds and not counting sales tax.</span>' +
+      '<div style="border:1px solid #BFDBFE;background:#EFF6FF;border-radius:10px;padding:12px 14px;display:grid;gap:6px"><b style="color:#1D4ED8">VIP Top Influencer Tier — 30% recurring</b>' +
+      '<span style="color:#1E3A8A;font-size:13.5px"><b>Way A — apply now:</b> 10,000+ followers in business, finance, real estate, e-commerce, law or software; or 5,000+ followers / 2,500+ newsletter readers who are restaurants, salons, bookkeepers or web/POS agencies; or 50,000+ engaged followers plus one full product walkthrough. <b>Way B — automatic:</b> reach 20 active paying customers and you move up to 30% on your own.</span>' +
+      '<span style="color:#1E3A8A;font-size:13.5px">VIP partners can also get a discount code for their audience (applied automatically through their link). We check your channel live — a short token in your bio, a DM from your account, or an email from your own domain. We never accept screenshots or ID cards.</span></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="' + PORTAL + '" style="background:#2563EB;color:#fff;border-radius:9px;padding:10px 16px;font-weight:600;text-decoration:none">Join for free / Open my Partner Portal →</a>' +
+      '<a href="' + PORTAL + '#vip" style="border:1px solid #BFDBFE;color:#1D4ED8;border-radius:9px;padding:10px 16px;font-weight:600;text-decoration:none">Apply for VIP (30%)</a>' +
       '<a href="' + PORTAL + '#kit" style="border:1px solid #E5E7EB;color:#0F172A;border-radius:9px;padding:10px 16px;font-weight:600;text-decoration:none">Training &amp; promo kit</a></div>';
     return d;
   }
@@ -200,7 +236,8 @@
 
   function boot() {
     var m = sessionStorage.getItem("epaff_cmd_msg"); if (m) { sessionStorage.removeItem("epaff_cmd_msg"); setTimeout(function () { toast(m); }, 600); }
-    runHubCmd(); maintenance();
+    runHubCmd(); maintenance(); vipBar(); bind(false);
+    setTimeout(function () { bind(false); }, 4000);
     var pend = false;
     var run = function () { try { enhancePartnerModals(); } catch (e) {} try { enhanceConsole(); } catch (e) {} };
     var mo = new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; run(); }, 60); });
@@ -209,5 +246,5 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
-  window.EPAFF = { ref: current, clear: drop, portal: PORTAL, hub: HUB, toast: toast };
+  window.EPAFF = { ref: current, clear: drop, portal: PORTAL, hub: HUB, toast: toast, vip: function () { var c = current(); return c ? vipFor(c) : null; } };
 })();

@@ -171,11 +171,35 @@
     });
   }
 
+
+  /* ---------- 6. old built-in checkout → the real (Stripe) checkout ---------- */
+  // The original page design had its own checkout window (Lemon Squeezy / Paddle) that was never connected.
+  // Whenever any button opens it, close it and open the site's working secure checkout for the same plan.
+  var bridging = false;
+  function legacyCheckout() {
+    if (bridging) return;
+    var hit = $$("button,label,span").find(function (e) { var t = e.textContent.trim(); return (t === "Lemon Squeezy" || t === "Paddle") && e.offsetParent !== null && !e.closest(".epux-panel"); });
+    if (!hit) return;
+    var dlg = hit.closest(".modal,.md,.mdl,.overlay,[role=dialog],dialog,.sheet") || hit.parentNode;
+    var C = window.UX_CFG || {}, P = C.plans || {};
+    var txt = (($$(".on,.sel,.active,[aria-pressed=true],[aria-checked=true],input:checked", dlg).map(function (e) { return e.closest("label,button,div") || e; }).map(function (e) { return e.textContent; }).join(" ")) + " " + (dlg.querySelector("h2,h3") || {}).textContent).toLowerCase();
+    var plan = P.business && P.business.name && txt.indexOf(String(P.business.name).toLowerCase()) >= 0 ? "business" : (P.pro ? "pro" : "business");
+    bridging = true;
+    var x = dlg.querySelector("[data-close],[aria-label='Close'],[aria-label='close'],.close,.x,.m-h .btn.icon");
+    try { if (x) x.click(); else document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); } catch (e) {}
+    if (dlg.tagName === "DIALOG" && dlg.open) try { dlg.close(); } catch (e) {}
+    setTimeout(function () {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-checkout", plan); b.style.display = "none";
+      (document.querySelector("main") || document.body).appendChild(b); b.click(); b.remove();
+      setTimeout(function () { bridging = false; }, 800);
+    }, 120);
+  }
+
   function run() { try { moreMenu(); } catch (e) {} try { scrollers(); } catch (e) {} try { howItWorks(); } catch (e) {} try { promo(); } catch (e) {} try { glossary(document.body); } catch (e) {} }
   function boot() {
     run(); setTimeout(run, 800); setTimeout(run, 2500);
     var pend = false;
-    new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; try { moreMenu(); } catch (e) {} }, 80); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function () { if (pend) return; pend = true; setTimeout(function () { pend = false; try { moreMenu(); } catch (e) {} try { legacyCheckout(); } catch (e) {} }, 80); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "open", "hidden", "style"] });
     window.addEventListener("resize", function () { try { scrollers(); } catch (e) {} });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

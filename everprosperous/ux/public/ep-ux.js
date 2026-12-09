@@ -39,7 +39,7 @@
 
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  function key(combo) { var k = combo.split("+").pop(); document.dispatchEvent(new KeyboardEvent("keydown", { key: k, code: "Key" + k.toUpperCase(), ctrlKey: true, altKey: true, bubbles: true })); }
+  function key(combo) { var k = combo.split("+").pop(); (document.body || document.documentElement).dispatchEvent(new KeyboardEvent("keydown", { key: k, code: "Key" + k.toUpperCase(), ctrlKey: true, altKey: true, bubbles: true })); }
 
   /* ---------- 1. Top bar “More” menu ---------- */
   var MOVE = { share: "Share this site", gift: "Give a gift membership", settings: "Settings", dev: "Developer" };

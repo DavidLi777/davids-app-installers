@@ -1,58 +1,58 @@
 [
-{
-"raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Up to 2 saved vault clients and 2 items",
-"new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Save up to 2 clients and 2 items"
-},
-{
-"raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Includes subtle “Formatted free with EverProsperous Invoices” footer badge",
-"new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Shows a small “Formatted free with EverProsperous Invoices” badge at the bottom"
-},
-{
-"raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Save up to 25 clients &amp; 25 services in your vault",
-"new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Save up to 25 clients &amp; 25 services"
-},
-{
-"raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>1-click Estimate → Invoice conversion",
-"new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Turn an estimate into an invoice in one click"
-},
-{
-"raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>JSON portfolio backups",
-"new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Full backup files (JSON) of all your work"
-},
-{
-"raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Up to 10 team seats, Paid / Overdue / Deposit stamps &amp; multi-currency presets",
-"new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Up to 10 team members, “Paid / Overdue / Deposit” stamps &amp; ready-made settings for other currencies"
-},
-{
-"old": "Does this calculate taxes automatically for my state/country?",
-"new": "Does it work out the right tax rate for my state or country?"
-},
-{
-"old": "Clear this site’s data in your browser settings, or use “Start a blank document” and delete vault entries. Export a backup first if you want to keep anything.",
-"new": "Clear this site’s data in your browser settings, or click “Start a blank document” and delete your saved clients and items. Download a backup first if you want to keep anything."
-},
-{
-"old": "EverProsperous Invoices formats documents and performs arithmetic on numbers you enter. It does not determine which taxes apply, look up tax rates, validate tax IDs, assign legally compliant invoice numbers, or confirm that your documents meet invoicing rules (such as VAT/GST invoice requirements, contractor licensing disclosures or e-invoicing mandates).",
-"new": "EverProsperous Invoices lays out your documents and adds up the numbers you enter. It does not decide which taxes apply, look up tax rates, check tax ID numbers, give you legally required invoice numbers, or confirm that your documents follow invoicing rules (such as VAT/GST rules, contractor license details or e-invoicing laws)."
-},
-{
-"old": "Insert from Vault",
-"new": "Add from saved clients & items"
-},
-{
-"raw": "Independent professionals who advise small businesses earn <b>30% of every monthly payment</b>, for as long as the business they referred stays subscribed. Your clients get a cleaner way to bill; you get recurring income.",
-"new": "People who advise small businesses earn <b>30% of every monthly payment</b> from each business they refer, for as long as it stays subscribed. Your clients get an easier way to bill; you get income every month."
-},
-{
-"old": "Demo link — payouts are tracked once your affiliate account is connected through Lemon Squeezy or Paddle.",
-"new": "Earnings are tracked automatically in your Partner Portal."
-},
-{
-"cfg": "about.mission",
-"new": "to help small businesses send correct, professional invoices and estimates without complicated accounting software."
-},
-{
-"cfg": "about.disclaimer",
-"new": "EverProsperous Invoices helps you prepare invoices and estimates. It is not accounting, tax or legal advice — check tax rates and amounts with a qualified professional."
-}
+ {
+  "raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Up to 2 saved vault clients and 2 items",
+  "new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Save up to 2 clients and 2 items"
+ },
+ {
+  "raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Includes subtle “Formatted free with EverProsperous Invoices” footer badge",
+  "new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Shows a small “Formatted free with EverProsperous Invoices” badge at the bottom"
+ },
+ {
+  "raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Save up to 25 clients &amp; 25 services in your vault",
+  "new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Save up to 25 clients &amp; 25 services"
+ },
+ {
+  "raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>1-click Estimate → Invoice conversion",
+  "new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Turn an estimate into an invoice in one click"
+ },
+ {
+  "raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>JSON portfolio backups",
+  "new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Full backup files (JSON) of all your work"
+ },
+ {
+  "raw": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Up to 10 team seats, Paid / Overdue / Deposit stamps &amp; multi-currency presets",
+  "new": "<svg class=\"ic\"><use href=\"#i-check\"/></svg>Up to 10 team members, “Paid / Overdue / Deposit” stamps &amp; ready-made settings for other currencies"
+ },
+ {
+  "old": "Does this calculate taxes automatically for my state/country?",
+  "new": "Does it work out the right tax rate for my state or country?"
+ },
+ {
+  "old": "Clear this site’s data in your browser settings, or use “Start a blank document” and delete vault entries. Export a backup first if you want to keep anything.",
+  "new": "Clear this site’s data in your browser settings, or click “Start a blank document” and delete your saved clients and items. Download a backup first if you want to keep anything."
+ },
+ {
+  "old": "EverProsperous Invoices formats documents and performs arithmetic on numbers you enter. It does not determine which taxes apply, look up tax rates, validate tax IDs, assign legally compliant invoice numbers, or confirm that your documents meet invoicing rules (such as VAT/GST invoice requirements, contractor licensing disclosures or e-invoicing mandates).",
+  "new": "EverProsperous Invoices lays out your documents and adds up the numbers you enter. It does not decide which taxes apply, look up tax rates, check tax ID numbers, give you legally required invoice numbers, or confirm that your documents follow invoicing rules (such as VAT/GST rules, contractor license details or e-invoicing laws)."
+ },
+ {
+  "old": "Insert from Vault",
+  "new": "Add from saved clients & items"
+ },
+ {
+  "raw": "Independent professionals who advise small businesses earn <b>30% of every monthly payment</b>, for as long as the business they referred stays subscribed. Your clients get a cleaner way to bill; you get recurring income.",
+  "new": "People who advise small businesses earn <b>25% of every monthly payment</b> from each business they refer, for as long as it stays subscribed. Your clients get an easier way to bill; you get income every month."
+ },
+ {
+  "old": "Demo link — payouts are tracked once your affiliate account is connected through Lemon Squeezy or Paddle.",
+  "new": "Earnings are tracked automatically in your Partner Portal."
+ },
+ {
+  "cfg": "about.mission",
+  "new": "to help small businesses send correct, professional invoices and estimates without complicated accounting software."
+ },
+ {
+  "cfg": "about.disclaimer",
+  "new": "EverProsperous Invoices helps you prepare invoices and estimates. It is not accounting, tax or legal advice — check tax rates and amounts with a qualified professional."
+ }
 ]

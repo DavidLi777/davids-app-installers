@@ -1,130 +1,130 @@
 [
-{
-"old": "See who's out, what's next and who's covering — on one live board.",
-"new": "See who’s away, what’s coming up and who’s covering — all on one board."
-},
-{
-"old": "Replace the PTO spreadsheet, the Slack DMs and the guesswork. Log time-off, track remaining balances, catch coverage gaps before they happen and share a read-only board with the whole company.",
-"new": "No more time-off spreadsheets, chat messages and guessing. Record time off, see how many days each person has left, spot days when too few people are in, and share a view-only board with the whole company."
-},
-{
-"old": "Flagged automatically when 2 or more people in the same department are off on overlapping dates.",
-"new": "You’re warned automatically when 2 or more people in the same team are off at the same time."
-},
-{
-"old": "On the Free tier, shared links show this small badge. Pro removes it.",
-"new": "On the free plan, shared links show this small badge. Pro removes it."
-},
-{
-"old": "Team timeline",
-"new": "Team calendar"
-},
-{
-"old": "Drag across a row to log time-off · drag a bar to move it · drag its edges to change dates · click to edit. Every change can be undone.",
-"new": "Drag across a row to add time off · drag a bar to move it · drag its ends to change the dates · click it to edit. You can undo any change."
-},
-{
-"old": "Calculate How Much HR Admin Time & Scheduling Friction a Visual PTO Board Saves",
-"new": "See how much admin time a shared time-off board saves"
-},
-{
-"old": "Based on saving about 25 minutes of back-and-forth per time-off request (spreadsheet updates, manual balance math, coverage checks) at a $50/hour manager rate.",
-"new": "Based on saving about 25 minutes per time-off request (updating spreadsheets, counting days left, checking cover), with a manager’s time valued at $50 an hour."
-},
-{
-"old": "Estimate only. Actual savings depend on your team's processes.",
-"new": "Estimate only. Real savings depend on how your team works."
-},
-{
-"old": "Everything a team lead needs to plan time-off without surprises",
-"new": "Everything a manager needs to plan time off without surprises"
-},
-{
-"old": "Simple, transparent B2B pricing",
-"new": "Simple, clear pricing for businesses"
-},
-{
-"old": "Start free. Upgrade when you need balances, exports and multiple offices.",
-"new": "Start free. Upgrade when you need days-left tracking, downloads and more than one office."
-},
-{
-"old": "Country holiday presets",
-"new": "Public holidays by country"
-},
-{
-"old": "Employee PTO allowance & remaining balance",
-"new": "Days off allowed & days left for each person"
-},
-{
-"old": "Counted in working days (weekends and full-day closures excluded). Deducted types: Vacation / PTO, Sick / Wellness, Parental / Personal. Approved and Scheduled count as used; Pending is shown separately.",
-"new": "Counted in working days (weekends and days the office is closed don’t count). These types use up days: Vacation / PTO, Sick / Wellness, Parental / Personal. Approved and Scheduled days count as used; days waiting for approval are shown separately."
-},
-{
-"old": "Transparent pricing for teams of every size",
-"new": "Clear pricing for teams of every size"
-},
-{
-"old": "Start free. Upgrade when you need balances, exports and multiple offices. All plans keep your data in your browser.",
-"new": "Start free. Upgrade when you need days-left tracking, downloads and more than one office. On every plan your data stays in your browser."
-},
-{
-"old": "Only in your browser's localStorage on this device. EverProsperous Holidays does not upload schedules, PTO balances or employee names to any server. Shareable links carry an encoded, read-only snapshot inside the link itself.",
-"new": "Only in your web browser on this device. EverProsperous Holidays does not upload schedules, days-off balances or staff names to any server. Share links hold a view-only copy inside the link itself."
-},
-{
-"old": "No. It is a visual calendar-planning and local scheduling utility. It does not process payroll, calculate statutory entitlements, or provide legal or HR advice.",
-"new": "No. It is a calendar for planning time off. It does not run payroll, work out legal leave entitlements, or give legal or HR advice."
-},
-{
-"old": "Copy the Shareable Team Dashboard Link and pin it in Slack or Teams. Anyone who opens it gets a read-only board with the countdown, who's out, the 30-day timeline and upcoming holidays. Re-share the link after edits to publish updates.",
-"new": "Copy the “Shareable Team Dashboard Link” and pin it in Slack or Teams. Anyone who opens it sees a view-only board with the countdown, who’s away, the next 30 days and upcoming holidays. After you make changes, share the link again so people see the update."
-},
-{
-"old": "Yes, on Team Pro and above. Download the sample CSV, paste your rows into the same columns, and import. You can export a year-end PTO summary at any time.",
-"new": "Yes, on Team Pro and higher. Download the sample spreadsheet (CSV), paste your rows into the same columns, and import it. You can download a year-end summary of time off at any time."
-},
-{
-"old": "Presets cover national/federal days (with common weekend substitution rules). State, province and regional holidays vary, so review the list and add or remove days for your locations.",
-"new": "The lists cover national public holidays (including the usual rules when a holiday falls on a weekend). State, province and local holidays vary, so check the list and add or remove days for your locations."
-},
-{
-"old": "Your schedules are deleted with it. Export a JSON or CSV backup regularly — we recommend quarterly at minimum.",
-"new": "Your schedules are deleted too. Download a backup file (JSON or CSV) regularly — at least every three months."
-},
-{
-"old": "Yes. Paid plans are billed monthly or annually and can be cancelled any time; your local data stays in your browser.",
-"new": "Yes. Paid plans are billed monthly or yearly and can be cancelled any time; your data stays in your browser."
-},
-{
-"old": "Visual team time-off planning that runs entirely in your browser. Provided as-is; not a payroll processor, HR compliance advisor or legal counsel.",
-"new": "A team time-off calendar that works in your web browser. Provided as-is; it does not run payroll and is not HR or legal advice."
-},
-{
-"old": "Bulk Import / Export",
-"new": "Add or Download Many at Once"
-},
-{
-"old": "Everything is processed locally in this browser. No data touches external servers.",
-"new": "Everything is handled in this browser. No data is sent to outside servers."
-},
-{
-"old": "Columns: Employee Name, Department, Leave Type, Start Date, End Date, Backup Contact, Status. Dates as YYYY-MM-DD or MM/DD/YYYY.",
-"new": "Columns: Employee Name, Department, Leave Type, Start Date, End Date, Backup Contact, Status. Write dates like 2026-12-24 or 12/24/2026."
-},
-{
-"old": "If your browser blocks the download (for example inside an embedded preview), use Copy and paste into a file with the same name.",
-"new": "If your browser blocks the download, use Copy and paste it into a file with the same name."
-},
-{
-"old": "HR & Operations Partner Program — earn 30% recurring",
-"new": "Partner Program for HR & Operations — earn 30% of every payment"
-},
-{
-"old": "Commissions are paid on collected subscription revenue, net of refunds and taxes, subject to the partner agreement. Earnings shown are illustrative.",
-"new": "Partners earn on what customers actually paid for plans, minus refunds and taxes, under the partner agreement. Earnings shown are examples only."
-},
-{
-"cfg": "value",
-"new": "Track team vacations, holidays and days-off balances on one clear board. Free for small teams; paid plans add days-left tracking, spreadsheet import and company-wide views."
-}
+ {
+  "old": "See who's out, what's next and who's covering — on one live board.",
+  "new": "See who’s away, what’s coming up and who’s covering — all on one board."
+ },
+ {
+  "old": "Replace the PTO spreadsheet, the Slack DMs and the guesswork. Log time-off, track remaining balances, catch coverage gaps before they happen and share a read-only board with the whole company.",
+  "new": "No more time-off spreadsheets, chat messages and guessing. Record time off, see how many days each person has left, spot days when too few people are in, and share a view-only board with the whole company."
+ },
+ {
+  "old": "Flagged automatically when 2 or more people in the same department are off on overlapping dates.",
+  "new": "You’re warned automatically when 2 or more people in the same team are off at the same time."
+ },
+ {
+  "old": "On the Free tier, shared links show this small badge. Pro removes it.",
+  "new": "On the free plan, shared links show this small badge. Pro removes it."
+ },
+ {
+  "old": "Team timeline",
+  "new": "Team calendar"
+ },
+ {
+  "old": "Drag across a row to log time-off · drag a bar to move it · drag its edges to change dates · click to edit. Every change can be undone.",
+  "new": "Drag across a row to add time off · drag a bar to move it · drag its ends to change the dates · click it to edit. You can undo any change."
+ },
+ {
+  "old": "Calculate How Much HR Admin Time & Scheduling Friction a Visual PTO Board Saves",
+  "new": "See how much admin time a shared time-off board saves"
+ },
+ {
+  "old": "Based on saving about 25 minutes of back-and-forth per time-off request (spreadsheet updates, manual balance math, coverage checks) at a $50/hour manager rate.",
+  "new": "Based on saving about 25 minutes per time-off request (updating spreadsheets, counting days left, checking cover), with a manager’s time valued at $50 an hour."
+ },
+ {
+  "old": "Estimate only. Actual savings depend on your team's processes.",
+  "new": "Estimate only. Real savings depend on how your team works."
+ },
+ {
+  "old": "Everything a team lead needs to plan time-off without surprises",
+  "new": "Everything a manager needs to plan time off without surprises"
+ },
+ {
+  "old": "Simple, transparent B2B pricing",
+  "new": "Simple, clear pricing for businesses"
+ },
+ {
+  "old": "Start free. Upgrade when you need balances, exports and multiple offices.",
+  "new": "Start free. Upgrade when you need days-left tracking, downloads and more than one office."
+ },
+ {
+  "old": "Country holiday presets",
+  "new": "Public holidays by country"
+ },
+ {
+  "old": "Employee PTO allowance & remaining balance",
+  "new": "Days off allowed & days left for each person"
+ },
+ {
+  "old": "Counted in working days (weekends and full-day closures excluded). Deducted types: Vacation / PTO, Sick / Wellness, Parental / Personal. Approved and Scheduled count as used; Pending is shown separately.",
+  "new": "Counted in working days (weekends and days the office is closed don’t count). These types use up days: Vacation / PTO, Sick / Wellness, Parental / Personal. Approved and Scheduled days count as used; days waiting for approval are shown separately."
+ },
+ {
+  "old": "Transparent pricing for teams of every size",
+  "new": "Clear pricing for teams of every size"
+ },
+ {
+  "old": "Start free. Upgrade when you need balances, exports and multiple offices. All plans keep your data in your browser.",
+  "new": "Start free. Upgrade when you need days-left tracking, downloads and more than one office. On every plan your data stays in your browser."
+ },
+ {
+  "old": "Only in your browser's localStorage on this device. EverProsperous Holidays does not upload schedules, PTO balances or employee names to any server. Shareable links carry an encoded, read-only snapshot inside the link itself.",
+  "new": "Only in your web browser on this device. EverProsperous Holidays does not upload schedules, days-off balances or staff names to any server. Share links hold a view-only copy inside the link itself."
+ },
+ {
+  "old": "No. It is a visual calendar-planning and local scheduling utility. It does not process payroll, calculate statutory entitlements, or provide legal or HR advice.",
+  "new": "No. It is a calendar for planning time off. It does not run payroll, work out legal leave entitlements, or give legal or HR advice."
+ },
+ {
+  "old": "Copy the Shareable Team Dashboard Link and pin it in Slack or Teams. Anyone who opens it gets a read-only board with the countdown, who's out, the 30-day timeline and upcoming holidays. Re-share the link after edits to publish updates.",
+  "new": "Copy the “Shareable Team Dashboard Link” and pin it in Slack or Teams. Anyone who opens it sees a view-only board with the countdown, who’s away, the next 30 days and upcoming holidays. After you make changes, share the link again so people see the update."
+ },
+ {
+  "old": "Yes, on Team Pro and above. Download the sample CSV, paste your rows into the same columns, and import. You can export a year-end PTO summary at any time.",
+  "new": "Yes, on Team Pro and higher. Download the sample spreadsheet (CSV), paste your rows into the same columns, and import it. You can download a year-end summary of time off at any time."
+ },
+ {
+  "old": "Presets cover national/federal days (with common weekend substitution rules). State, province and regional holidays vary, so review the list and add or remove days for your locations.",
+  "new": "The lists cover national public holidays (including the usual rules when a holiday falls on a weekend). State, province and local holidays vary, so check the list and add or remove days for your locations."
+ },
+ {
+  "old": "Your schedules are deleted with it. Export a JSON or CSV backup regularly — we recommend quarterly at minimum.",
+  "new": "Your schedules are deleted too. Download a backup file (JSON or CSV) regularly — at least every three months."
+ },
+ {
+  "old": "Yes. Paid plans are billed monthly or annually and can be cancelled any time; your local data stays in your browser.",
+  "new": "Yes. Paid plans are billed monthly or yearly and can be cancelled any time; your data stays in your browser."
+ },
+ {
+  "old": "Visual team time-off planning that runs entirely in your browser. Provided as-is; not a payroll processor, HR compliance advisor or legal counsel.",
+  "new": "A team time-off calendar that works in your web browser. Provided as-is; it does not run payroll and is not HR or legal advice."
+ },
+ {
+  "old": "Bulk Import / Export",
+  "new": "Add or Download Many at Once"
+ },
+ {
+  "old": "Everything is processed locally in this browser. No data touches external servers.",
+  "new": "Everything is handled in this browser. No data is sent to outside servers."
+ },
+ {
+  "old": "Columns: Employee Name, Department, Leave Type, Start Date, End Date, Backup Contact, Status. Dates as YYYY-MM-DD or MM/DD/YYYY.",
+  "new": "Columns: Employee Name, Department, Leave Type, Start Date, End Date, Backup Contact, Status. Write dates like 2026-12-24 or 12/24/2026."
+ },
+ {
+  "old": "If your browser blocks the download (for example inside an embedded preview), use Copy and paste into a file with the same name.",
+  "new": "If your browser blocks the download, use Copy and paste it into a file with the same name."
+ },
+ {
+  "old": "HR & Operations Partner Program — earn 30% recurring",
+  "new": "Partner Program for HR & Operations — earn 25% of every payment"
+ },
+ {
+  "old": "Commissions are paid on collected subscription revenue, net of refunds and taxes, subject to the partner agreement. Earnings shown are illustrative.",
+  "new": "Partners earn on what customers actually paid for plans, minus refunds and taxes, under the partner agreement. Earnings shown are examples only."
+ },
+ {
+  "cfg": "value",
+  "new": "Track team vacations, holidays and days-off balances on one clear board. Free for small teams; paid plans add days-left tracking, spreadsheet import and company-wide views."
+ }
 ]

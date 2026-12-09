@@ -1,154 +1,154 @@
 [
-{
-"old": "Turn every happy visit into a 5-star Google review",
-"new": "Turn happy customers into 5-star Google reviews"
-},
-{
-"old": "Shape your review funnel on the left, tap the stars on the phone to test both paths, then share the link or print the QR.",
-"new": "Set up your review page on the left, tap the stars on the phone to try what happy and unhappy customers see, then share the link or print the QR code."
-},
-{
-"old": "Free forever plan · No sign-up · Settings stay in your browser",
-"new": "Free forever plan · No sign-up needed · Your settings stay in your browser"
-},
-{
-"old": "Uploaded logos stay in this browser and appear in the studio, print kits and widget. Customer links show the hosted URL above, or a clean monogram, so QR codes stay small and fast to scan.",
-"new": "Your logo stays in this browser and appears in the builder, the printable cards and the website box. Customer links show the logo address above, or your initials, so QR codes stay small and quick to scan."
-},
-{
-"old": "Funnel theme",
-"new": "Page style"
-},
-{
-"old": "Paste a Place ID to build the direct “write a review” link automatically.",
-"new": "Paste your Google “Place ID” and the direct “write a review” link is made for you."
-},
-{
-"old": "Smart routing threshold",
-"new": "Which star rating counts as “happy”"
-},
-{
-"old": "Shown as secondary buttons on the happy path. Yelp discourages businesses from asking for reviews, so consider leaving it out of active campaigns.",
-"new": "Shown as extra buttons for happy customers. Yelp discourages businesses from asking for reviews, so you may want to leave it out."
-},
-{
-"old": "Happy customers tap pills to copy those words to their clipboard, then paste them into Google. Pills are wording help only; customers write and post their own review.",
-"new": "Happy customers can tap these buttons to copy the words, then paste them into Google. They’re only wording ideas; customers write and post their own review."
-},
-{
-"old": "Platform brand (white-label)",
-"new": "Your brand name (no EverProsperous name shown)"
-},
-{
-"old": "Live funnel host URL",
-"new": "Web address of your review page"
-},
-{
-"old": "Only text or message customers who agreed to hear from you. Your shareable funnel link is inserted automatically.",
-"new": "Only text or message customers who agreed to hear from you. Your review link is added automatically."
-},
-{
-"old": "How the review funnel works",
-"new": "How your review page works"
-},
-{
-"old": "One link or QR code. Every customer is asked the same way, happy customers get a 10-second path to Google, and unhappy ones reach your manager first, with the public review link still one tap away.",
-"new": "One link or QR code. Every customer is asked the same way. Happy customers get to Google in about 10 seconds; unhappy ones can message your manager first, and the public review link is still one tap away."
-},
-{
-"old": "The QR tent by your card reader, a receipt strip, a text message or your website badge opens your branded card. No app, no sign-in.",
-"new": "The QR card by your card reader, a strip on the receipt, a text message or a button on your website opens your review page. No app and no sign-in needed."
-},
-{
-"old": "A single, friendly question with large gold stars. Your routing threshold decides which screen comes next.",
-"new": "One friendly question with big gold stars. The rating you chose as “happy” decides which screen comes next."
-},
-{
-"old": "One-tap highlight pills copy helpful keywords, then one button opens your Google review box ready to paste.",
-"new": "Buttons copy helpful words in one tap, then one button opens your Google review box, ready to paste."
-},
-{
-"old": "A private note goes to the manager so you can fix it fast, and the public review link stays visible for anyone who prefers it.",
-"new": "A private message goes to the manager so you can fix the problem fast, and the public review link stays visible for anyone who wants it."
-},
-{
-"old": "Calculate How Fast Your Business Can Hit 4.8+ Stars on Google",
-"new": "See how many 5-star reviews you need to reach 4.8+ stars on Google"
-},
-{
-"old": "Move the sliders to see exactly how many consecutive 5-star reviews lift your average to your target.",
-"new": "Move the sliders to see how many 5-star reviews in a row would raise your average to your goal."
-},
-{
-"old": "consecutive new 5-star reviews needed",
-"new": "new 5-star reviews in a row needed"
-},
-{
-"old": "Math: the new average must reach your target exactly. Google rounds the stars it displays, and real reviews vary, so treat this as a planning estimate.",
-"new": "How this is worked out: the new average must reach your goal exactly. Google rounds the stars it shows, and real reviews vary, so treat this as an estimate."
-},
-{
-"old": "Front-Desk Print Studio",
-"new": "Print Cards for Your Front Desk"
-},
-{
-"old": "Your name, branch, logo, accent color and live QR flow into three print-ready kits at 300 DPI. Print at 100% scale on white card stock.",
-"new": "Your name, location, logo, color and QR code are added to three ready-to-print designs in sharp quality. Print at 100% size on white card."
-},
-{
-"old": "Countertop Tent Card",
-"new": "Card for the Counter"
-},
-{
-"old": "Desk, Mirror & Window Sticker",
-"new": "Sticker for a Desk, Mirror or Window"
-},
-{
-"old": "Invoice & Receipt Footer Strip",
-"new": "Strip for the Bottom of Invoices & Receipts"
-},
-{
-"old": "Branch & Location Portfolio",
-"new": "All Your Locations"
-},
-{
-"old": "Each branch keeps its own Google link, Place ID, brand color and QR. Open any branch in the studio to edit its full funnel. Saved in this browser.",
-"new": "Each location has its own Google link, Place ID, brand color and QR code. Open any location in the builder to edit its review page. Saved in this browser."
-},
-{
-"old": "Start free. Upgrade when you want clean print kits, no branding and more locations. Cancel anytime.",
-"new": "Start free. Upgrade for clean printable cards, no EverProsperous branding and more locations. Cancel any time."
-},
-{
-"old": "Questions owners ask",
-"new": "Common questions"
-},
-{
-"old": "Asking unhappy customers how you can fix things is fine. Blocking them from posting publicly is not: Google’s policy prohibits discouraging negative reviews or selectively asking only happy customers (“review gating”), and the U.S. FTC bars suppressing negative reviews. Keep the “Prefer to leave a public review directly?” link on so every customer can reach Google, and use the private form as an extra way to resolve problems.",
-"new": "It’s fine to ask unhappy customers how you can fix things. It is not fine to stop them from posting publicly: Google doesn’t allow discouraging bad reviews or asking only happy customers (“review gating”), and the U.S. Federal Trade Commission bars hiding negative reviews. Keep the “Prefer to leave a public review directly?” link switched on so every customer can reach Google, and use the private form as an extra way to sort out problems."
-},
-{
-"old": "No. Google, Yelp and the FTC all prohibit incentives for reviews, including discounts, raffles and freebies. The highlight pills only help customers remember what they liked; they write and post their own words.",
-"new": "No. Google, Yelp and the U.S. Federal Trade Commission all forbid rewarding people for reviews — including discounts, prize draws and freebies. The word buttons only help customers remember what they liked; they write and post their own words."
-},
-{
-"old": "Your funnel settings, branches and the private feedback log live in your browser’s local storage. Customer links carry their settings inside the URL itself, so no customer information passes through EverProsperous Reviews servers.",
-"new": "Your review page settings, locations and private feedback are saved in your web browser. Customer links hold their settings inside the link itself, so no customer information goes through EverProsperous Reviews servers."
-},
-{
-"old": "Open the 30-Second Link Finder in step 2 of the studio. The fastest route is your Google Business Profile: choose “Ask for reviews” and copy the link. Or paste your Place ID into the converter.",
-"new": "Open the “30-Second Link Finder” in step 2 of the builder. The quickest way is your Google Business Profile: choose “Ask for reviews” and copy the link. Or paste your Place ID into the converter."
-},
-{
-"old": "Put the 4″×6″ tent next to the card reader, the 3″ sticker at stations or tables, and the footer strip on receipts and invoices. Print at 100% scale; high-contrast QR codes scan best on matte white stock.",
-"new": "Put the 4″×6″ card next to the card reader, the 3″ sticker at workstations or tables, and the strip on receipts and invoices. Print at 100% size; QR codes scan best on plain (not glossy) white card."
-},
-{
-"old": "Yes. The Multi-Location & Franchise plan covers up to 10 branch locations, staff QR referral sheets, multi-site CSV exports, bulk QR sheets and JSON portfolio backups. Partners also earn 30% recurring commission on referrals.",
-"new": "Yes. The Multi-Location & Franchise plan covers up to 10 locations, QR sheets for staff to hand out, spreadsheet downloads for all locations, pages of QR codes and full backup files. Partners also earn 30% of every payment from the businesses they refer."
-},
-{
-"cfg": "value",
-"new": "Make a direct Google review link and QR code, print counter cards, and send friendly review requests so happy customers can leave a review in seconds. Free to start; Pro adds clean, sharp print files and tools for more locations."
-}
+ {
+  "old": "Turn every happy visit into a 5-star Google review",
+  "new": "Turn happy customers into 5-star Google reviews"
+ },
+ {
+  "old": "Shape your review funnel on the left, tap the stars on the phone to test both paths, then share the link or print the QR.",
+  "new": "Set up your review page on the left, tap the stars on the phone to try what happy and unhappy customers see, then share the link or print the QR code."
+ },
+ {
+  "old": "Free forever plan · No sign-up · Settings stay in your browser",
+  "new": "Free forever plan · No sign-up needed · Your settings stay in your browser"
+ },
+ {
+  "old": "Uploaded logos stay in this browser and appear in the studio, print kits and widget. Customer links show the hosted URL above, or a clean monogram, so QR codes stay small and fast to scan.",
+  "new": "Your logo stays in this browser and appears in the builder, the printable cards and the website box. Customer links show the logo address above, or your initials, so QR codes stay small and quick to scan."
+ },
+ {
+  "old": "Funnel theme",
+  "new": "Page style"
+ },
+ {
+  "old": "Paste a Place ID to build the direct “write a review” link automatically.",
+  "new": "Paste your Google “Place ID” and the direct “write a review” link is made for you."
+ },
+ {
+  "old": "Smart routing threshold",
+  "new": "Which star rating counts as “happy”"
+ },
+ {
+  "old": "Shown as secondary buttons on the happy path. Yelp discourages businesses from asking for reviews, so consider leaving it out of active campaigns.",
+  "new": "Shown as extra buttons for happy customers. Yelp discourages businesses from asking for reviews, so you may want to leave it out."
+ },
+ {
+  "old": "Happy customers tap pills to copy those words to their clipboard, then paste them into Google. Pills are wording help only; customers write and post their own review.",
+  "new": "Happy customers can tap these buttons to copy the words, then paste them into Google. They’re only wording ideas; customers write and post their own review."
+ },
+ {
+  "old": "Platform brand (white-label)",
+  "new": "Your brand name (no EverProsperous name shown)"
+ },
+ {
+  "old": "Live funnel host URL",
+  "new": "Web address of your review page"
+ },
+ {
+  "old": "Only text or message customers who agreed to hear from you. Your shareable funnel link is inserted automatically.",
+  "new": "Only text or message customers who agreed to hear from you. Your review link is added automatically."
+ },
+ {
+  "old": "How the review funnel works",
+  "new": "How your review page works"
+ },
+ {
+  "old": "One link or QR code. Every customer is asked the same way, happy customers get a 10-second path to Google, and unhappy ones reach your manager first, with the public review link still one tap away.",
+  "new": "One link or QR code. Every customer is asked the same way. Happy customers get to Google in about 10 seconds; unhappy ones can message your manager first, and the public review link is still one tap away."
+ },
+ {
+  "old": "The QR tent by your card reader, a receipt strip, a text message or your website badge opens your branded card. No app, no sign-in.",
+  "new": "The QR card by your card reader, a strip on the receipt, a text message or a button on your website opens your review page. No app and no sign-in needed."
+ },
+ {
+  "old": "A single, friendly question with large gold stars. Your routing threshold decides which screen comes next.",
+  "new": "One friendly question with big gold stars. The rating you chose as “happy” decides which screen comes next."
+ },
+ {
+  "old": "One-tap highlight pills copy helpful keywords, then one button opens your Google review box ready to paste.",
+  "new": "Buttons copy helpful words in one tap, then one button opens your Google review box, ready to paste."
+ },
+ {
+  "old": "A private note goes to the manager so you can fix it fast, and the public review link stays visible for anyone who prefers it.",
+  "new": "A private message goes to the manager so you can fix the problem fast, and the public review link stays visible for anyone who wants it."
+ },
+ {
+  "old": "Calculate How Fast Your Business Can Hit 4.8+ Stars on Google",
+  "new": "See how many 5-star reviews you need to reach 4.8+ stars on Google"
+ },
+ {
+  "old": "Move the sliders to see exactly how many consecutive 5-star reviews lift your average to your target.",
+  "new": "Move the sliders to see how many 5-star reviews in a row would raise your average to your goal."
+ },
+ {
+  "old": "consecutive new 5-star reviews needed",
+  "new": "new 5-star reviews in a row needed"
+ },
+ {
+  "old": "Math: the new average must reach your target exactly. Google rounds the stars it displays, and real reviews vary, so treat this as a planning estimate.",
+  "new": "How this is worked out: the new average must reach your goal exactly. Google rounds the stars it shows, and real reviews vary, so treat this as an estimate."
+ },
+ {
+  "old": "Front-Desk Print Studio",
+  "new": "Print Cards for Your Front Desk"
+ },
+ {
+  "old": "Your name, branch, logo, accent color and live QR flow into three print-ready kits at 300 DPI. Print at 100% scale on white card stock.",
+  "new": "Your name, location, logo, color and QR code are added to three ready-to-print designs in sharp quality. Print at 100% size on white card."
+ },
+ {
+  "old": "Countertop Tent Card",
+  "new": "Card for the Counter"
+ },
+ {
+  "old": "Desk, Mirror & Window Sticker",
+  "new": "Sticker for a Desk, Mirror or Window"
+ },
+ {
+  "old": "Invoice & Receipt Footer Strip",
+  "new": "Strip for the Bottom of Invoices & Receipts"
+ },
+ {
+  "old": "Branch & Location Portfolio",
+  "new": "All Your Locations"
+ },
+ {
+  "old": "Each branch keeps its own Google link, Place ID, brand color and QR. Open any branch in the studio to edit its full funnel. Saved in this browser.",
+  "new": "Each location has its own Google link, Place ID, brand color and QR code. Open any location in the builder to edit its review page. Saved in this browser."
+ },
+ {
+  "old": "Start free. Upgrade when you want clean print kits, no branding and more locations. Cancel anytime.",
+  "new": "Start free. Upgrade for clean printable cards, no EverProsperous branding and more locations. Cancel any time."
+ },
+ {
+  "old": "Questions owners ask",
+  "new": "Common questions"
+ },
+ {
+  "old": "Asking unhappy customers how you can fix things is fine. Blocking them from posting publicly is not: Google’s policy prohibits discouraging negative reviews or selectively asking only happy customers (“review gating”), and the U.S. FTC bars suppressing negative reviews. Keep the “Prefer to leave a public review directly?” link on so every customer can reach Google, and use the private form as an extra way to resolve problems.",
+  "new": "It’s fine to ask unhappy customers how you can fix things. It is not fine to stop them from posting publicly: Google doesn’t allow discouraging bad reviews or asking only happy customers (“review gating”), and the U.S. Federal Trade Commission bars hiding negative reviews. Keep the “Prefer to leave a public review directly?” link switched on so every customer can reach Google, and use the private form as an extra way to sort out problems."
+ },
+ {
+  "old": "No. Google, Yelp and the FTC all prohibit incentives for reviews, including discounts, raffles and freebies. The highlight pills only help customers remember what they liked; they write and post their own words.",
+  "new": "No. Google, Yelp and the U.S. Federal Trade Commission all forbid rewarding people for reviews — including discounts, prize draws and freebies. The word buttons only help customers remember what they liked; they write and post their own words."
+ },
+ {
+  "old": "Your funnel settings, branches and the private feedback log live in your browser’s local storage. Customer links carry their settings inside the URL itself, so no customer information passes through EverProsperous Reviews servers.",
+  "new": "Your review page settings, locations and private feedback are saved in your web browser. Customer links hold their settings inside the link itself, so no customer information goes through EverProsperous Reviews servers."
+ },
+ {
+  "old": "Open the 30-Second Link Finder in step 2 of the studio. The fastest route is your Google Business Profile: choose “Ask for reviews” and copy the link. Or paste your Place ID into the converter.",
+  "new": "Open the “30-Second Link Finder” in step 2 of the builder. The quickest way is your Google Business Profile: choose “Ask for reviews” and copy the link. Or paste your Place ID into the converter."
+ },
+ {
+  "old": "Put the 4″×6″ tent next to the card reader, the 3″ sticker at stations or tables, and the footer strip on receipts and invoices. Print at 100% scale; high-contrast QR codes scan best on matte white stock.",
+  "new": "Put the 4″×6″ card next to the card reader, the 3″ sticker at workstations or tables, and the strip on receipts and invoices. Print at 100% size; QR codes scan best on plain (not glossy) white card."
+ },
+ {
+  "old": "Yes. The Multi-Location & Franchise plan covers up to 10 branch locations, staff QR referral sheets, multi-site CSV exports, bulk QR sheets and JSON portfolio backups. Partners also earn 30% recurring commission on referrals.",
+  "new": "Yes. The Multi-Location & Franchise plan covers up to 10 locations, QR sheets for staff to hand out, spreadsheet downloads for all locations, pages of QR codes and full backup files. Partners also earn 25% of every payment from the businesses they refer."
+ },
+ {
+  "cfg": "value",
+  "new": "Make a direct Google review link and QR code, print counter cards, and send friendly review requests so happy customers can leave a review in seconds. Free to start; Pro adds clean, sharp print files and tools for more locations."
+ }
 ]

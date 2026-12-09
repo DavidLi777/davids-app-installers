@@ -1,46 +1,46 @@
 [
-{
-"raw": "<b>Require a backup coverage contact</b> on every PTO entry — no backup, no approval.",
-"new": "<b>Ask for a backup person</b> on every time-off request — no backup, no approval."
-},
-{
-"raw": "<b>Export a quarterly CSV / JSON PTO balance backup</b>; your data lives only in this browser.",
-"new": "<b>Download a backup of days-off balances every three months (CSV or JSON)</b>; your data is saved only in this browser."
-},
-{
-"raw": "Holiday Calendar &amp; PTO Ledger <span class=\"mut\" style=\"font-weight:600;font-size:.6em\" id=\"calDept\"></span>",
-"new": "Holiday Calendar &amp; Days-Off Balances <span class=\"mut\" style=\"font-weight:600;font-size:.6em\" id=\"calDept\"></span>"
-},
-{
-"old": "Is EverProsperous Holidays a payroll or HR compliance system?",
-"new": "Does EverProsperous Holidays do payroll or HR law?"
-},
-{
-"raw": "Fractional HR directors, executive virtual assistants, remote-work consultants and bookkeepers earn a <b>30% recurring monthly commission</b> for every Team Pro or Company plan they refer — for as long as the customer stays subscribed.",
-"new": "Part-time HR managers, virtual assistants, remote-work consultants and bookkeepers earn <b>30% of every monthly payment</b> for each Team Pro or Company plan they refer — for as long as the customer stays subscribed."
-},
-{
-"old": "All team schedules, employee names, departments, PTO allowances and balances are processed and stored locally in your browser (localStorage). EverProsperous Holidays does not store employee personally identifiable information on external servers.",
-"new": "All team schedules, staff names, departments, days-off allowances and balances are handled and saved in your web browser on your device. EverProsperous Holidays does not store staff personal information on outside servers."
-},
-{
-"old": "A shareable team link contains an encoded read-only snapshot of names, departments, approved/scheduled dates and holidays inside the URL itself. Anyone with the link can read that snapshot, so share it only in channels you trust. Pending requests and PTO balances are not included.",
-"new": "A team share link holds a view-only copy of names, departments, approved and scheduled dates, and holidays inside the link itself. Anyone with the link can see it, so share it only in places you trust. Requests waiting for approval and days-off balances are not included."
-},
-{
-"old": "If you purchase a plan, our payment provider (Lemon Squeezy or Paddle) processes your billing details under its own privacy policy. We receive only the information needed to issue and validate your license.",
-"new": "If you buy a plan, our payment processor, Stripe, handles your billing details under its own privacy policy. We receive only the information needed to switch on your plan."
-},
-{
-"old": "Clearing your browser storage permanently deletes your data from this device. Export backups regularly.",
-"new": "Clearing your browser’s stored data deletes your data from this device for good. Download backups regularly."
-},
-{
-"old": "All team schedules and PTO balances are processed locally in your browser; employee PII is not stored on external servers.",
-"new": "All team schedules and days-off balances are handled in your web browser; staff personal information is not stored on outside servers."
-},
-{
-"old": "Undo the last schedule, holiday or roster edit",
-"new": "Undo the last change to the schedule, holidays or team list"
-}
+ {
+  "raw": "<b>Require a backup coverage contact</b> on every PTO entry — no backup, no approval.",
+  "new": "<b>Ask for a backup person</b> on every time-off request — no backup, no approval."
+ },
+ {
+  "raw": "<b>Export a quarterly CSV / JSON PTO balance backup</b>; your data lives only in this browser.",
+  "new": "<b>Download a backup of days-off balances every three months (CSV or JSON)</b>; your data is saved only in this browser."
+ },
+ {
+  "raw": "Holiday Calendar &amp; PTO Ledger <span class=\"mut\" style=\"font-weight:600;font-size:.6em\" id=\"calDept\"></span>",
+  "new": "Holiday Calendar &amp; Days-Off Balances <span class=\"mut\" style=\"font-weight:600;font-size:.6em\" id=\"calDept\"></span>"
+ },
+ {
+  "old": "Is EverProsperous Holidays a payroll or HR compliance system?",
+  "new": "Does EverProsperous Holidays do payroll or HR law?"
+ },
+ {
+  "raw": "Fractional HR directors, executive virtual assistants, remote-work consultants and bookkeepers earn a <b>30% recurring monthly commission</b> for every Team Pro or Company plan they refer — for as long as the customer stays subscribed.",
+  "new": "Part-time HR managers, virtual assistants, remote-work consultants and bookkeepers earn <b>25% of every monthly payment</b> for each Team Pro or Company plan they refer — for as long as the customer stays subscribed."
+ },
+ {
+  "old": "All team schedules, employee names, departments, PTO allowances and balances are processed and stored locally in your browser (localStorage). EverProsperous Holidays does not store employee personally identifiable information on external servers.",
+  "new": "All team schedules, staff names, departments, days-off allowances and balances are handled and saved in your web browser on your device. EverProsperous Holidays does not store staff personal information on outside servers."
+ },
+ {
+  "old": "A shareable team link contains an encoded read-only snapshot of names, departments, approved/scheduled dates and holidays inside the URL itself. Anyone with the link can read that snapshot, so share it only in channels you trust. Pending requests and PTO balances are not included.",
+  "new": "A team share link holds a view-only copy of names, departments, approved and scheduled dates, and holidays inside the link itself. Anyone with the link can see it, so share it only in places you trust. Requests waiting for approval and days-off balances are not included."
+ },
+ {
+  "old": "If you purchase a plan, our payment provider (Lemon Squeezy or Paddle) processes your billing details under its own privacy policy. We receive only the information needed to issue and validate your license.",
+  "new": "If you buy a plan, our payment processor, Stripe, handles your billing details under its own privacy policy. We receive only the information needed to switch on your plan."
+ },
+ {
+  "old": "Clearing your browser storage permanently deletes your data from this device. Export backups regularly.",
+  "new": "Clearing your browser’s stored data deletes your data from this device for good. Download backups regularly."
+ },
+ {
+  "old": "All team schedules and PTO balances are processed locally in your browser; employee PII is not stored on external servers.",
+  "new": "All team schedules and days-off balances are handled in your web browser; staff personal information is not stored on outside servers."
+ },
+ {
+  "old": "Undo the last schedule, holiday or roster edit",
+  "new": "Undo the last change to the schedule, holidays or team list"
+ }
 ]

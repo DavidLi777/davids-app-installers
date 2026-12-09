@@ -60,7 +60,7 @@
       help.addEventListener("click", function () { key("Ctrl+Alt+h"); });
       $(".epux-panel", wrap).appendChild(help);
       var partner = document.createElement("a"); partner.className = "ux-b"; partner.href = "/ep-partner.html"; partner.setAttribute("data-epux", "partner"); partner.style.textDecoration = "none";
-      partner.innerHTML = '<svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2"><path d="M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0"/></svg><span>Partner Program (earn 30%)<span class="epux-hint">Join, your link, earnings</span></span>';
+      partner.innerHTML = '<svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2"><path d="M16 11a4 4 0 1 0-8 0M3 21a9 9 0 0 1 18 0"/></svg><span>Partner Program (earn 25%)<span class="epux-hint">Join, your link, earnings</span></span>';
       $(".epux-panel", wrap).appendChild(partner);
       var hr = document.createElement("hr"); $(".epux-panel", wrap).appendChild(hr);
     }

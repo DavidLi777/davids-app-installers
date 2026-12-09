@@ -1,0 +1,18 @@
+[
+{
+"old": "On the free Starter plan a small “Created free with EverProsperous Signature Studios” link is added under every signature.",
+"new": "On the free Starter plan, a small “Created free with EverProsperous Signature Studios” link is added under every signature."
+},
+{
+"raw": "<b>Add a direct calendar booking link.</b> A one-click “Schedule a 15-Min Call” CTA turns every reply into a meeting opportunity. <span id=\"tipBook\" class=\"muted\"></span>",
+"new": "<b>Add a link to book a meeting with you.</b> A one-click “Schedule a 15-Min Call” button turns every email into a chance to meet. <span id=\"tipBook\" class=\"muted\"></span>"
+},
+{
+"cfg": "value",
+"new": "Design a professional email signature, then copy it into Gmail, Outlook, Apple Mail or Yahoo in seconds. Free to start; paid plans add setting it up for your whole team, adding staff from a spreadsheet, and a fixed company look."
+},
+{
+"cfg": "about.mission",
+"new": "to help teams send every email with a matching, professional signature."
+}
+]

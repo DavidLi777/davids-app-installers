@@ -1,0 +1,50 @@
+[
+{
+"raw": "<b>Lead with your signature package.</b>Put your multi-step, highest-value service first in the first category — it anchors every price that follows.",
+"new": "<b>Start with your best package.</b> Put your biggest, highest-value service first in the first category — it makes every price after it look like good value."
+},
+{
+"raw": "<b>Put the 4″×6″ QR card everywhere clients wait.</b>One at every styling station, treatment room and checkout counter turns idle minutes into add-ons and rebookings.",
+"new": "<b>Put the 4″×6″ QR card wherever clients wait.</b> One at every chair, treatment room and checkout counter turns waiting time into extra services and repeat bookings."
+},
+{
+"raw": "On the Free tier, a small “Service Menu powered by <span class=\"bname\">EverProsperous Price Menu Studios</span> — Build yours free” link appears at the bottom of your client menu.",
+"new": "On the free plan, a small “Service Menu powered by <span class=\"bname\">EverProsperous Price Menu Studios</span> — Build yours free” link appears at the bottom of the price list clients see."
+},
+{
+"old": "Includes a subtle “Service Menu powered by EverProsperous Price Menu Studios” footer badge",
+"new": "Shows a small “Service Menu powered by EverProsperous Price Menu Studios” badge at the bottom"
+},
+{
+"old": "Removes all EverProsperous Price Menu Studios branding & watermarks",
+"new": "Removes all EverProsperous Price Menu Studios branding and “made with” marks"
+},
+{
+"old": "CSV bulk import",
+"new": "Add many services from a spreadsheet (CSV)"
+},
+{
+"old": "JSON portfolio backups",
+"new": "Full backup files (JSON)"
+},
+{
+"old": "Website embed button",
+"new": "Button for your own website"
+},
+{
+"old": "JSON portfolio backups (all menus)",
+"new": "Full backup files (JSON) for all price lists"
+},
+{
+"cfg": "manual.steps.0",
+"new": "Load a ready-made price list for your industry, or start from scratch."
+},
+{
+"cfg": "manual.mini.0",
+"new": "Load the ready-made price list closest to your business."
+},
+{
+"cfg": "about.mission",
+"new": "to help salons, studios and service businesses show clear, beautiful price lists."
+}
+]

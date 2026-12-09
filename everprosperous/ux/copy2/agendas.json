@@ -1,0 +1,14 @@
+[
+{
+"raw": "<b>3</b><span><strong>Carry over open tasks automatically</strong> next week — nothing gets silently dropped.</span>",
+"new": "<b>3</b><span><strong>Unfinished tasks move to the next meeting automatically</strong> — nothing gets forgotten.</span>"
+},
+{
+"old": "Will the calendar invite work in Google Calendar, Outlook and Apple Calendar?",
+"new": "Will the meeting invite work in Google Calendar, Outlook and Apple Calendar?"
+},
+{
+"cfg": "manual.steps.0",
+"new": "Load a ready-made meeting plan, or start a new one."
+}
+]

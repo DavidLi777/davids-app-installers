@@ -1,0 +1,10 @@
+[
+{
+"old": "Use [Business Name] to insert your name automatically.",
+"new": "Type [Business Name] and your business name is filled in automatically."
+},
+{
+"raw": "© <span id=\"yr\"></span> <span class=\"bname\">EverProsperous Reviews</span>. A neutral link-routing and QR formatting utility.",
+"new": "© <span id=\"yr\"></span> <span class=\"bname\">EverProsperous Reviews</span>. A tool that makes review links and QR codes."
+}
+]

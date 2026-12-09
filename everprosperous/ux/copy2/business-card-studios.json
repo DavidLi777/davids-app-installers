@@ -1,0 +1,46 @@
+[
+{
+"raw": "<b>Every email.</b> Paste the mini HTML badge into your email signature (Studio → Share Everywhere).",
+"new": "<b>Every email.</b> Paste the small card badge into your email signature (Build Your Card → Share Everywhere)."
+},
+{
+"raw": "<b>Tap to share.</b> Write your card URL to any $1 NFC sticker, keychain or metal card.",
+"new": "<b>Tap to share.</b> Put your card’s link on any $1 tap-to-share (NFC) sticker, keychain or metal card."
+},
+{
+"raw": "On the Starter plan your card shows a subtle, clickable “Created with <span class=\"bn\">EverProsperous Business Card Studios</span> — Get your free digital business card” badge.",
+"new": "On the free Starter plan, your card shows a small, clickable “Created with <span class=\"bn\">EverProsperous Business Card Studios</span> — Get your free digital business card” badge."
+},
+{
+"old": "Card data lives in your browser (local storage) and inside the links you choose to share.",
+"new": "Your card details are kept in your web browser and inside the links you choose to share."
+},
+{
+"raw": "<span data-ic=\"check\" data-s=\"16\"></span>Includes subtle “Created with <span class=\"bn\">EverProsperous Business Card Studios</span>” viral footer badge",
+"new": "<span data-ic=\"check\" data-s=\"16\"></span>Shows a small “Created with <span class=\"bn\">EverProsperous Business Card Studios</span>” badge at the bottom"
+},
+{
+"raw": "<span data-ic=\"check\" data-s=\"16\"></span>Removes all <span class=\"bn\">EverProsperous Business Card Studios</span> branding &amp; watermarks",
+"new": "<span data-ic=\"check\" data-s=\"16\"></span>Removes all <span class=\"bn\">EverProsperous Business Card Studios</span> branding and “made with” marks"
+},
+{
+"raw": "<span data-ic=\"check\" data-s=\"16\"></span>CSV bulk import",
+"new": "<span data-ic=\"check\" data-s=\"16\"></span>Add your whole team from a spreadsheet (CSV)"
+},
+{
+"raw": "<span data-ic=\"check\" data-s=\"16\"></span>Bulk .vcf &amp; CSV exports",
+"new": "<span data-ic=\"check\" data-s=\"16\"></span>Download everyone’s contact files (.vcf) and a spreadsheet (CSV)"
+},
+{
+"old": "Do I need an app to scan the QR code or tap NFC?",
+"new": "Do people need an app to scan the QR code or use the tap-to-share tag?"
+},
+{
+"raw": "Conference Lanyard Badge <span class=\"muted small\">3″ × 4″ · 300 dpi</span>",
+"new": "Name Badge for a Lanyard <span class=\"muted small\">3″ × 4″ · print quality</span>"
+},
+{
+"raw": "Reception Desk / Open-House Stand <span class=\"muted small\">4″ × 6″ · 300 dpi</span>",
+"new": "Stand for a Front Desk or Open House <span class=\"muted small\">4″ × 6″ · print quality</span>"
+}
+]

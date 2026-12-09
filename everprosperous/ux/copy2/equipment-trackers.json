@@ -1,0 +1,22 @@
+[
+{
+"raw": "<b>Back up every week.</b> Export a JSON or CSV backup weekly from Audit History &amp; CSV — your records live only in this browser.",
+"new": "<b>Back up every week.</b> Download a backup file (JSON or CSV) each week from “Audit History &amp; CSV” — your records are saved only in this browser."
+},
+{
+"raw": "<b>Chain of custody</b>Timestamped ledger, signed hand-off slips, CSV &amp; JSON exports.",
+"new": "<b>Who had what, and when</b> A dated history, signed hand-over slips, and spreadsheet &amp; backup downloads."
+},
+{
+"raw": "<b>Multi-location vaults</b>Separate inventories for each closet, cage or truck.",
+"new": "<b>Separate lists for each location</b> A separate equipment list for each closet, storage cage or truck."
+},
+{
+"raw": "Managed IT providers, operations consultants, school tech directors and AV/camera rental houses earn 30% recurring commission on every plan they refer. <a href=\"#pricing\" data-act=\"partner\">See the Partner Program</a>.",
+"new": "IT support companies, operations consultants, school tech directors and camera or AV rental shops earn 30% of every payment on each plan they refer. <a href=\"#pricing\" data-act=\"partner\">See the Partner Program</a>."
+},
+{
+"cfg": "manual.objectives.2",
+"new": "Keep a full history of who had each item."
+}
+]

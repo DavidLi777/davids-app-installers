@@ -1,0 +1,42 @@
+[
+{
+"old": "3 Best Places to Embed Reviews",
+"new": "3 best places to put reviews on your website"
+},
+{
+"raw": "<b>Directly beneath your hero CTA</b>Proof right under “Start free” answers “does this work?” before the visitor scrolls away.",
+"new": "<b>Right under your main button</b> Reviews just below “Start free” answer “does this work?” before the visitor leaves."
+},
+{
+"cfg": "tagline",
+"new": "Customer quotes box for your website"
+},
+{
+"cfg": "manual.steps.3",
+"new": "Check how the box looks."
+},
+{
+"cfg": "manual.steps.4",
+"new": "Copy the code and paste it into your website."
+},
+{
+"cfg": "manual.objectives.2",
+"new": "Make the box match your brand."
+},
+{
+"cfg": "manual.mini.3",
+"new": "Add the box to your homepage."
+},
+{
+"cfg": "manual.tips.0",
+"new": "Quotes with a name, a photo and a specific result work best."
+},
+{
+"cfg": "manual.tips.1",
+"new": "While editing, use the ← and → keys to move between quotes."
+},
+{
+"cfg": "about.mission",
+"new": "to help businesses show real customer stories with a simple quotes box for any website."
+}
+]

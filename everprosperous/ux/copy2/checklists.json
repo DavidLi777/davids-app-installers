@@ -1,0 +1,26 @@
+[
+{
+"old": "3 Rules for Audit-Proof Inspections",
+"new": "3 rules for inspection records that hold up to any check"
+},
+{
+"raw": "<span><b>Tape the 4\"×6\" QR placard directly onto the machine</b> or utility door, so the checklist lives where the work happens.</span>",
+"new": "<span><b>Tape the 4\"×6\" QR sign right onto the machine</b> or closet door, so the checklist is where the work happens.</span>"
+},
+{
+"raw": "<span><b>Export a monthly CSV archive backup.</b> Records live in this browser only; keep your own copies.</span>",
+"new": "<span><b>Download a backup every month (CSV spreadsheet).</b> Records are saved only in this browser, so keep your own copies.</span>"
+},
+{
+"old": "Equipment / Mechanical Room Wall Placard (8.5\" × 11\")",
+"new": "Wall Sign for Equipment or Machine Rooms (8.5\" × 11\")"
+},
+{
+"old": "Compact Machine / Vehicle Dash Sticker (4\" × 6\")",
+"new": "Small Sticker for a Machine or Vehicle Dashboard (4\" × 6\")"
+},
+{
+"cfg": "manual.mini.2",
+"new": "Print a QR sign for one spot."
+}
+]

@@ -1,0 +1,66 @@
+[
+{
+"raw": "Sequential page numbers or Bates numbers such as <b>EXHIBIT-A-0001</b>, in any of six margin positions. Bates numbering can continue across a whole production set.",
+"new": "Add page numbers in order, or legal page numbers (Bates numbers) such as <b>EXHIBIT-A-0001</b>, in any of six spots on the page. The numbers can keep going across a whole set of files."
+},
+{
+"old": "Bates-number production sets with EXHIBIT prefixes that continue across files",
+"new": "Number every page of a legal document set (for example EXHIBIT-A-0001), continuing across files"
+},
+{
+"old": "Scrub author and firm-template metadata before sending to opposing counsel",
+"new": "Remove hidden author and firm-template details before sending files to the other side’s lawyers"
+},
+{
+"old": "Number pages for audit binders",
+"new": "Number pages for audit and review binders"
+},
+{
+"old": "Metadata inspector & scrubber",
+"new": "See and remove hidden file details"
+},
+{
+"old": "Saved Company Stamp Vault",
+"new": "Saved company stamps"
+},
+{
+"old": "Shareable JSON company stamp kits",
+"new": "Share your company stamps as one small file (JSON)"
+},
+{
+"old": "Does the scrubber remove everything that could identify us?",
+"new": "Does removing hidden details take out everything that could identify us?"
+},
+{
+"raw": "© <span id=\"yr\"></span> <span class=\"bname\">EverProsperous Documents</span>. Product demo — sample prices and partner terms are placeholders.",
+"new": "© <span id=\"yr\"></span> <span class=\"bname\">EverProsperous Documents</span>. Prices shown are the current plan prices; partner terms are in the Partner Portal."
+},
+{
+"raw": "<span class=\"bname\">EverProsperous Documents</span> is a local document utility. All file processing — merging, splitting, rotating, numbering, watermarking, converting and metadata scrubbing — executes strictly client-side within your own web browser’s memory.",
+"new": "<span class=\"bname\">EverProsperous Documents</span> is a document tool that works on your own computer. All file work — combining, splitting, turning, numbering, watermarking, converting and removing hidden details — happens only inside your own web browser."
+},
+{
+"old": "Your Pro Mode setting, brand name and Company Stamp Vault presets are saved in your browser’s localStorage on your own device. Clearing site data removes them.",
+"new": "Your Pro Mode setting, brand name and saved company stamps are kept in your web browser on your own device. Clearing this site’s data removes them."
+},
+{
+"old": "If you buy a subscription, your payment provider (e.g. Lemon Squeezy or Paddle) processes your name, email and payment details under its own privacy policy. We receive order and license information only.",
+"new": "If you buy a plan, our payment processor, Stripe, handles your name, email and payment details under its own privacy policy. We receive only order and plan information."
+},
+{
+"old": "Save to Company Stamp Vault",
+"new": "Save to company stamps"
+},
+{
+"raw": "<b>Scrub hidden metadata before sending external drafts.</b> Author names, firm templates and editing software ride along inside every PDF. Mode F strips them in one click.",
+"new": "<b>Remove hidden file details before sending drafts outside.</b> Author names, firm templates and the editing software are stored inside every PDF. Tool F removes them in one click."
+},
+{
+"raw": "<b>Save your firm’s Bates stamp once.</b> Store your prefix and start number in the Company Stamp Vault, then reuse it in one click on every production set.",
+"new": "<b>Save your firm’s page-number stamp once.</b> Store the prefix and starting number in your saved company stamps, then reuse it in one click on every document set."
+},
+{
+"cfg": "manual.tips.2",
+"new": "Click Download to install EverProsperous Documents and use it like a desktop app."
+}
+]

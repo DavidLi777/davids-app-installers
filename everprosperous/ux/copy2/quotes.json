@@ -1,0 +1,18 @@
+[
+{
+"raw": "<span data-app-name>EverProsperous Quotes</span> turns static PDF estimates into interactive proposals: optional add-ons clients tick themselves, Good / Better / Best packages, a typed-name approval with a timestamped receipt, and your own deposit link right after sign-off. No account and no cloud storage — it all runs in your browser.",
+"new": "<span data-app-name>EverProsperous Quotes</span> turns plain PDF quotes into quotes your clients can adjust: optional extras they tick themselves, Good / Better / Best packages, approval by typing their name (with a dated receipt), and your own deposit payment link right after they approve. No account and nothing stored online — it all works in your browser."
+},
+{
+"cfg": "manual.steps.0",
+"new": "Pick a ready-made quote for your industry, or start a blank one."
+},
+{
+"cfg": "manual.mini.0",
+"new": "Load the ready-made quote for your industry."
+},
+{
+"cfg": "about.mission",
+"new": "to help freelancers and agencies send quotes clients can adjust and approve in one easy step."
+}
+]

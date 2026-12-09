@@ -1,0 +1,22 @@
+[
+{
+"raw": "<span data-brand>EverProsperous Business Studios</span> is an independent software studio. We build small, sharp web applications that each do one job extremely well, instead of a $200/month all-in-one suite you only use a sliver of.",
+"new": "<span data-brand>EverProsperous Business Studios</span> is an independent software studio. We make small, focused web apps that each do one job really well — instead of a $200-a-month all-in-one system you barely use."
+},
+{
+"raw": "Legacy bloated SaaS vs. <span data-brand>EverProsperous Business Studios</span> standalone tools",
+"new": "Big all-in-one software vs. <span data-brand>EverProsperous Business Studios</span> single tools"
+},
+{
+"cfg": "manual.steps.4",
+"new": "Click Download to install EverProsperous Business Studios for one-tap access on every device."
+},
+{
+"cfg": "manual.tips.2",
+"new": "Use the Developer console’s “unlock” switch to try every Pro feature before recommending it."
+},
+{
+"cfg": "about.mission",
+"new": "to bring fifteen focused, private business tools together in one clean directory with honest, one-tool-at-a-time pricing."
+}
+]

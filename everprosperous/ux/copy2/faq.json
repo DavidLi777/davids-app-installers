@@ -1,0 +1,38 @@
+[
+{
+"raw": "<span><b>Enable Google FAQPage SEO Schema.</b> Structured data helps search engines understand your Q&amp;As and capture extra search traffic.</span>",
+"new": "<span><b>Turn on the Google search code.</b> It helps Google understand your questions and answers, which can bring more visitors from search.</span>"
+},
+{
+"old": "Google FAQ Rich-Snippet Schema",
+"new": "Google search code for your questions"
+},
+{
+"cfg": "tagline",
+"new": "Questions-and-answers box and help center for your website"
+},
+{
+"cfg": "manual.steps.0",
+"new": "Open the builder and give your help section a name."
+},
+{
+"cfg": "manual.steps.3",
+"new": "Check how it looks on a computer and on a phone."
+},
+{
+"cfg": "manual.steps.4",
+"new": "Copy the code and paste it into your website."
+},
+{
+"cfg": "manual.objectives.2",
+"new": "Make it match your brand."
+},
+{
+"cfg": "manual.mini.3",
+"new": "Add it to your contact page."
+},
+{
+"cfg": "about.mission",
+"new": "to help businesses answer customer questions instantly with a clean help section on their website."
+}
+]

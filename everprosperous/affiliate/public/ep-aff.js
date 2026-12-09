@@ -137,7 +137,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) {
       if (b.dataset.epaff || b.id === "pGen" || b.id === "pcG") return;
       var t = b.textContent || "";
-      if (!/generate|create|get/i.test(t) || !/referral|partner|affiliate/i.test(t)) return;
+      if (!/generate|create|get/i.test(t) || !/referral|partner|affiliate|link/i.test(t)) return;
       var box = b.closest(".modal,[role=dialog],dialog") || b.parentNode;
       if (!/partner program|commission|affiliate/i.test(box.textContent || "")) return;
       b.dataset.epaff = "1";
@@ -146,8 +146,12 @@
       for (var n = b.nextElementSibling; n; n = n.nextElementSibling) hide.push(n);
       for (var q2 = b.previousElementSibling; q2; q2 = q2.previousElementSibling) {
         if (q2.querySelector && q2.querySelector('input[type="range"]')) break;
-        if (q2.matches && (q2.matches("input,select,textarea,label") || q2.querySelector("input:not([type=range]),select,textarea"))) hide.push(q2); else break;
+        if (q2.matches && (q2.matches("input,select,textarea,label") || q2.querySelector("input:not([type=range]),select,textarea"))) hide.push(q2);
+        else if (/generate|referral link|instant link/i.test(q2.textContent || "") && (q2.textContent || "").length < 140) { hide.push(q2); break; }
+        else break;
       }
+      // Copy buttons and outputs that belong to the demo generator.
+      Array.prototype.forEach.call(par.querySelectorAll("button"), function (c) { if (c !== b && /^copy (link|pitch|script)/i.test((c.textContent || "").trim())) { var w = c.parentNode === par ? c : c.closest("div"); if (w && w !== par && !w.querySelector('input[type="range"]')) hide.push(w); else hide.push(c); } });
       hide.forEach(function (el) { el.style.display = "none"; });
       par.insertBefore(portalPanel(false), b);
     });

@@ -15,6 +15,6 @@ for m in re.finditer(r"30(\s?%|\s?percent)", s):
     print("  >", re.sub(r"\s+", " ", s[max(0, a - 70):b + 50]))
 out.append(s[last:]); s = "".join(out)
 # one VIP mention next to the first headline-style claim, if present
-s2, k = re.subn(r"(Earn <b>25% of every monthly payment</b>)", r"\1 <span style=\"opacity:.8\">(30% for VIP Top Influencers)</span>", s, count=1)
+s2, k = re.subn(r"(Earn <b>25% of every monthly payment</b>)", r"\1 <span style='opacity:.8'>(30% for VIP Top Influencers)</span>", s, count=1)
 open(p, "w").write(s2)
 print(f"fix_rates: {n} change(s){' + VIP note' if k else ''}")

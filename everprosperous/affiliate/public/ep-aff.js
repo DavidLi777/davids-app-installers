@@ -132,6 +132,25 @@
       Array.prototype.forEach.call(sec.children, function (c) { c.style.display = "none"; });
       sec.appendChild(portalPanel(false));
     }
+    // Any other built-in demo "Generate … referral link" form: hide the demo form, keep the earnings
+    // slider, and add the real program (sign-up, tracked link, dashboard) in its place.
+    Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) {
+      if (b.dataset.epaff || b.id === "pGen" || b.id === "pcG") return;
+      var t = b.textContent || "";
+      if (!/generate|create|get/i.test(t) || !/referral|partner|affiliate/i.test(t)) return;
+      var box = b.closest(".modal,[role=dialog],dialog") || b.parentNode;
+      if (!/partner program|commission|affiliate/i.test(box.textContent || "")) return;
+      b.dataset.epaff = "1";
+      if (box.querySelector(".epaff-join")) return;
+      var par = b.parentNode, hide = [b];
+      for (var n = b.nextElementSibling; n; n = n.nextElementSibling) hide.push(n);
+      for (var q2 = b.previousElementSibling; q2; q2 = q2.previousElementSibling) {
+        if (q2.querySelector && q2.querySelector('input[type="range"]')) break;
+        if (q2.matches && (q2.matches("input,select,textarea,label") || q2.querySelector("input:not([type=range]),select,textarea"))) hide.push(q2); else break;
+      }
+      hide.forEach(function (el) { el.style.display = "none"; });
+      par.insertBefore(portalPanel(false), b);
+    });
     // Hub: replace the "Generate Master Hub Referral Link" demo.
     var h = document.getElementById("pcG");
     if (h && !h.dataset.epaff) {

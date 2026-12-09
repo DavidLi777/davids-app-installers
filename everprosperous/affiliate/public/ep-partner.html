@@ -360,22 +360,28 @@ $('#linkRows').addEventListener('click',function(e){var b=e.target.closest('butt
 
 /* ---------- social images ---------- */
 function wrapT(t,n){var w=String(t).split(' '),L=[],c='';w.forEach(function(x){if((c+' '+x).trim().length>n){if(c.trim())L.push(c.trim());c=x}else c+=' '+x});if(c.trim())L.push(c.trim());return L}
-function socialSvg(a,W,H,theme,head,link){var T={light:{bg:'#FFFFFF',ink:'#0F172A',sub:'#475569',acc:'#2563EB',card:'#F8FAFC',line:'#E5E7EB'},blue:{bg:'#2563EB',ink:'#FFFFFF',sub:'#DBEAFE',acc:'#FFFFFF',card:'#1D4ED8',line:'#3B82F6'},dark:{bg:'#0F172A',ink:'#FFFFFF',sub:'#CBD5E1',acc:'#60A5FA',card:'#1E293B',line:'#334155'}}[theme]||{};
- var u=Math.min(W,H)/1080,land=W/H>1.3,pad=Math.round(70*u),F='font-family="Inter,Arial,sans-serif"';
+function socialSvg(a,W,H,theme,head,link){var T={light:{bg:'#FFFFFF',ink:'#0F172A',sub:'#475569',acc:'#2563EB',line:'#E5E7EB'},blue:{bg:'#2563EB',ink:'#FFFFFF',sub:'#DBEAFE',acc:'#FFFFFF',line:'#3B82F6'},dark:{bg:'#0F172A',ink:'#FFFFFF',sub:'#CBD5E1',acc:'#60A5FA',line:'#334155'}}[theme]||{};
+ var u=Math.min(W,H)/1080,land=W/H>1.3,pad=Math.round((land?60:72)*u),F='font-family="Inter,Arial,sans-serif"',R=Math.round;
  var hl={tag:a.tag,price:'From $'+a.plans[0].price+'/month. Free plan to start.',free:'Free to start. No card needed.',suite:'One focused tool — not a bloated $250/mo suite.'}[head]||a.tag;
- var hs=Math.round((land?64:84)*u),lines=wrapT(hl,land?Math.round(W/(hs*0.55)*0.62):Math.round(W/(hs*0.55)*0.9)).slice(0,4);
- var o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="'+T.bg+'"/><rect width="'+W+'" height="'+Math.round(14*u)+'" fill="'+(theme==='light'?'#2563EB':T.acc)+'"/>';
- var y=pad+Math.round(20*u);o+='<rect x="'+pad+'" y="'+y+'" width="'+Math.round(84*u)+'" height="'+Math.round(84*u)+'" rx="'+Math.round(20*u)+'" fill="'+(theme==='blue'?'#FFFFFF':'#2563EB')+'"/><text x="'+(pad+Math.round(42*u))+'" y="'+(y+Math.round(56*u))+'" text-anchor="middle" '+F+' font-size="'+Math.round(34*u)+'" font-weight="800" fill="'+(theme==='blue'?'#2563EB':'#FFFFFF')+'">EP</text><text x="'+(pad+Math.round(104*u))+'" y="'+(y+Math.round(54*u))+'" '+F+' font-size="'+Math.round(36*u)+'" font-weight="700" fill="'+T.ink+'">'+esc(a.name)+'</text>';
- y+=Math.round((land?170:220)*u);lines.forEach(function(l,i){o+='<text x="'+pad+'" y="'+(y+i*Math.round(hs*1.15))+'" '+F+' font-size="'+hs+'" font-weight="800" fill="'+T.ink+'">'+esc(l)+'</text>'});
- y+=lines.length*Math.round(hs*1.15)+Math.round(30*u);var ps=Math.round((land?30:38)*u);
- (a.points||[]).slice(0,H/W>1.4?3:land?2:3).forEach(function(p,i){var pl=wrapT(p,land?Math.round(W*0.55/(ps*0.52)):Math.round((W-2*pad)/(ps*0.52)))[0];o+='<circle cx="'+(pad+Math.round(14*u))+'" cy="'+(y+i*Math.round(ps*1.7)-Math.round(ps*0.33))+'" r="'+Math.round(12*u)+'" fill="'+T.acc+'"/><text x="'+(pad+Math.round(40*u))+'" y="'+(y+i*Math.round(ps*1.7))+'" '+F+' font-size="'+ps+'" fill="'+T.sub+'">'+esc(pl)+'</text>'});
- var qs=Math.round((land?Math.min(H*0.42,300):Math.min(W*0.26,300))*1),qx=W-pad-qs,qy=H-pad-qs-Math.round(40*u);
+ var qs=R(land?Math.min(H*0.46,330):Math.min(W*0.3,H*0.22,320)),qx=W-pad-qs,qy=land?R((H-qs)/2+20*u):H-pad-qs-R(34*u);
+ var textW=land?(qx-pad-R(50*u)):(W-2*pad);
+ var o='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="'+T.bg+'"/><rect width="'+W+'" height="'+R(14*u)+'" fill="'+(theme==='light'?'#2563EB':T.acc)+'"/>';
+ var y=pad+R(10*u),lg=R(80*u);o+='<rect x="'+pad+'" y="'+y+'" width="'+lg+'" height="'+lg+'" rx="'+R(19*u)+'" fill="'+(theme==='blue'?'#FFFFFF':'#2563EB')+'"/><text x="'+(pad+lg/2)+'" y="'+(y+R(53*u))+'" text-anchor="middle" '+F+' font-size="'+R(32*u)+'" font-weight="800" fill="'+(theme==='blue'?'#2563EB':'#FFFFFF')+'">EP</text><text x="'+(pad+lg+R(20*u))+'" y="'+(y+R(52*u))+'" '+F+' font-size="'+R(34*u)+'" font-weight="700" fill="'+T.ink+'">'+esc(a.name)+'</text>';
+ var bottomLimit=land?H-pad-R(90*u):qy-R(30*u);
+ var hs=R((land?62:(H/W>1.4?96:80))*u),lines;
+ for(var tries=0;tries<6;tries++){lines=wrapT(hl,Math.max(10,Math.floor(textW/(hs*0.6))));if(lines.length<=3)break;hs=R(hs*0.9)}
+ y+=lg+R((land?70:H/W>1.4?150:90)*u)+hs;
+ lines.forEach(function(l,i){o+='<text x="'+pad+'" y="'+(y+i*R(hs*1.14))+'" '+F+' font-size="'+hs+'" font-weight="800" fill="'+T.ink+'">'+esc(l)+'</text>'});
+ y+=(lines.length-1)*R(hs*1.14)+R((land?46:64)*u);
+ var ps=R((land?27:(H/W>1.4?38:32))*u),lh=R(ps*1.32),cap=Math.floor((textW-R(40*u))/(ps*0.52));
+ (a.points||[]).slice(0,3).forEach(function(p){var pl=wrapT(p,cap).slice(0,2);if(y+pl.length*lh>bottomLimit)return;o+='<circle cx="'+(pad+R(11*u))+'" cy="'+(y-R(ps*0.34))+'" r="'+R(9*u)+'" fill="'+T.acc+'"/>';pl.forEach(function(t,k){o+='<text x="'+(pad+R(36*u))+'" y="'+(y+k*lh)+'" '+F+' font-size="'+ps+'" fill="'+T.sub+'">'+esc(t)+'</text>'});y+=pl.length*lh+R(ps*0.55)});
  var q='';try{q=qrSvg(link,qs).replace('<svg ','<svg x="'+qx+'" y="'+qy+'" ')}catch(e){}
- o+='<rect x="'+(qx-Math.round(12*u))+'" y="'+(qy-Math.round(12*u))+'" width="'+(qs+Math.round(24*u))+'" height="'+(qs+Math.round(24*u))+'" rx="'+Math.round(18*u)+'" fill="#FFFFFF" stroke="'+T.line+'"/>'+q;
- var by=H-pad;o+='<text x="'+pad+'" y="'+(by-Math.round(56*u))+'" '+F+' font-size="'+Math.round(30*u)+'" font-weight="700" fill="'+T.acc+'">Free to start · '+esc(a.plans[0].name)+' $'+a.plans[0].price+'/mo</text>';
- if(isVip()&&P.vip&&P.vip.promo_code)o+='<text x="'+pad+'" y="'+(by-Math.round(14*u))+'" '+F+' font-size="'+Math.round(26*u)+'" font-weight="700" fill="'+T.ink+'">'+(P.vip.promo_pct?P.vip.promo_pct+'% off':'Discount')+' with code '+esc(P.vip.promo_code)+' — applied through my link</text>';
- else o+='<text x="'+pad+'" y="'+(by-Math.round(14*u))+'" '+F+' font-size="'+Math.round(24*u)+'" fill="'+T.sub+'">Scan the code or use the link in my profile</text>';
- o+='<text x="'+(W-pad)+'" y="'+(H-Math.round(26*u))+'" text-anchor="end" '+F+' font-size="'+Math.round(18*u)+'" fill="'+T.sub+'">Partner link · may earn a commission</text></svg>';return o}
+ o+='<rect x="'+(qx-R(12*u))+'" y="'+(qy-R(12*u))+'" width="'+(qs+R(24*u))+'" height="'+(qs+R(24*u))+'" rx="'+R(18*u)+'" fill="#FFFFFF" stroke="'+T.line+'"/>'+q;
+ var by=H-pad,bw=land?textW:(qx-pad-R(30*u)),f1=R(28*u),l1='Free to start · '+a.plans[0].name+' $'+a.plans[0].price+'/mo';
+ while(f1>14&&l1.length*f1*0.56>bw)f1--;
+ var vip=isVip()&&P.vip&&P.vip.promo_code,l2=vip?(P.vip.promo_pct?P.vip.promo_pct+'% off':'Discount')+' with code '+P.vip.promo_code:'Scan the code to try it free',f2=R(24*u);while(f2>12&&l2.length*f2*0.54>bw)f2--;
+ o+='<text x="'+pad+'" y="'+(by-R(46*u))+'" '+F+' font-size="'+f1+'" font-weight="700" fill="'+T.acc+'">'+esc(l1)+'</text><text x="'+pad+'" y="'+(by-R(8*u))+'" '+F+' font-size="'+f2+'"'+(vip?' font-weight="700" fill="'+T.ink+'"':' fill="'+T.sub+'"')+'>'+esc(l2)+'</text>';
+ o+='<text x="'+(W-pad)+'" y="'+(H-R(22*u))+'" text-anchor="end" '+F+' font-size="'+R(17*u)+'" fill="'+T.sub+'">Partner link · may earn a commission</text></svg>';return o}
 var GFX='';
 function renderGfx(){var a=LIB.apps[+$('#gApp').value||0],d=$('#gSize').value.split('x');qrLib().catch(function(){}).then(function(){GFX=socialSvg(a,+d[0],+d[1],$('#gTheme').value,$('#gHead').value,myLink(a));$('#gPrev').innerHTML=GFX})}
 ['gApp','gSize','gTheme','gHead'].forEach(function(id){$('#'+id).addEventListener('change',renderGfx)});

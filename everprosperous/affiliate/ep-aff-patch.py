@@ -50,7 +50,10 @@ if VIP not in s:
     s = must(s, '    const r = await stripe("/checkout/sessions", { method: "POST", params, idem: crypto.randomUUID() });\n',
       '    let r = await stripe("/checkout/sessions", { method: "POST", params, idem: crypto.randomUUID() });\n'
       '    if ((!r.ok || !r.j.url) && params["discounts[0][promotion_code]"]) { console.error("[ep-aff] VIP promo rejected, retrying without it", r.j?.error?.message); delete params["discounts[0][promotion_code]"]; params.allow_promotion_codes = "true"; affInfo.promo_id = ""; r = await stripe("/checkout/sessions", { method: "POST", params, idem: crypto.randomUUID() }); }\n', "vip retry")
-    s = must(s, '    return json({ url: r.j.url });\n', '    return json({ url: r.j.url, ...(affCode && affInfo.promo_id ? { vip_discount: { code: affInfo.promo_code, percent: affInfo.promo_pct || 0 } } : {}) });\n', "vip reply")
+    _i = s.index("let r = await stripe(\"/checkout/sessions\"")
+    _old = '    return json({ url: r.j.url });\n'
+    _j = s.index(_old, _i)
+    s = s[:_j] + '    return json({ url: r.j.url, ...(affCode && affInfo.promo_id ? { vip_discount: { code: affInfo.promo_code, percent: affInfo.promo_pct || 0 } } : {}) });\n' + s[_j + len(_old):]
     open(p, "w").write(s)
     print("VIP checkout patched")
 else:

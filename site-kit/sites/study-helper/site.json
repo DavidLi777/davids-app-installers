@@ -29,5 +29,8 @@
  ],
  "free": "Every feature stays free for everyone.",
  "share": "Study Helper is my personal study desk. Try it free:",
- "gift": "I wanted to help you study smarter. Enjoy Study Helper!"
+ "gift": "I wanted to help you study smarter. Enjoy Study Helper!",
+ "hostWelcome": {
+  "sel": "#obx"
+ }
 }

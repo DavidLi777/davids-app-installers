@@ -5,9 +5,11 @@ KEY="$1"; SHA="$2"; OLD="$3"
 R="https://raw.githubusercontent.com/DavidLi777/davids-app-installers/$SHA/site-kit"
 curl -fsSL "$R/wrap.py" -o /tmp/wrap.py
 curl -fsSL "$R/sites/$KEY/site.json" -o /tmp/site.json
-curl -fsSL "https://$OLD/_src/index.txt" -o /tmp/src.html
+SRC=index; [ "$KEY" = ultima-journal ] && SRC=journal
+curl -fsSL "https://$OLD/_src/$SRC.txt" -o /tmp/src.html
 [ -s /tmp/src.html ] || { echo "no source"; exit 1; }
-python3 /tmp/wrap.py /tmp/site.json /tmp/src.html > public/index.html
+OUTF=public/index.html; [ "$KEY" = ultima-journal ] && { mkdir -p public/journal; OUTF=public/journal/index.html; }
+python3 /tmp/wrap.py /tmp/site.json /tmp/src.html > $OUTF
 get() { mkdir -p "public/$(dirname "$2")"; curl -fsSL "https://$OLD/$1" -o "public/$2"; }
 stub() { printf '<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/"><title>Moved</title></head><body><script>location.replace("/"+location.search+location.hash)</script><a href="/">Open the app</a></body></html>' > "public/$1"; }
 case "$KEY" in
@@ -24,6 +26,13 @@ case "$KEY" in
     for f in icons/apple-touch-icon.png icons/favicon-32.png icons/icon-192.png icons/icon-512.png; do get $f $f; done ;;
   med-regimen-tracker) stub med-regimen-tracker.html; stub dosekeeper.html ;;
   study-helper) stub study-helper.html ;;
+  ultima-journal)
+    curl -fsSL "https://$OLD/_src/files.txt" -o /tmp/files.txt
+    while read f; do [ "$f" = journal/index.html ] && continue; get "$f" "$f"; done < /tmp/files.txt
+    printf '<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/journal/index.html"><title>UltimaJournal</title></head><body><script>location.replace("/journal/index.html"+location.search+location.hash)</script><a href="/journal/index.html">Open UltimaJournal</a></body></html>' > public/index.html
+    sed -i "s/'Claude artifact'/'a standalone page'/; s/(onB44 ? 'Base44 AI (backend function)' : 'Claude')/(onB44 ? 'Built-in AI' : 'Built-in AI')/" public/journal/icons.js
+    sed -i 's/Your entry is sent to Claude only when you click/Your entry is sent to the AI only when you click/' public/journal/extras.js
+    grep -rl Claude public/journal || echo "no Claude mentions" ;;
 esac
-grep -c "KIT_SITE" public/index.html
+grep -c "KIT_SITE" $OUTF
 echo "upgrade done for $KEY"

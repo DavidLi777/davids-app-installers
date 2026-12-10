@@ -20,8 +20,6 @@
         var l =(byText[norm(t)] || []).find(function (a) { return !used.has(a); }); if (l) { used.add(l); items.push(l); } });
       if (items.length) groups.push({ t: g.t, items: items });
     });
-    var rest = links.filter(function (a) { return !used.has(a); });
-    if (rest.length) groups.push({ t: C.more || 'More', items: rest });
 
     var css = document.createElement('style');
     css.textContent =
@@ -36,7 +34,7 @@
       '.ng-g.open .ng-p{display:block}' +
       '.ng-p a,.ng-p button{display:block;width:100%;text-align:left;break-inside:avoid;padding:9px 12px;border-radius:9px;color:inherit!important;text-decoration:none;font:inherit;font-size:14.5px;background:none;border:0;cursor:pointer;white-space:normal;line-height:1.3}' +
       '.ng-p a:hover,.ng-p a:focus-visible,.ng-p button:hover{background:rgba(127,127,127,.14);outline:none}' +
-      '.ng-m{display:none;border:1px solid rgba(127,127,127,.45)!important;padding:8px 16px!important}.ng-m:after{display:none}' +
+      '.ng-pin{font-weight:700;white-space:nowrap;padding:8px 12px;border-radius:9px}@media (max-width:820px){.ng .ng-pin{order:-1}}.ng-m{display:none;border:1px solid rgba(127,127,127,.45)!important;padding:8px 16px!important}.ng-m:after{display:none}' +
       '@media (max-width:820px){.ng .ng-g{display:none}.ng-m{display:inline-flex}' +
       '.ng.sheet .ng-g{display:block;position:static}.ng.sheet{position:fixed;inset:0;z-index:2147482500;background:var(--ng-bg,#fff);color:var(--ng-fg,#15171c);flex-direction:column;align-items:stretch;overflow:auto!important;padding:16px 16px 40px;gap:2px}' +
       '.ng.sheet .ng-g .ng-b{pointer-events:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.6;padding:16px 6px 4px}.ng.sheet .ng-g .ng-b:after{display:none}' +
@@ -54,6 +52,9 @@
     var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'ng-b ng-m'; mb.textContent = 'Menu'; mb.setAttribute('aria-expanded', 'false');
     nav.appendChild(mb);
     var gEls = [];
+    (C.pin || []).forEach(function (t) { var l = (byText[norm(t)] || []).find(function (a) { return !used.has(a); }); if (l) { used.add(l); l.classList.add('ng-pin'); nav.appendChild(l); } });
+    var rest = links.filter(function (a) { return !used.has(a) && !a.classList.contains('ng-pin'); });
+    if (rest.length) groups.push({ t: C.more || 'More', items: rest });
     groups.forEach(function (g, i) {
       var w = document.createElement('div'); w.className = 'ng-g';
       var b = document.createElement('button'); b.type = 'button'; b.className = 'ng-b'; b.textContent = g.t; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'ng-p' + i);

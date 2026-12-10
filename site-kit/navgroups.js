@@ -2,6 +2,7 @@
    dropdown menus (desktop) or one "Menu" sheet (phones). Every original link
    element is moved, never recreated, so its href and click handlers survive.
    Links not named in the config go into a "More" group, so nothing is lost.
+   An item written 'Label|#target' adds a shortcut link to a spot deeper in the page.
 
    Usage: <script>window.NAV_GROUPS={nav:'nav.nav',groups:[{t:'Tools',items:['Tools','AI inspector']}]}</script>
           <script src="/navgroups.js" defer></script>                                            */
@@ -14,7 +15,9 @@
     var byText = {}; links.forEach(function (a) { var k = norm(a.textContent); (byText[k] = byText[k] || []).push(a); });
     var used = new Set(), groups = [];
     C.groups.forEach(function (g) {
-      var items = []; g.items.forEach(function (t) { var l = (byText[norm(t)] || []).find(function (a) { return !used.has(a); }); if (l) { used.add(l); items.push(l); } });
+      var items = []; g.items.forEach(function (t) {
+        if (t.indexOf('|') > 0) { var pr = t.split('|'), na = document.createElement('a'); na.textContent = pr[0]; na.href = pr[1]; items.push(na); return; }
+        var l =(byText[norm(t)] || []).find(function (a) { return !used.has(a); }); if (l) { used.add(l); items.push(l); } });
       if (items.length) groups.push({ t: g.t, items: items });
     });
     var rest = links.filter(function (a) { return !used.has(a); });

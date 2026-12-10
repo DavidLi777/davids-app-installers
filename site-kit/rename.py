@@ -9,7 +9,7 @@ for f in files:
     s = open(f, encoding='utf8').read(); o = s
     for old, new in pairs:
         # skip code identifiers: preceded by . $ or word char, or followed by . ( = or word char
-        s = re.sub(r'(?<![\w.$])' + re.escape(old) + r'(?![\w$]|\s*[.(=](?!=))', new, s)
+        s = re.sub(r'(?<![\w.$])' + re.escape(old) + r'(?![\w$]|[.(\[](?=[\w$\'\"])|\s*=(?!=)|\s*:\s*[\'\"{\[\w])', new, s)
     if s != o: open(f, 'w', encoding='utf8').write(s); changed += 1
 bad = [f for f in glob.glob('public/**/*.js', recursive=True) if subprocess.run(['node', '--check', f], capture_output=True).returncode]
 for f in glob.glob('public/**/*.html', recursive=True):

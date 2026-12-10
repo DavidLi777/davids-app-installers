@@ -1,0 +1,59 @@
+{
+ "src": "all-easy-chat",
+ "name": "AllEasyChat",
+ "key": "all-easy-chat",
+ "seal": "AE",
+ "color": "#2F6B57",
+ "c2": "#84CC16",
+ "tagline": "Free voice and video calls, chat and meetings",
+ "description": "AllEasyChat gives you free voice and video calls, chat, group chat and meetings in your browser, plus team spaces and a call button for your website.",
+ "chips": [
+  "📞 Voice & video",
+  "💬 Chat",
+  "👥 Meetings",
+  "🌐 Website call button"
+ ],
+ "tiers": [
+  [
+   "Core",
+   "Plus",
+   "For people who use it every day.",
+   [
+    "Record calls and meetings",
+    "HD video",
+    "Files up to 25 MB",
+    "Full message history"
+   ],
+   400,
+   4000
+  ],
+  [
+   "Plus",
+   "Team",
+   "For teams that work together.",
+   [
+    "Everything in Plus",
+    "Team spaces and invite links",
+    "Team availability",
+    "Admin controls"
+   ],
+   500,
+   5000
+  ],
+  [
+   "Ultimate",
+   "Business",
+   "Let customers call you from your website.",
+   [
+    "Everything in Team for up to 5 people",
+    "Call and chat button for your website",
+    "Visitor messages in your inbox"
+   ],
+   2500,
+   25000
+  ]
+ ],
+ "free": "Every feature stays free for everyone.",
+ "share": "AllEasyChat lets me call and chat free in the browser. Try it:",
+ "gift": "I wanted us to stay in touch easily. Enjoy AllEasyChat!"
+}

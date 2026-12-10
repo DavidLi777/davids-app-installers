@@ -286,7 +286,7 @@ const Store={db:null,uid:null,q:new Map(),busy:false,warned:false,
  cacheLocal(){LS.set('mnemo:v1',{decks:S.decks,notes:S.notes,profile:S.profile});LS.set('mnemo:imgs',S.imgs)},
  loadLocal(){const d=LS.get('mnemo:v1');if(d){S.decks=d.decks||[];S.notes=d.notes||[];S.profile=Object.assign(defProfile(),d.profile||{})}S.imgs=LS.get('mnemo:imgs')||{}},
  async connect(){
-  const c=await waitthe assistant();if(!c)return;
+  const c=await waitHostAI();if(!c)return;
   const t=ms=>new Promise(r=>setTimeout(()=>r(null),ms));
   c.use('sample').then(s=>{if(s){SAMPLE=s;AIREADY=true;refreshAIBadges()}}).catch(()=>{});
   c.use('tts').then(t=>{TTSCAP=t}).catch(()=>{});
@@ -322,7 +322,7 @@ const Store={db:null,uid:null,q:new Map(),busy:false,warned:false,
  profile(){this.cacheLocal();if(this.db)this.put('p',this.base(),JSON.parse(JSON.stringify(S.profile)))}
 };
 let USER=null,ROOM=null,DICT=null,DLS=null;
-function waitthe assistant(){return new Promise(res=>{let n=0;const t=()=>{if(window.hostAI&&window.hostAI.use)return res(window.hostAI);if(++n>40)return res(null);setTimeout(t,100)};t()})}
+function waitHostAI(){return new Promise(res=>{let n=0;const t=()=>{if(window.hostAI&&window.hostAI.use)return res(window.hostAI);if(++n>40)return res(null);setTimeout(t,100)};t()})}
 let saveTm=null;const saveProfile=()=>{clearTimeout(saveTm);saveTm=setTimeout(()=>Store.profile(),400)};
 const getDeck=id=>S.decks.find(d=>d.id===id);
 // ===== Card domain =====
@@ -1904,7 +1904,7 @@ function remindTick(){if(!DESK||!DESKN)return;const p=P(),now=new Date(),h=p.rem
  let msg='';if(n&&L.r<p.goal)msg='You have '+n+' cards due. A few minutes now keeps them fresh.';else if(!L.r&&streak()>0)msg='Keep your '+streak()+'-day streak alive: answer a few cards today.';else if(L.r<p.goal)msg='You are '+(p.goal-L.r)+' answers from today’s goal.';
  const ex=p.exams.find(e=>{const d=daysUntil(e.date);return d>=0&&d<=3});if(ex)msg+=(msg?' ':'')+ex.name+' is '+(daysUntil(ex.date)===0?'today':'in '+plural(daysUntil(ex.date),'day'))+'.';
  if(msg){DESK.notification.show({body:msg.slice(0,300)}).catch(()=>{});p.remindedOn=k;saveProfile()}}
-async function initDesktop(){const c=await waitthe assistant();if(!c)return;try{DESK=await c.use('desktop')}catch(e){DESK=null}if(!DESK)return;
+async function initDesktop(){const c=await waitHostAI();if(!c)return;try{DESK=await c.use('desktop')}catch(e){DESK=null}if(!DESK)return;
  if(DESK.app){DESK.app.dock.setIcon(appIcon()).catch(()=>{});try{const st=await DESK.permissions.state();DESKN=st.notifications==='granted';DESKT=st['menu-bar']==='granted'}catch(e){}deskSync();setInterval(()=>{deskSync();remindTick()},5*60000);remindTick()}
  if(V.name==='settings')render()}
 function deskNotify(body){if(DESK&&DESKN)DESK.notification.show({body}).catch(()=>{})}

@@ -36,19 +36,19 @@
       '.ng-g.open .ng-p{display:block}' +
       '.ng-p a,.ng-p button{display:block;width:100%;text-align:left;break-inside:avoid;padding:9px 12px;border-radius:9px;color:inherit!important;text-decoration:none;font:inherit;font-size:14.5px;background:none;border:0;cursor:pointer;white-space:normal;line-height:1.3}' +
       '.ng-p a:hover,.ng-p a:focus-visible,.ng-p button:hover{background:rgba(127,127,127,.14);outline:none}' +
-      '.ng-m{display:none}' +
+      '.ng-m{display:none;border:1px solid rgba(127,127,127,.45)!important;padding:8px 16px!important}.ng-m:after{display:none}' +
       '@media (max-width:820px){.ng .ng-g{display:none}.ng-m{display:inline-flex}' +
-      '.ng.sheet .ng-g{display:block;position:static}.ng.sheet{position:fixed;inset:0;z-index:2147480001;background:var(--ng-bg,#fff);color:var(--ng-fg,#15171c);flex-direction:column;align-items:stretch;overflow:auto!important;padding:16px 16px 40px;gap:2px}' +
-      '.ng.sheet .ng-b{pointer-events:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.6;padding:16px 6px 4px}.ng.sheet .ng-b:after{display:none}' +
+      '.ng.sheet .ng-g{display:block;position:static}.ng.sheet{position:fixed;inset:0;z-index:2147482500;background:var(--ng-bg,#fff);color:var(--ng-fg,#15171c);flex-direction:column;align-items:stretch;overflow:auto!important;padding:16px 16px 40px;gap:2px}' +
+      '.ng.sheet .ng-g .ng-b{pointer-events:none;font-size:13px;text-transform:uppercase;letter-spacing:.06em;opacity:.6;padding:16px 6px 4px}.ng.sheet .ng-g .ng-b:after{display:none}' +
       '.ng.sheet .ng-p{display:block;position:static;box-shadow:none;border:0;padding:0;max-height:none;columns:1;min-width:0;max-width:none;background:transparent;color:inherit}' +
-      '.ng.sheet .ng-p a{font-size:16px;padding:11px 8px}.ng.sheet .ng-m{align-self:flex-end;position:sticky;top:0}}' +
+      '.ng.sheet .ng-p a{font-size:16px;padding:11px 8px}.ng.sheet .ng-m{align-self:flex-end;position:sticky;top:0;background:var(--ng-bg,#fff);z-index:1}}' +
       'html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}';
     document.head.appendChild(css);
 
     // panel colours follow the page
-    var cs = getComputedStyle(document.body);
-    nav.style.setProperty('--ng-bg', cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' ? cs.backgroundColor : '#fff');
-    nav.style.setProperty('--ng-fg', cs.color || '#15171c');
+    function solid(el) { while (el) { var c = getComputedStyle(el).backgroundColor; if (c && c !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(c)) return c; el = el.parentElement; } return '#fff'; }
+    var bg = C.bg || solid(nav), fg = C.fg || getComputedStyle(nav).color || '#15171c';
+    nav.style.setProperty('--ng-bg', bg); nav.style.setProperty('--ng-fg', fg);
 
     nav.classList.remove('scroll'); nav.classList.add('ng'); nav.innerHTML = '';
     var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'ng-b ng-m'; mb.textContent = 'Menu'; mb.setAttribute('aria-expanded', 'false');

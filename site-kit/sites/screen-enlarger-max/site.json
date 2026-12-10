@@ -1,0 +1,33 @@
+{
+ "src": "screen-enlarger-max",
+ "name": "Screen Enlarger Max",
+ "key": "screen-enlarger-max",
+ "seal": "SM",
+ "color": "#CA8A04",
+ "c2": "#111827",
+ "tagline": "Make everything on your screen bigger and easier",
+ "description": "Screen Enlarger Max makes your screen bigger and easier to use: a magnifier, colour and picture tools, whole-screen zoom and read-aloud for any text.",
+ "chips": [
+  "🔍 Magnifier",
+  "🖥️ Whole-screen zoom",
+  "🎨 Colours",
+  "🔊 Read aloud"
+ ],
+ "tiers": [
+  [
+   "Core",
+   "Supporter",
+   "Keep Screen Enlarger Max free for everyone.",
+   [
+    "Supporter badge on your account",
+    "Priority email support",
+    "Helps keep Screen Enlarger Max free and growing"
+   ],
+   299,
+   2499
+  ]
+ ],
+ "free": "Every feature stays free for everyone.",
+ "share": "Screen Enlarger Max makes any screen easier to see. Try it free:",
+ "gift": "I wanted to make your screen easier to see. Enjoy Screen Enlarger Max!"
+}

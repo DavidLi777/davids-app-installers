@@ -1,0 +1,33 @@
+{
+ "src": "candy-land-odyssey",
+ "name": "Candy Land Odyssey",
+ "key": "candy-land-odyssey",
+ "seal": "CL",
+ "color": "#DB2777",
+ "c2": "#F59E0B",
+ "tagline": "A sweet adventure across the Kingdom of Sucrosia",
+ "description": "Candy Land Odyssey is a candy-coloured adventure game: travel the Kingdom of Sucrosia, battle rivals, shop for sweets and keep a journal, with its own soundtrack.",
+ "chips": [
+  "🍭 Adventure",
+  "⚔️ Battles",
+  "🛍️ Sweet Shop",
+  "🎵 Soundtrack"
+ ],
+ "tiers": [
+  [
+   "Core",
+   "Supporter",
+   "Keep Candy Land Odyssey free for everyone.",
+   [
+    "Supporter badge on your account",
+    "Priority email support",
+    "Helps keep Candy Land Odyssey free and growing"
+   ],
+   299,
+   2499
+  ]
+ ],
+ "free": "Every feature stays free for everyone.",
+ "share": "Candy Land Odyssey is a sweet adventure game you can play free:",
+ "gift": "I wanted you to have a sweet adventure. Enjoy Candy Land Odyssey!"
+}

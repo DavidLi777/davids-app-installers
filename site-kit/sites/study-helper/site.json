@@ -1,0 +1,33 @@
+{
+ "src": "study-helper",
+ "name": "Study Helper",
+ "key": "study-helper",
+ "seal": "SH",
+ "color": "#7C3AED",
+ "c2": "#F97316",
+ "tagline": "Your personal study desk",
+ "description": "Study Helper is a personal study desk: notes, flashcards, quizzes, cheat sheets, glossaries, daily quests and study reports in one place.",
+ "chips": [
+  "📝 Notes",
+  "🃏 Flashcards",
+  "❓ Quizzes",
+  "🏆 Daily quests"
+ ],
+ "tiers": [
+  [
+   "Core",
+   "Supporter",
+   "Keep Study Helper free for everyone.",
+   [
+    "Supporter badge on your account",
+    "Priority email support",
+    "Helps keep Study Helper free and growing"
+   ],
+   299,
+   2499
+  ]
+ ],
+ "free": "Every feature stays free for everyone.",
+ "share": "Study Helper is my personal study desk. Try it free:",
+ "gift": "I wanted to help you study smarter. Enjoy Study Helper!"
+}

@@ -1,0 +1,33 @@
+{
+ "src": "screen-enlarger-caster",
+ "name": "Screen Enlarger Caster",
+ "key": "screen-enlarger-caster",
+ "seal": "SC",
+ "color": "#2563EB",
+ "c2": "#06B6D4",
+ "tagline": "Cast, share and control between all your screens",
+ "description": "Link any phones, tablets, computers and TVs: cast either way, control each other, share files and text, draw together, with a full picture filter rack and audio mastering chain.",
+ "chips": [
+  "📺 Cast any way",
+  "🎮 Remote control",
+  "📁 Share files",
+  "🎨 Picture filters"
+ ],
+ "tiers": [
+  [
+   "Core",
+   "Supporter",
+   "Keep Screen Enlarger Caster free for everyone.",
+   [
+    "Supporter badge on your account",
+    "Priority email support",
+    "Helps keep Screen Enlarger Caster free and growing"
+   ],
+   299,
+   2499
+  ]
+ ],
+ "free": "Every feature stays free for everyone.",
+ "share": "Screen Enlarger Caster links all my screens together. Try it free:",
+ "gift": "I wanted to help you link all your screens. Enjoy Screen Enlarger Caster!"
+}

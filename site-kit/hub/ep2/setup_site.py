@@ -20,12 +20,16 @@ EP = {"app": "ep2-" + slug, "slug": slug, "name": "EverProsperous " + d["short"]
       "tiers": {"pro": {"name": d["low"][1], "price": d["low"][2]}, "biz": {"name": d["high"][1], "price": d["high"][2]}}}
 p = "src/lib/ep-stripe.server.js"
 s = open(p).read()
-s2 = re.sub(r"export const EP = \{[\s\S]*?\n\};", "export const EP = " + json.dumps(EP, indent=2) + ";", s, count=1)
-if s2 == s: sys.exit("EP config not found")
+if not re.search(r"export const EP = \{[\s\S]*?\n\};", s): sys.exit("EP config not found")
+s2 = re.sub(r"export const EP = \{[\s\S]*?\n\};", lambda m: "export const EP = " + json.dumps(EP, indent=2) + ";", s, count=1)
 open(p, "w").write(s2)
 # developer shortcuts open this site's own Developer Console section
 for f in os.listdir("src/routes"):
     if f.startswith("developer") and f.endswith(".jsx"):
         q = os.path.join("src/routes", f); t = open(q).read()
         t = re.sub(r'"/\?dev=[a-z]+"', '"/#developer"', t); open(q, "w").write(t)
+for f in os.listdir("src/routes"):
+    if f.endswith(".jsx"):
+        q = os.path.join("src/routes", f); u = open(q).read()
+        if "EverProsperous Invoices" in u: open(q, "w").write(u.replace("EverProsperous Invoices", EP["name"]))
 print("set up", slug, EP["tiers"])

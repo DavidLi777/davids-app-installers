@@ -607,5 +607,271 @@
     "url": "https://ever-prosperous-handbooks-8cf632fa.base44.app/",
     "icon": "https://ever-prosperous-handbooks-8cf632fa.base44.app/share/icon.png",
     "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-bill-of-lading",
+    "name": "EverProsperous Bill of Lading",
+    "url": "https://ever-prosperous-bill-of-lading-1100587e.base44.app/",
+    "icon": "https://ever-prosperous-bill-of-lading-1100587e.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-bill-of-materials",
+    "name": "EverProsperous Bill of Materials",
+    "url": "https://ever-prosperous-bill-of-materials-61cb7833.base44.app/",
+    "icon": "https://ever-prosperous-bill-of-materials-61cb7833.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-capa",
+    "name": "EverProsperous Non-Conformance & CAPA",
+    "url": "https://ever-prosperous-non-conformance-ca-f8f5e08a.base44.app/",
+    "icon": "https://ever-prosperous-non-conformance-ca-f8f5e08a.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-commercial-invoice",
+    "name": "EverProsperous Commercial Invoice & Customs",
+    "url": "https://ever-prosperous-commercial-invoice-5337fbb0.base44.app/",
+    "icon": "https://ever-prosperous-commercial-invoice-5337fbb0.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-fleet-mileage-new",
+    "name": "EverProsperous Fleet & Mileage New",
+    "url": "https://ever-prosperous-fleet-mileage-new-16377e56.base44.app/",
+    "icon": "https://ever-prosperous-fleet-mileage-new-16377e56.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-lien-waivers",
+    "name": "EverProsperous Lien Waivers",
+    "url": "https://ever-prosperous-lien-waivers-791814d6.base44.app/",
+    "icon": "https://ever-prosperous-lien-waivers-791814d6.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-packing-slips",
+    "name": "EverProsperous Shipping & Packing Slips",
+    "url": "https://ever-prosperous-shipping-packing-s-4e75394f.base44.app/",
+    "icon": "https://ever-prosperous-shipping-packing-s-4e75394f.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-preventive-maintenance-new",
+    "name": "EverProsperous Preventive Maintenance New",
+    "url": "https://ever-prosperous-preventive-maintenan-8276970e.base44.app/",
+    "icon": "https://ever-prosperous-preventive-maintenan-8276970e.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-purchase-orders-new",
+    "name": "EverProsperous Purchase Orders New",
+    "url": "https://ever-prosperous-purchase-orders-new-be8c52ac.base44.app/",
+    "icon": "https://ever-prosperous-purchase-orders-new-be8c52ac.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-quality-control",
+    "name": "EverProsperous Quality Control (AQL)",
+    "url": "https://ever-prosperous-quality-control-aql-bb2594e9.base44.app/",
+    "icon": "https://ever-prosperous-quality-control-aql-bb2594e9.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-rma-returns",
+    "name": "EverProsperous Receiving & RMA Returns",
+    "url": "https://ever-prosperous-receiving-rma-retu-e957792c.base44.app/",
+    "icon": "https://ever-prosperous-receiving-rma-retu-e957792c.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-tool-crib",
+    "name": "EverProsperous Fleet & Job-Site Tool Crib",
+    "url": "https://ever-prosperous-fleet-job-site-too-74ecc121.base44.app/",
+    "icon": "https://ever-prosperous-fleet-job-site-too-74ecc121.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-warehouse-bins",
+    "name": "EverProsperous Warehouse Bin & Cycle Count",
+    "url": "https://ever-prosperous-warehouse-bin-cycl-195e62b5.base44.app/",
+    "icon": "https://ever-prosperous-warehouse-bin-cycl-195e62b5.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-work-orders",
+    "name": "EverProsperous Work Orders",
+    "url": "https://ever-prosperous-work-orders-17480387.base44.app/",
+    "icon": "https://ever-prosperous-work-orders-17480387.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-reorder-point",
+    "name": "EverProsperous Reorder-Point & Par",
+    "url": "https://ever-prosperous-reorder-point-par-e8e373c5.base44.app/",
+    "icon": "https://ever-prosperous-reorder-point-par-e8e373c5.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-aisle-inventory",
+    "name": "EverProsperous Aisle Inventory & Cycle Counter",
+    "url": "https://ever-prosperous-aisle-inventory-cy-56e638d2.base44.app/",
+    "icon": "https://ever-prosperous-aisle-inventory-cy-56e638d2.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-case-to-unit",
+    "name": "EverProsperous Case-to-Unit Margin Pricer",
+    "url": "https://ever-prosperous-case-to-unit-margin-8f5fc08a.base44.app/",
+    "icon": "https://ever-prosperous-case-to-unit-margin-8f5fc08a.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-dead-stock",
+    "name": "EverProsperous Dead-Stock & Markdown Optimizer",
+    "url": "https://ever-prosperous-dead-stock-markdow-8ba05954.base44.app/",
+    "icon": "https://ever-prosperous-dead-stock-markdow-8ba05954.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-delivery-pricing",
+    "name": "EverProsperous Delivery App Pricing",
+    "url": "https://ever-prosperous-delivery-app-pricing-35fe3aef.base44.app/",
+    "icon": "https://ever-prosperous-delivery-app-pricing-35fe3aef.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-door-signs",
+    "name": "EverProsperous Storefront & Door Sign Studio",
+    "url": "https://ever-prosperous-storefront-door-si-2570031b.base44.app/",
+    "icon": "https://ever-prosperous-storefront-door-si-2570031b.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-floor-map",
+    "name": "EverProsperous Floor-Section & Host Map",
+    "url": "https://ever-prosperous-floor-section-host-308024c2.base44.app/",
+    "icon": "https://ever-prosperous-floor-section-host-308024c2.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-food-waste",
+    "name": "EverProsperous Food Waste & Shrink Tracker",
+    "url": "https://ever-prosperous-food-waste-shrink-61cb7989.base44.app/",
+    "icon": "https://ever-prosperous-food-waste-shrink-61cb7989.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-kitchen-prep",
+    "name": "EverProsperous Kitchen Prep & Par Sheet",
+    "url": "https://ever-prosperous-kitchen-prep-par-s-c406ddf8.base44.app/",
+    "icon": "https://ever-prosperous-kitchen-prep-par-s-c406ddf8.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-repack-converter",
+    "name": "EverProsperous Bulk-to-Repack Unit Converter",
+    "url": "https://ever-prosperous-bulk-to-repack-unit-8c6df2ad.base44.app/",
+    "icon": "https://ever-prosperous-bulk-to-repack-unit-8c6df2ad.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-sale-signs",
+    "name": "EverProsperous Sale Signs & Promo Posters",
+    "url": "https://ever-prosperous-sale-signs-promo-p-f9dc3684.base44.app/",
+    "icon": "https://ever-prosperous-sale-signs-promo-p-f9dc3684.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-shelf-tags",
+    "name": "EverProsperous Shelf-Tag & Barcode Studio",
+    "url": "https://ever-prosperous-shelf-tag-barcode-b3c09960.base44.app/",
+    "icon": "https://ever-prosperous-shelf-tag-barcode-b3c09960.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-shipment-audit",
+    "name": "EverProsperous Receiving & Shipment Audit",
+    "url": "https://ever-prosperous-receiving-shipment-c0e50540.base44.app/",
+    "icon": "https://ever-prosperous-receiving-shipment-c0e50540.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-store-credit",
+    "name": "EverProsperous Retail Exchange & Store Credit",
+    "url": "https://ever-prosperous-retail-exchange-st-be8c5411.base44.app/",
+    "icon": "https://ever-prosperous-retail-exchange-st-be8c5411.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-till-z-out",
+    "name": "EverProsperous Cash-Register Till & Z-Out",
+    "url": "https://ever-prosperous-cash-register-till-daf95907.base44.app/",
+    "icon": "https://ever-prosperous-cash-register-till-daf95907.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-tip-pool",
+    "name": "EverProsperous Shift Tip-Pool Calculator",
+    "url": "https://ever-prosperous-shift-tip-pool-calcu-91b08b76.base44.app/",
+    "icon": "https://ever-prosperous-shift-tip-pool-calcu-91b08b76.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-associate-onboarding",
+    "name": "EverProsperous Associate Onboarding",
+    "url": "https://ever-prosperous-associate-onboarding-86de5716.base44.app/",
+    "icon": "https://ever-prosperous-associate-onboarding-86de5716.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-bag-slips",
+    "name": "EverProsperous Takeout & Delivery Bag-Slip",
+    "url": "https://ever-prosperous-takeout-delivery-b-1ecfcd8b.base44.app/",
+    "icon": "https://ever-prosperous-takeout-delivery-b-1ecfcd8b.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-impulse-zone",
+    "name": "EverProsperous Impulse-Zone & Endcap Planner",
+    "url": "https://ever-prosperous-impulse-zone-endca-e30b2b70.base44.app/",
+    "icon": "https://ever-prosperous-impulse-zone-endca-e30b2b70.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-labor-schedule",
+    "name": "EverProsperous Staff Schedule & Labor Guard",
+    "url": "https://ever-prosperous-staff-schedule-lab-033e76c7.base44.app/",
+    "icon": "https://ever-prosperous-staff-schedule-lab-033e76c7.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-menu-costing",
+    "name": "EverProsperous Menu Costing & Recipe Margins",
+    "url": "https://ever-prosperous-menu-costing-recip-251bcf1e.base44.app/",
+    "icon": "https://ever-prosperous-menu-costing-recip-251bcf1e.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-retail-schedule",
+    "name": "EverProsperous Retail Schedule & Payroll Guard",
+    "url": "https://ever-prosperous-retail-schedule-pa-4e753c77.base44.app/",
+    "icon": "https://ever-prosperous-retail-schedule-pa-4e753c77.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-store-calendar",
+    "name": "EverProsperous Seasonal Store Calendar",
+    "url": "https://ever-prosperous-seasonal-store-calen-e2a8b903.base44.app/",
+    "icon": "https://ever-prosperous-seasonal-store-calen-e2a8b903.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-store-lockup",
+    "name": "EverProsperous Store Opening & Lockup",
+    "url": "https://ever-prosperous-store-opening-lock-beb26591.base44.app/",
+    "icon": "https://ever-prosperous-store-opening-lock-beb26591.base44.app/share/icon.png",
+    "color": "#2563EB"
   }
 ]

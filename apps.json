@@ -873,5 +873,12 @@
     "url": "https://ever-prosperous-store-opening-lock-beb26591.base44.app/",
     "icon": "https://ever-prosperous-store-opening-lock-beb26591.base44.app/share/icon.png",
     "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-business",
+    "name": "EverProsperous Business",
+    "url": "https://ever-prosperous-business-c406e091.base44.app/",
+    "icon": "https://ever-prosperous-business-c406e091.base44.app/share/icon.png",
+    "color": "#2563EB"
   }
 ]

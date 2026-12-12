@@ -12,6 +12,6 @@ p = "public/index.html"; s = open(p, encoding="utf-8").read()
 s = re.sub(r'<script src="/ep-suite\.js[^"]*"></script>', "", s)
 m = re.search(r'<script src="/ep-pay\.js(\?v=\d+)?"', s)
 if not m: sys.exit("ep-pay tag not found")
-s = s[:m.start()] + '<script src="/ep-suite.js?v=2"></script>' + '<script src="/ep-pay.js?v=3"' + s[m.end():]
+s = s[:m.start()] + '<script src="/ep-suite.js?v=3"></script>' + '<script src="/ep-pay.js?v=3"' + s[m.end():]
 open(p, "w", encoding="utf-8").write(s)
 print("EP-SUITE ok")

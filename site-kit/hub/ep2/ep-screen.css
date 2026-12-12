@@ -1,0 +1,14 @@
+/* EverProsperous · any screen, any orientation (second-series sites): nothing wider than the screen. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,canvas,svg,select,input,textarea{max-width:100%}
+body{overflow-wrap:break-word}
+@media (max-width:760px){
+  html,body{overflow-x:clip}
+  .badge,.pill,.chip,.tag{white-space:normal!important;max-width:100%;height:auto;line-height:1.35}
+  [class*="hero"]>*,.wrap>*,.grid>*,.g2>*,.g3>*,.row>*{min-width:0}
+  nav,.nav,.tabs,header>*{min-width:0;max-width:100%}
+  table{max-width:100%}
+  .card>table,.hv>table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  pre,code{white-space:pre-wrap;word-break:break-word}
+}
+@media (max-width:380px){ .btn,button{white-space:normal} }

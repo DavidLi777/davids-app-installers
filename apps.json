@@ -460,5 +460,152 @@
     "url": "https://abode-a966888e.base44.app/",
     "icon": "https://abode-a966888e.base44.app/icons/icon-512.png",
     "color": "#cf2f2a"
+  },
+  {
+    "id": "everprosperous-inventory",
+    "name": "EverProsperous Inventory",
+    "url": "https://ever-prosperous-inventory-f5ed433d.base44.app/",
+    "icon": "https://ever-prosperous-inventory-f5ed433d.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-maintenance",
+    "name": "EverProsperous Maintenance",
+    "url": "https://ever-prosperous-maintenance-a01d94cf.base44.app/",
+    "icon": "https://ever-prosperous-maintenance-a01d94cf.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-petty-cash",
+    "name": "EverProsperous Petty Cash",
+    "url": "https://ever-prosperous-petty-cash-5f2bb721.base44.app/",
+    "icon": "https://ever-prosperous-petty-cash-5f2bb721.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-fleet",
+    "name": "EverProsperous Fleet",
+    "url": "https://ever-prosperous-fleet-ad780af3.base44.app/",
+    "icon": "https://ever-prosperous-fleet-ad780af3.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-checklists-new",
+    "name": "EverProsperous Checklists",
+    "url": "https://ever-prosperous-checklists-new-dc1b4deb.base44.app/",
+    "icon": "https://ever-prosperous-checklists-new-dc1b4deb.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-compliance",
+    "name": "EverProsperous Compliance",
+    "url": "https://ever-prosperous-compliance-7203e3ec.base44.app/",
+    "icon": "https://ever-prosperous-compliance-7203e3ec.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-purchase-orders",
+    "name": "EverProsperous Purchase Orders",
+    "url": "https://ever-prosperous-purchase-orders-b220406d.base44.app/",
+    "icon": "https://ever-prosperous-purchase-orders-b220406d.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-incidents",
+    "name": "EverProsperous Incidents",
+    "url": "https://ever-prosperous-incidents-5a10d61d.base44.app/",
+    "icon": "https://ever-prosperous-incidents-5a10d61d.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-payment-receipts",
+    "name": "EverProsperous Payment Receipts",
+    "url": "https://ever-prosperous-payment-receipts-228eda20.base44.app/",
+    "icon": "https://ever-prosperous-payment-receipts-228eda20.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-collections",
+    "name": "EverProsperous Collections",
+    "url": "https://ever-prosperous-collections-b2a1ed92.base44.app/",
+    "icon": "https://ever-prosperous-collections-b2a1ed92.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-policies",
+    "name": "EverProsperous Policies",
+    "url": "https://ever-prosperous-policies-aafd05a0.base44.app/",
+    "icon": "https://ever-prosperous-policies-aafd05a0.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-cash-flow",
+    "name": "EverProsperous Cash Flow",
+    "url": "https://ever-prosperous-cash-flow-6d9dd706.base44.app/",
+    "icon": "https://ever-prosperous-cash-flow-6d9dd706.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-ndas",
+    "name": "EverProsperous NDAs",
+    "url": "https://ever-prosperous-ndas-53db3068.base44.app/",
+    "icon": "https://ever-prosperous-ndas-53db3068.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-receipts",
+    "name": "EverProsperous Receipts",
+    "url": "https://ever-prosperous-receipts-d7ee8818.base44.app/",
+    "icon": "https://ever-prosperous-receipts-d7ee8818.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-contractors",
+    "name": "EverProsperous Contractors",
+    "url": "https://ever-prosperous-contractors-3f024d94.base44.app/",
+    "icon": "https://ever-prosperous-contractors-3f024d94.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-waivers",
+    "name": "EverProsperous Waivers",
+    "url": "https://ever-prosperous-waivers-513fee42.base44.app/",
+    "icon": "https://ever-prosperous-waivers-513fee42.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-timesheets",
+    "name": "EverProsperous Timesheets",
+    "url": "https://ever-prosperous-timesheets-fa72e0dc.base44.app/",
+    "icon": "https://ever-prosperous-timesheets-fa72e0dc.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-sops",
+    "name": "EverProsperous SOPs",
+    "url": "https://ever-prosperous-sops-a0eb056a.base44.app/",
+    "icon": "https://ever-prosperous-sops-a0eb056a.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-subscriptions",
+    "name": "EverProsperous Subscriptions",
+    "url": "https://ever-prosperous-subscriptions-91806f54.base44.app/",
+    "icon": "https://ever-prosperous-subscriptions-91806f54.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-margins",
+    "name": "EverProsperous Margins",
+    "url": "https://ever-prosperous-margins-ad37aab7.base44.app/",
+    "icon": "https://ever-prosperous-margins-ad37aab7.base44.app/share/icon.png",
+    "color": "#2563EB"
+  },
+  {
+    "id": "everprosperous-handbooks",
+    "name": "EverProsperous Handbooks",
+    "url": "https://ever-prosperous-handbooks-8cf632fa.base44.app/",
+    "icon": "https://ever-prosperous-handbooks-8cf632fa.base44.app/share/icon.png",
+    "color": "#2563EB"
   }
 ]

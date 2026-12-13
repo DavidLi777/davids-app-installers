@@ -10,7 +10,7 @@
   var PHONE = function () { return innerWidth <= 640; };
   var css = document.createElement("style");
   css.textContent =
-    ":focus-visible{outline:2px solid #2563EB!important;outline-offset:2px}" +
+    ":focus-visible{outline:2px solid #2563EB!important;outline-offset:2px}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,video{max-width:100%}@media (orientation:landscape) and (max-height:500px){dialog,[role=dialog]{max-height:100dvh;overflow-y:auto}}" +
     "@media (max-width:640px){button:not(.epux3-top):not(.epux2-sx-btn),[role=button],a.btn,.btn{min-height:36px}" +
     ".epux3-1c{min-width:36px}" +
     ".epux3-12{font-size:12px!important;line-height:1.4}}" +
@@ -97,12 +97,46 @@
       var i = all.indexOf(e); if (i >= 0 && all[i + 1]) { ev.preventDefault(); all[i + 1].focus(); if (all[i + 1].select) try { all[i + 1].select(); } catch (x) {} }
     });
   }
+
+  /* round 4: every size and orientation */
+  function underFixed(e) { for (var n = e; n && n !== document.body; n = n.parentElement) { var c = getComputedStyle(n); if (c.position === "fixed" || (c.transform && c.transform !== "none" && /drawer|drw|modal|sheet|panel/i.test(n.className + " " + n.id))) return true; } return false; }
+  function unclip() {
+    var W = document.documentElement.clientWidth;
+    document.querySelectorAll("body *").forEach(function (e) {
+      if (e.childElementCount || !vis(e)) return;
+      var r = e.getBoundingClientRect(); if (r.right <= W + 1 || underFixed(e)) return;
+      for (var n = e.parentElement; n && n !== document.body; n = n.parentElement) {
+        var c = getComputedStyle(n), ox = c.overflowX;
+        if (ox === "auto" || ox === "scroll") return;
+        if (c.display.indexOf("flex") >= 0 && c.flexWrap === "nowrap" && c.flexDirection.indexOf("row") === 0) { n.style.flexWrap = "wrap"; n.style.rowGap = n.style.rowGap || "6px"; n.style.minWidth = "0"; return; }
+      }
+    });
+    document.querySelectorAll("button,a.btn,.btn").forEach(function (b) {
+      if (!vis(b) || b.scrollWidth <= b.clientWidth + 2 || getComputedStyle(b).overflow === "visible") return;
+      b.style.whiteSpace = "normal"; b.style.height = "auto"; b.style.lineHeight = "1.25";
+    });
+  }
+  var shortFixed = [];
+  function landscape() {
+    var shortL = innerWidth > innerHeight && innerHeight <= 500;
+    shortFixed.forEach(function (x) { x.el.style.position = x.pos; }); shortFixed = [];
+    if (!shortL) return;
+    document.querySelectorAll("body > *, body > * > *, header").forEach(function (e) {
+      var c = getComputedStyle(e); if (c.position !== "sticky" && c.position !== "fixed") return;
+      var r = e.getBoundingClientRect();
+      if (r.top < 4 && r.width > innerWidth * 0.6 && r.height > innerHeight * 0.22 && r.height < innerHeight * 0.9) { shortFixed.push({ el: e, pos: e.style.position }); e.style.position = c.position === "fixed" ? "absolute" : "relative"; }
+    });
+    document.querySelectorAll("dialog,[role=dialog],.modal,.mdl,.sheet").forEach(function (d) {
+      var c = getComputedStyle(d); if (!vis(d)) return;
+      if (d.getBoundingClientRect().height > innerHeight && c.overflowY === "visible") { d.style.maxHeight = "100dvh"; d.style.overflowY = "auto"; }
+    });
+  }
   var busy = 0, lastSz = 0;
-  function run() { try { names(document); } catch (e) {} if (Date.now() - lastSz > 3000) { lastSz = Date.now(); try { sizes(); } catch (e) {} } try { tables(); } catch (e) {} }
+  function run() { try { names(document); } catch (e) {} if (Date.now() - lastSz > 3000) { lastSz = Date.now(); try { sizes(); } catch (e) {} } try { tables(); } catch (e) {} try { unclip(); } catch (e) {} try { landscape(); } catch (e) {} }
   function later() { if (busy) return; busy = setTimeout(function () { busy = 0; run(); }, 400); }
   function boot() {
     run(); setTimeout(run, 1500); topBtn(); enterNext();
-    addEventListener("resize", later);
+    addEventListener("resize", later); addEventListener("orientationchange", function () { setTimeout(run, 300); });
     try { new MutationObserver(function (m) { for (var i = 0; i < m.length; i++) if (m[i].addedNodes.length) { later(); break; } }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

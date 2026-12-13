@@ -120,13 +120,13 @@
   }
   var shortFixed = [];
   function landscape() {
-    var shortL = innerWidth > innerHeight && innerHeight <= 500;
+    var shortL = innerWidth > innerHeight && innerHeight <= 500, phone = innerWidth <= 640;
     shortFixed.forEach(function (x) { x.el.style.position = x.pos; }); shortFixed = [];
-    if (!shortL) return;
+    if (!shortL && !phone) return;
     document.querySelectorAll("body > *, body > * > *, header").forEach(function (e) {
       var c = getComputedStyle(e); if (c.position !== "sticky" && c.position !== "fixed") return;
       var r = e.getBoundingClientRect();
-      if (r.top < 4 && r.width > innerWidth * 0.6 && r.height > innerHeight * 0.22 && r.height < innerHeight * 0.9) { shortFixed.push({ el: e, pos: e.style.position }); e.style.position = c.position === "fixed" ? "absolute" : "relative"; }
+      if (r.top < 4 && r.width > innerWidth * 0.6 && r.height > innerHeight * (shortL ? 0.22 : 0.28) && r.height < innerHeight * 0.9) { shortFixed.push({ el: e, pos: e.style.position }); e.style.position = c.position === "fixed" ? "absolute" : "relative"; }
     });
     document.querySelectorAll("dialog,[role=dialog],.modal,.mdl,.sheet").forEach(function (d) {
       var c = getComputedStyle(d); if (!vis(d)) return;

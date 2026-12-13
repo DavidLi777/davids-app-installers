@@ -70,7 +70,7 @@ PATS = [
     # $19, $19.00, $190, $190/yr  (not $1900, not $19.5)
     re.compile(r"(?P<pre>\$)(?P<n>" + NUM + r")(?P<post>(?:\.00)?)(?![\d.,]\d|\d)"),
     # JS / JSON keys: monthly:19  annual:190  price: 19  "price": 19  month:19 year:190 mo:19 yr:190
-    re.compile(r"(?P<pre>\b(?:monthly|month|mo|annual|annually|yearly|year|yr|price|priceMonthly|priceYearly|monthlyPrice|annualPrice|yearlyPrice|mPrice|yPrice|perMonth|perYear)\"?\s*:\s*)(?P<n>" + NUM + r")(?P<post>)(?![\d.])"),
+    re.compile(r"(?P<pre>\b(?:monthly|month|mo|annual|annually|yearly|year|yr|price|priceMonthly|priceYearly|priceAnnual|monthlyPrice|annualPrice|yearlyPrice|mPrice|yPrice|perMonth|perYear)\"?\s*:\s*)(?P<n>" + NUM + r")(?P<post>)(?![\d.])"),
     # select options value="190" (calculators)
     re.compile(r"(?P<pre>value=\")(?P<n>" + NUM + r")(?P<post>\")"),
     # 19 × 12, 19 x 12, 19*12
@@ -79,7 +79,7 @@ PATS = [
     re.compile(r"(?P<pre>/)(?P<n>" + NUMY + r")(?P<post>)(?=[).;,\s])"),
     # gift-card denominations and plan tables in code: a===19  ===190  ||19)  amount:19  den:'19'  data-v="19"  ['Pro monthly',19,'month']
     re.compile(r"(?P<pre>===\s?)(?P<n>" + NUMM + r")(?P<post>)(?![\d.])"),
-    re.compile(r"(?P<pre>\|\|\s?)(?P<n>" + NUMM + r")(?P<post>)(?=\))"),
+    re.compile(r"(?P<pre>\|\|\s?)(?P<n>" + NUMM + r")(?P<post>)(?=[);,])"),
     re.compile(r"(?P<pre>\b(?:amount|den|denom|plan|giftAmt)\s?:\s?'?)(?P<n>" + NUMM + r")(?P<post>'?)(?![\d.])"),
     re.compile(r"(?P<pre>data-(?:v|den|amt|price)=\")(?P<n>" + NUMM + r")(?P<post>\")"),
     re.compile(r"(?P<pre>'[^'\n]{2,40}',\s?)(?P<n>" + NUMM + r")(?P<post>\s?,\s?'(?:month|year|mo|yr)')"),

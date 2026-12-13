@@ -420,7 +420,7 @@
     if (host) {
       var w = document.createElement("div"); w.className = "eps"; w.setAttribute("data-eps-about", "1"); w.style.cssText = "display:grid;gap:14px;margin-top:16px";
       var txt = host.textContent || "";
-      w.innerHTML = (/David Li/.test(txt) ? "" : "<p>" + esc(NAME) + " is designed, built and maintained by independent developer David Li, who makes focused, private-by-default tools for small businesses.</p>") + (/davidlcalifornia/.test(txt) ? "" : body);
+      w.innerHTML = (/David Li/.test(txt) ? "" : "<p>" + esc(NAME) + " is designed, built and maintained by independent developer David Li, who makes focused, private-by-default tools for small businesses.</p>") + (/davidlcalifornia/.test(txt) ? (/ep-partner/.test(host.innerHTML) ? "" : '<div class="eps-card">' + partnerHTML() + "</div>") : body);
       if (w.innerHTML) host.appendChild(w);
       return;
     }

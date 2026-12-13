@@ -68,7 +68,7 @@ if "EP-KIT76" not in p:
 if "EP-KIT76" not in idx:
     m = re.search(r'<script src="/ep-pay\.js\?v=\d+"></script>', idx)
     if not m: sys.exit("ep-pay tag not found")
-    idx = idx.replace(m.group(0), '<script src="/ep-pay.js?v=4"></script><script src="/ep-gift.js?v=1" defer></script><script src="/ep-devicons.js?v=1" defer></script><!-- EP-KIT76 -->', 1)
+    idx = idx.replace(m.group(0), '<script src="/ep-pay.js?v=4"></script><script src="/ep-gift.js?v=2" defer></script><script src="/ep-devicons.js?v=1" defer></script><!-- EP-KIT76 -->', 1)
     idx = idx.replace('<link rel="icon" href="/favicon.ico" sizes="any">', '<link rel="icon" href="/api/ep-icon?s=32" sizes="32x32" type="image/png">', 1)
     idx = idx.replace('<link rel="icon" type="image/svg+xml" href="/icon.svg">', '<link rel="icon" type="image/png" sizes="192x192" href="/api/ep-icon?s=192">', 1)
     idx = idx.replace('<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="apple-touch-icon" href="/api/ep-icon?s=180">', 1)
@@ -81,6 +81,7 @@ for mf in ("public/manifest.webmanifest", "public/manifest.json"):
                 sz = str(ic.get("sizes", ""))
                 if sz.startswith("192"): ic["src"] = "/api/ep-icon?s=192"
                 elif sz.startswith("512"): ic["src"] = "/api/ep-icon?s=512"
+                elif "svg" in str(ic.get("type", "")) or str(ic.get("src", "")).endswith(".svg"): ic["src"] = "/api/ep-icon?f=svg"
             json.dump(j, open(mf, "w"), indent=2); log.append(os.path.basename(mf))
         except Exception as e: log.append("manifest skip " + str(e)[:40])
 

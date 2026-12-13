@@ -12,7 +12,7 @@ assert len(apps59) == 59 and len(meta) == 59, (len(apps59), len(meta))
 orig = [a for a in d["apps"]]
 assert len(orig) == 15
 seen = {a["slug"] for a in orig}
-FEAT1 = ["Unlimited records", "No watermarks", "Print-ready PDF exports", "Yearly billing — 2 months free"]
+FEAT1 = ["No watermarks", "Print-ready PDF exports", "Yearly billing — 2 months free"]
 new = []
 for a in apps59:
     i_ = str(a["id"]); m = meta[i_]; lo, hi = plans[i_]
@@ -53,12 +53,15 @@ for mod in d["modules"]:
 # industry handouts: the newer tools by industry
 IND = [
  ("Retail Stores", "Run the shop floor, the stock room and the register without spreadsheets.", "retail"),
- ("Restaurants & Kitchens", "Protect food cost, labor and delivery margins every shift.", "hospitality"),
  ("Warehouses, Logistics & Manufacturing", "Paperwork for freight, receiving, quality and production in one place.", "logistics"),
  ("Construction, Trades & Field Service", "Crews, vehicles, tools and subcontractor paperwork under control.", "trades"),
  ("Office, Finance & HR", "Cash, payroll, contracts, policies and compliance for a growing team.", "offices"),
 ]
 inds = d["handouts"]["C"]["industries"]
+for ind in inds:
+    if ind["name"].startswith("Restaurants"):
+        ind["apps"] += [x["slug"] for x in new if "hospitality" in x["personas"]]
+        ind["intro"] = ind["intro"].rstrip(".") + " — plus food cost, prep, tips, seating and delivery margins."
 for nm, intro, per in IND:
     sl = [x["slug"] for x in new if per in x["personas"] or (per == "offices" and x["personas"][0] in ("offices", "legal", "agencies", "ecommerce", "salons"))]
     inds.append({"name": nm, "intro": intro, "apps": sl})

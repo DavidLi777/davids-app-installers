@@ -133,7 +133,7 @@ window.addEventListener('click',function(e){
 },true);
 /* a gift section built into the page shows the same composer */
 function mountInline(){
- var OTHER=/donat|tip jar|leave a tip|choose your plan|pricing|partner program/i;
+ var OTHER=/donat|voluntary|contribut|tip jar|leave a tip|choose your plan|pricing|partner program/i;
  var hits=$$('h1,h2,h3,h4,h5,label,div,span,b,strong,p,legend').filter(function(n){return n.childElementCount===0&&/^\s*Envelope( design| style|s)?:?\s*$/i.test(n.textContent||'')&&!n.closest('#ux-ov,.eppay-ov,[data-epg-done]')});
  hits.forEach(function(h){
   var blk=h;

@@ -50,6 +50,7 @@ for o, n in pairs:
     M[("m", o)] = n
     M[("y", o * 10)] = n * 10
     M[("t", o * 12)] = n * 12
+    M[("q", o * 3)] = n * 3
 num2new = {}
 clash = set()
 for (k, v), n in M.items():
@@ -64,6 +65,7 @@ def fmt(x):
 # Contexts where a bare number is a price of THIS app
 NUM = "|".join(re.escape(fmt(v)) for v in allold) or "(?!)"
 NUMY = "|".join(re.escape(fmt(v)) for (k, v) in sorted(M, key=lambda x: -len(str(x[1]))) if k in ("y", "t")) or "(?!)"
+NUMM = "|".join(re.escape(fmt(v)) for (k, v) in sorted(M, key=lambda x: -len(str(x[1]))) if k in ("m", "y", "q")) or "(?!)"
 PATS = [
     # $19, $19.00, $190, $190/yr  (not $1900, not $19.5)
     re.compile(r"(?P<pre>\$)(?P<n>" + NUM + r")(?P<post>(?:\.00)?)(?![\d.,]\d|\d)"),
@@ -75,6 +77,14 @@ PATS = [
     re.compile(r"(?P<pre>[\$\b(])(?P<n>" + NUM + r")(?P<post>\s*(?:×|x|\*)\s*12\b)"),
     # ROI divisors: (t/150) /190)
     re.compile(r"(?P<pre>/)(?P<n>" + NUMY + r")(?P<post>)(?=[).;,\s])"),
+    # gift-card denominations and plan tables in code: a===19  ===190  ||19)  amount:19  den:'19'  data-v="19"  ['Pro monthly',19,'month']
+    re.compile(r"(?P<pre>===\s?)(?P<n>" + NUMM + r")(?P<post>)(?![\d.])"),
+    re.compile(r"(?P<pre>\|\|\s?)(?P<n>" + NUMM + r")(?P<post>)(?=\))"),
+    re.compile(r"(?P<pre>\b(?:amount|den|denom|plan|giftAmt)\s?:\s?'?)(?P<n>" + NUMM + r")(?P<post>'?)(?![\d.])"),
+    re.compile(r"(?P<pre>data-(?:v|den|amt|price)=\")(?P<n>" + NUMM + r")(?P<post>\")"),
+    re.compile(r"(?P<pre>'[^'\n]{2,40}',\s?)(?P<n>" + NUMM + r")(?P<post>\s?,\s?'(?:month|year|mo|yr)')"),
+    re.compile(r"(?P<pre>\[)(?P<n>" + NUMM + r")(?P<post>,\s?'\d+-(?:Month|Year) Pro')"),
+    re.compile(r"(?P<pre>\b(?:saved|net|gain|rec|total|v|x)\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=[;),])"),
     # yearly cost inside arithmetic: (t-190)  t - 190)
     re.compile(r"(?P<pre>[\w)\]]\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=\))"),
     # words: 19/mo, 190/yr when written without $ after a price word ("Pro 19/mo") -- rare, guarded

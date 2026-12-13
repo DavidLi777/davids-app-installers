@@ -10,7 +10,7 @@
 
   /* ---------------------------------------------------------------- settings */
   var P = window.EPPAY_CFG || {}, U = window.UX_CFG || {};
-  var NAME = P.name || U.name || document.title.split(/[—|–-]/)[0].trim() || "EverProsperous";
+  var NAME = P.name || U.name || document.title.split(/\s[—|–-]\s/)[0].trim() || "EverProsperous";
   try { localStorage.setItem("ep_site_name", NAME); } catch (e) {}
   var PORTAL = "/ep-partner.html";
   function partnerHTML() { return '<div style="text-align:center;display:grid;gap:8px;justify-items:center"><b style="font-size:16px">EverProsperous Partner Program</b><span class="eps-mut" style="max-width:560px">Recommend our tools and earn <b>25% recurring</b> on every payment from the customers you refer. VIP Top Influencers earn <b>30% recurring</b> and get a <b>10% discount code</b> for their audience, applied automatically through their link.</span><div class="eps-row" style="justify-content:center"><a class="eps-btn pri" href="' + PORTAL + '">Join / Open Partner Portal</a><a class="eps-btn" href="' + PORTAL + '#vip">Apply for VIP (30%)</a></div></div>'; }

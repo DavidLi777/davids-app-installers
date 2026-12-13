@@ -63,6 +63,7 @@ def fmt(x):
 
 # Contexts where a bare number is a price of THIS app
 NUM = "|".join(re.escape(fmt(v)) for v in allold) or "(?!)"
+NUMY = "|".join(re.escape(fmt(v)) for (k, v) in sorted(M, key=lambda x: -len(str(x[1]))) if k in ("y", "t")) or "(?!)"
 PATS = [
     # $19, $19.00, $190, $190/yr  (not $1900, not $19.5)
     re.compile(r"(?P<pre>\$)(?P<n>" + NUM + r")(?P<post>(?:\.00)?)(?![\d.,]\d|\d)"),
@@ -73,7 +74,9 @@ PATS = [
     # 19 × 12, 19 x 12, 19*12
     re.compile(r"(?P<pre>[\$\b(])(?P<n>" + NUM + r")(?P<post>\s*(?:×|x|\*)\s*12\b)"),
     # ROI divisors: (t/150) /190)
-    re.compile(r"(?P<pre>/)(?P<n>" + NUM + r")(?P<post>\)|\b)(?=[).;,\s])"),
+    re.compile(r"(?P<pre>/)(?P<n>" + NUMY + r")(?P<post>)(?=[).;,\s])"),
+    # yearly cost inside arithmetic: (t-190)  t - 190)
+    re.compile(r"(?P<pre>[\w)\]]\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=\))"),
     # words: 19/mo, 190/yr when written without $ after a price word ("Pro 19/mo") -- rare, guarded
     re.compile(r"(?P<pre>[\s>(])(?P<n>" + NUM + r")(?P<post>\s?(?:/mo\b|/month\b|/yr\b|/year\b| per month| a month| per year| a year| USD))"),
 ]

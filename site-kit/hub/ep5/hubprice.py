@@ -19,7 +19,8 @@ def fixrow(m):
     nps = re.sub(r"\$(\d+)/mo", lambda q: "$%d/mo" % next(it), ps)
     if nps != ps: changes += 1; print(i, ps, "->", nps)
     return row.replace('"' + ps + '"', '"' + nps + '"', 1)
-s = re.sub(r'\[(1[6-9]|[2-6]\d|7[0-4]), "EverProsperous [^\]]*?\], "ep\d_[a-z_0-9]+", "[a-z0-9-]+"\]', fixrow, s)
+STR = r'"(?:[^"\\]|\\.)*"'
+s = re.sub(r'\[(1[6-9]|[2-6]\d|7[0-4]), "EverProsperous' + r'(?:[^"\\]|\\.)*", ' + STR + ', ' + STR + ', ' + STR + ', ' + STR + ', ' + STR, fixrow, s)
 s = re.sub(r"priceV=11\b", "priceV=12", s)
 s = s.replace("priceV!==11", "priceV!==12") if "priceV!==11" in s else s
 open("public/index.html", "w").write(s)

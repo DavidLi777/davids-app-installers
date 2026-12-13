@@ -8,7 +8,7 @@ html = urllib.request.urlopen(urllib.request.Request(SRC, headers={"User-Agent":
 a = html.find('<script id="ux-platform">'); P = html[a:html.find("</script>", a)]
 g0 = P.find("var FONTS="); g1 = P.find("/* ---------- app icons")
 assert g0 > 0 and g1 > g0, "gift block not found"
-GIFT = P[g0:g1]
+GIFT = P[g0:g1].replace("function cardSVG(", "function cardSVG0(")
 # helpers copied verbatim from the same platform layer
 def fn(name):
     i = P.find("function " + name + "(")
@@ -71,6 +71,8 @@ var lastFocus=null;
 MODAL_JS = MODAL + "\n" + r"""document.addEventListener('keydown',function(e){var ov=document.getElementById('ux-ov');if(ov&&e.key==='Escape'){e.stopPropagation();closeModal()}},true);
 """
 TAIL = r"""
+/* each card gets its own gradient names, so many cards on one page keep their own colours */
+var _svgN=0;function cardSVG(id){var n='c'+(++_svgN)+'_';return cardSVG0(id).replace(/id="([\w-]+)"/g,'id="'+n+'$1"').replace(/url\(#([\w-]+)\)/g,'url(#'+n+'$1)').replace(/href="#([\w-]+)"/g,'href="#'+n+'$1"')}
 /* ---------- this site's secure server ---------- */
 function tierList(){var L=[{k:'pro',name:C.plans.pro.name,price:C.plans.pro.price}];if(C.plans.business)L.push({k:'business',name:C.plans.business.name,price:C.plans.business.price});return L}
 function itemFor(st){return 'gift_'+(st.t==='business'?'biz':'pro')+'_'+(st.d==='monthly'?'month':'year')}

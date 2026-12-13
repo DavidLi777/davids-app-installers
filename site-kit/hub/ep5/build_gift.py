@@ -76,19 +76,19 @@ var _svgN=0;function cardSVG(id){var n='c'+(++_svgN)+'_';return cardSVG0(id).rep
 /* ---------- this site's secure server ---------- */
 function tierList(){var L=[{k:'pro',name:C.plans.pro.name,price:C.plans.pro.price}];if(C.plans.business)L.push({k:'business',name:C.plans.business.name,price:C.plans.business.price});return L}
 function itemFor(st){return 'gift_'+(st.t==='business'?'biz':'pro')+'_'+(st.d==='monthly'?'month':'year')}
-function openGiftBuy(){
+function openGiftBuy(orig){
  var st=G.get('draft',null)||newGift('paid');if(st.d==='lifetime')st.d='annual';if(st.t==='business'&&!C.plans.business)st.t='pro';
- var vip=/VIP (Super-)?Partner Pass|VIP Pass/i.test(document.body.innerText||'')&&window.__epgOrig;
+ var vip=typeof orig==='function'?orig:null;
  modal({title:'Gift a Membership',size:'xw',body:
   '<p class="ux-mut" style="margin-top:-4px">Choose a plan, design the card and write a letter. After checkout you get a gift link to send — it never expires until your friend claims it.</p>'+tierDurFields(st,false)+'<div id="ux-gcmp"></div>'+
-  (vip?'<p class="ux-mut" style="margin-top:12px"><button type="button" class="ux-b sm" id="ux-gvip">VIP partner passes &amp; other gift options</button></p>':''),
+  (vip?'<p class="ux-mut" style="margin-top:12px"><button type="button" class="ux-b sm" id="ux-gvip">Redeem a gift code, VIP passes &amp; other gift options</button></p>':''),
   foot:'<span class="ux-mut" style="margin-right:auto;align-self:center">Gift total: <b id="ux-gtot" style="color:#0F172A;font-size:15px"></b> <span style="font-size:12px">+ sales tax where it applies</span></span><button class="ux-b g" data-ux="close">Cancel</button><button class="ux-b p" id="ux-gbuy">Continue to payment</button>',
   on:function(d){
    function tot(){$('#ux-gtot',d).textContent=money(giftPrice(st));G.set('draft',st)}
    $$('[data-gt]',d).forEach(function(b){b.onclick=function(){st.t=b.dataset.gt;$$('[data-gt]',d).forEach(function(x){x.setAttribute('aria-pressed',x===b)});tot();var pv=$('#ux-g-pv',d);if(pv)pv.innerHTML=cardHTML(st,false)}});
    $$('[data-gd]',d).forEach(function(b){b.onclick=function(){st.d=b.dataset.gd;$$('[data-gd]',d).forEach(function(x){x.setAttribute('aria-pressed',x===b)});tot();var pv=$('#ux-g-pv',d);if(pv)pv.innerHTML=cardHTML(st,false)}});
    composer($('#ux-gcmp',d),st,function(){G.set('draft',st)});tot();
-   var v=$('#ux-gvip',d);if(v)v.onclick=function(){closeModal(true);window.__epgOrig()};
+   var v=$('#ux-gvip',d);if(v)v.onclick=function(){closeModal(true);vip()};
    var bb=$('#ux-gbuy',d);refreshMe().then(function(u){if(!u)bb.textContent='Sign in to continue'});
    bb.onclick=async function(){
     st.tn=(tierList().find(function(t){return t.k===st.t})||{}).name;G.set('draft',st);
@@ -130,8 +130,7 @@ window.addEventListener('click',function(e){
  var el=e.target&&e.target.closest&&e.target.closest('button,a,[role=button],[data-open],[data-act]');
  if(!isOpener(el))return;
  e.preventDefault();e.stopImmediatePropagation();
- window.__epgOrig=function(){window.__epgBypass=true;try{el.click()}finally{setTimeout(function(){window.__epgBypass=false},0)}};
- openGiftBuy();
+ openGiftBuy(function(){window.__epgBypass=true;try{el.click()}finally{setTimeout(function(){window.__epgBypass=false},0)}});
 },true);
 /* a gift section built into the page shows the same composer */
 function mountInline(){
@@ -152,7 +151,11 @@ function mountInline(){
   card.innerHTML='<h2 style="margin:0 0 6px;font:700 22px/1.25 inherit">Gift a membership</h2><p class="ux-mut" style="margin:0 0 12px">Choose one of 10 premium card designs, write a letter, and send a gift link that opens with an envelope animation. Priced exactly like the plan, plus sales tax where it applies.</p><div class="ux-row"><button type="button" class="ux-b p" data-epg-open>Design a gift card</button><button type="button" class="ux-b" data-epg-pv>&#9654; Preview the opening animation</button></div><div class="ux-dz" style="margin-top:14px">'+DESIGNS.map(function(d,i){return '<div class="ux-dz-w"><button type="button" data-epg-d="'+d.id+'" title="'+esc(d.name)+'"><span class="ux-dz-t">'+cardSVG(d.id)+'</span><span class="ux-dz-n">'+(i+1)+'. '+esc(d.name)+'</span></button></div>'}).join('')+'</div>';
   if(blk.tagName==='SECTION'){var inner=blk.querySelector('.wrap,.container,.inner')||blk;Array.prototype.slice.call(inner.children).forEach(function(c){if(c!==card){c.style.display='none';c.setAttribute('data-epg-hidden','1')}});inner.appendChild(card)}
   else{blk.style.display='none';blk.setAttribute('data-epg-hidden','1');blk.parentElement.insertBefore(card,blk)}
-  $('[data-epg-open]',card).onclick=openGiftBuy;
+  var prev=[];if(blk.tagName==='SECTION'){prev=Array.prototype.slice.call((blk.querySelector('.wrap,.container,.inner')||blk).children).filter(function(c){return c!==card})}else prev=[blk];
+  var more=document.createElement('button');more.type='button';more.className='ux-b sm';more.style.marginTop='12px';more.textContent='Redeem a gift code or see other gift options';more.setAttribute('aria-expanded','false');
+  more.onclick=function(){var open=more.getAttribute('aria-expanded')!=='true';prev.forEach(function(c){c.style.display=open?'':'none'});more.setAttribute('aria-expanded',String(open));more.textContent=open?'Hide the other gift options':'Redeem a gift code or see other gift options'};
+  card.appendChild(more);
+  $('[data-epg-open]',card).onclick=function(){openGiftBuy()};
   $('[data-epg-pv]',card).onclick=function(){var st=newGift('paid');previewGift(st,st.g)};
   $$('[data-epg-d]',card).forEach(function(b){b.onclick=function(){var st=G.get('draft',null)||newGift('paid');st.g=b.dataset.epgD;G.set('draft',st);openGiftBuy()}});
  });

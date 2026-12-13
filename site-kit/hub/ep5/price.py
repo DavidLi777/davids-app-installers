@@ -85,6 +85,12 @@ PATS = [
     re.compile(r"(?P<pre>'[^'\n]{2,40}',\s?)(?P<n>" + NUMM + r")(?P<post>\s?,\s?'(?:month|year|mo|yr)')"),
     re.compile(r"(?P<pre>\[)(?P<n>" + NUMM + r")(?P<post>,\s?'\d+-(?:Month|Year) Pro')"),
     re.compile(r"(?P<pre>\b(?:saved|net|gain|rec|total|v|x)\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=[;),])"),
+    # plan rows like {id:'pro',name:'Pro',m:15,a:150}
+    re.compile(r"(?P<pre>name:'[^']{2,40}',\s?(?:m|a|mo|yr|p|price):\s?)(?P<n>" + NUM + r")(?P<post>)(?![\d.])"),
+    re.compile(r"(?P<pre>,\s?(?:a|yr|y|annual):\s?)(?P<n>" + NUMY + r")(?P<post>)(?![\d.])"),
+    # partner earnings math: an*150+(1-an)*180
+    re.compile(r"(?P<pre>\*\s?)(?P<n>" + NUMY + r")(?P<post>)(?![\d.])"),
+    re.compile(r"(?P<pre>\bval\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=[;),])"),
     # yearly cost inside arithmetic: (t-190)  t - 190)
     re.compile(r"(?P<pre>[\w)\]]\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=\))"),
     # words: 19/mo, 190/yr when written without $ after a price word ("Pro 19/mo") -- rare, guarded

@@ -622,6 +622,8 @@
       if (el.closest(".eps,.eps-ov,.eppay-ov") || el.offsetParent === null) return;
       var t = label(el);
       Object.keys(RX).forEach(function (k) { if (!roles[k] && RX[k].test(t)) roles[k] = el; });
+      // a login button that also shows the plan ("Login · Free Starter") is still the login button
+      if (!roles.login && t.length < 40 && /^(log ?in|sign ?in|account|my account)\b/i.test(t) && /acct|account|login|signin|sign-in|auth|user/i.test((el.id || "") + " " + (el.className || "") + " " + (el.getAttribute("data-act") || ""))) roles.login = el;
       if (t.length <= 1) { // icon-only button with no name: read its id, classes and data attributes
         var meta = [].slice.call(el.attributes).map(function (a) { return a.name + "=" + a.value; }).join(" ").toLowerCase() + " " + (el.querySelector("[class],[data-icon],use") ? [].slice.call(el.querySelectorAll("[class],[data-icon],use")).map(function (x) { return (x.getAttribute("class") || "") + " " + (x.getAttribute("data-icon") || "") + " " + (x.getAttribute("href") || ""); }).join(" ").toLowerCase() : "");
         [["gift", /gift/], ["share", /share/], ["settings", /setting|gear|cog/], ["download", /download|install/]].forEach(function (x) { if (!roles[x[0]] && x[1].test(meta)) roles[x[0]] = el; });

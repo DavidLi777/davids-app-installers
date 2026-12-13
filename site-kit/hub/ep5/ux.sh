@@ -10,10 +10,11 @@ cp $K/ep-ux2.js public/ep-ux2.js; cp $K/ep-suite.js public/ep-suite.js
 python3 - <<'P'
 import re
 p='public/index.html'; s=open(p,encoding='utf-8').read()
-s=re.sub(r'/ep-suite\.js\?v=\d+','/ep-suite.js?v=6',s)
-if '/ep-ux2.js' not in s:
+s=re.sub(r'/ep-suite\.js\?v=\d+','/ep-suite.js?v=7',s)
+s=re.sub(r'<script src="/ep-ux-glossary\.js\?v=\d+" defer></script><script src="/ep-ux2\.js\?v=\d+" defer></script>\n?','',s)
+if True:
     i=s.rfind('</body>'); assert i>0
-    s=s[:i]+'<script src="/ep-ux-glossary.js?v=1" defer></script><script src="/ep-ux2.js?v=1" defer></script>\n'+s[i:]
+    s=s[:i]+'<script src="/ep-ux-glossary.js?v=2" defer></script><script src="/ep-ux2.js?v=2" defer></script>\n'+s[i:]
 open(p,'w',encoding='utf-8').write(s); print('ux ok')
 P
 python3 $K/declaude.py public | tail -1

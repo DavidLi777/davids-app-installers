@@ -49,6 +49,12 @@
     ".eps-strip{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;padding:6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));background:#fff;border-bottom:1px solid #E5E7EB}",
     "@media (max-width:640px){.eps-strip{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.eps-strip::-webkit-scrollbar{display:none}.eps-strip>*{flex:none}.eps-strip>.eps-btn:not([data-eps=login]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}",
     "@media (max-width:640px){.eps-bar-host{flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.eps-bar-host::-webkit-scrollbar{display:none}.eps-bar-host>*{flex:none}.eps-bar-host>[data-eps=download],.eps-bar-host>[data-eps-role=download],.eps-bar-host>[data-eps=login],.eps-bar-host>[data-eps-role=login]{order:-2}.eps-bar-host>[data-eps=settings],.eps-bar-host>[data-eps-role=settings],.eps-bar-host>[data-eps=developer],.eps-bar-host>[data-eps-role=developer]{order:-1}.eps-bar-host>.eps-btn{padding:0 9px}.eps-bar-host>.eps-btn:not([data-eps=login]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}",
+    ".eps-more{position:relative;display:inline-flex}.eps-more>.eps-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}",
+    ".eps-more-p{position:fixed;display:none;flex-direction:column;gap:2px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 14px 40px rgba(15,23,42,.18);padding:6px;z-index:2147483002;overflow:auto;text-align:left}",
+    ".eps-more.open .eps-more-p{display:flex}.eps-more-p hr{border:0;border-top:1px solid #E5E7EB;margin:4px 2px}",
+    ".eps-mi{display:flex;align-items:flex-start;gap:10px;width:100%;padding:9px 10px;border:0;background:none;border-radius:8px;color:#0F172A;font:500 14px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;text-decoration:none}",
+    ".eps-mi:hover,.eps-mi:focus-visible{background:#F1F5F9;outline:none}.eps-mi svg{width:17px;height:17px;flex:none;margin-top:1px;fill:none;stroke:#2563EB;stroke-width:2}.eps-mi b{display:block;font-weight:600}.eps-mi small{display:block;color:#64748B;font-size:12px;font-weight:400;margin-top:1px}",
+    ".eps-icons>.eps-more>.eps-btn span{position:static;width:auto;height:auto;overflow:visible;clip:auto}",
     ".eps-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;min-width:0}",
     ".eps-topbar{position:relative;z-index:50;background:#fff;border-bottom:1px solid #E5E7EB;padding:8px max(12px,env(safe-area-inset-left))}",
     ".eps-topbar .eps-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}",
@@ -472,13 +478,14 @@
       '<div class="eps-card" style="display:grid;gap:12px"><label class="eps-sw"><input type="checkbox" data-auto ' + (auto ? "checked" : "") + '><i></i>Auto-save my work on this device</label>' +
       '<div><span style="font-weight:600;display:block;margin-bottom:6px">Display density</span><div class="eps-seg"><button type="button" data-den="standard" aria-pressed="' + !compact + '">Standard</button><button type="button" data-den="compact" aria-pressed="' + compact + '">Compact</button></div></div>' +
       '<div><button type="button" class="eps-btn" data-reset style="color:#B91C1C">Reset workspace…</button> <span class="eps-mut">Clears everything this app saved in this browser.</span></div></div>' +
-      '<h3>Help</h3><div class="eps-row"><button type="button" class="eps-btn pri lg" data-man>' + ICON.book + "Open User's Manual</button>" + (own ? '<button type="button" class="eps-btn" data-own>More app settings</button>' : "") + '<button type="button" class="eps-btn" data-eps="share">' + ICON.share + 'Share</button><button type="button" class="eps-btn" data-eps="about">About Us</button><a class="eps-btn" href="' + PORTAL + '">Partner Program (25%–30%)</a></div>' +
+      '<h3>Help</h3><div class="eps-row"><button type="button" class="eps-btn pri lg" data-man>' + ICON.book + "Open User's Manual</button>" + (own ? '<button type="button" class="eps-btn" data-own>More app settings</button>' : "") + '<button type="button" class="eps-btn" data-eps="share">' + ICON.share + 'Share</button><button type="button" class="eps-btn" data-eps="about">About Us</button><a class="eps-btn" href="' + PORTAL + '">Partner Program (25%–30%)</a><button type="button" class="eps-btn" data-start>Show the “Start here” guide</button></div>' +
       '<p class="eps-mut" style="margin-top:14px">Contact: <a href="mailto:' + CONTACT + '">' + CONTACT + "</a></p>", {});
     var b = m.body;
     b.querySelector("[data-auto]").onchange = function (e) { store("eps_autosave", e.target.checked ? "1" : "0"); window.dispatchEvent(new CustomEvent("eps:autosave", { detail: e.target.checked })); toast(e.target.checked ? "Auto-save is on" : "Auto-save is off — use the app's Save / Export buttons"); };
     b.querySelectorAll("[data-den]").forEach(function (x) { x.onclick = function () { store("eps_density", x.dataset.den); document.documentElement.classList.toggle("eps-compact", x.dataset.den === "compact"); b.querySelectorAll("[data-den]").forEach(function (y) { y.setAttribute("aria-pressed", y === x); }); }; });
     b.querySelector("[data-reset]").onclick = function () { confirmBox("Reset workspace?", "This permanently clears every record, draft and setting this app saved in this browser on this device. Your account and any paid membership are not affected.", "Reset workspace", function () { try { Object.keys(localStorage).forEach(function (k) { if (!/^(base44_access_token|ep_srv_v1|ep_pkey|eps_welcome|ep_unlock_all|ep_ctx|ep_ref|ep_ref_ts|ep_site_name)$/.test(k)) localStorage.removeItem(k); }); sessionStorage.clear(); } catch (e) {} try { indexedDB.databases && indexedDB.databases().then(function (l) { l.forEach(function (d) { indexedDB.deleteDatabase(d.name); }); }); } catch (e) {} toast("Workspace reset"); setTimeout(function () { location.reload(); }, 700); }); };
     b.querySelector("[data-man]").onclick = function () { m.close(); manual(); };
+    var sh = b.querySelector("[data-start]"); if (sh) sh.onclick = function () { m.close(); if (window.EPUX2_SHOW_START) window.EPUX2_SHOW_START(); };
     var ow = b.querySelector("[data-own]"); if (ow) ow.onclick = function () { m.close(); passThrough(roles.settings); };
   }
   function manual() {
@@ -657,7 +664,9 @@
       group = bar.querySelector("[data-g]");
       ["share", "gift"].forEach(function (r) { if (roles[r]) delete roles[r]; });
     }
-    var want = [["share", "Share", ICON.share], ["gift", "Gift", ICON.gift], ["download", "Download", ICON.dl], ["login", "Login / Sign Up", ICON.user], ["settings", "Settings", ICON.gear], ["developer", "Developer", ICON.code]];
+    // EP-MORE: Download and Login stay in view; Share, Gift, Settings, Help, Partner Program, About and Developer live in one labeled "More" menu.
+    var want = [["download", "Download", ICON.dl], ["login", "Login / Sign Up", ICON.user]];
+    ["share", "gift", "settings", "developer"].forEach(function (r) { if (roles[r]) roles[r].setAttribute("data-eps-role", r); });
     var nodes = {};
     want.forEach(function (w) {
       var ex = roles[w[0]] && group.contains(roles[w[0]]) ? roles[w[0]] : null;
@@ -665,25 +674,50 @@
       if (roles[w[0]]) { roles[w[0]].setAttribute("data-eps-role", w[0]); return; } // elsewhere in the header: reuse it, add nothing
       var b = mkBtn(w[0], w[1], w[2], w[0] === "login"); nodes[w[0]] = b; group.appendChild(b); group.classList.add("eps-bar-host");
     });
-    // left-to-right: … Download · Login/Account · Settings · Developer
-    ["download", "login", "settings", "developer"].forEach(function (k) { if (nodes[k] && nodes[k].parentNode === group) group.appendChild(nodes[k]); });
+    if (!group.querySelector(".eps-more")) { nodes.more = moreMenu(); group.appendChild(nodes.more); group.classList.add("eps-bar-host"); }
+    // left-to-right: … Download · Login/Account · More
+    ["download", "login", "more"].forEach(function (k) { if (nodes[k] && nodes[k].parentNode === group) group.appendChild(nodes[k]); });
     fit(group);
     var u = await who();
     var lb = nodes.login || roles.login;
     if (lb) { lb.setAttribute("data-eps-role", "login"); if (label(lb).length > 1) { setText(lb, u ? "Account" : "Login / Sign Up"); if (lb.hasAttribute("aria-label")) lb.setAttribute("aria-label", u ? "Account" : "Login / Sign Up"); lb.title = u ? "Account" : "Login / Sign Up"; } }
   }
 
+  function moreMenu() {
+    var items = [["share", "Share", "Send this app to anyone", ICON.share], ["gift", "Gift a membership", "A paid plan for a friend, in a gift card", ICON.gift], ["settings", "Settings", "Auto-save, display size, reset", ICON.gear], ["manual", "Help & User's Manual", "Step-by-step guide · press ?", ICON.book], ["partner", "Partner Program", "Earn 25% (VIPs 30%) recommending us", ICON.user], ["about", "About us & contact", "Who makes this, follow, contact", ICON.share], ["developer", "Developer", "Owner tools, users, payments", ICON.code]];
+    var w = document.createElement("div"); w.className = "eps-more"; w.setAttribute("data-eps-more", "1");
+    w.innerHTML = '<button type="button" class="eps-btn" aria-haspopup="true" aria-expanded="false" data-more-btn><span>More</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="eps-more-p" role="menu">' + items.map(function (it) {
+      var inner = it[3] + '<span><b>' + it[1] + '</b><small>' + it[2] + "</small></span>";
+      return (it[0] === "developer" ? "<hr>" : "") + (it[0] === "partner" ? '<a role="menuitem" class="eps-mi" href="' + PORTAL + '">' + inner + "</a>" : '<button type="button" role="menuitem" class="eps-mi" data-eps="' + it[0] + '">' + inner + "</button>");
+    }).join("") + "</div>";
+    var btn = w.querySelector("[data-more-btn]"), pnl = w.querySelector(".eps-more-p");
+    function close() { w.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+    btn.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (w.classList.contains("open")) return close();
+      w.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+      var r = btn.getBoundingClientRect(), pw = Math.min(290, innerWidth - 16);
+      pnl.style.width = pw + "px"; pnl.style.left = Math.max(8, Math.min(r.right - pw, innerWidth - pw - 8)) + "px"; pnl.style.top = (r.bottom + 6) + "px";
+      pnl.style.maxHeight = Math.max(200, innerHeight - r.bottom - 16) + "px";
+      var f = pnl.querySelector(".eps-mi"); if (f) f.focus();
+    });
+    pnl.addEventListener("click", function () { setTimeout(close, 0); });
+    document.addEventListener("click", function (e) { if (!w.contains(e.target)) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    window.addEventListener("scroll", close, { passive: true }); window.addEventListener("resize", close);
+    return w;
+  }
   function overflowing(group) {
     if (document.documentElement.scrollWidth > innerWidth + 1) return true;
     if (/auto|scroll/.test(getComputedStyle(group).overflowX)) return false; // phone: the row scrolls sideways by design
-    return [].slice.call(group.querySelectorAll("[data-eps]")).some(function (b) { var r = b.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; });
+    return [].slice.call(group.querySelectorAll(":scope>[data-eps],:scope>.eps-more>.eps-btn")).some(function (b) { var r = b.getBoundingClientRect(); return r.right > innerWidth + 1 || r.left < -1; });
   }
   function fit(group) {
     if (!group.classList.contains("eps-bar-host")) return;
     if (!overflowing(group)) return;
     group.classList.add("eps-icons");                    // 1) our added buttons become icons (Login keeps its words)
     if (!overflowing(group)) return;
-    var mine = [].slice.call(group.querySelectorAll(":scope>[data-eps]"));   // 2) give them their own row under the header
+    var mine = [].slice.call(group.querySelectorAll(":scope>[data-eps],:scope>.eps-more"));   // 2) give them their own row under the header
     var strip = document.createElement("div"); strip.className = "eps eps-strip"; strip.setAttribute("role", "toolbar"); strip.setAttribute("aria-label", "Account and app controls");
     mine.forEach(function (b) { strip.appendChild(b); });
     group.classList.remove("eps-bar-host", "eps-icons");
@@ -701,6 +735,7 @@
 
   /* ---------------------------------------------------------------- clicks */
   function act(role) {
+    [].forEach.call(document.querySelectorAll(".eps-more.open"), function (m) { m.classList.remove("open"); });
     if (role === "share") return shareSheet();
     if (role === "gift") return studio({ mode: "buyer" });
     if (role === "settings") return settings();

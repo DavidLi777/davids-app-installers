@@ -42,6 +42,6 @@ p='public/index.html'; s=rd(p)
 if '/ep-aff.js' not in s:
     m=re.search(r'<script src="/ep-suite\.js\?v=\d+"></script>',s); assert m
     s=s[:m.start()]+'<script src="/ep-aff.js?v=1"></script>'+s[m.start():]
-s=re.sub(r'/ep-suite\.js\?v=\d+','/ep-suite.js?v=4',s)
+s=re.sub(r'/ep-suite\.js\?v=\d+','/ep-suite.js?v=5',s)
 wr(p,s); out.append('index')
 print('patched:',' '.join(out))

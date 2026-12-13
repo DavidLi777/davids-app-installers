@@ -99,6 +99,10 @@ PATS = [
     re.compile(r"(?P<pre>[(,]\s?)(?P<n>" + NUMY + r")(?P<post>)(?=\s?/[\w(]|\))"),
     # fees-190;  cash+fees-190;
     re.compile(r"(?P<pre>\w\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=[;,])"),
+    re.compile(r"(?P<pre>'\d-(?:Year|Month)[^'\n]{0,40}',\s?)(?P<n>" + NUMM + r")(?P<post>)(?![\d.])"),
+    re.compile(r"(?P<pre>[{,]\s?v:\s?)(?P<n>" + NUMM + r")(?P<post>)(?![\d.])"),
+    re.compile(r"(?P<pre>\$\{)(?P<n>" + NUMY + r")(?P<post>)(?=/)"),
+    re.compile(r"(?P<pre>\bprice\s?=\s?)(?P<n>" + NUMM + r")(?P<post>)(?=;)"),
     # yearly cost inside arithmetic: (t-190)  t - 190)
     re.compile(r"(?P<pre>[\w)\]]\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=\))"),
     # words: 19/mo, 190/yr when written without $ after a price word ("Pro 19/mo") -- rare, guarded

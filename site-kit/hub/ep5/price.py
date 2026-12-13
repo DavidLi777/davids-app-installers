@@ -111,28 +111,43 @@ def leftovers(s):
                 out.append(ctx)
     return out
 
-# ---------- donations: same as the original 15 ($25 / $50 / $100 + custom, $25 first) ----------
-DON = [
-    # array presets, e.g. [5,15,50].map  [10,25,50].map  [20, 10, 5, 1] is tip-pool money, not donations
-    (re.compile(r"\[(?:5|10|15),\s*(?:10|15|20|25),\s*(?:25|50)\](?=\.map\(\s*(?:a|v|x|d|n|amt)\s*=>\s*`<button[^`]{0,160}(?:data-(?:a|amt|v|don|tip)))"), "[25,50,100]"),
-]
-DON_ATTR = re.compile(r'data-(a|amt|v|don|tip)="(5|15|50)"')
-
+# ---------- donations: same as the original 15 ($25 / $50 / $100 + custom) ----------
+DMAP = {"5": "25", "15": "50", "50": "100"}
+_P = r"(?:(?<=\$)|(?<=[=\"'])|(?<=amt:)|(?<=amt: )|(?<=amount:)|(?<===)|(?<==== )|(?<=== )|(?<=\ba:)|(?<=\bv:)|(?<=amount: )|(?<=\[)|(?<=\[\[)|(?<=tipLbl\()|(?<=tip\()|(?<=Tip\()|(?<=[{,])|(?<=[{,] ))"
+DTOK = re.compile(_P + r"(5|15|50)(?=(?:\.00)?[\"',\s<)\]}:?;]|\.00)(?!:\d)")
+ANCH = re.compile(r"Coffee|\$5 coffee|data-act=\"tip\"|data-tip=|tipLbl\(|TIPN\s*=|data-act=\\\"tip")
 def donations(s, report):
-    for p, r in DON:
-        s, k = p.subn(r, s)
-        if k: report.append(f"donation array x{k}")
-    # attribute triplets like data-tip="5" data-tip="15" data-tip="50" inside a donation block
-    for blk in re.finditer(r"(?is)<(?:div|section)[^>]*(?:don|tip|support)[^>]*>.{0,1500}?</(?:div|section)>", s):
-        b = blk.group(0)
-        vals = DON_ATTR.findall(b)
-        if sorted(set(v for _, v in vals)) == ["15", "5", "50"]:
-            nb = b
-            for a, frm, to, lab in (("", "50", "100", "$100"), ("", "15", "50", "$50"), ("", "5", "25", "$25")):
-                nb = re.sub(r'data-(a|amt|v|don|tip)="' + frm + r'"([^>]*>)\s*\$' + frm + r'\b', lambda m: f'data-{m.group(1)}="{to}"{m.group(2)}{lab}', nb)
-            if nb != b:
-                s = s.replace(b, nb, 1); report.append("donation buttons 5/15/50 -> 25/50/100")
+    spans = []
+    for m in ANCH.finditer(s):
+        st = max(0, m.start() - 160); en = m.end() + (700 if m.group(0) in ("Coffee", "$5 coffee") else 260)
+        seg = s[st:en]
+        if m.group(0) in ("Coffee", "$5 coffee"):
+            last = [x.end() for x in re.finditer(r"(?i)Sponsor", seg)]
+            if not last: continue
+            en = st + last[-1] + 60; seg = s[st:en]
+        toks = set(DTOK.findall(seg))
+        if len(toks & {"5", "15", "50"}) < 2 and not ("Support / Tip" in seg and toks): continue
+        spans.append([st, en])
+    spans.sort(); merged = []
+    for sp in spans:
+        if merged and sp[0] <= merged[-1][1]: merged[-1][1] = max(merged[-1][1], sp[1])
+        else: merged.append(sp)
+    n = 0
+    for st, en in reversed(merged):
+        seg = s[st:en]
+        new = DTOK.sub(lambda m: DMAP[m.group(1)], seg)
+        new = new.replace("Coffee", "Supporter").replace("coffee,", "supporter,").replace("Lunch", "Backer").replace("lunch,", "backer,")
+        if new != seg:
+            s = s[:st] + new + s[en:]; n += 1
+    if n: report.append(f"tip jar: {n} blocks -> $25/$50/$100")
     return s
+
+def don_left(s):
+    out = []
+    for m in re.finditer(r"(?i)tip|donat", s):
+        ctx = s[m.start():m.start() + 260]
+        if re.search(r"(?:\$|=\"|\[|amt:\s?)(?:5|15)(?![\d])", ctx): out.append(ctx[:200].replace("\n", " "))
+    return out[:8]
 
 if MODE == "survey":
     s = open(IDX).read()
@@ -156,6 +171,7 @@ if MODE == "survey":
     sys.exit(0)
 
 # ---------- apply ----------
+DRY = MODE == "dry"
 log = []
 s = open(IDX).read(); n0 = s
 rep = []
@@ -170,7 +186,9 @@ s = re.sub(r"EPPAY_CFG=(\{.*?\});", cfg, s, count=1)
 s = donations(s, log)
 if "EP-PRICE76" not in s:
     s = s.replace("</head>", "<!-- EP-PRICE76 -->\n</head>", 1)
-open(IDX, "w").write(s)
+(open("/tmp/idx.html","w") if DRY else open(IDX, "w")).write(s)
+for c in don_left(s): log.append("DONLEFT " + c)
+for c in leftovers(s): log.append("LEFT " + c)
 log.append(f"index.html: {len(rep)} price tokens")
 
 for f in sorted(os.listdir("public")):
@@ -178,7 +196,7 @@ for f in sorted(os.listdir("public")):
         p = "public/" + f; t = open(p, errors="ignore").read(); r2 = []
         t2 = sub_all(t, r2)
         if r2 and f not in ("ep-pay.js", "ep-suite.js", "ep-ux3.js", "ep-ux2.js", "ep-install.js", "ep-fit.js", "ep-aff.js", "ep-ux-glossary.js", "ep-screen.css"):
-            open(p, "w").write(t2); log.append(f"{f}: {len(r2)} price tokens")
+            (None if DRY else open(p, "w").write(t2)); log.append(f"{f}: {len(r2)} price tokens")
 
 # server tiers
 i = 0
@@ -209,6 +227,6 @@ if "EP-PRICE76" not in srv2:
 for k in ("EP-PRICE76: new prices", "cur.unit_amount === want", "it.custom ? null : it.amount", "metadata[ep_tier]", "md.ep_tier"):
     if k not in srv2: sys.exit("server patch failed at: " + k)
 if "[25, 50, 100]" not in srv2: sys.exit("server donation presets differ")
-open(SRV, "w").write(srv2)
+None if DRY else open(SRV, "w").write(srv2)
 log.append("server tiers " + str(re.findall(r'"price":\s*(\d+)', srv2)))
-print("PRICE76 OK", app, old, "->", new, "|", "; ".join(log))
+print("PRICE76 " + ("DRY" if DRY else "OK"), app, old, "->", new); print("\n".join("  " + l for l in log))

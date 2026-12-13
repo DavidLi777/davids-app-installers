@@ -105,11 +105,13 @@
     document.querySelectorAll("body *").forEach(function (e) {
       if (e.childElementCount || !vis(e)) return;
       var r = e.getBoundingClientRect(); if (r.right <= W + 1 || underFixed(e)) return;
-      for (var n = e.parentElement; n && n !== document.body; n = n.parentElement) {
+      var fixed = 0;
+      for (var n = e.parentElement; n && n !== document.body && fixed < 2; n = n.parentElement) {
         var c = getComputedStyle(n), ox = c.overflowX;
         if (ox === "auto" || ox === "scroll") return;
-        if (c.display.indexOf("flex") >= 0 && c.flexWrap === "nowrap" && c.flexDirection.indexOf("row") === 0) { n.style.flexWrap = "wrap"; n.style.rowGap = n.style.rowGap || "6px"; n.style.minWidth = "0"; return; }
+        if (c.display.indexOf("flex") >= 0 && c.flexWrap === "nowrap" && c.flexDirection.indexOf("row") === 0) { n.style.flexWrap = "wrap"; n.style.rowGap = n.style.rowGap || "6px"; n.style.minWidth = "0"; n.style.flexShrink = "1"; n.style.maxWidth = "100%"; fixed++; }
       }
+      if (!fixed && /^(BUTTON|A|SPAN|B|STRONG|SMALL|LABEL)$/.test(e.tagName)) { e.style.whiteSpace = "normal"; e.style.maxWidth = "100%"; e.style.overflowWrap = "anywhere"; if (e.tagName === "BUTTON" || e.tagName === "A") e.style.height = "auto"; }
     });
     document.querySelectorAll("button,a.btn,.btn").forEach(function (b) {
       if (!vis(b) || b.scrollWidth <= b.clientWidth + 2 || getComputedStyle(b).overflow === "visible") return;

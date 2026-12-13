@@ -91,6 +91,14 @@ PATS = [
     # partner earnings math: an*150+(1-an)*180
     re.compile(r"(?P<pre>\*\s?)(?P<n>" + NUMY + r")(?P<post>)(?![\d.])"),
     re.compile(r"(?P<pre>\bval\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=[;),])"),
+    # {m:19,  ,m:19  n:'Solo Pro',m:19
+    re.compile(r"(?P<pre>[{,]\s?m:\s?)(?P<n>" + NUMM + r")(?P<post>)(?![\d.])"),
+    # p*19+m*49  *19*12
+    re.compile(r"(?P<pre>\*\s?)(?P<n>" + NUMM + r")(?P<post>)(?=\s?[*+)])"),
+    # Math.max(tot,190)  (1,190/mx
+    re.compile(r"(?P<pre>[(,]\s?)(?P<n>" + NUMY + r")(?P<post>)(?=\s?/[\w(]|\))"),
+    # fees-190;  cash+fees-190;
+    re.compile(r"(?P<pre>\w\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=[;,])"),
     # yearly cost inside arithmetic: (t-190)  t - 190)
     re.compile(r"(?P<pre>[\w)\]]\s?-\s?)(?P<n>" + NUMY + r")(?P<post>)(?=\))"),
     # words: 19/mo, 190/yr when written without $ after a price word ("Pro 19/mo") -- rare, guarded

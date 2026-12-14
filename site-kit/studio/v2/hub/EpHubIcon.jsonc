@@ -1,0 +1,22 @@
+{
+  "name": "EpHubIcon",
+  "type": "object",
+  "properties": {
+    "site": { "type": "string" },
+    "name": { "type": "string" },
+    "idx": { "type": "number" },
+    "svg": { "type": "string" },
+    "png32": { "type": "string" },
+    "png180": { "type": "string" },
+    "png192": { "type": "string" },
+    "png512": { "type": "string" },
+    "updated_by": { "type": "string" }
+  },
+  "required": ["site"],
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

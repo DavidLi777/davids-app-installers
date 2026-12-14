@@ -1,0 +1,18 @@
+{
+  "name": "EpHubIconPart",
+  "type": "object",
+  "properties": {
+    "site": { "type": "string" },
+    "kind": { "type": "string" },
+    "k": { "type": "number" },
+    "n": { "type": "number" },
+    "data": { "type": "string" }
+  },
+  "required": ["site", "kind"],
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

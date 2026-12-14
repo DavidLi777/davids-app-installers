@@ -79,7 +79,7 @@ def hx(h, s, l):
 out, used = {}, set()
 for i, slug in enumerate(ORDER):
     h = (215 + i * 137.508) % 360
-    pal = [hx(h, .68, .40), hx(h + 150, .72, .52), hx(h, .50, .13), hx(h, .75, .95)]
+    pal = ["#2563EB", "#BFDBFE", "#0F172A", "#EFF6FF"]  # the EverProsperous theme: blue, light blue, charcoal, pale blue
     rel = [g for g in REL[slug].split() if g in GL]
     rel = list(dict.fromkeys(rel))
     rnd = random.Random(slug)

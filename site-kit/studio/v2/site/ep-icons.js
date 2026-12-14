@@ -17,7 +17,7 @@
   function gx(v) { return G0 + v * GS; }
   function solid(c) { return { type: "solid", color: c }; }
   function el(t, x, y, w, h, o) { return Object.assign({ id: uid(), t: t, x: x, y: y, w: w, h: h, rot: 0, op: 1, fill: { type: "none" }, stroke: { color: "#000000", w: 0 }, cap: "round" }, o || {}); }
-  // role colours are resolved by a style: ink, acc, soft
+  // role colors are resolved by a style: ink, acc, soft
   function R(x, y, w, h, role, o) { return el("rect", gx(x), gx(y), w * GS, h * GS, Object.assign({ role: role, mode: "fill" }, o)); }
   function SR(x, y, w, h, role, o) { return el("rect", gx(x), gx(y), w * GS, h * GS, Object.assign({ role: role, mode: "stroke" }, o)); }
   function C(cx, cy, r, role, o) { return el("ellipse", gx(cx - r), gx(cy - r), 2 * r * GS, 2 * r * GS, Object.assign({ role: role, mode: "fill" }, o)); }
@@ -225,10 +225,10 @@
     mark: function () { return [SR(14, 14, 72, 72, "ink"), C(50, 50, 16, "acc"), L(14, 86, 86, 14, "soft")]; }
   };
   var STYLES = [
-    { n: "Midnight", bg: { type: "solid", color: "#0F172A" }, ink: "#FFFFFF", acc: "#D4AF37", soft: "#94A3B8" },
-    { n: "Blue gradient", bg: { type: "linear", angle: 135, stops: [{ o: 0, c: "#2563EB" }, { o: 100, c: "#4F46E5" }] }, ink: "#FFFFFF", acc: "#BFDBFE", soft: "#C7D2FE" },
-    { n: "Paper", bg: { type: "solid", color: "#F8FAFC" }, ink: "#0F172A", acc: "#2563EB", soft: "#94A3B8" },
-    { n: "Emerald", bg: { type: "linear", angle: 160, stops: [{ o: 0, c: "#047857" }, { o: 100, c: "#0F766E" }] }, ink: "#FFFFFF", acc: "#FDE68A", soft: "#A7F3D0" }
+    { n: "Executive blue", bg: { type: "solid", color: "#2563EB" }, ink: "#FFFFFF", acc: "#BFDBFE", soft: "#93C5FD" },
+    { n: "Blue gradient", bg: { type: "linear", angle: 135, stops: [{ o: 0, c: "#2563EB" }, { o: 100, c: "#1E40AF" }] }, ink: "#FFFFFF", acc: "#BFDBFE", soft: "#93C5FD" },
+    { n: "White & blue", bg: { type: "solid", color: "#FFFFFF" }, ink: "#2563EB", acc: "#1E40AF", soft: "#93C5FD" },
+    { n: "Charcoal", bg: { type: "solid", color: "#0F172A" }, ink: "#FFFFFF", acc: "#60A5FA", soft: "#94A3B8" }
   ];
   function paint(els, st) {
     return els.map(function (e) {
@@ -240,7 +240,7 @@
   }
   /* ---------------- 20 one-of-a-kind icons per website (EP-UNIQ) ----------------
      SITE.uniq = { pal: [main, accent, dark, light], picks: [[glyph, layout], ...] } — every (glyph, layout) pair
-     is used once across all EverProsperous websites, and every website has its own colours. */
+     is used once across all EverProsperous websites, and every website has its own colors. */
   function placeG(els, X, Y, S) {
     var k = S / 640;
     return els.map(function (e) {

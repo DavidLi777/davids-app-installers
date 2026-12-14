@@ -17,12 +17,7 @@ ORIG = {1: ["pen", "doc", "star"], 2: ["star", "people", "badge"], 3: ["idcard",
         13: ["tools", "wrench", "barcode"], 14: ["checklist", "search", "shield"], 15: ["sun", "calendar", "star"]}
 HUB = {"id": 0, "name": "EverProsperous Business Studios", "url": "https://everprosperous-business-studios.base44.app/", "motifs": ["star", "chart", "people"]}
 NICE = {"return": "Return arrow", "idcard": "ID card", "qr": "QR code", "hardhat": "Hard hat", "markdown": "Markdown tag", "bubble": "Speech bubble", "question": "Question mark", "fork": "Fork & spoon"}
-PALS = [["#1D4ED8", "#F59E0B", "#0B1B3F", "#DBEAFE"], ["#047857", "#FBBF24", "#022C22", "#D1FAE5"], ["#B91C1C", "#F59E0B", "#3F0D0D", "#FEE2E2"],
-        ["#6D28D9", "#F472B6", "#2E1065", "#EDE9FE"], ["#0F766E", "#F97316", "#042F2E", "#CCFBF1"], ["#C2410C", "#1E3A8A", "#431407", "#FFEDD5"],
-        ["#0369A1", "#84CC16", "#082F49", "#E0F2FE"], ["#BE185D", "#FACC15", "#500724", "#FCE7F3"], ["#4338CA", "#22D3EE", "#1E1B4B", "#E0E7FF"],
-        ["#15803D", "#DC2626", "#052E16", "#DCFCE7"], ["#A16207", "#0F766E", "#422006", "#FEF9C3"], ["#9333EA", "#F59E0B", "#3B0764", "#F3E8FF"],
-        ["#0E7490", "#F43F5E", "#083344", "#CFFAFE"], ["#7C2D12", "#D4AF37", "#2A0F06", "#FBEBDD"], ["#1E40AF", "#10B981", "#172554", "#DBEAFE"],
-        ["#9F1239", "#0EA5E9", "#4C0519", "#FFE4E6"], ["#166534", "#A855F7", "#052E16", "#DCFCE7"], ["#334155", "#F59E0B", "#0F172A", "#E2E8F0"]]
+PALS = [["#2563EB", "#60A5FA", "#0F172A", "#EFF6FF"]]  # every website uses the EverProsperous blue theme
 
 def get(u, raw=False):
     r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "curl/8"}), timeout=40)
@@ -168,10 +163,10 @@ for s in sites:
         show = s["url"].replace(".base44.app", ".everprosperouscompany.com")
         try: dl = orig_icons(s["url"], s["name"])
         except Exception as e: print("orig icons failed", i, e); dl = []
-        add(i, 1, s["name"], s["url"], show, ORIG[i], live, s.get("sp"), dl, "The App Icons offered on this website’s Developer page (20 options plus any extra or brand icons). Every part is its own layer you can move, resize and recolour.")
+        add(i, 1, s["name"], s["url"], show, ORIG[i], live, s.get("sp"), dl, "The App Icons offered on this website’s Developer page (20 options plus any extra or brand icons). Every part is its own layer you can move, resize and recolor.")
     else:
         slug = order[i - 16]
-        add(i, 2, s["name"], s["url"], s["url"], MOTIFS[slug], live, s.get("sp"), R["dev"][slug], "The 40 icons on this website’s Developer page: 20 one-of-a-kind icons (no other EverProsperous website has them) and the 20 earlier icons. Every part is its own layer you can move, resize and recolour.")
+        add(i, 2, s["name"], s["url"], s["url"], MOTIFS[slug], live, s.get("sp"), R["dev"][slug], "The 40 icons on this website’s Developer page: 20 one-of-a-kind icons (no other EverProsperous website has them) and the 20 earlier icons. Every part is its own layer you can move, resize and recolor.")
 
 J = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
 sites_js = ("const SITES=" + J(rows) + ";\nconst GROUPS={1:'Original websites — 15',2:'Newer websites — 59',3:'Main website'},GZIP={1:'original-15',2:'newer-59',3:'main-website'};\n"

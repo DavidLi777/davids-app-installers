@@ -1,6 +1,6 @@
   /* ---------------- 20 one-of-a-kind icons per website (EP-UNIQ) ----------------
      SITE.uniq = { pal: [main, accent, dark, light], picks: [[glyph, layout], ...] } — every (glyph, layout) pair
-     is used once across all EverProsperous websites, and every website has its own colours. */
+     is used once across all EverProsperous websites, and every website has its own colors. */
   function placeG(els, X, Y, S) {
     var k = S / 640;
     return els.map(function (e) {

@@ -45,7 +45,7 @@ if KIND == "newer":
     if SLUG == "packing-slips": site["motifs"] = ["packslip", "package", "barcode"]
     site["uniq"] = U[SLUG]
     p = p[:m.start(1)] + json.dumps(site) + p[m.end(1):]
-    p = re.sub(r'/ep-icons\.js\?v=\d+', '/ep-icons.js?v=3', p)
+    p = re.sub(r'/ep-icons\.js\?v=\d+', '/ep-icons.js?v=4', p)
     open("public/ep-icons.html", "w").write(p); log.append("uniq20")
 open("public/index.html", "w").write(idx)
 print("EP-ICON78", SID, KIND, SLUG, " ".join(log))

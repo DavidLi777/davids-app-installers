@@ -1,0 +1,11 @@
+
+/* EP-DAS77: light colour sets for the "Why" band and the footer (chosen on the developer page) */
+html[data-why-band="light"] .das-why, html[data-footer-band="light"] .das-footer { background: var(--das-band-bg) !important; color: var(--das-band-fg) !important; }
+html[data-why-band="light"] .das-why { --das-band-bg: var(--das-why-bg); --das-band-fg: var(--das-why-fg); border-top: 1px solid color-mix(in srgb, var(--das-why-fg) 10%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--das-why-fg) 10%, transparent); }
+html[data-footer-band="light"] .das-footer { --das-band-bg: var(--das-footer-bg); --das-band-fg: var(--das-footer-fg); border-top: 1px solid color-mix(in srgb, var(--das-footer-fg) 12%, transparent); }
+html[data-why-band="light"] .das-why .text-background, html[data-footer-band="light"] .das-footer .text-background { color: var(--das-band-fg) !important; }
+html[data-footer-band="light"] .das-footer [class*="border-background"] { border-color: color-mix(in srgb, var(--das-band-fg) 22%, transparent) !important; }
+html[data-footer-band="light"] .das-footer a[class*="hover:bg-background"]:hover { background: var(--das-band-fg) !important; color: var(--das-band-bg) !important; }
+html[data-footer-band="light"] .das-footer input { color: var(--das-band-fg) !important; background: #FFFFFF !important; }
+html[data-footer-band="light"] .das-footer input::placeholder { color: color-mix(in srgb, var(--das-band-fg) 45%, transparent) !important; }
+html[data-footer-band="light"] .das-footer .text-red-300 { color: hsl(var(--primary)) !important; }

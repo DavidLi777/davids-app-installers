@@ -30,9 +30,11 @@ def one(s):
     try:
         html = get(u)
         s["sp"] = palette(html)
-        cands = ([u + "api/ep-icon?s=512"] if "ever-prosperous-" in u else []) + [u + "icon-512.png", u + "apple-touch-icon.png", u + "icon-192.png"]
-        for m in re.findall(r'<link[^>]+rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"', html):
-            if not m.startswith("data:"): cands.append(m if m.startswith("http") else u.rstrip("/") + "/" + m.lstrip("/"))
+        cands = [u + "api/ep-icon?s=512"] if "ever-prosperous-" in u else []
+        for l in re.findall(r'<link[^>]*>', html):
+            m = re.search(r'href="([^"]+)"', l)
+            if m and re.search(r'rel="(?:icon|apple-touch-icon)"', l) and not m.group(1).startswith("data:"): cands.append(m.group(1) if m.group(1).startswith("http") else u.rstrip("/") + "/" + m.group(1).lstrip("/"))
+        cands += [u + "icon-512.png", u + "apple-touch-icon.png", u + "icon-192.png"]
         for c in cands:
             try:
                 b, ct = get(c, True)

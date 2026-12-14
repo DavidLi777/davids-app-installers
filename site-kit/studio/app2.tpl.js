@@ -248,7 +248,7 @@ const iconsOf=si=>{const s=SITES[si];if(!gen[s.id]){const a=Array.from({length:2
 const idxOf=si=>iconsOf(si).map((e,i)=>e?i:-1).filter(i=>i>=0);
 const secOf=i=>i===LV?0:i===FC?0:i<20?0:i<40?1:i<90?2:3;
 const labelOf=(si,i)=>i===LV?'Live site icon (on the website now)':i===FC?'Chosen icon '+(fsrcOf(SITES[si])+1)+' · website colors':i<20?'Icon '+(i+1):i<40?'Site colors '+(i-19):i>=90?'New wheel '+(i-89)+' · '+SITES[si].mn[3+i-90].replace('Wheel · ',''):(iconsOf(si),SITES[si].vlist[i-40].name);
-const fileOf=(si,i)=>{const s=SITES[si];return i===LV?`${s.slug}-live-site-icon`:i===FC?`${s.slug}-chosen-icon-${fsrcOf(s)+1}-site-colours`:i<20?`${s.slug}-icon-${i+1}`:i<40?`${s.slug}-site-colours-${i-19}`:i>=90?`${s.slug}-wheel-${i-89}`:(()=>{iconsOf(si);return `${s.slug}-${s.vlist[i-40].file}`})()};
+const fileOf=(si,i)=>{const s=SITES[si];return i===LV?`${s.slug}-live-site-icon`:i===FC?`${s.slug}-chosen-icon-${fsrcOf(s)+1}-site-colors`:i<20?`${s.slug}-icon-${i+1}`:i<40?`${s.slug}-site-colours-${i-19}`:i>=90?`${s.slug}-wheel-${i-89}`:(()=>{iconsOf(si);return `${s.slug}-${s.vlist[i-40].file}`})()};
 (async()=>{const all=[...new Set(SITES.flatMap(s=>s.vault.map(n=>'vault2/'+n).concat(s.live?[s.live]:[])))];await Promise.all(all.map(async n=>{try{const b=await (await fetch(n)).blob();IMG[n]=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}catch(e){}}));try{renderSites();renderGrid()}catch(e){}})();
 let cur=0;
 const $=s=>document.querySelector(s);
@@ -256,8 +256,8 @@ function toast(t,ms=2600){const el=$('#toast');el.textContent=t;el.classList.rem
 
 /* ================= main screen ================= */
 function renderSites(){
- $('#sites').innerHTML=SITES.map((s,i)=>{const f=ST0.finals[s.id];const L0=iconsOf(i),th=s.live?`<img src="${IMG[s.live]||s.live}" alt="">`:f!=null&&L0[f]?iconSvg(L0[f],'s'+i):'—',th2=f!=null&&L0[FC]&&f!==FC?`<span class="th th2" title="Website-colour copy">${iconSvg(L0[FC],'t'+i)}</span>`:'';const head=(i===0||SITES[i-1].b!==s.b)?`<p class="grp">${GROUPS[s.b]}</p>`:'';
-  return head+`<button class="site${i===cur?' on':''}" data-s="${i}"><span class="th">${th}</span>${th2}<div><b>${esc(s.name)}</b><span>${f!=null&&iconsOf(i)[f]?'Live icon: '+labelOf(i,f)+(th2?' + website-colour copy':(SITES[i].sp?'':' · no website colors (no live site)')):'Original icon'}</span></div></button>`}).join('');
+ $('#sites').innerHTML=SITES.map((s,i)=>{const f=ST0.finals[s.id];const L0=iconsOf(i),th=s.live?`<img src="${IMG[s.live]||s.live}" alt="">`:f!=null&&L0[f]?iconSvg(L0[f],'s'+i):'—',th2=f!=null&&L0[FC]&&f!==FC?`<span class="th th2" title="Website-color copy">${iconSvg(L0[FC],'t'+i)}</span>`:'';const head=(i===0||SITES[i-1].b!==s.b)?`<p class="grp">${GROUPS[s.b]}</p>`:'';
+  return head+`<button class="site${i===cur?' on':''}" data-s="${i}"><span class="th">${th}</span>${th2}<div><b>${esc(s.name)}</b><span>${f!=null&&iconsOf(i)[f]?'Live icon: '+labelOf(i,f)+(th2?' + website-color copy':(SITES[i].sp?'':' · no website colors (no live site)')):'Original icon'}</span></div></button>`}).join('');
  const n=SITES.filter(x=>ST0.finals[x.id]!=null).length;const tot=SITES.reduce((t,x,k)=>t+idxOf(k).length,0);$('#stat').textContent=`${SITES.length} websites · ${tot} icons · finals chosen ${n}/${SITES.length}`;const b=SITES[cur].b||1;$('#dlAll').textContent=`Download this group — ${SITES.reduce((t,x,k)=>t+((x.b||1)===b?idxOf(k).length:0),0)} icons (ZIP)`}
 function renderGrid(){
  const s=SITES[cur],ic=iconsOf(cur),fin=ST0.finals[s.id];

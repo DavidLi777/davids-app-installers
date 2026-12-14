@@ -29,8 +29,8 @@ def case(src, dst):
     if src.isupper(): return dst.upper()
     if src[:1].isupper(): return dst[:1].upper() + dst[1:]
     return dst
-RX_W = re.compile(r"(?<![\w$.#/-])(" + "|".join(sorted(map(re.escape, WORDS), key=len, reverse=True)) + r")(?![\w$(=:-])", re.I)
-RX_S = re.compile(r"(?<![\w$.#/-])((?:" + "|".join(sorted(set(STEMS), key=len, reverse=True)) + r"))(" + SUF + r")(?![\w$(=:-])", re.I)
+RX_W = re.compile(r"(?<![\w$.#/])(" + "|".join(sorted(map(re.escape, WORDS), key=len, reverse=True)) + r")(?![\w$(=:-])", re.I)
+RX_S = re.compile(r"(?<![\w$.#/])((?:" + "|".join(sorted(set(STEMS), key=len, reverse=True)) + r"))(" + SUF + r")(?![\w$(=:-])", re.I)
 def fix(t):
     n = [0]
     def w(m):

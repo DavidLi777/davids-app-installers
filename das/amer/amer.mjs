@@ -220,6 +220,12 @@ function parseJS(code, file) {
     try { return parse(code, { sourceType: "script", errorRecovery: true, plugins: ts ? ["typescript"] : [] }); } catch (e2) { if (process.env.DBG) console.error("PARSE", file, e.message.slice(0, 120), JSON.stringify(code.slice(0, 80))); return null; }
   }
 }
+// An English sentence used as the key of a translation map ("English text": "Texto"): convert it like text
+function isTranslationKey(n) {
+  const p = n.__p;
+  return !!(p && p.type === "ObjectProperty" && n.__k === "key" && !p.computed && /\s/.test(n.value) &&
+    p.value && p.value.type === "StringLiteral" && isForeignish(p.value.value));
+}
 // Is this string one of the non-English entries of a translation table?
 function isForeignish(v) { return typeof v === "string" && (FOREIGN.test(v) || ELISION.test(v)) && !ENGLISH.test(v); }
 function inTranslation(n) {
@@ -281,7 +287,7 @@ function codePosition(node) {
 const USED = new Set();
 function collectUsed(ast) {
   walk(ast, null, null, (n) => {
-    if (n.type === "StringLiteral" && !(n.__p && n.__p.type === "JSXAttribute") && codePosition(n)) USED.add(n.value);
+    if (n.type === "StringLiteral" && !(n.__p && n.__p.type === "JSXAttribute") && codePosition(n) && !isTranslationKey(n)) USED.add(n.value);
     if (n.type === "Identifier") USED.add(n.name);
     if (n.type === "JSXAttribute" && n.value && n.value.type === "StringLiteral" && !VIS_JSX_ATTR.has(n.name.name)) USED.add(n.value.value);
   });
@@ -333,6 +339,7 @@ function planJS(file, code, base, edits) {
       }
       if (n.__p && (n.__p.type === "ImportDeclaration" || n.__p.type === "ExportNamedDeclaration" || n.__p.type === "ExportAllDeclaration")) return;
       if (n.__p && n.__p.type === "Directive") return;
+      if (isTranslationKey(n)) { const raw = code.slice(n.start + 1, n.end - 1); return planString(file, raw, n.value, edits, base + n.start + 1, "attr"); }
       if (codePosition(n)) return;
       if (inTranslation(n)) return;
       if (CFG.skipTuples && n.__p && n.__p.type === "ArrayExpression") { const ap = n.__p; if (ap.__tup === undefined) ap.__tup = ap.elements.length < 40 && ap.elements.some((e) => e && e.type === "StringLiteral" && /^[A-Z]{2,3}$/.test(e.value)); if (ap.__tup) return; }

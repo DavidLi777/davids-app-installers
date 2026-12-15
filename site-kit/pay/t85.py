@@ -35,6 +35,16 @@ EXACT = [
      "Standard partners earn 25% and VIP Top Influencers earn 30% (plus an audience discount code) of each referred subscription’s payments for its first 12 months."),
     ("You earn 25% (VIP 30%) of Web (Stripe) Net Subscription Revenue, every renewal, for the life of the subscription",
      "You earn 25% (VIP 30%) of Web (Stripe) Net Subscription Revenue on each payment in the first 12 months of every referred subscription"),
+    ("recurring for the life of each referred customer\\'s active web subscription", "for the first twelve (12) months of each referred customer\\'s web subscription"),
+    ("recurring for the life of each referred customer's active web subscription", "for the first twelve (12) months of each referred customer's web subscription"),
+    ("Recurring on Web (Stripe) Net Subscription Revenue for the life of each subscription.", "On Web (Stripe) Net Subscription Revenue for the first 12 months of each subscription."),
+    ("paid monthly for the life of the account.", "paid monthly for the first 12 months of each subscription."),
+    ("for the life of the subscription.", "for the first 12 months of each subscription."),
+    ("per year while your clients stay subscribed", "in the first year of each client’s subscription"),
+    ("25% of every payment while they stay subscribed.", "25% of every payment for their first 12 months."),
+    ("/yr recurring while customers stay subscribed", "/yr in each customer’s first 12 months"),
+    ("25% recurring (Standard) or 30% recurring (VIP)", "25% (Standard) or 30% (VIP), for the first 12 months of each subscription,"),
+    ("Earn 25% recurring (30% VIP)", "Earn 25% (30% VIP) for 12 months"),
     ("As long as they subscribe", "First 12 months"),
     ("Two-tier recurring commissions", "Two-tier commissions for 12 months"),
     ("Monthly recurring commission", "Monthly commission (first 12 months)"),
@@ -48,7 +58,7 @@ EXACT = [
 
 DUR = re.compile(
     r"(?P<lead>[,—–-]?\s*)(?:recurring\s+)?for as long as (?:that |the |each |a |it |they |your |this )?(?:referred |paid )?"
-    r"(?:customer(?:’s|'s|\\'s)?|subscription|business|office|studio|facility|account|company|store|restaurant|shop|team|it|they)"
+    r"(?:customers?(?:’s|'s|\\'s)?|clients?|subscriptions?|business(?:es)?|office|studio|facility|account|company|stores?|restaurants?|shops?|team|it|they)"
     r"[^.;\"<>)`]{0,90}?(?:subscribed|active(?: and paid)?|paid(?: web)? subscription|paying(?: web subscriber)?|in good standing|in force|stays active)"
     r"(?: and (?:the )?Partner remains in good standing| and this Agreement remains in force)?",
     re.I)
@@ -67,6 +77,9 @@ def fix_text(t):
     t = re.sub(r"30% for 12 months for 12 months", "30% for 12 months", t)
     t = re.sub(r"25% for 12 months for 12 months", "25% for 12 months", t)
     t = re.sub(r"commission for 12 months for 12 months", "commission for 12 months", t)
+    t = re.sub(r"commission for 12 months( on [^.;<]{0,60}?) for the first 12 months", r"commission\1 for the first 12 months", t)
+    t = re.sub(r"(\d+)% for 12 months monthly commission", r"\1% monthly commission", t)
+    t = re.sub(r"\brecurring commissions\b", "12-month commissions", t)
     return t
 
 # Form 1099-NEC: $600 -> $2,000 (2026), only where it is about payments to partners or contractors.

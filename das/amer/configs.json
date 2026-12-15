@@ -1,0 +1,61 @@
+{
+ "default": {},
+ "6afe509e12bd00e810ef0923": {
+  "spellingOnly": true
+ },
+ "6b0ff031a5d86217da20170e": {
+  "maxLen": 90,
+  "skipStrings": [
+   "\\breports\\b",
+   "\\bsaid\\b"
+  ]
+ },
+ "6b180286119833305c4cd79e": {
+  "skipStrings": [
+   "British",
+   "American",
+   "\\bUK\\b",
+   "\\bU\\.?S\\.? spelling",
+   "spelling uses",
+   "spellings?:"
+  ]
+ },
+ "6b0feea27828fcdb02065bf4": {
+  "skipStrings": [
+   "^\\d{4} [A-Z]"
+  ]
+ },
+ "6b07a79021da95fcf608d87c": {
+  "protect": [
+   "Labour Day",
+   "Labour Thanksgiving Day",
+   "Labour Thanksgiving",
+   "May Day bank holiday",
+   "Boxing Day"
+  ]
+ },
+ "6a2f7d407c6a7b252bd511a4": {
+  "siteExpr": [
+   [
+    "pavement",
+    "sidewalk"
+   ]
+  ]
+ },
+ "6b180278d132da38a0f83b99": {
+  "siteExpr": [
+   [
+    "sweets",
+    "candy"
+   ]
+  ]
+ },
+ "6b1b13c3c6aa9f05adc90871": {
+  "siteExpr": [
+   [
+    "shop for sweets",
+    "shop for candy"
+   ]
+  ]
+ }
+}

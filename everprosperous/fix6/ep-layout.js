@@ -244,7 +244,7 @@
   var busy = false, last = 0;
   function run() {
     if (busy || !document.body) return; busy = true;
-    try { css(); osIcons(); layoutBar(); unclip(); nudge(); } catch (e) { /* never break the app */ }
+    try { css(); osIcons(); layoutBar(); unclip(); nudge(); } catch (e) { window.__epLErr = String(e && e.stack || e); /* never break the app */ }
     last = Date.now(); busy = false;
   }
   var t1, t2;

@@ -25,6 +25,8 @@
     ".epL-auto{height:auto!important;max-height:none!important}" +
     ".epL-stack>.epL-nav{position:static!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important}" +
     "@media (max-width:600px){.epL-stack>.epL-ctl{margin-left:0!important;justify-content:flex-start!important}}" +
+    ".epux2-how,.epux2-how>.in,.epux3-how,.epux3-how>.in{height:auto!important;max-height:none!important;min-height:0}" +
+    ".epL-stack2>*{flex:1 1 100%!important;margin-left:0!important}.epL-stack2>.epL-ctl{justify-content:flex-start!important}" +
     ".epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
     ".epin-r i.epL-os{display:flex;align-items:center;justify-content:center;height:30px}";
@@ -62,8 +64,27 @@
       kids.push(r);
     }
     for (var i = 0; i < kids.length; i++) for (var j = i + 1; j < kids.length; j++) if (overlaps(kids[i], kids[j])) return true;
+    if (leafClash(row)) return true;
     // a tab whose words are cut off
     for (var t = nav.firstElementChild; t; t = t.nextElementSibling) { if (t.scrollWidth > t.clientWidth + 2 && getComputedStyle(t).textOverflow !== "ellipsis") return true; var tr = R(t); if (tr.right > R(nav).right + 2) return true; }
+    return false;
+  }
+  // Buttons, menus and words that belong to different parts of the bar and sit on top of each other.
+  function leafClash(row) {
+    var L = [], q = row.querySelectorAll("button,a,select,input,label,span,b,strong,small,svg,img");
+    for (var i = 0; i < q.length && L.length < 160; i++) {
+      var e = q[i]; if (isSx(e) || e.closest("[role=menu],.eps-menu,[class*=dropdown]")) continue;
+      var top = e; while (top.parentElement && top.parentElement !== row) top = top.parentElement;
+      if (top.parentElement !== row) continue;
+      var cs = getComputedStyle(e); if (cs.visibility === "hidden" || +cs.opacity === 0 || cs.position === "fixed") continue;
+      var r = R(e); if (r.width < 3 || r.height < 3) continue;
+      if (/^(SPAN|B|STRONG|SMALL|LABEL)$/.test(e.tagName)) { if (!ownText(e)) continue; var rg = document.createRange(); rg.selectNodeContents(e); r = rg.getBoundingClientRect(); }
+      L.push([e, top, r]);
+    }
+    for (var a = 0; a < L.length; a++) for (var b = a + 1; b < L.length; b++) {
+      if (L[a][1] === L[b][1] || L[a][0].contains(L[b][0]) || L[b][0].contains(L[a][0])) continue;
+      if (overlaps(L[a][2], L[b][2])) return true;
+    }
     return false;
   }
   var bar = null;
@@ -81,7 +102,7 @@
     bar = { h: h, row: null, nav: nav };
     if (nav && row && (row === h || h.contains(row))) {
       bar.row = row;
-      if (crowded(row, nav)) { stack(bar); markAuto(row, h); }
+      if (crowded(row, nav)) { stack(bar); markAuto(row, h); if (leafClash(row)) row.classList.add("epL-stack2"); }
     }
     wrapScrollers(h, nav);
     stickyCheck(h);
@@ -99,7 +120,7 @@
     row.classList.add("epL-stack");
   }
   function unstack(b) {
-    if (!b || !b.row) return; b.row.classList.remove("epL-stack");
+    if (!b || !b.row) return; b.row.classList.remove("epL-stack", "epL-stack2");
     var q = b.row.querySelectorAll(".epL-nav,.epL-ctl,.epL-full"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-nav", "epL-ctl", "epL-full");
   }
   // A row of buttons in the top bar that would scroll sideways (cutting buttons off) wraps instead.
@@ -132,12 +153,20 @@
       if (el.clientWidth === 0 || el.scrollWidth <= el.clientWidth + 2) continue;
       if (/^(INPUT|SELECT|TEXTAREA|PRE|CODE|svg|CANVAS|IFRAME|TABLE|TBODY|THEAD|TR|OPTION)$/i.test(el.tagName) || !ownText(el)) continue;
       if (el.closest("[contenteditable],pre,code,svg,[data-kit-nofit],.ux-gc,.ux-stage")) continue;
+      if (el.clientWidth < 24 || el.scrollWidth > el.clientWidth * 3) continue;
       var cs = getComputedStyle(el);
-      if (/(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || /^pre/.test(cs.whiteSpace) || inScroller(el)) continue;
+      if (/(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || /^pre/.test(cs.whiteSpace) || +cs.opacity < 0.1 || cs.visibility === "hidden" || parseFloat(cs.fontSize) < 2 || inScroller(el)) continue;
       todo.push([el, cs.whiteSpace]);
     }
     for (var k = 0; k < todo.length; k++) {
       var e = todo[k][0];
+      // a button squeezed by its row: let the row wrap and keep the button's words on one line
+      var btn = e.closest("button,a,[role=button]"), p = btn && btn.parentElement;
+      if (btn && !btn.hasAttribute("data-epl-grow") && p) {
+        var ps = getComputedStyle(p);
+        if (/flex/.test(ps.display) && ps.flexDirection.indexOf("row") === 0) { btn.setAttribute("data-epl-grow", ""); btn.style.flexShrink = "0"; btn.style.maxWidth = "100%"; if (ps.flexWrap === "nowrap") { p.style.flexWrap = "wrap"; if (!p.style.rowGap) p.style.rowGap = "8px"; } continue; }
+      }
+      if (e.hasAttribute("data-epl-wrap")) { e.style.setProperty("overflow-wrap", "anywhere", "important"); continue; }
       if (todo[k][1] === "nowrap") e.style.setProperty("white-space", "normal", "important");
       e.style.setProperty("overflow-wrap", "break-word", "important");
       e.setAttribute("data-epl-wrap", "");

@@ -31,7 +31,7 @@
     ".epL-stack>.epL-ctl>*{flex:0 0 auto!important;max-width:100%}" +
     ".epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
-    ".epin-r i.epL-os{display:flex;align-items:center;justify-content:center;height:30px}";
+    ".epL-os{display:flex!important;align-items:center;justify-content:center;min-height:30px;font-size:0!important}.epL-os svg{flex:none}";
   function css() { if (document.getElementById("epL-css")) return; var s = document.createElement("style"); s.id = "epL-css"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
   var R = function (el) { return el.getBoundingClientRect(); };
@@ -238,9 +238,9 @@
 
   // ---------- install window: Apple and Android marks ----------
   function osIcons() {
-    var rows = document.querySelectorAll(".epin-r[data-dl]");
+    var rows = document.querySelectorAll(".epin-r[data-dl],.ux-dlr[data-dl],button[data-dl]");
     for (var i = 0; i < rows.length; i++) {
-      var k = rows[i].getAttribute("data-dl"), ic = rows[i].querySelector("i"); if (!ic || ic.classList.contains("epL-os")) continue;
+      var k = rows[i].getAttribute("data-dl"), ic = rows[i].querySelector(".ux-dli,i,[class*=dli]"); if (!ic || ic.classList.contains("epL-os")) continue;
       var svg = (k === "ios" || k === "mac") ? APPLE : k === "android" ? ANDROID : null;
       if (svg) { ic.innerHTML = svg; ic.classList.add("epL-os"); }
     }
@@ -261,7 +261,7 @@
   window.addEventListener("orientationchange", function () { soon(350); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { soon(50); });
   new MutationObserver(function (m) {
-    for (var i = 0; i < m.length; i++) for (var j = 0; j < m[i].addedNodes.length; j++) { var n = m[i].addedNodes[j]; if (n.nodeType === 1 && (n.classList.contains("epin-ov") || n.querySelector && n.querySelector(".epin-r"))) osIcons(); }
+    for (var i = 0; i < m.length; i++) for (var j = 0; j < m[i].addedNodes.length; j++) { var n = m[i].addedNodes[j]; if (n.nodeType === 1 && (n.querySelector && n.querySelector("[data-dl]"))) osIcons(); }
     clearTimeout(t2); t2 = setTimeout(run, Math.max(400, 1200 - (Date.now() - last)));
   }).observe(document.documentElement, { childList: true, subtree: true });
   window.EP_LAYOUT = run;

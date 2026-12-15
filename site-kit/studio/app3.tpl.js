@@ -237,7 +237,7 @@ const vEl=f=>[{k:'img',href:'vault2/'+f,gx:-50,gy:-50,gw:100,gh:100,x:256,y:256,
 const FC=100,LV=101;
 const lEl=f=>[{k:'img',href:f,gx:-50,gy:-50,gw:100,gh:100,x:256,y:256,sc:5.12,z:1,sx:1,sy:1,rot:0,orot:0,f:'none',s:null,w:0,o:1,name:'Icon from the live website'}];
 function recolorPal(els,from,to){const m={};from.forEach((c,k)=>m[c.toLowerCase()]=to[k]);const sw=v=>v&&v[0]==='#'&&m[v.toLowerCase().slice(0,7)]||v;return els.map(e0=>{const e=JSON.parse(JSON.stringify(e0));e.f=sw(e.f);e.s=sw(e.s);if(e.g2)e.g2=sw(e.g2);if(e.gd)e.gd.st.forEach(q=>q.c=sw(q.c));return e})}
-const fsrcOf=s=>{if(ST0.finals[s.id]==null)return null;const v=(ST0.fsrc||{})[s.id];if(v!=null)return v;const f=ST0.finals[s.id];return f!=null&&f<20?f:null};
+const fsrcOf=s=>{const f=ST0.finals[s.id];if(f==null)return null;if(f<20)return f;if(f===FC){const v=(ST0.fsrc||{})[s.id];return v!=null&&v<20?v:null}return null};
 const iconsOf=si=>{const s=SITES[si];if(!gen[s.id]){const a=Array.from({length:20},(_,i)=>tpl(s,i));for(let i=0;i<20;i++)a.push(s.sp?tpl({...s,pal:s.sp},i):null);const VL=[],nm=f=>f.replace(/\.[a-z]+$/,'');
   s.vault.filter(f=>/-header\./.test(f)).forEach(f=>VL.push({name:'Header logo (as shown on the site)',file:'header-logo',els:vEl(f)}));
   s.vault.filter(f=>/-app\./.test(f)).forEach(f=>VL.push({name:'Earlier site icon (before the latest updates)',file:'earlier-site-icon',els:vEl(f)}));
@@ -256,7 +256,7 @@ function toast(t,ms=2600){const el=$('#toast');el.textContent=t;el.classList.rem
 
 /* ================= main screen ================= */
 function renderSites(){
- $('#sites').innerHTML=SITES.map((s,i)=>{const f=ST0.finals[s.id];const L0=iconsOf(i),th=s.live?`<img src="${IMG[s.live]||s.live}" alt="">`:f!=null&&L0[f]?iconSvg(L0[f],'s'+i):'—',th2=f!=null&&L0[FC]&&f!==FC?`<span class="th th2" title="Website-color copy">${iconSvg(L0[FC],'t'+i)}</span>`:'';const head=(i===0||SITES[i-1].b!==s.b)?`<p class="grp">${GROUPS[s.b]}</p>`:'';
+ $('#sites').innerHTML=SITES.map((s,i)=>{const f=ST0.finals[s.id];const L0=iconsOf(i),th=s.live?`<img src="${IMG[s.live]||s.live}" alt="">`:f!=null&&L0[f]?iconSvg(L0[f],'s'+i):'—',th2='';const head=(i===0||SITES[i-1].b!==s.b)?`<p class="grp">${GROUPS[s.b]}</p>`:'';
   return head+`<button class="site${i===cur?' on':''}" data-s="${i}"><span class="th">${th}</span>${th2}<div><b>${esc(s.name)}</b><span>${f!=null&&iconsOf(i)[f]?(LIVEERR[SITES[i].id]?'<span style="color:#B91C1C">★ Not live: '+esc(LIVEERR[SITES[i].id])+'</span> · ':'')+(f===LV?'Original icon (live)':(LIVE[SITES[i].id]&&LIVE[SITES[i].id].idx===f?'Live ✓ ':'★ Starred · not live yet · ')+labelOf(i,f))+(th2?' + website-color copy':(SITES[i].sp?'':' · no website colors (no live site)')):'Original icon'}</span></div></button>`}).join('');
  const n=SITES.filter(x=>ST0.finals[x.id]!=null).length;const tot=SITES.reduce((t,x,k)=>t+idxOf(k).length,0);$('#stat').textContent=`${SITES.length} websites · ${tot} icons · finals chosen ${n}/${SITES.length}`;const b=SITES[cur].b||1;$('#dlAll').textContent=`Download this group — ${SITES.reduce((t,x,k)=>t+((x.b||1)===b?idxOf(k).length:0),0)} icons (ZIP)`}
 function renderGrid(){
@@ -272,15 +272,21 @@ function renderGrid(){
   +(A.some(i=>i>=90&&i<FC)?sec('Made for you — '+A.filter(i=>i>=90&&i<FC).length+' icons','Designed from your requests. Press ☆ to make one the live icon.',A.filter(i=>i>=90&&i<FC)):'')
   +(s.vlist.length?sec(`From the website’s Developer page — ${s.vlist.length} icon${s.vlist.length>1?'s':''}`,esc(s.devNote||'The icons offered on this website’s own Developer page. Every part is its own layer you can move, resize and recolor.'),A.filter(i=>i>=40&&i<90)):sec('From the website’s Developer page','No icons were found on this website’s Developer page.',[]));
 }
-function setFinal(si,i,quiet){const id=SITES[si].id;ST0.fsrc=ST0.fsrc||{};ST0.fts=ST0.fts||{};if(!quiet&&i===LV){if(LIVE[id]){restoreLive(si,true)}else{ST0.finals[id]=LV;ST0.fts[id]=Date.now();persist();renderSites();renderGrid();toast('This is already the live icon of '+SITES[si].name+'.')}return}if(!quiet&&ST0.finals[id]===i&&LIVE[id]&&LIVE[id].idx===i&&!liveStale(si,i)){toast('This is already the live icon of '+SITES[si].name+'.');return}ST0.finals[id]=i;if(!quiet)ST0.fts[id]=Date.now();if(i<20){if(ST0.fsrc[id]!==i)delete ST0.edits[id+':'+FC];ST0.fsrc[id]=i}persist();renderSites();renderGrid();if(!quiet)pushLive(si,i)}
+function setFinal(si,i,quiet){const id=SITES[si].id;ST0.fsrc=ST0.fsrc||{};if(i>=20&&i!==FC)delete ST0.fsrc[id];ST0.fts=ST0.fts||{};if(!quiet&&i===LV){if(LIVE[id]){restoreLive(si,true)}else{ST0.finals[id]=LV;ST0.fts[id]=Date.now();persist();renderSites();renderGrid();toast('This is already the live icon of '+SITES[si].name+'.')}return}if(!quiet&&ST0.finals[id]===i&&LIVE[id]&&LIVE[id].idx===i&&!liveStale(si,i)){toast('This is already the live icon of '+SITES[si].name+'.');return}ST0.finals[id]=i;if(!quiet)ST0.fts[id]=Date.now();if(i<20){if(ST0.fsrc[id]!==i)delete ST0.edits[id+':'+FC];ST0.fsrc[id]=i}persist();renderSites();renderGrid();if(!quiet)pushLive(si,i)}
 const LIVE={};const tok=()=>{try{return localStorage.getItem('base44_access_token')||''}catch(e){return ''}};
 const b64of=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result));f.readAsDataURL(b)});
 const LIVEERR={};
+async function ogCard(s,png){const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');x.fillStyle='#FFFFFF';x.fillRect(0,0,1200,630);x.fillStyle='#EFF6FF';x.fillRect(0,0,560,630);x.fillStyle='#2563EB';x.fillRect(0,606,1200,24);
+ const im=new Image();im.src=png;await im.decode();x.drawImage(im,90,125,380,380);
+ const nm=String(s.name||'').replace(/^EverProsperous\s+/,''),W=560;x.fillStyle='#2563EB';x.font='700 34px Inter, Helvetica, Arial, sans-serif';x.fillText('EverProsperous',W+40,200);
+ x.fillStyle='#0F172A';let fs=64;const words=nm.split(/\s+/);let lines;for(;fs>=38;fs-=4){x.font=`800 ${fs}px Inter, Helvetica, Arial, sans-serif`;lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(x.measureText(t).width>560&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);if(lines.length<=3)break}
+ lines.slice(0,4).forEach((l,k)=>x.fillText(l,W+40,200+fs*1.25*(k+1)));x.fillStyle='#64748B';x.font='500 28px Inter, Helvetica, Arial, sans-serif';x.fillText('everprosperouscompany.com',W+40,540);
+ return c.toDataURL('image/png').split(',')[1]}
 async function embedImgs(els){for(const e of els)if(e.k==='img'&&!IMG[e.href]){try{const b=await (await fetch(e.href)).blob();IMG[e.href]=await b64of(b)}catch(x){}}}
 const sigOf=els=>{let h=0;const t=JSON.stringify(els);for(let k=0;k<t.length;k++)h=(h*31+t.charCodeAt(k))|0;return String(h)};
 const liveStale=(si,i)=>{const s=SITES[si],v=LIVE[s.id],els=iconsOf(si)[i];return !!(v&&els&&v.sig&&v.sig!==sigOf(els))};
 async function pushLive(si,i,silent){const s=SITES[si],els=iconsOf(si)[i];if(!els)return false;if(!silent)toast('Making it the live icon of '+s.name+'…',0);
- try{await embedImgs(els);const svg=iconSvg(els,'x',1024),body={site:+s.id.slice(2),idx:i,name:labelOf(si,i),svg};for(const z of [32,180,192,512])body['png'+z]=(await b64of(await toPng(iconSvg(els,'x',z),z))).split(',')[1];
+ try{await embedImgs(els);const svg=iconSvg(els,'x',1024),body={site:+s.id.slice(2),idx:i,name:labelOf(si,i),svg};for(const z of [32,180,192,512])body['png'+z]=(await b64of(await toPng(iconSvg(els,'x',z),z))).split(',')[1];try{body.og=await ogCard(s,'data:image/png;base64,'+body.png512)}catch(x){}
   const h={'Content-Type':'application/json'},t=tok();if(t)h.Authorization='Bearer '+t;
   const r=await fetch('/api/ep-site-icon',{method:'POST',headers:h,body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||('Could not save the live icon (error '+r.status+').'));

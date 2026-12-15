@@ -44,11 +44,14 @@ async function postIcon({ request, context }) {
         // Icons are stored in small pieces (records have a size limit); the meta row is written last.
         await dropParts(svc, rec.site);
         const pieces = [];
-        for (const kind of ["svg", "png32", "png180", "png192", "png512"]) {
+        const og = String(b.og || "");
+        if (og && /^iVBORw0KGgo[A-Za-z0-9+/=]+$/.test(og) && og.length < 3000000) rec.og = og;
+        for (const kind of ["svg", "png32", "png180", "png192", "png512", "og"]) {
           const v = rec[kind] || ""; const n = Math.max(1, Math.ceil(v.length / CH));
           for (let k = 0; k < n; k++) pieces.push({ site: rec.site, kind, k, n, data: v.slice(k * CH, (k + 1) * CH) });
           rec[kind] = "";
         }
+        delete rec.og;
         for (let i = 0; i < pieces.length; i += 10) await Promise.all(pieces.slice(i, i + 10).map((x) => svc.entities.EpHubIconPart.create(x)));
         const all = await svc.entities.EpHubIcon.filter({ site: rec.site }, "-updated_date", 20);
         let saved;
@@ -76,6 +79,7 @@ export const Route = createFileRoute("/api/ep-site-icon")({
           if (!r) return new Response("Not set", { status: 404, headers: { "Cache-Control": "no-store", ...CORS } });
           const head = { "Cache-Control": "public, max-age=120", "X-Content-Type-Options": "nosniff", ...CORS };
           const svgTxt = r.svg || (await partsOf(svc, site, "svg"));
+          if (u.searchParams.get("f") === "og") { const og = await partsOf(svc, site, "og"); return new Response(b64bytes(og || r.png512 || (await partsOf(svc, site, "png512"))), { headers: { ...head, "Content-Type": "image/png" } }); }
           if (u.searchParams.get("f") === "svg") return new Response(svgTxt, { headers: { ...head, "Content-Type": "image/svg+xml", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:" } });
           const s = +u.searchParams.get("s") || 512;
           const size = SIZES.reduce((a, b) => (Math.abs(b - s) < Math.abs(a - s) ? b : a), 512);

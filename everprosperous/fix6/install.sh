@@ -9,7 +9,7 @@ cp /tmp/ep-layout.js public/ep-layout.js
 python3 - <<'PY'
 import re
 p="public/index.html"; s=open(p,encoding="utf-8").read()
-tag='<script src="/ep-layout.js?v=2" defer></script>'
+tag='<script src="/ep-layout.js?v=3" defer></script>'
 if "/ep-layout.js" in s:
     s=re.sub(r'<script src="/ep-layout\.js[^"]*"[^>]*></script>', tag, s)
 else:

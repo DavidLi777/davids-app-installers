@@ -1,6 +1,6 @@
 #!/bin/bash
 # review.sh <appId> <commit> : dry run + compact review output
-bash <(curl -sfA curl/8 https://raw.githubusercontent.com/DavidLi777/davids-app-installers/$2/das/amer/run.sh) $1 $2 2>&1 | tail -1 | cut -c1-600
+curl -sfA curl/8 https://raw.githubusercontent.com/DavidLi777/davids-app-installers/$2/das/amer/run.sh -o /tmp/run.sh; bash /tmp/run.sh $1 $2 2>&1 | tail -1 | cut -c1-600
 node -e "
 const r=require('/tmp/amt/amer-report.json');
 const seen=new Set();let shown=0;

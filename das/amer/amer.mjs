@@ -78,7 +78,7 @@ function readable(v) {
   if (CFG.maxLen && v.length > CFG.maxLen) return false;
   const trimmed = v.trim();
   // a string with no spaces is a key, tag, query or identifier unless it is one Capitalized word
-  if (!/\s/.test(trimmed)) return /^[A-Z][A-Za-z’'-]*[:.…!?]*$/.test(trimmed);
+  if (!/\s/.test(trimmed)) return /^[A-Z][A-Za-z’'-]*[:.…!?]*$/.test(trimmed) || /^[a-z]+(-[a-z]+)?\/[a-z]+$/.test(trimmed);
   // queries, regexes, selectors, templates of code
   if (/\[[\w-]+\s*[~|^$*]?=|["'][~^]|\^\(|\)\$|\\[dwsbn]|=>|::|\|\|/.test(v)) return false;
   if (/[|^$\\~]/.test(v) && !/[A-Za-z]{2,}\s+[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(v)) return false;
@@ -94,8 +94,8 @@ function readable(v) {
   if (/^#?[\w-]+$/.test(trimmed) && !/^[A-Z][a-z’']+[:.…!?]*$/.test(trimmed)) return false; // single token not a Capitalized word
   if (/[a-z-]+\s*:\s*[^;]+;/.test(v) && !/[.!?]\s/.test(v)) return false; // css
   if (/\b(void main|uniform |varying |gl_|vec[234]\(|precision (high|medium|low)p)/.test(v)) return false; // shader
-  const codey = (v.match(/[;{}=()]/g) || []).length;
-  if ((/=>|function\s*\(|\bconst |\blet |\bvar |\breturn /.test(v) && codey > 3) || (codey >= 4 && codey / v.length > 0.08)) return false;
+  const codey = (v.match(/[;{}=]/g) || []).length + (v.match(/[()]/g) || []).length / 3;
+  if ((/=>|function\s*\(|\bconst |\blet |\bvar |\breturn /.test(v) && codey > 3) || (codey >= 4 && codey / v.length > 0.06)) return false;
   if (FOREIGN.test(v) && !ENGLISH.test(v)) return false;
   return true;
 }
@@ -242,7 +242,8 @@ function translationRow(p) {
       const foreign = vals.filter(isForeignish).length;
       const allStr = p.elements.every((e) => e && (e.type === "StringLiteral" || e.type === "TemplateLiteral"));
       if (els.length > 60) return false; // long lists are data, not a translation row
-      return foreign >= 2 || (foreign >= 1 && allStr && els.length >= 4);
+      const shortRest = vals.slice(1).every((x) => x.trim().split(/\s+/).length <= 4);
+      return (foreign >= 2 && foreign >= (els.length - 1) / 2) || (foreign >= 1 && allStr && els.length >= 4 && shortRest);
     }
   }
   return false;
@@ -260,6 +261,10 @@ function codePosition(node) {
   if (p.type === "JSXAttribute") return true; // handled separately
   if ((p.type === "CallExpression" || p.type === "OptionalCallExpression" || p.type === "NewExpression") && k === "arguments") {
     const nm = calleeName(p.callee);
+    const idx = p.arguments.indexOf(node);
+    if ((nm === "replace" || nm === "replaceAll") && idx >= 1) return false;
+    if (nm === "set" && idx >= 1) return false;
+    if (nm === "setAttribute" && idx === 1) { const a0 = p.arguments[0]; return !(a0 && a0.type === "StringLiteral" && VIS_ATTR.has(a0.value)); }
     if (SKIP_CALLS.has(nm)) return true;
   }
   if (p.type === "AssignmentExpression" && k === "right") {

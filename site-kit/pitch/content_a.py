@@ -162,7 +162,7 @@ S(26, "EverProsperous Policies",
 
 S(27, "EverProsperous Cash Flow",
   "See a cash shortfall weeks before it happens.",
-  "A 13-week cash-flow forecast that shows your closing balance each week and lets you test what happens if sales dip or a bill comes early.",
+  "A week-by-week cash-flow forecast (6 weeks free, the full 13 weeks on Owner Pro) that shows your closing balance each week and lets you test what happens if sales dip or a bill comes early.",
   [["Early warning", "Spot the week your balance dips below zero while you still have time to act."],
    ["Test the what-ifs", "See the effect of slower sales, a late customer or a big purchase before it happens."],
    ["Simple to keep up", "Enter expected money in and out by week; the balances update as you type."],

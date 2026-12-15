@@ -4,6 +4,6 @@ const {chromium}=require('playwright');
 await p.goto(u,{waitUntil:'domcontentloaded',timeout:60000});await p.waitForTimeout(4500);
 await p.addStyleTag({content:'[role=dialog],.ux-ov,#ux-ov,.epin-ov,.eppay-ov,[aria-modal=true]{display:none!important}'});
 if(inj&&inj!=='-'){await p.addScriptTag({path:inj});await p.waitForTimeout(1800);}
-await p.screenshot({path:out,clip:{x:0,y:0,width:+w,height:Math.min(+h,+(ch||h))}});
+await p.screenshot({path:out,...(out.endsWith('.jpg')?{type:'jpeg',quality:70}:{}),clip:{x:0,y:0,width:+w,height:Math.min(+h,+(ch||h))}});
 if(process.env.EVAL) console.log(await p.evaluate(process.env.EVAL));
 await b.close()})();

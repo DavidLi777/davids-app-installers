@@ -404,6 +404,7 @@ const sources = new Map();
 for (const f of files) {
   const code = fs.readFileSync(f, "utf8");
   sources.set(f, code);
+  if (process.env.DBG) process.stderr.write("P1 " + path.relative(ROOT, f) + " " + code.length + " " + Date.now() % 1000000 + "\n");
   collectClasses(code);
   if (/\.(jsx?|mjs|cjs|tsx?)$/.test(f)) { const a = parseJS(code, f); if (a) collectUsed(a); }
   else if (/\.html?$/.test(f)) {
@@ -417,6 +418,8 @@ for (const w of CFG.alsoUsed || []) USED.add(w);
 for (const f of files) {
   const code = sources.get(f);
   const rel = path.relative(ROOT, f);
+  const __t0 = Date.now();
+  if (process.env.DBG) process.stderr.write("P2 " + rel + " " + code.length + "\n");
   if ((CFG.skipFiles || []).some((p) => new RegExp(p).test(rel))) continue;
   if (NONEN_FILE.test(rel) && !EN_FILE.test(path.basename(rel))) { report.skipped.push([rel, "translation-file", ""]); continue; }
   if (/\.json$/i.test(rel) && code.length > 200000) { report.skipped.push([rel, "reference-dataset", ""]); continue; }

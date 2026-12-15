@@ -14,5 +14,5 @@ for f in sorted(glob.glob('/tmp/h_*.html'),key=lambda x:int(re.findall(r'\d+',x)
     hs=[html.unescape(re.sub('<[^>]+>','',x)).strip() for x in re.findall(r'<h[12][^>]*>(.*?)</h[12]>',s,re.S)]
     t=html.unescape(re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',s)))
     kw={k:len(re.findall(k,t,re.I)) for k in ['why ','benefit','save time','testimonial','trusted','compare','free trial','faq','get started']}
-    print(f.split('_')[1].split('.')[0],len(t),'|'.join(hs[:8])[:300],kw)
+    print(f.split('_')[1].split('.')[0],len(t),'|'.join(hs[:8])[:160],kw)
 PY

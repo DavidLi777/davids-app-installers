@@ -160,14 +160,21 @@ function calleeName(c) {
   if (c.type === "Import") return "import";
   return "";
 }
-function walk(node, parent, key, fn) {
-  if (!node || typeof node.type !== "string") return;
-  fn(node, parent, key);
-  for (const k of Object.keys(node)) {
-    if (k === "loc" || k === "extra" || k === "leadingComments" || k === "trailingComments" || k === "innerComments" || k === "start" || k === "end") continue;
-    const v = node[k];
-    if (Array.isArray(v)) { for (const c of v) if (c && typeof c.type === "string") { c.__p = node; c.__k = k; walk(c, node, k, fn); } }
-    else if (v && typeof v.type === "string") { v.__p = node; v.__k = k; walk(v, node, k, fn); }
+function walk(root, parent, key, fn) {
+  // iterative depth-first walk; sets __p (parent) and __k (key) on every node
+  const stack = [root];
+  while (stack.length) {
+    const node = stack.pop();
+    if (!node || typeof node.type !== "string") continue;
+    fn(node, node.__p, node.__k);
+    const keys = Object.keys(node);
+    for (let i = keys.length - 1; i >= 0; i--) {
+      const k = keys[i];
+      if (k.startsWith("__") || k === "loc" || k === "extra" || k === "leadingComments" || k === "trailingComments" || k === "innerComments" || k === "start" || k === "end" || k === "tokens" || k === "comments" || k === "errors") continue;
+      const v = node[k];
+      if (Array.isArray(v)) { for (let j = v.length - 1; j >= 0; j--) { const c = v[j]; if (c && typeof c.type === "string") { c.__p = node; c.__k = k; stack.push(c); } } }
+      else if (v && typeof v.type === "string") { v.__p = node; v.__k = k; stack.push(v); }
+    }
   }
 }
 function parseJS(code, file) {

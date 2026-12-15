@@ -84,6 +84,13 @@ function readable(v) {
 
 // ---------- HTML tokenizer: returns editable [start,end,mode] ranges ----------
 const VIS_ATTR = new Set(["title", "alt", "placeholder", "aria-label", "aria-description", "aria-valuetext", "aria-roledescription", "data-tip", "data-tooltip", "data-title", "label"]);
+function findCI(s, needle, from) {
+  // case-insensitive indexOf without toLowerCase (which can change string length)
+  const re = new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+  re.lastIndex = from;
+  const m = re.exec(s);
+  return m ? m.index : -1;
+}
 function htmlRanges(s, onScript) {
   const out = [];
   let i = 0;
@@ -131,17 +138,17 @@ function htmlRanges(s, onScript) {
       }
       i = tagEnd;
       if (tag === "script" && s[tagStart + 1] !== "/") {
-        const close = s.toLowerCase().indexOf("</script", i);
+        const close = findCI(s, "</script", i);
         const end = close < 0 ? n : close;
         const typ = get("type") ? s.slice(get("type")[1], get("type")[2]) : "";
         if (!get("src")) onScript && onScript(i, end, typ);
         i = end;
       } else if (tag === "style" && s[tagStart + 1] !== "/") {
-        const close = s.toLowerCase().indexOf("</style", i);
+        const close = findCI(s, "</style", i);
         i = close < 0 ? n : close;
       } else if ((tag === "textarea" || tag === "title") && s[tagStart + 1] !== "/") {
         // plain text content
-        const close = s.toLowerCase().indexOf("</" + tag, i);
+        const close = findCI(s, "</" + tag, i);
         const end = close < 0 ? n : close;
         out.push([i, end, "text"]);
         i = end;

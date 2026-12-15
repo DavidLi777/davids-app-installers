@@ -29,7 +29,9 @@ if (!SPELL_ONLY) {
 }
 const PROTECT = [...W.protect, ...(CFG.protect || [])].map((p) => new RegExp(p, "gi")).concat((W.protectCase || []).map((p) => new RegExp(p, "g")));
 const SKIP_STR = (CFG.skipStrings || []).map((p) => new RegExp(p, "i"));
-const FOREIGN = /\b(le|la|les|des|du|une|avec|pour|dans|sur|est|sont|nous|vous|qui|que|où|o|os|um|uma|não|com|para|el|los|las|con|una|und|der|die|das|mit|ein|eine|ist|il|della|het|een|och|bir|ve|bu|için|ile|da|na|em|je|ja|ne|na|się|jest|że|не|и|в)\b|[àâçéèêëîïôûùüÿœãõñßäöıışğőűłżśćńąęčřžšåøæ]|[\u0400-\u04FF\u0590-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/i;
+const FOREIGN = /\b(le|la|les|des|du|une|avec|pour|dans|sur|est|sont|nous|vous|qui|que|où|o|os|um|uma|não|com|para|el|los|las|con|una|und|der|die|das|mit|ein|eine|ist|il|della|het|een|och|bir|ve|bu|için|ile|da|na|em|je|ja|ne|się|jest|że|au|aux|en|del|lo|zum|zur|auf|im|und|jetzt|programación|programação)\b|[àâçéèêëîïôûùüÿœãõñßäöıışğőűłżśćńąęčřžšåøæ]|[\u0400-\u04FF\u0590-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/i;
+const LANG_KEYS = new Set("fr es de pt it nl sv da no nb fi pl tr ru uk ar he fa ur hi bn ja ko zh zh-hans zh-hant zh-cn zh-tw id ms vi th el cs sk hu ro bg hr sr sl lt lv et ca eu gl tl sw pt-br es-mx fr-ca".split(" "));
+const ELISION = /(^|[\s(«"'])(l|d|j|n|m|s|t|qu|c)[’']\w/i;
 const ENGLISH = /\b(the|and|your|you|with|this|that|are|from|will|have|what|which|their|there|been|would|could|should)\b/i;
 const NONEN_FILE = /(^|[\/_.-])(i18n|locales?|lang|langs|translations?|l10n)([\/_.-]|$)/i;
 const EN_FILE = /(^|[\/_.-])(en|en-us|en_us|en-gb|en_gb|english)([\/_.-]|$)/i;
@@ -201,6 +203,25 @@ function parseJS(code, file) {
     try { return parse(code, { sourceType: "script", errorRecovery: true, plugins: ts ? ["typescript"] : [] }); } catch (e2) { if (process.env.DBG) console.error("PARSE", file, e.message.slice(0, 120), JSON.stringify(code.slice(0, 80))); return null; }
   }
 }
+// Is this string one of the non-English entries of a translation table?
+function isForeignish(v) { return typeof v === "string" && (FOREIGN.test(v) || ELISION.test(v)) && !ENGLISH.test(v); }
+function inTranslation(n) {
+  const p = n.__p;
+  if (!p) return false;
+  if (p.type === "ObjectProperty" && n.__k === "value" && p.key) {
+    const k = String(p.key.name || p.key.value || "").toLowerCase();
+    if (LANG_KEYS.has(k)) return true;
+  }
+  if (p.type === "ArrayExpression") {
+    const els = p.elements.filter((e) => e && (e.type === "StringLiteral" || e.type === "TemplateLiteral"));
+    if (els.length >= 3) {
+      const vals = els.map((e) => (e.type === "StringLiteral" ? e.value : e.quasis.map((q) => q.value.raw).join(" ")));
+      const foreign = vals.filter(isForeignish).length;
+      if (foreign >= 2 && p.elements.indexOf(n) > 0) return true;
+    }
+  }
+  return false;
+}
 // Is a string literal node in a position where its value is code, not text?
 function codePosition(node) {
   const p = node.__p, k = node.__k;
@@ -279,6 +300,7 @@ function planJS(file, code, base, edits) {
       if (n.__p && (n.__p.type === "ImportDeclaration" || n.__p.type === "ExportNamedDeclaration" || n.__p.type === "ExportAllDeclaration")) return;
       if (n.__p && n.__p.type === "Directive") return;
       if (codePosition(n)) return;
+      if (inTranslation(n)) return;
       if (SKIP_STR.some((re) => re.test(n.value))) { if (britishIn(n.value)) noteSkip(file, n.value, "site-skip"); return; }
       if (CFG.skipProps) {
         let p = n.__p; if (p && p.type === "ArrayExpression") p = p.__p;

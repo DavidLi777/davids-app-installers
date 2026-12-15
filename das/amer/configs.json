@@ -57,5 +57,10 @@
     "shop for candy"
    ]
   ]
+ },
+ "6b07a59faf26293b25517a9a": {
+  "skipFiles": [
+   "public/data/foods\\.json"
+  ]
  }
 }

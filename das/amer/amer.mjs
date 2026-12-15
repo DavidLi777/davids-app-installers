@@ -68,7 +68,7 @@ function readable(v) {
   if (/[a-z-]+\s*:\s*[^;]+;/.test(v) && !/[.!?]\s/.test(v)) return false; // css
   if (/\b(void main|uniform |varying |gl_|vec[234]\(|precision (high|medium|low)p)/.test(v)) return false; // shader
   const codey = (v.match(/[;{}=()]/g) || []).length;
-  if ((/=>|function\s*\(|\bconst |\blet |\bvar |\breturn /.test(v) && codey > 3) || codey / v.length > 0.08) return false;
+  if ((/=>|function\s*\(|\bconst |\blet |\bvar |\breturn /.test(v) && codey > 3) || (codey >= 4 && codey / v.length > 0.08)) return false;
   if (FOREIGN.test(v) && !ENGLISH.test(v)) return false;
   return true;
 }

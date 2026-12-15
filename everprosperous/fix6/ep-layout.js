@@ -21,6 +21,7 @@
     ".epL-stack>.epL-nav>*,.epL-stack>.epL-nav>* *{white-space:normal!important}" +
     ".epL-stack>[class*=sx-btn],.epL-stack [class*=-sx-btn]{display:none!important}" +
     ".epL-stack::before,.epL-stack::after{display:none!important}" +
+    ".epL-wrapx{flex-wrap:wrap!important;overflow:visible!important;height:auto!important;row-gap:6px;-webkit-mask-image:none!important;mask-image:none!important}.epL-wrapx>*{flex-shrink:1;min-width:0;max-width:100%}" +
     ".epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
     ".epin-r i.epL-os{display:flex;align-items:center;justify-content:center;height:30px}";
@@ -67,6 +68,7 @@
     var h = topBar(); if (!h) return;
     var nav = findNav(h); var row = nav && nav.parentElement;
     if (bar && bar.row && bar.row !== row) unstack(bar);
+    wrapScrollers(h);
     if (!nav || !row || !h.contains(row)) { stickyCheck(h); return; }
     bar = { h: h, row: row, nav: nav };
     unstack(bar);
@@ -88,6 +90,17 @@
   function unstack(b) {
     if (!b || !b.row) return; b.row.classList.remove("epL-stack");
     var q = b.row.querySelectorAll(".epL-nav,.epL-ctl,.epL-full"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-nav", "epL-ctl", "epL-full");
+  }
+  // A row of buttons in the top bar that would scroll sideways (cutting buttons off) wraps instead.
+  function wrapScrollers(h) {
+    var q = h.querySelectorAll(".epL-wrapx"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-wrapx");
+    var all = h.querySelectorAll("div,nav,ul,span");
+    for (var j = 0; j < all.length; j++) {
+      var e = all[j]; if (e.closest("[class*=eps-more] .eps-menu,[role=menu]")) continue;
+      if (e.scrollWidth <= e.clientWidth + 2 || e.clientWidth === 0) continue;
+      var cs = getComputedStyle(e); if (!/(auto|scroll|hidden|clip)/.test(cs.overflowX) || !/flex/.test(cs.display)) continue;
+      e.classList.add("epL-wrapx");
+    }
   }
   // A sticky top bar that takes up more than a third of a short screen stops following the page.
   function stickyCheck(h) {

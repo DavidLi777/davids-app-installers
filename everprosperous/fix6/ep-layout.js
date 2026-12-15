@@ -27,8 +27,8 @@
     "@media (max-width:600px){.epL-stack>.epL-ctl{margin-left:0!important;justify-content:flex-start!important}}" +
     ".epux2-how,.epux2-how>.in,.epux3-how,.epux3-how>.in{height:auto!important;max-height:none!important;min-height:0}" +
     ".epL-stack2>*{flex:1 1 100%!important;margin-left:0!important}.epL-stack2>.epL-ctl{justify-content:flex-start!important}" +
-    ".epL-wrapy{flex-wrap:wrap!important;row-gap:6px;height:auto!important;grid-template-columns:none!important;display:flex!important;align-items:center}.epL-wrapy>*{flex-shrink:0!important;max-width:100%!important;min-width:0}" +
-    ".epL-stack>.epL-ctl>*{flex-shrink:0!important;max-width:100%}" +
+    ".epL-wrapy{flex-wrap:wrap!important;row-gap:6px;height:auto!important;grid-template-columns:none!important;display:flex!important;align-items:center}.epL-wrapy>*{flex:0 0 auto!important;max-width:100%!important;min-width:0}" +
+    ".epL-stack>.epL-ctl>*{flex:0 0 auto!important;max-width:100%}" +
     ".epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
     ".epin-r i.epL-os{display:flex;align-items:center;justify-content:center;height:30px}";

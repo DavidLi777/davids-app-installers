@@ -223,8 +223,16 @@ function parseJS(code, file) {
 // An English sentence used as the key of a translation map ("English text": "Texto"): convert it like text
 function isTranslationKey(n) {
   const p = n.__p;
-  return !!(p && p.type === "ObjectProperty" && n.__k === "key" && !p.computed && /\s/.test(n.value) &&
-    p.value && p.value.type === "StringLiteral" && isForeignish(p.value.value));
+  if (!(p && p.type === "ObjectProperty" && n.__k === "key" && !p.computed && /\s/.test(n.value) && p.value && p.value.type === "StringLiteral")) return false;
+  if (isForeignish(p.value.value)) return true;
+  const obj = p.__p;
+  if (!obj || obj.type !== "ObjectExpression") return false;
+  if (obj.__tmap === undefined) {
+    const props = obj.properties.filter((q) => q.type === "ObjectProperty" && q.key && q.key.type === "StringLiteral" && q.value && q.value.type === "StringLiteral");
+    const foreign = props.filter((q) => isForeignish(q.value.value)).length;
+    obj.__tmap = props.length >= 5 && foreign / props.length >= 0.3;
+  }
+  return obj.__tmap;
 }
 // Is this string one of the non-English entries of a translation table?
 function isForeignish(v) { return typeof v === "string" && (FOREIGN.test(v) || ELISION.test(v)) && !ENGLISH.test(v); }

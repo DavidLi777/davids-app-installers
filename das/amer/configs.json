@@ -94,6 +94,9 @@
    "geounit",
    "subunit",
    "sovereignt"
+  ],
+  "skipFiles": [
+   "^public/[^/]+\\.json$"
   ]
  }
 }

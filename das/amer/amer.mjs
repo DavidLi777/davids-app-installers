@@ -412,6 +412,7 @@ for (const f of files) {
   const rel = path.relative(ROOT, f);
   if ((CFG.skipFiles || []).some((p) => new RegExp(p).test(rel))) continue;
   if (NONEN_FILE.test(rel) && !EN_FILE.test(path.basename(rel))) { report.skipped.push([rel, "translation-file", ""]); continue; }
+  if (/\.json$/i.test(rel) && code.length > 200000) { report.skipped.push([rel, "reference-dataset", ""]); continue; }
   const edits = [];
   if (/\.(jsx?|mjs|cjs|tsx?)$/.test(f)) planJS(rel, code, 0, edits);
   else if (/\.(json|webmanifest)$/.test(f)) planJSON(rel, code, edits);

@@ -270,6 +270,10 @@ function planJS(file, code, base, edits) {
       if (n.__p && (n.__p.type === "ImportDeclaration" || n.__p.type === "ExportNamedDeclaration" || n.__p.type === "ExportAllDeclaration")) return;
       if (n.__p && n.__p.type === "Directive") return;
       if (codePosition(n)) return;
+      if (CFG.skipProps) {
+        let p = n.__p; if (p && p.type === "ArrayExpression") p = p.__p;
+        if (p && p.type === "ObjectProperty" && p.key && CFG.skipProps.includes(p.key.name || p.key.value)) return;
+      }
       const raw = code.slice(n.start + 1, n.end - 1);
       if (/<[a-zA-Z\/!]/.test(n.value) && /<\/?[a-zA-Z][\w-]*[\s>\/]/.test(n.value)) return planHTMLString(file, raw, base + n.start + 1, edits);
       return planString(file, raw, n.value, edits, base + n.start + 1, "string");

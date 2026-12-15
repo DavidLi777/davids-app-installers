@@ -4,7 +4,14 @@
   "spellingOnly": true
  },
  "6b0ff031a5d86217da20170e": {
-  "maxLen": 90,
+  "skipProps": [
+   "t",
+   "d",
+   "tags",
+   "n",
+   "quote",
+   "summary"
+  ],
   "skipStrings": [
    "\\breports\\b",
    "\\bsaid\\b"

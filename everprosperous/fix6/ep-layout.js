@@ -12,7 +12,7 @@
     /* text never runs out of its box */
     "h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,figcaption,blockquote,summary,legend{overflow-wrap:break-word}" +
     /* top bar, stacked: brand and buttons on the first rows, the section tabs on their own row(s) below */
-    ".epL-stack{display:flex!important;flex-wrap:wrap!important;align-items:center!important;row-gap:8px!important;height:auto!important;min-height:0!important;grid-template-columns:none!important}" +
+    ".epL-stack{padding-top:6px!important;padding-bottom:6px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;row-gap:8px!important;height:auto!important;min-height:0!important;grid-template-columns:none!important}" +
     ".epL-stack>*{min-width:0;max-width:100%}" +
     ".epL-stack>.epL-full{flex:1 1 100%!important;width:100%!important}" +
     ".epL-stack>.epL-ctl{margin-left:auto!important;flex:0 1 auto!important;flex-wrap:wrap!important;justify-content:flex-end!important;overflow:visible!important;height:auto!important;row-gap:6px}" +
@@ -36,7 +36,7 @@
   // ---------- the top bar ----------
   function topBar() {
     var c = document.querySelectorAll("body header, body .topbar, body [role=banner]");
-    for (var i = 0; i < c.length; i++) { var r = R(c[i]); if (r.top < 60 && r.width > innerWidth * 0.8 && r.height > 20 && vis(c[i])) return c[i]; }
+    for (var i = 0; i < c.length; i++) { var r = R(c[i]); if (r.top < 200 && r.width > innerWidth * 0.8 && r.height > 20 && vis(c[i])) return c[i]; }
     return null;
   }
   function isSx(el) { return /(^|\s)[\w-]*sx-btn(\s|$)/.test(el.className || "") && el.tagName === "BUTTON"; }
@@ -121,6 +121,7 @@
     }
   }
 
+  function inScroller(el) { for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) { var o = getComputedStyle(a).overflowX; if ((o === "auto" || o === "scroll") && a.scrollWidth > a.clientWidth + 2) return true; } return false; }
   // ---------- words that are cut off or run out of their box ----------
   function unclip() {
     var VW = document.documentElement.clientWidth, H = innerHeight;
@@ -131,14 +132,13 @@
       if (/^(INPUT|SELECT|TEXTAREA|PRE|CODE|svg|CANVAS|IFRAME|TABLE|TBODY|THEAD|TR|OPTION)$/i.test(el.tagName) || !ownText(el)) continue;
       if (el.closest("[contenteditable],pre,code,svg,[data-kit-nofit],.ux-gc,.ux-stage")) continue;
       var cs = getComputedStyle(el);
-      if (/(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || /^pre/.test(cs.whiteSpace)) continue;
+      if (/(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || /^pre/.test(cs.whiteSpace) || inScroller(el)) continue;
       todo.push([el, cs.whiteSpace]);
     }
     for (var k = 0; k < todo.length; k++) {
       var e = todo[k][0];
       if (todo[k][1] === "nowrap") e.style.setProperty("white-space", "normal", "important");
-      e.style.setProperty("overflow-wrap", "anywhere", "important");
-      if (e.style.minWidth === "") e.style.minWidth = "0";
+      e.style.setProperty("overflow-wrap", "break-word", "important");
       e.setAttribute("data-epl-wrap", "");
     }
   }
@@ -149,13 +149,15 @@
     for (var i = 0; i < bs.length; i++) {
       var b = bs[i]; var bcs = getComputedStyle(b);
       if (!/(absolute|fixed)/.test(bcs.position) || !vis(b)) continue;
+      var lab = ((b.getAttribute("aria-label") || "") + " " + (b.textContent || "")).trim();
+      if (isSx(b) || !/^(×|✕|✖|x|close|hide|dismiss|skip)\b/i.test(lab) && !/^(×|✕|✖)$/.test((b.textContent || "").trim())) continue;
       var br = R(b); if (br.width > 140 || br.height > 64 || br.bottom < 0 || br.top > innerHeight * 3) continue;
       var box = b.offsetParent || b.parentElement; if (!box || box === document.body || bcs.position === "fixed") continue;
       var ts = box.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,b,strong,small,label,div");
       for (var j = 0; j < ts.length; j++) {
         var t = ts[j]; if (t === b || t.contains(b) || b.contains(t) || !ownText(t)) continue;
         var rg = document.createRange(); rg.selectNodeContents(t); var tr = rg.getBoundingClientRect(); if (!overlaps(tr, br)) continue;
-        var tcs = getComputedStyle(t); if (/(absolute|fixed)/.test(tcs.position) || tcs.display === "inline") continue;
+        var tcs = getComputedStyle(t); if (/(absolute|fixed)/.test(tcs.position) || tcs.display === "inline" || inScroller(t) || t.closest("nav,[role=tablist],button")) continue;
         if (br.left + br.width / 2 > tr.left + tr.width / 2) { var need = Math.ceil(tr.right - br.left + 6), cur = parseFloat(tcs.paddingRight) || 0; t.style.setProperty("padding-right", (cur + need) + "px", "important"); }
         else { var need2 = Math.ceil(br.right - tr.left + 6), cur2 = parseFloat(tcs.paddingLeft) || 0; t.style.setProperty("padding-left", (cur2 + need2) + "px", "important"); }
       }

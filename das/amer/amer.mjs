@@ -217,7 +217,8 @@ function inTranslation(n) {
     if (els.length >= 3) {
       const vals = els.map((e) => (e.type === "StringLiteral" ? e.value : e.quasis.map((q) => q.value.raw).join(" ")));
       const foreign = vals.filter(isForeignish).length;
-      if (foreign >= 2 && p.elements.indexOf(n) > 0) return true;
+      const allStr = p.elements.every((e) => e && (e.type === "StringLiteral" || e.type === "TemplateLiteral"));
+      if ((foreign >= 2 || (foreign >= 1 && allStr && els.length >= 4)) && p.elements.indexOf(n) > 0) return true;
     }
   }
   return false;

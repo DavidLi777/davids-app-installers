@@ -29,6 +29,7 @@
     ".epL-stack2>*{flex:1 1 100%!important;margin-left:0!important}.epL-stack2>.epL-ctl{justify-content:flex-start!important}" +
     ".epL-wrapy{flex-wrap:wrap!important;row-gap:6px;height:auto!important;grid-template-columns:none!important;display:flex!important;align-items:center}.epL-wrapy>*{flex:0 0 auto!important;max-width:100%!important;min-width:0}" +
     ".epL-stack>.epL-ctl>*{flex:0 0 auto!important;max-width:100%}" +
+    ".epL-nosx>[class*=-sx-btn],.epL-wrapx>[class*=-sx-btn]{display:none!important}.epL-nosx{-webkit-mask-image:none!important;mask-image:none!important}.epL-nosx::before,.epL-nosx::after{display:none!important}" +
     ".epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
     ".epL-os{display:flex!important;align-items:center;justify-content:center;min-height:30px;font-size:0!important}.epL-os svg{flex:none}";
@@ -246,10 +247,31 @@
     }
   }
 
+  // Rows of section tabs elsewhere on the page wrap onto more lines instead of scrolling sideways under arrows.
+  function wrapTabRows(h) {
+    var q = document.querySelectorAll("nav,[role=tablist],[class*=tabs],[class*=-sx]");
+    for (var i = 0; i < q.length; i++) {
+      var e = q[i]; if ((h && h.contains(e)) || e.closest("[role=dialog],.ux-ov,[role=menu]")) continue;
+      if (e.classList.contains("epL-wrapx")) continue;
+      if (!vis(e) || clickables(e) < 2) continue;
+      var ok = true; for (var c = e.firstElementChild; c; c = c.nextElementSibling) { if (!/^(BUTTON|A)$/.test(c.tagName) && c.getAttribute("role") !== "tab" && !isSx(c) && vis(c)) { ok = false; break; } }
+      if (!ok || !overflowsX(e)) continue;
+      var cs = getComputedStyle(e); if (!/flex/.test(cs.display)) continue;
+      e.classList.add("epL-wrapx"); if (e.parentElement) e.parentElement.classList.add("epL-nosx");
+    }
+  }
+  // Fields wider than the screen shrink to fit it.
+  function fitFields() {
+    var VW = document.documentElement.clientWidth, q = document.querySelectorAll("select,input,textarea");
+    for (var i = 0; i < q.length; i++) {
+      var e = q[i]; if (!e.offsetWidth) continue; var r = R(e);
+      if (r.right > VW + 1 && r.left >= 0 && r.left < VW - 60 && !inScroller(e)) { e.style.maxWidth = Math.max(60, Math.floor(VW - r.left - 8)) + "px"; e.style.minWidth = "0"; }
+    }
+  }
   var busy = false, last = 0;
   function run() {
     if (busy || !document.body) return; busy = true;
-    try { css(); osIcons(); layoutBar(); unclip(); nudge(); } catch (e) { window.__epLErr = String(e && e.stack || e); /* never break the app */ }
+    try { css(); osIcons(); layoutBar(); wrapTabRows(bar && bar.h); fitFields(); unclip(); nudge(); } catch (e) { window.__epLErr = String(e && e.stack || e); /* never break the app */ }
     last = Date.now(); busy = false;
   }
   var t1, t2;

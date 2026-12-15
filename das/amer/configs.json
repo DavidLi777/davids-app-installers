@@ -79,5 +79,21 @@
   "skipFiles": [
    "public/data/foods\\.json"
   ]
+ },
+ "6b0a8a6328c9797b7fe12964": {
+  "skipTuples": true,
+  "skipProps": [
+   "name",
+   "name_en",
+   "name_alt",
+   "region",
+   "type_en",
+   "name_long",
+   "formal_en",
+   "admin",
+   "geounit",
+   "subunit",
+   "sovereignt"
+  ]
  }
 }

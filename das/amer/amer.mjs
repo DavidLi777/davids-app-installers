@@ -35,6 +35,7 @@ const ELISION = /(^|[\s(«"'])(l|d|j|n|m|s|t|qu|c)[’']\w/i;
 const ENGLISH = /\b(the|and|your|you|with|this|that|are|from|will|have|what|which|their|there|been|would|could|should)\b/i;
 const NONEN_FILE = /(^|[\/_.-])(i18n|locales?|lang|langs|translations?|l10n)([\/_.-]|$)/i;
 const EN_FILE = /(^|[\/_.-])(en|en-us|en_us|en-gb|en_gb|english)([\/_.-]|$)/i;
+const UI_VOCAB = /^(Help|Support|Control|Notification|Notifications|Action|Command|Contact|Info|Information|Data|Media|Game|Games|Learning|Resource|Resources|Visitor|Service|Call|Align|Text|Page|Screen|Message|Messages|Privacy|Safety|Training|Fitness|Health|Wellness|Activity|Shopping|Download|Downloads|Upload|Gift|Gifts|Account|Settings|Status|Trust|Security|App|Apps|Developer|Partner|Business|Admin|Learn|Study|Music|Sound|Photo|Video|Print|Design|Icon|Store|Family|Kids|Home|Command|Mission|Operations|Data|Fulfilment|Fulfillment|Distribution|Recycling|Cooling|Warming|Evacuation|Emergency|Poison|Crisis|Testing|Vaccination|Dispatch|Score|Stage|Snap|Zoom|Move|Rotate|The|A|An|To|In|At|On|From|Near|Your|My|Our|Map|Top|Bottom|Left|Right|Middle|Exact|Dead|True|Visual)$/;
 function convertProse(s) {
   // mask protected bits: protected phrases, URLs, paths, file names, placeholders, html entities
   const masks = [];
@@ -42,6 +43,11 @@ function convertProse(s) {
   let t = s;
   for (const re of PROTECT) t = t.replace(re, mask);
   t = t.replace(/https?:\/\/\S+|www\.\S+|\S+@\S+\.\w+/g, mask);
+  // proper names of places and institutions keep their own spelling
+  t = t.replace(/\b(?:[A-Z][\w’'.-]*\s+)+(?:Harbours?|Theatres?|Colours)\b/g, (m) => (/^(Text|Theme|Brand|Custom|Team|Accent|Edit|Pick|Choose|Change|Background|Ink|Fill|Line|Border|Font|Card|Page|Original|Default|Your|My|All|New|More|Swap|Reset|Set|Match|Matching|Copy|Paste|Use|Calmer|Bold|Soft|Warm|Cool|Bright|Dark|Light) /.test(m) ? m : mask(m)));
+  t = t.replace(/\b([A-Z][\w’'.-]*)\s+(?:City\s+)?Centre\b/g, (m, w) => (UI_VOCAB.test(w) ? m : mask(m)));
+  t = t.replace(/\bCentre(?=-[A-Z]|\s+(?:de|du|des|of|for|Val|[A-Z]\w+)\b)/g, mask);
+  t = t.replace(/\b(?:[A-Z][\w’'.-]*\s+)+(?:Labour|Defence|Organisation|Programme)\b|\b(?:Labour|Defence|Organisation|Programme)\s+(?:Day|Party|Force|Forces|Ministry|Minister|for|of)\b/g, mask);
   t = t.replace(/\S*[\/\\]\S*/g, (m) => (/^[A-Za-z]+\/[A-Za-z]+$/.test(m) ? m : mask(m))); // keep "and/or" style words
   t = t.replace(/\S+\.(png|jpe?g|svg|webp|gif|json|js|mjs|css|mp3|wav|ogg|html?|woff2?|ttf)\b/gi, mask);
   t = t.replace(/\S*\S*/g, mask); // tokens touching a ${} placeholder
@@ -302,6 +308,7 @@ function planJS(file, code, base, edits) {
       if (n.__p && n.__p.type === "Directive") return;
       if (codePosition(n)) return;
       if (inTranslation(n)) return;
+      if (CFG.skipTuples && n.__p && n.__p.type === "ArrayExpression" && n.__p.elements.some((e) => e && e.type === "StringLiteral" && /^[A-Z]{2,3}$/.test(e.value))) return;
       if (SKIP_STR.some((re) => re.test(n.value))) { if (britishIn(n.value)) noteSkip(file, n.value, "site-skip"); return; }
       if (CFG.skipProps) {
         let p = n.__p; if (p && p.type === "ArrayExpression") p = p.__p;

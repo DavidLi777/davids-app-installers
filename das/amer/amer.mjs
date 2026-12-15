@@ -191,7 +191,7 @@ function parseJS(code, file) {
   try {
     return parse(code, { sourceType: "unambiguous", errorRecovery: true, allowReturnOutsideFunction: true, allowAwaitOutsideFunction: true, allowImportExportEverywhere: true, plugins: ["jsx", ...(ts ? ["typescript"] : []), "classProperties", "optionalChaining", "dynamicImport", "topLevelAwait"] });
   } catch (e) {
-    try { return parse(code, { sourceType: "script", errorRecovery: true, plugins: ts ? ["typescript"] : [] }); } catch (e2) { return null; }
+    try { return parse(code, { sourceType: "script", errorRecovery: true, plugins: ts ? ["typescript"] : [] }); } catch (e2) { if (process.env.DBG) console.error("PARSE", file, e.message.slice(0, 120), JSON.stringify(code.slice(0, 80))); return null; }
   }
 }
 // Is a string literal node in a position where its value is code, not text?

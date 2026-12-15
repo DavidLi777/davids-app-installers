@@ -42,17 +42,22 @@ function convertProse(s) {
   const mask = (m) => { masks.push(m); return "" + (masks.length - 1) + ""; };
   let t = s;
   for (const re of PROTECT) t = t.replace(re, mask);
-  t = t.replace(/https?:\/\/\S+|www\.\S+|\S+@\S+\.\w+/g, mask);
   // proper names of places and institutions keep their own spelling
   t = t.replace(/\b(?:[A-Z][\w’'.-]*\s+)+(?:Harbours?|Theatres?|Colours)\b/g, (m) => (/^(Text|Theme|Brand|Custom|Team|Accent|Edit|Pick|Choose|Change|Background|Ink|Fill|Line|Border|Font|Card|Page|Original|Default|Your|My|All|New|More|Swap|Reset|Set|Match|Matching|Copy|Paste|Use|Calmer|Bold|Soft|Warm|Cool|Bright|Dark|Light) /.test(m) ? m : mask(m)));
   t = t.replace(/\b([A-Z][\w’'.-]*)\s+(?:City\s+)?Centre\b/g, (m, w) => (UI_VOCAB.test(w) ? m : mask(m)));
   t = t.replace(/\bCentre(?=-[A-Z]|\s+(?:de|du|des|of|for|Val|[A-Z]\w+)\b)/g, mask);
   t = t.replace(/\b(?:[A-Z][\w’'.-]*\s+)+(?:Labour|Defence|Organisation|Programme)\b|\b(?:Labour|Defence|Organisation|Programme)\s+(?:Day|Party|Force|Forces|Ministry|Minister|for|of)\b/g, mask);
-  t = t.replace(/\S*[\/\\]\S*/g, (m) => (/^[A-Za-z]+\/[A-Za-z]+$/.test(m) ? m : mask(m))); // keep "and/or" style words
-  t = t.replace(/\S+\.(png|jpe?g|svg|webp|gif|json|js|mjs|css|mp3|wav|ogg|html?|woff2?|ttf)\b/gi, mask);
-  t = t.replace(/\S*\S*/g, mask); // tokens touching a ${} placeholder
-  t = t.replace(/[\w-]*_[\w-]*/g, (m) => (/[a-z]/i.test(m) ? mask(m) : m)); // snake_case identifiers
-  t = t.replace(/\b[a-z]+[A-Z]\w*\b/g, mask); // camelCase identifiers
+
+  // token-level masks in one pass: URLs, e-mails, paths, file names, placeholders, snake_case and camelCase identifiers
+  t = t.replace(/\S+/g, (m) => {
+    if (/^(https?:|www\.)/i.test(m) || /\S@\S+\.\w/.test(m)) return mask(m);
+    if (/[\/\\]/.test(m) && !/^[A-Za-z]+\/[A-Za-z]+[.,;:!?)]*$/.test(m)) return mask(m);
+    if (/\.(png|jpe?g|svg|webp|gif|json|js|mjs|css|mp3|wav|ogg|html?|woff2?|ttf)\b/i.test(m)) return mask(m);
+    if (m.includes("\uE000")) return mask(m);
+    if (/[A-Za-z0-9]_[A-Za-z0-9]|^_|_$/.test(m)) return mask(m);
+    if (/^[^A-Za-z]*[a-z]+[A-Z]\w*/.test(m)) return mask(m);
+    return m;
+  });
   const changes = [];
   for (const r of RULES) {
     t = t.replace(r.re, (...a) => {
@@ -283,6 +288,7 @@ function noteSkip(file, v, why) {
 }
 const QUICK = /our|re\b|res\b|red\b|ring\b|is[ea]|ys[ei]|ll|grey|tyre|alumin|caesium|sulph|programme|storey|pyjama|plough|kerb|scept|aeroplane|artefact|cos[yi]|moustach|ageing|judgement|instalment|ful|fulfil|enrol|distil|instil|mould|smoulder|paed|haem|anaesth|oestr|foet|cheque|enquir|focuss|manoeuv|gaol|mum|whilst|amongst|learnt|dreamt|spelt|maths|specialit|post\s*code|petrol|napp|cling|rubbish|hospital|full stop|weekend|holiday|different to|lift to|queue|torch|mince|mobile phone|trousers|car park|fortnight|kitchen roll|windscreen|number plate|sat nav|high street|licenc|defenc|offenc|pretenc|practis|catalogu|analogu|jewell|sweets|pavement/i;
 function britishIn(v) {
+  if (v.length > 60000) return null; // data blobs, not prose
   if (!QUICK.test(v)) return null;
   const r = convertProse(v);
   return r.changes.length ? r : null;

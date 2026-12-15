@@ -62,7 +62,7 @@
   }
   function overlaps(a, b) { var x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return x > 2 && y > 2; }
   function crowded(row, nav) {
-    if (nav.scrollWidth > nav.clientWidth + 2) return true;
+    if (overflowsX(nav)) return true;
     var rr = R(row), kids = [];
     for (var c = row.firstElementChild; c; c = c.nextElementSibling) {
       if (isSx(c) || !vis(c)) continue; var cs = getComputedStyle(c); if ((cs.position === "absolute" && c !== nav) || cs.position === "fixed") continue;
@@ -138,7 +138,7 @@
     var all = h.querySelectorAll("div,nav,ul,span");
     for (var j = 0; j < all.length; j++) {
       var e = all[j]; if (e.closest("[class*=eps-more] .eps-menu,[role=menu]") || (nav && !(bar && bar.row && bar.row.classList.contains("epL-stack")) && (e === nav || nav.contains(e)))) continue;
-      if (e.scrollWidth <= e.clientWidth + 2 || e.clientWidth === 0) continue;
+      if (e.clientWidth === 0 || !overflowsX(e)) continue;
       var cs = getComputedStyle(e); if (!/(auto|scroll|hidden|clip)/.test(cs.overflowX) || !/flex/.test(cs.display)) continue;
       e.classList.add("epL-wrapx"); markAuto(e, h);
     }
@@ -172,6 +172,12 @@
     }
   }
 
+  function overflowsX(e) {
+    if (e.scrollWidth > e.clientWidth + 2) return true;
+    var r = R(e);
+    for (var c = e.firstElementChild; c; c = c.nextElementSibling) { var cr = R(c); if (cr.width > 0 && (cr.left < r.left - 2 || cr.right > r.right + 2)) return true; }
+    return false;
+  }
   function inScroller(el) { for (var a = el.parentElement; a && a !== document.body; a = a.parentElement) { var o = getComputedStyle(a).overflowX; if ((o === "auto" || o === "scroll") && a.scrollWidth > a.clientWidth + 2) return true; } return false; }
   // ---------- words that are cut off or run out of their box ----------
   function unclip() {

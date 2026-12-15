@@ -11,7 +11,7 @@ const CORS = { "Access-Control-Allow-Origin": "*" };
 const json = (b, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...CORS } });
 const okSite = (v) => /^\d{1,3}$/.test(String(v || "")) && +v <= 400;
 function b64bytes(s) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
-const CH = 24000;
+const CH = 12000;
 async function partsOf(svc, site, kind, ver) {
   let rows = ver ? await svc.entities.EpHubIconPart.filter({ site: String(site), kind: kind + "@" + ver }, "k", 200) : [];
   if (!rows.length) rows = await svc.entities.EpHubIconPart.filter({ site: String(site), kind }, "k", 200);

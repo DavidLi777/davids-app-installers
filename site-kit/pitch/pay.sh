@@ -1,0 +1,1 @@
+while read n u; do c=$(curl -s -o /tmp/b -w '%{http_code}' -A curl/8 -X POST -H 'Content-Type: application/json' -d '{"item":""}' "$u/api/ep-checkout"); echo "$n $c $(head -c 80 /tmp/b)"; done < /tmp/pw/all74.txt

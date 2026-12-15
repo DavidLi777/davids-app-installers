@@ -80,10 +80,11 @@ const PROBE = () => {
       try {
         await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 });
         await p.waitForTimeout(4500);
+        if (process.env.INJ) { await p.addScriptTag({ path: process.env.INJ }); await p.waitForTimeout(1500); }
         await p.addStyleTag({ content: '[role=dialog],.ux-ov,#ux-ov,.epin-ov,.eppay-ov,[aria-modal=true]{display:none!important}' });
         for (const [w, h] of SIZES) {
           await p.setViewportSize({ width: w, height: h });
-          await p.waitForTimeout(900);
+          await p.waitForTimeout(process.env.INJ ? 1300 : 900);
           r[w + 'x' + h] = await p.evaluate(PROBE);
         }
       } catch (e) { r.err = String(e).slice(0, 200); }

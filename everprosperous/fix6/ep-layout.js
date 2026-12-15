@@ -1,0 +1,171 @@
+/* EverProsperous · layout guard: keeps every heading, tab, button and line of text inside its box on any
+   screen size and orientation, and stops parts of the top bar from running into each other. */
+(function () {
+  "use strict";
+  if (window.__epLayout) return; window.__epLayout = 1;
+  var APPLE = '<svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Apple" style="display:block;margin:auto"><path fill="#000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
+  var ANDROID = '<svg viewBox="0 0 24 24" width="26" height="26" role="img" aria-label="Android" style="display:block;margin:auto"><path fill="#34A853" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>';
+  var CSS =
+    /* gift card: plan badge and brand share the top line and wrap instead of running off the card */
+    ".ux-gc-top{flex-wrap:wrap;row-gap:1cqw}.ux-gc-top>*{min-width:0}.ux-gc-brand{flex:1 1 40%;overflow-wrap:anywhere}" +
+    ".ux-gc-badge{flex:0 1 auto;max-width:100%;white-space:normal!important;text-align:center;line-height:1.2!important;overflow-wrap:anywhere}" +
+    /* text never runs out of its box */
+    "h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,figcaption,blockquote,summary,legend{overflow-wrap:break-word}" +
+    /* top bar, stacked: brand and buttons on the first rows, the section tabs on their own row(s) below */
+    ".epL-stack{display:flex!important;flex-wrap:wrap!important;align-items:center!important;row-gap:8px!important;height:auto!important;min-height:0!important;grid-template-columns:none!important}" +
+    ".epL-stack>*{min-width:0;max-width:100%}" +
+    ".epL-stack>.epL-full{flex:1 1 100%!important;width:100%!important}" +
+    ".epL-stack>.epL-ctl{margin-left:auto!important;flex:0 1 auto!important;flex-wrap:wrap!important;justify-content:flex-end!important;overflow:visible!important;height:auto!important;row-gap:6px}" +
+    ".epL-stack>.epL-nav{order:50!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;overflow:visible!important;flex-wrap:wrap!important;justify-content:flex-start!important;-webkit-mask-image:none!important;mask-image:none!important;height:auto!important;grid-column:auto!important;grid-row:auto!important}" +
+    ".epL-stack>.epL-nav>*{flex:0 1 auto!important;max-width:100%!important;min-width:0!important;height:auto!important}" +
+    ".epL-stack>.epL-nav>*,.epL-stack>.epL-nav>* *{white-space:normal!important}" +
+    ".epL-stack>[class*=sx-btn],.epL-stack [class*=-sx-btn]{display:none!important}" +
+    ".epL-stack::before,.epL-stack::after{display:none!important}" +
+    ".epL-nofix{position:relative!important;top:auto!important}" +
+    /* install window: official Apple and Android marks */
+    ".epin-r i.epL-os{display:flex;align-items:center;justify-content:center;height:30px}";
+  function css() { if (document.getElementById("epL-css")) return; var s = document.createElement("style"); s.id = "epL-css"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
+
+  var R = function (el) { return el.getBoundingClientRect(); };
+  var vis = function (el) { if (!el || !el.isConnected) return false; var cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden") return false; var r = R(el); return r.width > 1 && r.height > 1; };
+  var ownText = function (el) { for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim().length > 1) return true; return false; };
+
+  // ---------- the top bar ----------
+  function topBar() {
+    var c = document.querySelectorAll("body header, body .topbar, body [role=banner]");
+    for (var i = 0; i < c.length; i++) { var r = R(c[i]); if (r.top < 60 && r.width > innerWidth * 0.8 && r.height > 20 && vis(c[i])) return c[i]; }
+    return null;
+  }
+  function isSx(el) { return /(^|\s)[\w-]*sx-btn(\s|$)/.test(el.className || "") && el.tagName === "BUTTON"; }
+  function clickables(el) { var n = 0; for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (/^(BUTTON|A)$/.test(c.tagName) || c.getAttribute("role") === "tab") n++; return n; }
+  function findNav(h) {
+    var best = null, bn = 1, all = h.querySelectorAll("nav,[role=tablist],div,ul");
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i]; if (e.closest(".eps-bar-host,.ux-bar,[class*=eps-more]") || /eps-bar-host|ux-bar/.test(e.className || "")) continue;
+      var n = clickables(e); if (e.tagName === "NAV" || e.getAttribute("role") === "tablist") n += 2;
+      if (n > bn && vis(e)) { best = e; bn = n; }
+    }
+    return best;
+  }
+  function overlaps(a, b) { var x = Math.min(a.right, b.right) - Math.max(a.left, b.left), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return x > 2 && y > 2; }
+  function crowded(row, nav) {
+    if (nav.scrollWidth > nav.clientWidth + 2) return true;
+    var rr = R(row), kids = [];
+    for (var c = row.firstElementChild; c; c = c.nextElementSibling) {
+      if (isSx(c) || !vis(c)) continue; var cs = getComputedStyle(c); if (cs.position === "absolute" || cs.position === "fixed") continue;
+      var r = R(c); if (r.right > rr.right + 2 || r.left < rr.left - 2) return true;
+      if (c.scrollWidth > c.clientWidth + 2 && !/(auto|scroll)/.test(cs.overflowX) ? true : (/(auto|scroll|hidden)/.test(cs.overflowX) && c.scrollWidth > c.clientWidth + 2)) return true;
+      kids.push(r);
+    }
+    for (var i = 0; i < kids.length; i++) for (var j = i + 1; j < kids.length; j++) if (overlaps(kids[i], kids[j])) return true;
+    // a tab whose words are cut off
+    for (var t = nav.firstElementChild; t; t = t.nextElementSibling) { if (t.scrollWidth > t.clientWidth + 2 && getComputedStyle(t).textOverflow !== "ellipsis") return true; var tr = R(t); if (tr.right > R(nav).right + 2) return true; }
+    return false;
+  }
+  var bar = null;
+  function layoutBar() {
+    var h = topBar(); if (!h) return;
+    var nav = findNav(h); var row = nav && nav.parentElement;
+    if (bar && bar.row && bar.row !== row) unstack(bar);
+    if (!nav || !row || !h.contains(row)) { stickyCheck(h); return; }
+    bar = { h: h, row: row, nav: nav };
+    unstack(bar);
+    if (crowded(row, nav)) stack(bar);
+    stickyCheck(h);
+    try { document.documentElement.style.scrollPaddingTop = (/(sticky|fixed)/.test(getComputedStyle(h).position) ? Math.ceil(R(h).height) + 8 : 0) + "px"; } catch (e) {}
+  }
+  function stack(b) {
+    var row = b.row, rw = R(row).width;
+    for (var c = row.firstElementChild; c; c = c.nextElementSibling) {
+      if (c === b.nav) { c.classList.add("epL-nav"); continue; }
+      if (!vis(c) || isSx(c)) continue;
+      var cs = getComputedStyle(c); if (cs.position === "absolute" || cs.position === "fixed") continue;
+      if (cs.display === "block" && R(c).width >= rw * 0.95) c.classList.add("epL-full");
+      else if (/eps-bar-host|ctrl|ctl|act|right|tools|hctl|hdr-r|tright|power|nr\b/.test(c.className || "") || clickables(c) >= 2 || c.querySelector("select,button")) c.classList.add("epL-ctl");
+    }
+    row.classList.add("epL-stack");
+  }
+  function unstack(b) {
+    if (!b || !b.row) return; b.row.classList.remove("epL-stack");
+    var q = b.row.querySelectorAll(".epL-nav,.epL-ctl,.epL-full"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-nav", "epL-ctl", "epL-full");
+  }
+  // A sticky top bar that takes up more than a third of a short screen stops following the page.
+  function stickyCheck(h) {
+    h.classList.remove("epL-nofix");
+    var cs = getComputedStyle(h);
+    if (/(sticky|fixed)/.test(cs.position) && R(h).height > innerHeight * 0.34) {
+      if (cs.position === "sticky") h.classList.add("epL-nofix");
+    }
+  }
+
+  // ---------- words that are cut off or run out of their box ----------
+  function unclip() {
+    var VW = document.documentElement.clientWidth, H = innerHeight;
+    var all = document.body.getElementsByTagName("*"), todo = [];
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.clientWidth === 0 || el.scrollWidth <= el.clientWidth + 2) continue;
+      if (/^(INPUT|SELECT|TEXTAREA|PRE|CODE|svg|CANVAS|IFRAME|TABLE|TBODY|THEAD|TR|OPTION)$/i.test(el.tagName) || !ownText(el)) continue;
+      if (el.closest("[contenteditable],pre,code,svg,[data-kit-nofit],.ux-gc,.ux-stage")) continue;
+      var cs = getComputedStyle(el);
+      if (/(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || /^pre/.test(cs.whiteSpace)) continue;
+      todo.push([el, cs.whiteSpace]);
+    }
+    for (var k = 0; k < todo.length; k++) {
+      var e = todo[k][0];
+      if (todo[k][1] === "nowrap") e.style.setProperty("white-space", "normal", "important");
+      e.style.setProperty("overflow-wrap", "anywhere", "important");
+      if (e.style.minWidth === "") e.style.minWidth = "0";
+      e.setAttribute("data-epl-wrap", "");
+    }
+  }
+
+  // ---------- small corner buttons (×, Hide) that sit on top of a heading ----------
+  function nudge() {
+    var bs = document.querySelectorAll("button,a,[role=button]");
+    for (var i = 0; i < bs.length; i++) {
+      var b = bs[i]; var bcs = getComputedStyle(b);
+      if (!/(absolute|fixed)/.test(bcs.position) || !vis(b)) continue;
+      var br = R(b); if (br.width > 140 || br.height > 64 || br.bottom < 0 || br.top > innerHeight * 3) continue;
+      var box = b.offsetParent || b.parentElement; if (!box || box === document.body || bcs.position === "fixed") continue;
+      var ts = box.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,b,strong,small,label,div");
+      for (var j = 0; j < ts.length; j++) {
+        var t = ts[j]; if (t === b || t.contains(b) || b.contains(t) || !ownText(t)) continue;
+        var rg = document.createRange(); rg.selectNodeContents(t); var tr = rg.getBoundingClientRect(); if (!overlaps(tr, br)) continue;
+        var tcs = getComputedStyle(t); if (/(absolute|fixed)/.test(tcs.position) || tcs.display === "inline") continue;
+        if (br.left + br.width / 2 > tr.left + tr.width / 2) { var need = Math.ceil(tr.right - br.left + 6), cur = parseFloat(tcs.paddingRight) || 0; t.style.setProperty("padding-right", (cur + need) + "px", "important"); }
+        else { var need2 = Math.ceil(br.right - tr.left + 6), cur2 = parseFloat(tcs.paddingLeft) || 0; t.style.setProperty("padding-left", (cur2 + need2) + "px", "important"); }
+      }
+    }
+  }
+
+  // ---------- install window: Apple and Android marks ----------
+  function osIcons() {
+    var rows = document.querySelectorAll(".epin-r[data-dl]");
+    for (var i = 0; i < rows.length; i++) {
+      var k = rows[i].getAttribute("data-dl"), ic = rows[i].querySelector("i"); if (!ic || ic.classList.contains("epL-os")) continue;
+      var svg = (k === "ios" || k === "mac") ? APPLE : k === "android" ? ANDROID : null;
+      if (svg) { ic.innerHTML = svg; ic.classList.add("epL-os"); }
+    }
+  }
+
+  var busy = false, last = 0;
+  function run() {
+    if (busy || !document.body) return; busy = true;
+    try { css(); osIcons(); layoutBar(); unclip(); nudge(); } catch (e) { /* never break the app */ }
+    last = Date.now(); busy = false;
+  }
+  var t1, t2;
+  function soon(ms) { clearTimeout(t1); t1 = setTimeout(run, ms); }
+  css();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { run(); }); else run();
+  window.addEventListener("load", function () { run(); setTimeout(run, 900); setTimeout(run, 2500); });
+  window.addEventListener("resize", function () { soon(180); });
+  window.addEventListener("orientationchange", function () { soon(350); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { soon(50); });
+  new MutationObserver(function (m) {
+    for (var i = 0; i < m.length; i++) for (var j = 0; j < m[i].addedNodes.length; j++) { var n = m[i].addedNodes[j]; if (n.nodeType === 1 && (n.classList.contains("epin-ov") || n.querySelector && n.querySelector(".epin-r"))) osIcons(); }
+    clearTimeout(t2); t2 = setTimeout(run, Math.max(400, 1200 - (Date.now() - last)));
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  window.EP_LAYOUT = run;
+})();

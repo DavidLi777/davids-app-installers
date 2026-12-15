@@ -1,0 +1,57 @@
+{
+ "37": {
+  "name": "EverProsperous Bill of Lading",
+  "head": "Print a clean, complete bill of lading in minutes — and stop paying for freight re-class mistakes.",
+  "sub": "Fill in one form and get a VICS-style straight or master bill of lading, pallet placards and a density-class estimate, ready for the driver to sign.",
+  "why": [
+   [
+    "Fewer rejected or re-billed loads",
+    "Every required box — shipper, consignee, carrier, freight terms, piece count and weight — is in one guided form, so nothing is left blank at the dock."
+   ],
+   [
+    "Know your freight class before the carrier does",
+    "The density estimate uses your pallet size and weight, so you can spot a likely re-class before it shows up on the invoice."
+   ],
+   [
+    "Save repeat freight in seconds",
+    "Keep your regular commodities and their NMFC details in the vault and add them to a new BOL with one click."
+   ],
+   [
+    "Paper the driver will accept",
+    "Print the BOL, 4×6 pallet placards and a master BOL for multi-stop loads, all laid out the same way every time."
+   ]
+  ],
+  "steps": [
+   [
+    "Enter the shipment",
+    "Add ship-from, ship-to, carrier and who pays the freight."
+   ],
+   [
+    "Add the handling units",
+    "List pallets or cartons with weight and size; the freight class estimate updates as you type."
+   ],
+   [
+    "Print and sign",
+    "Print the BOL and pallet placards for the driver, and keep a copy for your records."
+   ]
+  ],
+  "calc": {
+   "task": "Hours per week your team spends writing up BOLs and fixing paperwork",
+   "h": 4,
+   "s": 0.5,
+   "loss": "Re-class charges and paperwork-related freight fees",
+   "L": 300,
+   "r": 0.4
+  },
+  "faq": [
+   [
+    "Does it make a VICS-style bill of lading?",
+    "Yes. The form follows the standard VICS straight BOL layout, and the master BOL option groups several shipments for one pickup."
+   ],
+   [
+    "Can it tell me my NMFC freight class?",
+    "It gives an estimate based on density (weight and pallet size). The carrier's tariff and the NMFC have the final say, so treat it as a check before you ship."
+   ]
+  ]
+ }
+}

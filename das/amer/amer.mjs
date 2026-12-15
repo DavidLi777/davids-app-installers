@@ -68,7 +68,7 @@ function readable(v) {
     const toks = trimmed.split(/\s+/);
     if (toks.length < 2) return false;
     if (/[_.:#\/]/.test(trimmed)) return false;
-    if (toks.some((t) => CLASSES.has(t))) return false;
+    if (toks.some((t) => CLASSES.has(t) && convertProse(t).changes.length)) return false;
     if (toks.filter((t) => t.includes("-")).length > toks.length / 2) return false;
   }
   if (/^#?[\w-]+$/.test(trimmed) && !/^[A-Z][a-z’']+[:.…!?]*$/.test(trimmed)) return false; // single token not a Capitalized word
@@ -270,6 +270,7 @@ function planJS(file, code, base, edits) {
       if (n.__p && (n.__p.type === "ImportDeclaration" || n.__p.type === "ExportNamedDeclaration" || n.__p.type === "ExportAllDeclaration")) return;
       if (n.__p && n.__p.type === "Directive") return;
       if (codePosition(n)) return;
+      if (SKIP_STR.some((re) => re.test(n.value))) { if (britishIn(n.value)) noteSkip(file, n.value, "site-skip"); return; }
       if (CFG.skipProps) {
         let p = n.__p; if (p && p.type === "ArrayExpression") p = p.__p;
         if (p && p.type === "ObjectProperty" && p.key && CFG.skipProps.includes(p.key.name || p.key.value)) return;
@@ -281,6 +282,7 @@ function planJS(file, code, base, edits) {
     if (n.type === "TemplateLiteral") {
       if (n.__p && n.__p.type === "TaggedTemplateExpression") { const tg = n.__p.tag; const nm = tg && (tg.name || (tg.property && tg.property.name) || ""); if (SKIP_TAGS.test(nm) || !nm) return; }
       if (codePosition(n)) return;
+      { const whole = n.quasis.map((q) => q.value.raw).join(" "); if (SKIP_STR.some((re) => re.test(whole))) { if (britishIn(whole)) noteSkip(file, whole, "site-skip"); return; } }
       // combined string with placeholders
       let comb = "", map = [];
       n.quasis.forEach((q, i) => {

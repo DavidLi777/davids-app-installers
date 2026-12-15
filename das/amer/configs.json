@@ -18,13 +18,23 @@
   ]
  },
  "6b180286119833305c4cd79e": {
+  "skipFiles": [
+   "^public/.*\\.json$"
+  ],
   "skipStrings": [
    "British",
    "American",
+   "Canadian",
+   "Australian",
+   "Oxford",
    "\\bUK\\b",
    "\\bU\\.?S\\.? spelling",
    "spelling uses",
-   "spellings?:"
+   "spellings?:",
+   "variety of English",
+   "-ise\\b",
+   "-yse\\b",
+   "-our\\b"
   ]
  },
  "6b0feea27828fcdb02065bf4": {

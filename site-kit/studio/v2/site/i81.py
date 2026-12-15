@@ -58,9 +58,12 @@ if meta.get("set"):
     inner = re.sub(r"^\s*<svg[^>]*>|</svg>\s*$", "", svg.strip())
     vb = (re.search(r'viewBox="([^"]+)"', svg) or [None, "0 0 512 512"])[1]
     inner = re.sub(r'id="([^"]+)"', r'id="epb-\1"', inner); inner = re.sub(r'url\(#([^)]+)\)', r'url(#epb-\1)', inner); inner = re.sub(r'href="#([^"]+)"', r'href="#epb-\1"', inner)
-    logo = '<svg viewBox="%s" aria-hidden="true" data-ep-logo="1" preserveAspectRatio="xMidYMid meet">%s</svg>' % (vb, inner)
-    idx, c1 = re.subn(r'(<div class="brand">\s*)<svg\b[^>]*>.*?</svg>', lambda mm: mm.group(1) + logo, idx, flags=re.S)
-    idx, c2 = re.subn(r'(<span class="brand-mark">\s*)<svg\b[^>]*>.*?</svg>', lambda mm: mm.group(1) + logo, idx, flags=re.S)
+    def _logo(attrs):
+        keep = " ".join(m.group(0) for m in re.finditer(r'\b(?:width|height|class|style)="[^"]*"', attrs))
+        return '<svg %s viewBox="%s" aria-hidden="true" data-ep-logo="1" preserveAspectRatio="xMidYMid meet">%s</svg>' % (keep, vb, inner)
+    BR = r'(<(?:a|div|span)\b[^>]*\bclass="(?:[^"]*\s)?(?:brand|brand-mark|brand-logo|logo|logo-mark|nav-brand|site-logo)(?:\s[^"]*)?"[^>]*>\s*)<svg\b([^>]*)>.*?</svg>'
+    idx, c1 = re.subn(BR, lambda mm: mm.group(1) + _logo(mm.group(2)), idx, flags=re.S)
+    c2 = 0
     if c1 or c2: log.append("page-logo:%d" % (c1 + c2))
     # original sites draw their brand marks from UX_CFG.appIconSvg
     m2 = re.search(r"window\.UX_CFG=(\{)", idx)

@@ -1,0 +1,1 @@
+ok=0; while read n u; do h=$(curl -s -A curl/8 "$u/?c=$RANDOM"); p=$(echo "$h"|grep -c 'id="ep-pitch"'); j=$(echo "$h"|grep -c 'id="epp-js"'); if [ "$p" -ge 1 -a "$j" -ge 1 ]; then ok=$((ok+1)); else echo "MISSING $n"; fi; done < /tmp/live64.txt; echo "OK $ok/64"

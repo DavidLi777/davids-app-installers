@@ -36,12 +36,12 @@ if show["steps"]:
 more = []
 k = c.get("calc")
 if show["calc"] and k:
-    more.append('<div class="epp-calc" data-s="%s" data-r="%s"><h3 class="epp-h3">How much could %s save you?</h3>'
-                '<div class="epp-grid"><label>%s<input type="number" min="0" step="0.5" value="%s" data-k="h"></label>'
-                '<label>Your cost per hour of staff time ($)<input type="number" min="0" step="1" value="%s" data-k="w"></label>'
-                '<label>%s ($ per month)<input type="number" min="0" step="10" value="%s" data-k="l"></label></div>'
-                '<div class="epp-out"><div><span data-o="hrs">–</span><small>hours saved a year</small></div>'
-                '<div><span data-o="usd">–</span><small>estimated yearly savings</small></div></div>'
+    more.append('<div class="epp-calc" data-epps="%s" data-eppr="%s"><h3 class="epp-h3">How much could %s save you?</h3>'
+                '<div class="epp-grid"><label>%s<input type="number" min="0" step="0.5" value="%s" data-eppk="h"></label>'
+                '<label>Your cost per hour of staff time ($)<input type="number" min="0" step="1" value="%s" data-eppk="w"></label>'
+                '<label>%s ($ per month)<input type="number" min="0" step="10" value="%s" data-eppk="l"></label></div>'
+                '<div class="epp-out"><div><span data-eppo="hrs">–</span><small>hours saved a year</small></div>'
+                '<div><span data-eppo="usd">–</span><small>estimated yearly savings</small></div></div>'
                 '<p class="epp-note">Estimate only. Assumes %s cuts that time by %d%% and that loss by %d%%. Change the numbers to match your business.</p></div>'
                 % (k["s"], k["r"], e(name), e(k["task"]), k["h"], k.get("w", 25), e(k["loss"]), k["L"], e(name), round(k["s"] * 100), round(k["r"] * 100)))
 faq = []
@@ -110,7 +110,15 @@ function place(){try{
  var gd=document.querySelector('.epux2-how');var st=P.querySelector('.epp-steps');if(st&&gd&&vis(gd))st.style.display='none';
  if(HB&&document.contains(HB)&&HB.nextElementSibling!==P)HB.parentNode.insertBefore(P,HB.nextSibling);
 }catch(e){}}
-function tool(){var n=P.nextElementSibling;while(n&&(n===M||!vis(n)))n=n.nextElementSibling;return n}
+
+function ux(){try{
+ var phone=innerWidth<700;
+ [].forEach.call(document.querySelectorAll('header,#hdr,.hdr,.top,.topbar,.cmd,.app-header,.site-header'),function(h){if(!vis(h))return;var cs=getComputedStyle(h);if(phone&&(cs.position==='sticky'||cs.position==='fixed')&&h.getBoundingClientRect().height>innerHeight*0.28){h.setAttribute('data-epp-unstick',cs.position);h.style.setProperty('position','relative','important');h.style.setProperty('top','auto','important')}else if(!phone&&h.hasAttribute('data-epp-unstick')){h.style.removeProperty('position');h.style.removeProperty('top');h.removeAttribute('data-epp-unstick')}});
+ [].forEach.call(document.querySelectorAll('button,[role=button]'),function(b){if((b.innerText||'').trim()||b.getAttribute('aria-label')||b.title)return;var c=(b.className+' '+b.id).toLowerCase();var l=/burger|menu|hamb|nav/.test(c)||b.closest('header,.hdr,#hdr')?'Menu':/close|x-btn|dismiss/.test(c)?'Close':/search/.test(c)?'Search':/share/.test(c)?'Share':/setting|gear/.test(c)?'Settings':/del|trash|remove/.test(c)?'Delete':/edit/.test(c)?'Edit':'';if(l)b.setAttribute('aria-label',l)});
+ [].forEach.call(document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea'),function(i){if(i.getAttribute('aria-label')||i.placeholder||(i.id&&document.querySelector('label[for="'+i.id+'"]'))||i.closest('label'))return;var t='';var pv=i.previousElementSibling;if(pv&&pv.tagName!=='INPUT')t=(pv.innerText||'').trim();if(!t){var td=i.closest('td');if(td){var tb=td.closest('table'),ix=[].indexOf.call(td.parentElement.children,td),th=tb&&tb.querySelectorAll('thead th')[ix];if(th)t=(th.innerText||'').trim()}}if(!t&&i.parentElement)t=(i.parentElement.innerText||'').trim().split('\n')[0];if(t&&t.length<60)i.setAttribute('aria-label',t)});
+ if(![].some.call(document.querySelectorAll('h1'),function(x){return !P.contains(x)&&vis(x)})){var hh=P.querySelector('h2.epp-h');if(hh&&vis(hh)){var h1=document.createElement('h1');h1.className=hh.className;h1.innerHTML=hh.innerHTML;hh.parentNode.replaceChild(h1,hh)}}
+}catch(e){}}
+function tool(){var b2=big();if(b2)return b2;var n=P.nextElementSibling;while(n&&(n===M||!vis(n)))n=n.nextElementSibling;return n}
 P.addEventListener('click',function(ev){var b=ev.target.closest('[data-epp]');if(!b)return;var k=b.getAttribute('data-epp');
  if(k==='start'){var t=tool();if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}
  if(k==='plans'){var f=document.querySelector('#pricing,#plans,[id^="pricing"],section.pricing');if(!f){var hs=document.querySelectorAll('h2,h3');for(var i=0;i<hs.length;i++){if(/pric|plans/i.test(hs[i].textContent)&&!P.contains(hs[i])){f=hs[i];break}}}if(f)f.scrollIntoView({behavior:'smooth',block:'start'})}
@@ -119,11 +127,11 @@ P.addEventListener('click',function(ev){var b=ev.target.closest('[data-epp]');if
 if(M)M.addEventListener('click',function(ev){var b=ev.target.closest('[data-epp="start"]');if(b){var t=tool();if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
 if(P.querySelector('.epp-hero')){var hb=document.createElement('button');hb.type='button';hb.className='epp-hide';hb.setAttribute('data-epp','hide');hb.textContent='Hide';P.appendChild(hb);
 try{if(localStorage.getItem(KEY)==='1'){P.classList.add('epp-min');hb.textContent='Show more'}}catch(e){}}
-var C=M&&M.querySelector('.epp-calc');if(C){var s=+C.getAttribute('data-s'),r=+C.getAttribute('data-r');
- var calc=function(){var g=function(k){return Math.max(0,+C.querySelector('[data-k="'+k+'"]').value||0)};var hrs=g('h')*52*s;var usd=hrs*g('w')+g('l')*12*r;
-  C.querySelector('[data-o="hrs"]').textContent=Math.round(hrs).toLocaleString('en-US');C.querySelector('[data-o="usd"]').textContent='$'+Math.round(usd).toLocaleString('en-US')};
+var C=M&&M.querySelector('.epp-calc');if(C){var s=+C.getAttribute('data-epps'),r=+C.getAttribute('data-eppr');
+ var calc=function(){var g=function(k){return Math.max(0,+C.querySelector('[data-eppk="'+k+'"]').value||0)};var hrs=g('h')*52*s;var usd=hrs*g('w')+g('l')*12*r;
+  C.querySelector('[data-eppo="hrs"]').textContent=Math.round(hrs).toLocaleString('en-US');C.querySelector('[data-eppo="usd"]').textContent='$'+Math.round(usd).toLocaleString('en-US')};
  C.addEventListener('input',calc);calc()}
-place();var n=0,iv=setInterval(function(){place();if(++n>25)clearInterval(iv)},400);try{new MutationObserver(evict).observe(P,{childList:true});if(M)new MutationObserver(evict).observe(M,{childList:true})}catch(e){}
+place();ux();var n=0,iv=setInterval(function(){place();if(n%5===4)ux();if(++n>25)clearInterval(iv)},400);window.addEventListener('resize',function(){clearTimeout(window.__eppR);window.__eppR=setTimeout(ux,300)});try{new MutationObserver(evict).observe(P,{childList:true});if(M)new MutationObserver(evict).observe(M,{childList:true})}catch(e){}
 window.addEventListener('load',place);
 })();</script>"""
 

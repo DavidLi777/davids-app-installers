@@ -22,6 +22,8 @@
     ".epL-stack>[class*=sx-btn],.epL-stack [class*=-sx-btn]{display:none!important}" +
     ".epL-stack::before,.epL-stack::after{display:none!important}" +
     ".epL-wrapx{flex-wrap:wrap!important;overflow:visible!important;height:auto!important;row-gap:6px;-webkit-mask-image:none!important;mask-image:none!important}.epL-wrapx>*{flex-shrink:1;min-width:0;max-width:100%}" +
+    ".epL-auto{height:auto!important;max-height:none!important}" +
+    ".epL-stack>.epL-nav{position:static!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important}" +
     ".epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
     ".epin-r i.epL-os{display:flex;align-items:center;justify-content:center;height:30px}";
@@ -53,8 +55,8 @@
     if (nav.scrollWidth > nav.clientWidth + 2) return true;
     var rr = R(row), kids = [];
     for (var c = row.firstElementChild; c; c = c.nextElementSibling) {
-      if (isSx(c) || !vis(c)) continue; var cs = getComputedStyle(c); if (cs.position === "absolute" || cs.position === "fixed") continue;
-      var r = R(c); if (r.right > rr.right + 2 || r.left < rr.left - 2) return true;
+      if (isSx(c) || !vis(c)) continue; var cs = getComputedStyle(c); if ((cs.position === "absolute" && c !== nav) || cs.position === "fixed") continue;
+      var r = R(c); if (r.right > rr.right + 2 || r.left < rr.left - 2 || r.bottom > rr.bottom + 2) return true;
       if (c.scrollWidth > c.clientWidth + 2 && !/(auto|scroll)/.test(cs.overflowX) ? true : (/(auto|scroll|hidden)/.test(cs.overflowX) && c.scrollWidth > c.clientWidth + 2)) return true;
       kids.push(r);
     }
@@ -64,15 +66,23 @@
     return false;
   }
   var bar = null;
+  function clearBar(h) {
+    unstack(bar);
+    var q = h.querySelectorAll(".epL-wrapx,.epL-auto"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-wrapx", "epL-auto");
+    h.classList.remove("epL-auto");
+  }
+  function markAuto(el, h) { for (var a = el; a; a = a.parentElement) { a.classList.add("epL-auto"); if (a === h) break; } }
   function layoutBar() {
     var h = topBar(); if (!h) return;
+    if (bar && bar.h !== h) clearBar(bar.h);
+    clearBar(h);
     var nav = findNav(h); var row = nav && nav.parentElement;
-    if (bar && bar.row && bar.row !== row) unstack(bar);
-    wrapScrollers(h);
-    if (!nav || !row || !h.contains(row)) { stickyCheck(h); return; }
-    bar = { h: h, row: row, nav: nav };
-    unstack(bar);
-    if (crowded(row, nav)) stack(bar);
+    bar = { h: h, row: null, nav: nav };
+    if (nav && row && (row === h || h.contains(row))) {
+      bar.row = row;
+      if (crowded(row, nav)) { stack(bar); markAuto(row, h); }
+    }
+    wrapScrollers(h, nav);
     stickyCheck(h);
     try { document.documentElement.style.scrollPaddingTop = (/(sticky|fixed)/.test(getComputedStyle(h).position) ? Math.ceil(R(h).height) + 8 : 0) + "px"; } catch (e) {}
   }
@@ -92,14 +102,14 @@
     var q = b.row.querySelectorAll(".epL-nav,.epL-ctl,.epL-full"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-nav", "epL-ctl", "epL-full");
   }
   // A row of buttons in the top bar that would scroll sideways (cutting buttons off) wraps instead.
-  function wrapScrollers(h) {
+  function wrapScrollers(h, nav) {
     var q = h.querySelectorAll(".epL-wrapx"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-wrapx");
     var all = h.querySelectorAll("div,nav,ul,span");
     for (var j = 0; j < all.length; j++) {
-      var e = all[j]; if (e.closest("[class*=eps-more] .eps-menu,[role=menu]")) continue;
+      var e = all[j]; if (e.closest("[class*=eps-more] .eps-menu,[role=menu]") || (nav && !(bar && bar.row && bar.row.classList.contains("epL-stack")) && (e === nav || nav.contains(e)))) continue;
       if (e.scrollWidth <= e.clientWidth + 2 || e.clientWidth === 0) continue;
       var cs = getComputedStyle(e); if (!/(auto|scroll|hidden|clip)/.test(cs.overflowX) || !/flex/.test(cs.display)) continue;
-      e.classList.add("epL-wrapx");
+      e.classList.add("epL-wrapx"); markAuto(e, h);
     }
   }
   // A sticky top bar that takes up more than a third of a short screen stops following the page.

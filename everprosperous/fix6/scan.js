@@ -41,8 +41,11 @@ const PROBE = () => {
         }
         if (ac.position === 'fixed' || ac.position === 'absolute') break;
       }
-      if (r.right > W + 1 || r.left < -1) out.clip.push(name(el) + ' offscreen');
-      leaves.push([el, r]);
+      let inScroll = false; for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const ac = getComputedStyle(a); if (/(auto|scroll)/.test(ac.overflowX) && a.scrollWidth > a.clientWidth) { inScroll = true; break; } if (ac.position === 'fixed') { inScroll = true; break; } }
+      if ((r.right > W + 1 || r.left < -1) && !inScroll && r.left < W && r.right > 0) out.clip.push(name(el) + ' offscreen');
+      let lr = r; if (ownText && !ctrl) { const rg = document.createRange(); rg.selectNodeContents(el); lr = rg.getBoundingClientRect(); }
+      const deco = cs.pointerEvents === 'none' && /(absolute|fixed)/.test(cs.position);
+      if (!deco) leaves.push([el, lr]);
     }
   }
   // header height (fixed/sticky top bars)

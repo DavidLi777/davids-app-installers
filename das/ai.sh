@@ -2,7 +2,7 @@
 # ai.sh : AI features in this app (read-only)
 cd /app 2>/dev/null || cd .
 LIVE='aiGateway|gatewayModel|InvokeLLM|integrations\.Core|GenerateImage|ExtractDataFromUploadedFile|/api/(ai|llm|chat|assist|ask|gpt|claude|gen)[a-z0-9_./-]*|api\.openai\.com|api\.anthropic\.com|generativelanguage|base44\.agents'
-DEAD="hostAI|capP\(['\\"]sample|cap\(['\\"]sample|\(['\\"]sample['\\"]\)|window\.claude|claude\.complete|capabilities\.sample|CAP\.sample|caps\.sample|\.sample\(\{"
+DEAD='hostAI|capP\(.sample|cap\(.sample|\(.sample.\)|window\.claude|claude\.complete|capabilities\.sample|CAP\.sample|caps\.sample|\.sample\(\{'
 L=$(grep -rlE "$LIVE" src public base44 2>/dev/null | grep -v node_modules | grep -v "src/lib/ai.server.js" | tr '\n' ' ')
 D=$(grep -rlE "$DEAD" src public 2>/dev/null | grep -v node_modules | tr '\n' ' ')
 echo "LIVE_AI_FILES: ${L:-none}"

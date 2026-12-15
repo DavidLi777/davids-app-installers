@@ -10,7 +10,8 @@
     "png180": { "type": "string" },
     "png192": { "type": "string" },
     "png512": { "type": "string" },
-    "updated_by": { "type": "string" }
+    "updated_by": { "type": "string" },
+    "ver": { "type": "string" }
   },
   "required": ["site"],
   "rls": {

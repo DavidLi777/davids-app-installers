@@ -207,7 +207,7 @@
       if (btn === e && e.hasAttribute("data-epl-grow")) continue;
       if (btn && !btn.hasAttribute("data-epl-grow") && p) {
         var ps = getComputedStyle(p);
-        if (/flex/.test(ps.display) && ps.flexDirection.indexOf("row") === 0) { btn.setAttribute("data-epl-grow", ""); btn.style.flexShrink = "0"; btn.style.maxWidth = "100%"; if (ps.flexWrap === "nowrap") { p.style.flexWrap = "wrap"; if (!p.style.rowGap) p.style.rowGap = "8px"; } continue; }
+        if (/flex/.test(ps.display) && ps.flexDirection.indexOf("row") === 0) { btn.setAttribute("data-epl-grow", ""); btn.style.flexShrink = "0"; btn.style.maxWidth = "100%"; if (/px$/.test(getComputedStyle(btn).width) && btn.scrollWidth > btn.clientWidth + 2) { btn.style.setProperty("width", "auto", "important"); btn.style.setProperty("min-width", "max-content", "important"); } if (ps.flexWrap === "nowrap") { p.style.flexWrap = "wrap"; if (!p.style.rowGap) p.style.rowGap = "8px"; } continue; }
       }
       if (e.hasAttribute("data-epl-wrap")) { e.style.setProperty("overflow-wrap", "anywhere", "important"); continue; }
       if (todo[k][1] === "nowrap") e.style.setProperty("white-space", "normal", "important");

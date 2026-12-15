@@ -117,7 +117,7 @@ P.addEventListener('click',function(ev){var b=ev.target.closest('[data-epp]');if
  if(k==='hide'){var mn=P.classList.toggle('epp-min');b.textContent=mn?'Show more':'Hide';try{localStorage.setItem(KEY,mn?'1':'0')}catch(e){}}
 });
 if(M)M.addEventListener('click',function(ev){var b=ev.target.closest('[data-epp="start"]');if(b){var t=tool();if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
-if(P.children.length){var hb=document.createElement('button');hb.type='button';hb.className='epp-hide';hb.setAttribute('data-epp','hide');hb.textContent='Hide';P.appendChild(hb);
+if(P.querySelector('.epp-hero')){var hb=document.createElement('button');hb.type='button';hb.className='epp-hide';hb.setAttribute('data-epp','hide');hb.textContent='Hide';P.appendChild(hb);
 try{if(localStorage.getItem(KEY)==='1'){P.classList.add('epp-min');hb.textContent='Show more'}}catch(e){}}
 var C=M&&M.querySelector('.epp-calc');if(C){var s=+C.getAttribute('data-s'),r=+C.getAttribute('data-r');
  var calc=function(){var g=function(k){return Math.max(0,+C.querySelector('[data-k="'+k+'"]').value||0)};var hrs=g('h')*52*s;var usd=hrs*g('w')+g('l')*12*r;

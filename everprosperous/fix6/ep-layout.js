@@ -32,7 +32,7 @@
     "html:not(#epLx) body .epL-nosx>[class*=-sx-btn],html:not(#epLx) body .epL-wrapx>[class*=-sx-btn]{display:none!important}html:not(#epLx) body .epL-nosx{-webkit-mask-image:none!important;mask-image:none!important}html:not(#epLx) body .epL-nosx::before,html:not(#epLx) body .epL-nosx::after{display:none!important}" +
     "html:not(#epLx) body .epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
-    "html:not(#epLx) body .epL-os{display:flex!important;align-items:center;justify-content:center;min-height:30px;font-size:0!important}html:not(#epLx) body .epL-os svg{flex:none}";
+    "html:not(#epLx) body .epL-os{display:flex!important;align-items:center;justify-content:center;min-height:30px;min-width:30px}html:not(#epLx) body .epL-os svg{flex:none}";
   function css() { if (document.getElementById("epL-css")) return; var s = document.createElement("style"); s.id = "epL-css"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
   var R = function (el) { return el.getBoundingClientRect(); };

@@ -72,6 +72,11 @@ function readable(v) {
   if (SKIP_STR.some((re) => re.test(v))) return false;
   if (CFG.maxLen && v.length > CFG.maxLen) return false;
   const trimmed = v.trim();
+  // a string with no spaces is a key, tag, query or identifier unless it is one Capitalized word
+  if (!/\s/.test(trimmed)) return /^[A-Z][A-Za-z’'-]*[:.…!?]*$/.test(trimmed);
+  // queries, regexes, selectors, templates of code
+  if (/\[[\w-]+\s*[~|^$*]?=|["'][~^]|\^\(|\)\$|\\[dwsbn]|=>|::|\|\|/.test(v)) return false;
+  if (/[|^$\\~]/.test(v) && !/[A-Za-z]{2,}\s+[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(v)) return false;
   if (/^[a-z0-9_.:#\-\/\s]+$/.test(trimmed)) {
     // all-lowercase: allow plain multi-word phrases ("km per litre"), never class lists, paths or keys
     const toks = trimmed.split(/\s+/);

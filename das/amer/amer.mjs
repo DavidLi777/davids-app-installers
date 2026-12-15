@@ -45,7 +45,7 @@ function convertProse(s) {
   // proper names of places and institutions keep their own spelling
   t = t.replace(/\b(?:[A-Z][\w’'.-]*\s+)+(?:Harbours?|Theatres?|Colours)\b/g, (m) => (/^(Text|Theme|Brand|Custom|Team|Accent|Edit|Pick|Choose|Change|Background|Ink|Fill|Line|Border|Font|Card|Page|Original|Default|Your|My|All|New|More|Swap|Reset|Set|Match|Matching|Copy|Paste|Use|Calmer|Bold|Soft|Warm|Cool|Bright|Dark|Light) /.test(m) ? m : mask(m)));
   t = t.replace(/\b([A-Z][\w’'.-]*)\s+(?:City\s+)?Centre\b/g, (m, w) => (UI_VOCAB.test(w) ? m : mask(m)));
-  t = t.replace(/\bCentre(?=-[A-Z]|\s+(?:de|du|des|of|for|Val|[A-Z]\w+)\b)/g, mask);
+  t = t.replace(/\bCentre(?=-[A-Z]|\s+(?:de|du|des|Val)\b|\s+(?:of|for)\s+(?:the\s+)?[A-Z]|\s+[A-Z]\w+)/g, mask);
   t = t.replace(/\b(?:[A-Z][\w’'.-]*\s+)+(?:Labour|Defence|Organisation|Programme)\b|\b(?:Labour|Defence|Organisation|Programme)\s+(?:Day|Party|Force|Forces|Ministry|Minister|for|of)\b/g, mask);
 
   // token-level masks in one pass: URLs, e-mails, paths, file names, placeholders, snake_case and camelCase identifiers

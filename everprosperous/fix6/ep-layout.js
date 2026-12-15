@@ -10,7 +10,7 @@
     ".ux-gc-top{flex-wrap:wrap;row-gap:1cqw}.ux-gc-top>*{min-width:0}.ux-gc-brand{flex:1 1 40%;overflow-wrap:anywhere}" +
     ".ux-gc-badge{flex:0 1 auto;max-width:100%;white-space:normal!important;text-align:center;line-height:1.2!important;overflow-wrap:anywhere}" +
     /* text never runs out of its box */
-    "h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,figcaption,blockquote,summary,legend{overflow-wrap:break-word}" +
+    "h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,figcaption,blockquote,summary,legend{overflow-wrap:break-word}select,input,textarea{max-width:100%}" +
     /* top bar, stacked: brand and buttons on the first rows, the section tabs on their own row(s) below */
     ".epL-stack{padding-top:6px!important;padding-bottom:6px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;row-gap:8px!important;height:auto!important;min-height:0!important;grid-template-columns:none!important}" +
     ".epL-stack>*{min-width:0;max-width:100%}" +
@@ -195,7 +195,7 @@
     }
     var bq = document.body.querySelectorAll("button,a,[role=button]");
     for (var bi = 0; bi < bq.length; bi++) {
-      var bb = bq[bi]; if (bb.hasAttribute("data-epl-grow") || bb.clientWidth === 0 || bb.scrollWidth <= bb.clientWidth + 2) continue;
+      var bb = bq[bi]; if (bb.clientWidth === 0 || bb.scrollWidth <= bb.clientWidth + 2) continue;
       if (bb.closest("[data-kit-nofit],.ux-gc,.ux-stage,nav.epL-nav") || inScroller(bb)) continue;
       var bcs = getComputedStyle(bb); if (bcs.textOverflow === "ellipsis" || /(auto|scroll)/.test(bcs.overflowX)) continue;
       todo.push([bb, bcs.whiteSpace]);
@@ -204,7 +204,6 @@
       var e = todo[k][0];
       // a button squeezed by its row: let the row wrap and keep the button's words on one line
       var btn = e.closest("button,a,[role=button]"), p = btn && btn.parentElement;
-      if (btn === e && e.hasAttribute("data-epl-grow")) continue;
       if (btn && !btn.hasAttribute("data-epl-grow") && p) {
         var ps = getComputedStyle(p);
         if (/flex/.test(ps.display) && ps.flexDirection.indexOf("row") === 0) { btn.setAttribute("data-epl-grow", ""); btn.style.flexShrink = "0"; btn.style.maxWidth = "100%"; if (/px$/.test(getComputedStyle(btn).width) && btn.scrollWidth > btn.clientWidth + 2) { btn.style.setProperty("width", "auto", "important"); } if (ps.flexWrap === "nowrap") { p.style.flexWrap = "wrap"; if (!p.style.rowGap) p.style.rowGap = "8px"; } continue; }

@@ -213,7 +213,7 @@ function codePosition(node) {
 const USED = new Set();
 function collectUsed(ast) {
   walk(ast, null, null, (n) => {
-    if (n.type === "StringLiteral" && codePosition(n)) USED.add(n.value);
+    if (n.type === "StringLiteral" && !(n.__p && n.__p.type === "JSXAttribute") && codePosition(n)) USED.add(n.value);
     if (n.type === "Identifier") USED.add(n.name);
     if (n.type === "JSXAttribute" && n.value && n.value.type === "StringLiteral" && !VIS_JSX_ATTR.has(n.name.name)) USED.add(n.value.value);
   });

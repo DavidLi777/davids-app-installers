@@ -273,7 +273,9 @@ const report = { files: 0, changed: 0, edits: [], skipped: [] };
 function noteSkip(file, v, why) {
   if (report.skipped.length < 4000) report.skipped.push([file, why, v.slice(0, 140)]);
 }
+const QUICK = /our|re\b|res\b|red\b|ring\b|is[ea]|ys[ei]|ll|grey|tyre|alumin|caesium|sulph|programme|storey|pyjama|plough|kerb|scept|aeroplane|artefact|cos[yi]|moustach|ageing|judgement|instalment|ful|fulfil|enrol|distil|instil|mould|smoulder|paed|haem|anaesth|oestr|foet|cheque|enquir|focuss|manoeuv|gaol|mum|whilst|amongst|learnt|dreamt|spelt|maths|specialit|post\s*code|petrol|napp|cling|rubbish|hospital|full stop|weekend|holiday|different to|lift to|queue|torch|mince|mobile phone|trousers|car park|fortnight|kitchen roll|windscreen|number plate|sat nav|high street|licenc|defenc|offenc|pretenc|practis|catalogu|analogu|jewell|sweets|pavement/i;
 function britishIn(v) {
+  if (!QUICK.test(v)) return null;
   const r = convertProse(v);
   return r.changes.length ? r : null;
 }

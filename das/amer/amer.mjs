@@ -29,7 +29,7 @@ if (!SPELL_ONLY) {
 }
 const PROTECT = [...W.protect, ...(CFG.protect || [])].map((p) => new RegExp(p, "gi")).concat((W.protectCase || []).map((p) => new RegExp(p, "g")));
 const SKIP_STR = (CFG.skipStrings || []).map((p) => new RegExp(p, "i"));
-const FOREIGN = /\b(le|la|les|des|du|une|avec|pour|dans|sur|est|sont|nous|vous|qui|que|où|o|os|um|uma|não|com|para|el|los|las|con|una|und|der|die|das|mit|ein|eine|ist|il|della|het|een|och|bir|ve|bu|için|ile|da|na|em|je|ja|ne|się|jest|że|au|aux|en|del|lo|zum|zur|auf|im|und|jetzt|programación|programação)\b|[àâçéèêëîïôûùüÿœãõñßäöıışğőűłżśćńąęčřžšåøæ]|[\u0400-\u04FF\u0590-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/i;
+const FOREIGN = /\b(le|la|les|des|du|une|avec|pour|dans|sur|est|sont|nous|vous|qui|que|où|o|os|um|uma|não|com|para|el|los|las|con|una|und|der|die|das|mit|ein|eine|ist|il|della|het|een|och|bir|ve|bu|için|ile|da|na|em|je|ja|ne|się|jest|że|au|aux|en|del|lo|zum|zur|auf|im|und|jetzt|programación|programação|gli|della|delle|degli|dello|sono|questo|questa|anche|nella|nel|alla|dal|dai|più|propri|proprie|occhio|occhi|colori|sfondo|sinistra|destra|scarica|salva|apri|chiudi|nuovo|nuova)\b|[àâçéèêëîïôûùüÿœãõñßäöıışğőűłżśćńąęčřžšåøæ]|[\u0400-\u04FF\u0590-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/i;
 const LANG_KEYS = new Set("fr es de pt it nl sv da no nb fi pl tr ru uk ar he fa ur hi bn ja ko zh zh-hans zh-hant zh-cn zh-tw id ms vi th el cs sk hu ro bg hr sr sl lt lv et ca eu gl tl sw pt-br es-mx fr-ca".split(" "));
 const ELISION = /(^|[\s(«"'])(l|d|j|n|m|s|t|qu|c)[’']\w/i;
 const ENGLISH = /\b(the|and|your|you|with|this|that|are|from|will|have|what|which|their|there|been|would|could|should)\b/i;

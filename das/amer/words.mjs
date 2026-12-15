@@ -53,6 +53,7 @@ export const W = {
     [g(`\\bgrey(s|ed|er|est|ish|ness|scale|scales|ing|hound)?\\b`), (m, s) => (s && /^hound$/i.test(s) ? m : m.replace(/e(?=y)/i, (e) => (e === "E" ? "A" : "a")))],
     [g(`\\btyre(s|d)?\\b`), "tire$1"],
     [g(`\\baluminium\\b`), "aluminum"],
+    [g(`\\bcaesium\\b`), "cesium"],
     [g(`\\bsulph(ur|urs|uric|urous|ate|ates|ide|ides|ite|ites|onamide|onamides|ur-|ated)\\b`), "sulf$1"],
     [g(`\\bprogramme(s)?\\b`), "program$1"],
     [g(`\\bstoreys\\b`), "stories"],
@@ -99,6 +100,7 @@ export const W = {
   ],
   // word choices: British/other expression -> American expression
   expressions: [
+    [g(`\\bpost\\s*code\\s*/\\s*ZIP( code)?\\b`), "ZIP code"],
     [g(`\\bZIP\\s*/\\s*post\\s*code\\b`), "ZIP code"],
     [g(`\\bZIP\\s*/\\s*postcode\\b`), "ZIP code"],
     [g(`\\bpostcode(s)?\\b`), (m, s) => "ZIP code" + (s || "")],
@@ -137,6 +139,8 @@ export const W = {
     [g(`\\bsat nav\\b`), "GPS"],
     [g(`\\bhigh street\\b`), "main street"],
   ],
+  // case-sensitive protections (proper names)
+  protectCase: ["\\bEndeavour\\b", "\\bHarbour (Bridge|Island|City|Town|Street|Road|Front)\\b", "\\bTheatre Royal\\b", "\\b[A-Z][a-z]+ Centre\\b(?= (for|of)\\b)"],
   // never change these (proper names, official titles, standards)
   protect: [
     "World Heritage Centre", "Collaborating Centre", "European Centre for Medium[- ]Range Weather Forecasts", "Organisation of La Francophonie",

@@ -27,7 +27,7 @@ if (!SPELL_ONLY) {
   for (const [re, rep] of W.expressions) RULES.push({ re, rep, kind: "expr" });
   for (const [from, to] of CFG.siteExpr || []) RULES.push({ re: new RegExp("\\b" + from + "\\b", "gi"), rep: to, kind: "expr" });
 }
-const PROTECT = [...W.protect, ...(CFG.protect || [])].map((p) => new RegExp(p, "gi"));
+const PROTECT = [...W.protect, ...(CFG.protect || [])].map((p) => new RegExp(p, "gi")).concat((W.protectCase || []).map((p) => new RegExp(p, "g")));
 const SKIP_STR = (CFG.skipStrings || []).map((p) => new RegExp(p, "i"));
 const FOREIGN = /\b(le|la|les|des|du|une|avec|pour|dans|sur|réseau|caméra|pièce|o|os|um|uma|não|com|para|el|los|las|con|una|und|der|die|das|mit|ein|eine|di|il|della|het|een|och)\b|[àâçéèêëîïôûùüÿœãõñßäö]/i;
 const ENGLISH = /\b(the|and|your|you|with|this|that|is|are|to|of|for|on|in|it|a|an|or|by|from|at|be|can|will|not)\b/i;
@@ -63,7 +63,14 @@ function readable(v) {
   if (SKIP_STR.some((re) => re.test(v))) return false;
   if (CFG.maxLen && v.length > CFG.maxLen) return false;
   const trimmed = v.trim();
-  if (/^[a-z0-9_.:#\-\/\s]+$/.test(trimmed)) return false; // keys, class lists, keyword lists, paths
+  if (/^[a-z0-9_.:#\-\/\s]+$/.test(trimmed)) {
+    // all-lowercase: allow plain multi-word phrases ("km per litre"), never class lists, paths or keys
+    const toks = trimmed.split(/\s+/);
+    if (toks.length < 2) return false;
+    if (/[_.:#\/]/.test(trimmed)) return false;
+    if (toks.some((t) => CLASSES.has(t))) return false;
+    if (toks.filter((t) => t.includes("-")).length > toks.length / 2) return false;
+  }
   if (/^#?[\w-]+$/.test(trimmed) && !/^[A-Z][a-z’']+[:.…!?]*$/.test(trimmed)) return false; // single token not a Capitalized word
   if (/[a-z-]+\s*:\s*[^;]+;/.test(v) && !/[.!?]\s/.test(v)) return false; // css
   if (/\b(void main|uniform |varying |gl_|vec[234]\(|precision (high|medium|low)p)/.test(v)) return false; // shader
@@ -333,17 +340,26 @@ const roots = ["src", "public", "index.html", "app", "pages", "components", "lib
 const files = [];
 for (const r of roots) { if (fs.statSync(r).isDirectory()) files.push(...listFiles(r)); else files.push(r); }
 
+// CSS class names used by the app (strings containing them are left alone)
+const CLASSES = new Set();
+function collectClasses(text) {
+  for (const m of text.matchAll(/\.(-?[_a-zA-Z][\w-]*)(?=[^{}]*\{)/g)) CLASSES.add(m[1]);
+  for (const m of text.matchAll(/class(?:Name)?\s*=\s*["'`]([^"'`]*)["'`]/g)) for (const t of m[1].split(/\s+/)) if (t && !t.includes("$")) CLASSES.add(t);
+  for (const m of text.matchAll(/classList\.(?:add|remove|toggle|contains)\(([^)]*)\)/g)) for (const t of m[1].matchAll(/["'`]([\w-]+)["'`]/g)) CLASSES.add(t[1]);
+}
 // pass 1: collect code-used values
 const sources = new Map();
 for (const f of files) {
   const code = fs.readFileSync(f, "utf8");
   sources.set(f, code);
+  collectClasses(code);
   if (/\.(jsx?|mjs|cjs|tsx?)$/.test(f)) { const a = parseJS(code, f); if (a) collectUsed(a); }
   else if (/\.html?$/.test(f)) {
     htmlRanges(code, (a, b, typ) => { if (!/json|template|text\/(x-)?(shader|glsl)|x-shader/i.test(typ)) { const ast = parseJS(code.slice(a, b), f); if (ast) collectUsed(ast); } });
   }
 }
 for (const w of CFG.alsoUsed || []) USED.add(w);
+(function cssScan(d) { if (!fs.existsSync(d)) return; for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (SKIP_DIR.test(path.relative(ROOT, p))) continue; if (e.isDirectory()) cssScan(p); else if (/\.(css|scss)$/.test(e.name)) collectClasses(fs.readFileSync(p, "utf8")); } })(ROOT);
 
 // pass 2: plan + apply
 for (const f of files) {

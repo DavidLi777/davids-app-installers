@@ -47,11 +47,20 @@ def scan(url):
         for m in RX.finditer(t):
             w=m.group(0)
             if SKIP.fullmatch(w): continue
-            ctx=t[max(0,m.start()-50):m.end()+50].replace('\n',' ')
+            ctx=t[max(0,m.start()-60):m.end()+60].replace('\n',' ')
+            # the run of text around the word, up to the nearest code delimiter
+            a=m.start()
+            while a>0 and a>m.start()-300 and t[a-1] not in '"\'`<>{};=()[]': a-=1
+            b=m.end()
+            while b<len(t) and b<m.end()+300 and t[b] not in '"\'`<>{};=()[]': b+=1
+            seg=t[a:b]
+            prose=len(seg.split())>=3 and not re.search(r'(?:^|[\s,])(?:var|let|const|function|return)\s',seg)
             k=w.lower()
-            d=out['hits'].setdefault(k,{'n':0,'ex':[]})
+            d=out['hits'].setdefault(k,{'n':0,'prose':0,'ex':[]})
             d['n']+=1
-            if len(d['ex'])<2: d['ex'].append((name,ctx))
+            if prose:
+                d['prose']+=1
+                if len(d['ex'])<2: d['ex'].append((name,seg.strip()[:160]))
     return out
 rows=[l.rstrip('\n').split('\t') for l in open(sys.argv[1]) if l.strip()]
 with cf.ThreadPoolExecutor(8) as ex:
@@ -59,4 +68,4 @@ with cf.ThreadPoolExecutor(8) as ex:
 for r,o in zip(rows,res):
     o['group'],o['name']=r[0],r[1]
 json.dump(res,open('spell.json','w'))
-for o in res: print(o['group'],o['name'],o['bytes'],o['scripts'],sum(v['n'] for v in o['hits'].values()),o.get('error',''))
+for o in res: print(o['group'],o['name'],sum(v['n'] for v in o['hits'].values()),sum(v['prose'] for v in o['hits'].values()),o.get('error',''))

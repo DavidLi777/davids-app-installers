@@ -24,6 +24,7 @@
     ".epL-wrapx{flex-wrap:wrap!important;overflow:visible!important;height:auto!important;row-gap:6px;-webkit-mask-image:none!important;mask-image:none!important}.epL-wrapx>*{flex-shrink:1;min-width:0;max-width:100%}" +
     ".epL-auto{height:auto!important;max-height:none!important}" +
     ".epL-stack>.epL-nav{position:static!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important}" +
+    "@media (max-width:600px){.epL-stack>.epL-ctl{margin-left:0!important;justify-content:flex-start!important}}" +
     ".epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
     ".epin-r i.epL-os{display:flex;align-items:center;justify-content:center;height:30px}";

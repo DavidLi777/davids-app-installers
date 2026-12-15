@@ -201,7 +201,7 @@ function walk(root, parent, key, fn) {
       const k = keys[i];
       if (k.startsWith("__") || k === "loc" || k === "extra" || k === "leadingComments" || k === "trailingComments" || k === "innerComments" || k === "start" || k === "end" || k === "tokens" || k === "comments" || k === "errors") continue;
       const v = node[k];
-      if (Array.isArray(v)) { for (let j = v.length - 1; j >= 0; j--) { const c = v[j]; if (c && typeof c.type === "string") { c.__p = node; c.__k = k; stack.push(c); } } }
+      if (Array.isArray(v)) { for (let j = v.length - 1; j >= 0; j--) { const c = v[j]; if (c && typeof c.type === "string") { c.__p = node; c.__k = k; c.__i = j; stack.push(c); } } }
       else if (v && typeof v.type === "string") { v.__p = node; v.__k = k; stack.push(v); }
     }
   }
@@ -224,12 +224,20 @@ function inTranslation(n) {
     if (LANG_KEYS.has(k)) return true;
   }
   if (p.type === "ArrayExpression") {
+    if (p.__tr === undefined) p.__tr = translationRow(p);
+    return p.__tr && n.__i > 0;
+  }
+  return false;
+}
+function translationRow(p) {
+  {
     const els = p.elements.filter((e) => e && (e.type === "StringLiteral" || e.type === "TemplateLiteral"));
     if (els.length >= 3) {
       const vals = els.map((e) => (e.type === "StringLiteral" ? e.value : e.quasis.map((q) => q.value.raw).join(" ")));
       const foreign = vals.filter(isForeignish).length;
       const allStr = p.elements.every((e) => e && (e.type === "StringLiteral" || e.type === "TemplateLiteral"));
-      if ((foreign >= 2 || (foreign >= 1 && allStr && els.length >= 4)) && p.elements.indexOf(n) > 0) return true;
+      if (els.length > 60) return false; // long lists are data, not a translation row
+      return foreign >= 2 || (foreign >= 1 && allStr && els.length >= 4);
     }
   }
   return false;
@@ -315,7 +323,7 @@ function planJS(file, code, base, edits) {
       if (n.__p && n.__p.type === "Directive") return;
       if (codePosition(n)) return;
       if (inTranslation(n)) return;
-      if (CFG.skipTuples && n.__p && n.__p.type === "ArrayExpression" && n.__p.elements.some((e) => e && e.type === "StringLiteral" && /^[A-Z]{2,3}$/.test(e.value))) return;
+      if (CFG.skipTuples && n.__p && n.__p.type === "ArrayExpression") { const ap = n.__p; if (ap.__tup === undefined) ap.__tup = ap.elements.length < 40 && ap.elements.some((e) => e && e.type === "StringLiteral" && /^[A-Z]{2,3}$/.test(e.value)); if (ap.__tup) return; }
       if (SKIP_STR.some((re) => re.test(n.value))) { if (britishIn(n.value)) noteSkip(file, n.value, "site-skip"); return; }
       if (CFG.skipProps) {
         let p = n.__p; if (p && p.type === "ArrayExpression") p = p.__p;

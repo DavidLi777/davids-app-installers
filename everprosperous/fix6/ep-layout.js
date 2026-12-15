@@ -27,6 +27,8 @@
     "@media (max-width:600px){.epL-stack>.epL-ctl{margin-left:0!important;justify-content:flex-start!important}}" +
     ".epux2-how,.epux2-how>.in,.epux3-how,.epux3-how>.in{height:auto!important;max-height:none!important;min-height:0}" +
     ".epL-stack2>*{flex:1 1 100%!important;margin-left:0!important}.epL-stack2>.epL-ctl{justify-content:flex-start!important}" +
+    ".epL-wrapy{flex-wrap:wrap!important;row-gap:6px;height:auto!important;grid-template-columns:none!important;display:flex!important;align-items:center}.epL-wrapy>*{flex-shrink:0!important;max-width:100%!important;min-width:0}" +
+    ".epL-stack>.epL-ctl>*{flex-shrink:0!important;max-width:100%}" +
     ".epL-nofix{position:relative!important;top:auto!important}" +
     /* install window: official Apple and Android marks */
     ".epin-r i.epL-os{display:flex;align-items:center;justify-content:center;height:30px}";
@@ -38,9 +40,14 @@
 
   // ---------- the top bar ----------
   function topBar() {
-    var c = document.querySelectorAll("body header, body .topbar, body [role=banner]");
-    for (var i = 0; i < c.length; i++) { var r = R(c[i]); if (r.top < 200 && r.width > innerWidth * 0.8 && r.height > 20 && vis(c[i])) return c[i]; }
-    return null;
+    var c = document.querySelectorAll("body header, body .topbar, body [role=banner]"), first = null;
+    for (var i = 0; i < c.length; i++) {
+      var e = c[i]; if (e.closest("main,article,section,[role=dialog],.ux-ov,dialog")) continue;
+      var r = R(e); if (!(r.top < 200 && r.width > innerWidth * 0.8 && r.height > 20 && vis(e))) continue;
+      if (/(sticky|fixed)/.test(getComputedStyle(e).position)) return e;
+      if (!first) first = e;
+    }
+    return first;
   }
   function isSx(el) { return /(^|\s)[\w-]*sx-btn(\s|$)/.test(el.className || "") && el.tagName === "BUTTON"; }
   function clickables(el) { var n = 0; for (var c = el.firstElementChild; c; c = c.nextElementSibling) if (/^(BUTTON|A)$/.test(c.tagName) || c.getAttribute("role") === "tab") n++; return n; }
@@ -90,8 +97,8 @@
   var bar = null;
   function clearBar(h) {
     unstack(bar);
-    var q = h.querySelectorAll(".epL-wrapx,.epL-auto"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-wrapx", "epL-auto");
-    h.classList.remove("epL-auto");
+    var q = h.querySelectorAll(".epL-wrapx,.epL-auto,.epL-wrapy"); for (var i = 0; i < q.length; i++) q[i].classList.remove("epL-wrapx", "epL-auto", "epL-wrapy");
+    h.classList.remove("epL-auto", "epL-wrapy");
   }
   function markAuto(el, h) { for (var a = el; a; a = a.parentElement) { a.classList.add("epL-auto"); if (a === h) break; } }
   function layoutBar() {
@@ -105,6 +112,8 @@
       if (crowded(row, nav)) { stack(bar); markAuto(row, h); if (leafClash(row)) row.classList.add("epL-stack2"); }
     }
     wrapScrollers(h, nav);
+    clashRows(h);
+    growHeights(h);
     stickyCheck(h);
     try { document.documentElement.style.scrollPaddingTop = (/(sticky|fixed)/.test(getComputedStyle(h).position) ? Math.ceil(R(h).height) + 8 : 0) + "px"; } catch (e) {}
   }
@@ -134,6 +143,26 @@
       e.classList.add("epL-wrapx"); markAuto(e, h);
     }
   }
+  // Any row in the top bar whose parts run into each other wraps onto more lines instead.
+  function clashRows(h) {
+    var q = h.querySelectorAll("div,nav,span,ul"), list = [h];
+    for (var i = 0; i < q.length && list.length < 60; i++) list.push(q[i]);
+    for (var j = 0; j < list.length; j++) {
+      var e = list[j]; if (e.classList.contains("epL-stack") || e.closest("[role=menu],.eps-menu")) continue;
+      var cs = getComputedStyle(e); if (!/(flex|grid)/.test(cs.display) || e.childElementCount < 2 || !vis(e)) continue;
+      if (/column/.test(cs.flexDirection) && /flex/.test(cs.display)) continue;
+      if (leafClash(e)) { e.classList.add("epL-wrapy"); markAuto(e, h); }
+    }
+  }
+  // Boxes in the top bar that are too short for what they hold grow to fit it.
+  function growHeights(h) {
+    var q = [h].concat(Array.prototype.slice.call(h.querySelectorAll("div,nav")));
+    for (var i = 0; i < q.length && i < 80; i++) {
+      var e = q[i]; if (!vis(e) || e.closest("[role=menu],.eps-menu")) continue;
+      var cs = getComputedStyle(e); if (cs.overflowY !== "visible" || /(absolute|fixed)/.test(cs.position)) continue;
+      if (e.scrollHeight > e.clientHeight + 3) markAuto(e, h);
+    }
+  }
   // A sticky top bar that takes up more than a third of a short screen stops following the page.
   function stickyCheck(h) {
     h.classList.remove("epL-nofix");
@@ -158,10 +187,18 @@
       if (/(auto|scroll)/.test(cs.overflowX) || cs.textOverflow === "ellipsis" || /^pre/.test(cs.whiteSpace) || +cs.opacity < 0.1 || cs.visibility === "hidden" || parseFloat(cs.fontSize) < 2 || inScroller(el)) continue;
       todo.push([el, cs.whiteSpace]);
     }
+    var bq = document.body.querySelectorAll("button,a,[role=button]");
+    for (var bi = 0; bi < bq.length; bi++) {
+      var bb = bq[bi]; if (bb.hasAttribute("data-epl-grow") || bb.clientWidth === 0 || bb.scrollWidth <= bb.clientWidth + 2) continue;
+      if (bb.closest("[data-kit-nofit],.ux-gc,.ux-stage,nav.epL-nav") || inScroller(bb)) continue;
+      var bcs = getComputedStyle(bb); if (bcs.textOverflow === "ellipsis" || /(auto|scroll)/.test(bcs.overflowX)) continue;
+      todo.push([bb, bcs.whiteSpace]);
+    }
     for (var k = 0; k < todo.length; k++) {
       var e = todo[k][0];
       // a button squeezed by its row: let the row wrap and keep the button's words on one line
       var btn = e.closest("button,a,[role=button]"), p = btn && btn.parentElement;
+      if (btn === e && e.hasAttribute("data-epl-grow")) continue;
       if (btn && !btn.hasAttribute("data-epl-grow") && p) {
         var ps = getComputedStyle(p);
         if (/flex/.test(ps.display) && ps.flexDirection.indexOf("row") === 0) { btn.setAttribute("data-epl-grow", ""); btn.style.flexShrink = "0"; btn.style.maxWidth = "100%"; if (ps.flexWrap === "nowrap") { p.style.flexWrap = "wrap"; if (!p.style.rowGap) p.style.rowGap = "8px"; } continue; }

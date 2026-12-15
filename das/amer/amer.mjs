@@ -86,7 +86,8 @@ function readable(v) {
     // all-lowercase: allow plain multi-word phrases ("km per litre"), never class lists, paths or keys
     const toks = trimmed.split(/\s+/);
     if (toks.length < 2) return false;
-    if (toks.length >= 7 && /^[a-z'\s-]+$/.test(trimmed)) return false; // word lists / keyword lists / dictionaries
+    const FUNC = /^(the|a|an|of|and|with|for|in|on|to|at|by|from|above|below|under|over|into|is|are|your|you|it|or|as|before|after)$/;
+    if (/^[a-z'\s-]+$/.test(trimmed) && (toks.length >= 20 || (toks.length >= 7 && toks.filter((t) => FUNC.test(t)).length < 1))) return false; // word lists / keyword lists / dictionaries
     if (/[_.:#\/]/.test(trimmed)) return false;
     if (toks.some((t) => CLASSES.has(t) && convertProse(t).changes.length)) return false;
     if (toks.filter((t) => t.includes("-")).length > toks.length / 2) return false;

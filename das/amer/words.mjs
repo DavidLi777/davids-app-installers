@@ -140,13 +140,13 @@ export const W = {
     [g(`\\bhigh street\\b`), "main street"],
   ],
   // case-sensitive protections (proper names)
-  protectCase: ["\\bEndeavour\\b", "\\bHarbour (Bridge|Island|City|Town|Street|Road|Front)\\b", "\\bTheatre Royal\\b", "\\b[A-Z][a-z]+ Centre\\b(?= (for|of)\\b)"],
+  protectCase: ["\\bCentre for [A-Z][\\w]*( [A-Z][\\w]*)*", "\\bNational Centre( [A-Z][\\w]*)+", "\\bWorld Organisation( [A-Z][\\w]*)*", "\\bEuropean Organisation( [A-Z][\\w]*)*", "\\bEndeavour\\b", "\\bHarbour (Bridge|Island|City|Town|Street|Road|Front)\\b", "\\bTheatre Royal\\b", "\\b[A-Z][a-z]+ Centre\\b(?= (for|of)\\b)"],
   // never change these (proper names, official titles, standards)
   protect: [
     "World Heritage Centre", "Collaborating Centre", "European Centre for Medium[- ]Range Weather Forecasts", "Organisation of La Francophonie",
     "\\b\\w+ bank holiday\\b", "\\bbank holiday\\b", "EU tyre label", "Earl Grey", "Sydney Harbour", "Harbour Bridge", "Encyclopaedia Britannica",
     "Royal Society[\\w ]*", "National Theatre", "Globe Theatre", "\\bLabour Party\\b", "\\bLabour (MP|leader|government|minister)\\b", "\\bDefence Ministry\\b",
-    "Ministry of Defence", "Centre for [A-Z][\\w ]+", "National Centre [\\w ]+", "Theatre Royal", "\\bAustralian Labor\\b", "Met Office",
-    "\\bKing's College\\b", "Barbican Centre", "Southbank Centre", "\\bEuropean Organisation\\b[\\w ]*", "World Organisation [\\w ]+",
+    "Ministry of Defence", "Theatre Royal", "\\bAustralian Labor\\b", "Met Office",
+    "\\bKing's College\\b", "Barbican Centre", "Southbank Centre", 
   ],
 };

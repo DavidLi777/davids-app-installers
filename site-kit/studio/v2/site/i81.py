@@ -73,6 +73,9 @@ if meta.get("set"):
         idx, n1 = re.subn(r"icons:\[\{src:png\(192\).*?image/svg\+xml'\}\]", "icons:[{src:'/icon-192.png%s',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png%s',sizes:'512x512',type:'image/png',purpose:'any maskable'}]" % (v, v), idx, count=1, flags=re.S)
         idx, n2 = re.subn(r"ap\.href=png\(180\)", "ap.href='/apple-touch-icon.png%s'" % v, idx, count=1)
         if n1 or n2: log.append("pwa:%d%d" % (n1, n2))
+    # brand tile drawn as <span class="mk"> (a blue square with a white glyph): the chosen icon replaces the whole tile
+    idx, c4 = re.subn(r'<span class="mk">\s*<svg\b[^>]*>.*?</svg>\s*</span>', lambda mm: _logo('width="34" height="34" style="border-radius:9px;flex:none;display:block"'), idx, flags=re.S)
+    c2 += c4
     if c1 or c2: log.append("page-logo:%d" % (c1 + c2))
     # original sites draw their brand marks from UX_CFG.appIconSvg
     m2 = re.search(r"window\.UX_CFG=(\{)", idx)

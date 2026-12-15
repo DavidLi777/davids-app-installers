@@ -29,9 +29,10 @@ if (!SPELL_ONLY) {
 }
 const PROTECT = [...W.protect, ...(CFG.protect || [])].map((p) => new RegExp(p, "gi")).concat((W.protectCase || []).map((p) => new RegExp(p, "g")));
 const SKIP_STR = (CFG.skipStrings || []).map((p) => new RegExp(p, "i"));
-const FOREIGN = /\b(le|la|les|des|du|une|avec|pour|dans|sur|réseau|caméra|pièce|o|os|um|uma|não|com|para|el|los|las|con|una|und|der|die|das|mit|ein|eine|di|il|della|het|een|och)\b|[àâçéèêëîïôûùüÿœãõñßäö]/i;
-const ENGLISH = /\b(the|and|your|you|with|this|that|is|are|to|of|for|on|in|it|a|an|or|by|from|at|be|can|will|not)\b/i;
-
+const FOREIGN = /\b(le|la|les|des|du|une|avec|pour|dans|sur|est|sont|nous|vous|qui|que|où|o|os|um|uma|não|com|para|el|los|las|con|una|und|der|die|das|mit|ein|eine|ist|il|della|het|een|och|bir|ve|bu|için|ile|da|na|em|je|ja|ne|na|się|jest|że|не|и|в)\b|[àâçéèêëîïôûùüÿœãõñßäöıışğőűłżśćńąęčřžšåøæ]|[\u0400-\u04FF\u0590-\u06FF\u0900-\u097F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/i;
+const ENGLISH = /\b(the|and|your|you|with|this|that|are|from|will|have|what|which|their|there|been|would|could|should)\b/i;
+const NONEN_FILE = /(^|[\/_.-])(i18n|locales?|lang|langs|translations?|l10n)([\/_.-]|$)/i;
+const EN_FILE = /(^|[\/_.-])(en|en-us|en_us|en-gb|en_gb|english)([\/_.-]|$)/i;
 function convertProse(s) {
   // mask protected bits: protected phrases, URLs, paths, file names, placeholders, html entities
   const masks = [];
@@ -244,7 +245,7 @@ function planString(file, raw, value, edits, base, mode) {
     if (USED.has(value) || USED.has(value.trim())) return noteSkip(file, value, "used-as-code");
     if (!readable(value)) return noteSkip(file, value, "not-readable");
   } else if (SKIP_STR.some((re) => re.test(value)) || (CFG.maxLen && value.length > CFG.maxLen)) return noteSkip(file, value, "site-skip");
-  if (FOREIGN.test(value) && !ENGLISH.test(value) && value.trim().split(/\s+/).length > 1) return noteSkip(file, value, "foreign");
+  if (FOREIGN.test(value) && !ENGLISH.test(value)) return noteSkip(file, value, "foreign");
   // apply on raw (escapes are not inside British words; convert raw directly)
   const rr = convertProse(raw);
   if (rr.text !== raw) edits.push([base, base + raw.length, rr.text, rr.changes]);
@@ -373,6 +374,7 @@ for (const f of files) {
   const code = sources.get(f);
   const rel = path.relative(ROOT, f);
   if ((CFG.skipFiles || []).some((p) => new RegExp(p).test(rel))) continue;
+  if (NONEN_FILE.test(rel) && !EN_FILE.test(path.basename(rel))) { report.skipped.push([rel, "translation-file", ""]); continue; }
   const edits = [];
   if (/\.(jsx?|mjs|cjs|tsx?)$/.test(f)) planJS(rel, code, 0, edits);
   else if (/\.(json|webmanifest)$/.test(f)) planJSON(rel, code, edits);

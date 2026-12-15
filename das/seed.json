@@ -1,0 +1,951 @@
+[
+ {
+  "store_id": "app-fantasti-steak-reference",
+  "title": "Fantasti Steak Reference",
+  "link": "https://fantasti-steak-reference.base44.app/",
+  "description": "Every beef cut, grade and breed, with a doneness calculator, cooking timers, recipes and a pantry finder.",
+  "image": "https://media.base44.com/images/public/6b1801f196d27f9a3da959cd/30b1a6112a418fa84fae1fb2995a2cf9_steak-chosen-1024.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "steak",
+   "beef",
+   "cooking",
+   "recipes",
+   "grilling"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 0,
+  "notes": ""
+ },
+ {
+  "store_id": "app-my-holiday-christmas-tree",
+  "title": "My Holiday Christmas Tree",
+  "link": "https://my-holiday-christmas-tree-a0f83b99.base44.app/",
+  "description": "Decorate a 3D Christmas tree in cozy rooms, with ornaments, lights, music, cards and a screensaver.",
+  "image": "https://media.base44.com/images/public/6b180278d132da38a0f83b99/1e34b154e416eedd4c21f9cd7c716631_christmas-chosen-1024.png",
+  "category": "creative",
+  "also": [
+   "faith"
+  ],
+  "tags": [
+   "christmas",
+   "holiday",
+   "tree",
+   "decorating",
+   "screensaver"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 1,
+  "notes": ""
+ },
+ {
+  "store_id": "app-fantasti-tire-reference",
+  "title": "Fantasti Tire Reference",
+  "link": "https://fantasti-tire-reference.base44.app/",
+  "description": "33 tire tools, guides and references: sizes, pressures, labels, wear, seasons and a garage for your vehicles.",
+  "image": "https://media.base44.com/images/public/6b18027f9dff802e67fcc7de/1a8a17149e8f1d2cd9e29aabe8abe5fd_tire-chosen-1024.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "tires",
+   "car",
+   "vehicle",
+   "pressure",
+   "garage"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 2,
+  "notes": ""
+ },
+ {
+  "store_id": "app-spelling-bee-soldier",
+  "title": "Spelling Bee Soldier",
+  "link": "https://spelling-bee-soldier.base44.app/",
+  "description": "A spelling game with endless levels, a spelling bee, word lists, review and awards for every age.",
+  "image": "https://media.base44.com/images/public/6b180286119833305c4cd79e/5030e6936de8376f433a0b86bfecdd28_spelling-chosen-1024.png",
+  "category": "games",
+  "also": [
+   "productivity"
+  ],
+  "tags": [
+   "spelling",
+   "words",
+   "kids",
+   "education",
+   "spelling bee"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 3,
+  "notes": ""
+ },
+ {
+  "store_id": "app-3d-black-hole-simulator",
+  "title": "3D Black Hole Simulator",
+  "link": "https://3d-blackhole-simulator.base44.app/",
+  "description": "Fly around a black hole in 3D with real gravitational lensing, a story campaign and free flight.",
+  "image": "https://media.base44.com/images/public/6b18023b09951291106a89ff/fbd5759974d6f9a55799a780bda87566_blackhole-icon-1024.png",
+  "category": "games",
+  "also": [
+   "creative"
+  ],
+  "tags": [
+   "space",
+   "black hole",
+   "physics",
+   "simulator",
+   "3d"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 4,
+  "notes": ""
+ },
+ {
+  "store_id": "app-my-awesome-omni-remote",
+  "title": "My Awesome Omni Remote",
+  "link": "https://my-awesome-omni-remote.base44.app/",
+  "description": "A universal remote in your browser for smart TVs, speakers and home devices on your own network.",
+  "image": "https://media.base44.com/images/public/6b1802334b14436a2accffce/703ecd41dff2e538e31b5111fab6f2ee_remote-icon-1024.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "remote",
+   "tv",
+   "smart home",
+   "speakers",
+   "control"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 5,
+  "notes": ""
+ },
+ {
+  "store_id": "app-my-emergency-buddy",
+  "title": "My Emergency Buddy",
+  "link": "https://my-emergency-buddy.base44.app/",
+  "description": "First-aid and disaster guides, emergency numbers, live alerts and a family safety plan, ready offline.",
+  "image": "https://media.base44.com/images/public/6b180229ae9f963da6e6ef88/945cbc7ad009328f2937ea79f9ed8b8e_emergency-icon-1024.png",
+  "category": "health",
+  "also": [
+   "utilities"
+  ],
+  "tags": [
+   "emergency",
+   "first aid",
+   "safety",
+   "disaster",
+   "alerts"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 6,
+  "notes": ""
+ },
+ {
+  "store_id": "app-ultima-password-generator",
+  "title": "Ultima Password Generator",
+  "link": "https://ultima-password-generator.base44.app/",
+  "description": "Strong passwords, passphrases, PINs and keys made on your device, with strength and breach checks.",
+  "image": "https://media.base44.com/images/public/6b1802179ac7a9c5c9b33e93/a7a7725179c549dffa83e0941d056089_password-icon-1024.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "password",
+   "security",
+   "passphrase",
+   "pin",
+   "generator"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 7,
+  "notes": ""
+ },
+ {
+  "store_id": "app-typest",
+  "title": "Typest: Typing Course and Game",
+  "link": "https://typest-typing-course-and-game.base44.app/",
+  "description": "Learn touch typing from your first key to 120 WPM, with courses, an adaptive trainer and 24 arcade games.",
+  "image": "https://media.base44.com/images/public/6b18021ed2315b200b97e6dc/de9ec4e413d644d6b6276d289c63cb7f_typest-chosen-1024.png",
+  "category": "games",
+  "also": [
+   "productivity"
+  ],
+  "tags": [
+   "typing",
+   "keyboard",
+   "wpm",
+   "course",
+   "games"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 8,
+  "notes": ""
+ },
+ {
+  "store_id": "app-my-breathing-studio",
+  "title": "My Breathing Studio",
+  "link": "https://my-breathing-studio.base44.app/",
+  "description": "Guided breathing exercises for calm, focus and sleep, with self-checks and a personal practice plan.",
+  "image": "https://media.base44.com/images/public/6b18020fe772c1c31f45bbf6/ca63a1d08e783be22ba76ad080bdf40e_breathing-icon-1024.png",
+  "category": "health",
+  "also": [],
+  "tags": [
+   "breathing",
+   "calm",
+   "sleep",
+   "focus",
+   "meditation"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 9,
+  "notes": ""
+ },
+ {
+  "store_id": "app-all-meteorology",
+  "title": "All Meteorology",
+  "link": "https://all-meteorology-9d9782f6.base44.app/",
+  "description": "Forecasts, maps, storm tracking and plain-language weather science together in one place.",
+  "image": "https://media.base44.com/images/public/6b180208fae267e79d9782f6/72f0f9f44c5d41cfa05b6462d4e863d8_meteorology-chosen-1024.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "weather",
+   "forecast",
+   "radar",
+   "storms",
+   "science"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 10,
+  "notes": ""
+ },
+ {
+  "store_id": "app-jigsaw-hero",
+  "title": "Jigsaw Hero",
+  "link": "https://jigsaw-hero.base44.app/",
+  "description": "Relaxing jigsaw puzzles of every size, with beautiful pictures, hints and your own photos.",
+  "image": "https://media.base44.com/images/public/6b19086d0aa87d1603f07edc/b1dd955c9c245a873add085eb098c24d_jigsaw-icon-1024.png",
+  "category": "games",
+  "also": [],
+  "tags": [
+   "jigsaw",
+   "puzzle",
+   "relaxing",
+   "pictures"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 11,
+  "notes": "Description written by me: the site's own description is the default placeholder."
+ },
+ {
+  "store_id": "app-my-dream-home-portal",
+  "title": "My Dream Home Portal",
+  "link": "https://my-dream-home-portal.base44.app/",
+  "description": "Browse homes for sale and rent on a real map, compare neighborhoods, estimate costs and design rooms.",
+  "image": "https://media.base44.com/images/public/6b1802920e114392a966888e/a8de146b497da67592559e98f8755f89_realestate-icon-1024.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "real estate",
+   "homes",
+   "rent",
+   "map",
+   "mortgage"
+  ],
+  "wave": "Wave 3 (Dec 8)",
+  "in_icon_studio": true,
+  "sort": 12,
+  "notes": ""
+ },
+ {
+  "store_id": "app-candy-land-odyssey",
+  "title": "Candy Land Odyssey",
+  "link": "https://candy-land-odyssey.base44.app/",
+  "description": "A candy-colored adventure: travel the Kingdom of Sucrosia, battle rivals, shop for sweets and keep a journal.",
+  "image": "https://candy-land-odyssey.base44.app/icons/icon-512.png",
+  "category": "games",
+  "also": [],
+  "tags": [
+   "adventure",
+   "candy",
+   "rpg",
+   "story"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 13,
+  "notes": ""
+ },
+ {
+  "store_id": "app-my-water-studio",
+  "title": "My Water Studio",
+  "link": "https://my-water-studio.base44.app/",
+  "description": "An encyclopedia of water: its science, health, hydration, the water cycle, water around the world and a glossary.",
+  "image": "https://my-water-studio.base44.app/icons/icon-512.png",
+  "category": "health",
+  "also": [
+   "productivity"
+  ],
+  "tags": [
+   "water",
+   "hydration",
+   "science",
+   "encyclopedia"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 14,
+  "notes": ""
+ },
+ {
+  "store_id": "app-maze-navigator-3d",
+  "title": "Maze Navigator 3D",
+  "link": "https://maze-navigator-3d.base44.app/",
+  "description": "A 3D maze adventure with biomes, puzzles, a story and endless levels.",
+  "image": "https://maze-navigator-3d.base44.app/icons/icon-512.png",
+  "category": "games",
+  "also": [],
+  "tags": [
+   "maze",
+   "3d",
+   "puzzle",
+   "adventure"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 15,
+  "notes": ""
+ },
+ {
+  "store_id": "app-fantasy-shooter",
+  "title": "Fantasy Shooter",
+  "link": "https://fantasy-shooter.base44.app/",
+  "description": "A 3D fantasy action game with magic weapons, creatures, levels and upgrades.",
+  "image": "https://fantasy-shooter.base44.app/icons/icon-512.png",
+  "category": "games",
+  "also": [],
+  "tags": [
+   "action",
+   "fantasy",
+   "shooter",
+   "3d"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 16,
+  "notes": ""
+ },
+ {
+  "store_id": "app-ultima-qr-code-generator",
+  "title": "Ultima QR Code Generator",
+  "link": "https://ultima-qr-code-generator.base44.app/",
+  "description": "QR codes and barcodes of every kind, with styling, logos, scanning and batch export, all on your device.",
+  "image": "https://ultima-qr-code-generator.base44.app/icons/icon-512.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "qr code",
+   "barcode",
+   "scanner",
+   "generator"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 17,
+  "notes": ""
+ },
+ {
+  "store_id": "app-screen-enlarger-caster",
+  "title": "Screen Enlarger Caster",
+  "link": "https://screen-enlarger-caster.base44.app/",
+  "description": "Link phones, tablets, computers and TVs: cast either way, control each other, share files and draw together.",
+  "image": "https://screen-enlarger-caster.base44.app/icons/icon-512.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "cast",
+   "screen share",
+   "tv",
+   "remote"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 18,
+  "notes": ""
+ },
+ {
+  "store_id": "app-screen-enlarger-max",
+  "title": "Screen Enlarger Max",
+  "link": "https://screen-enlarger-max.base44.app/",
+  "description": "Make your screen bigger and easier to use: a magnifier, color and picture tools, whole-screen zoom and read-aloud.",
+  "image": "https://screen-enlarger-max.base44.app/icons/icon-512.png",
+  "category": "utilities",
+  "also": [
+   "health"
+  ],
+  "tags": [
+   "magnifier",
+   "accessibility",
+   "zoom",
+   "read aloud"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 19,
+  "notes": ""
+ },
+ {
+  "store_id": "app-ultimacalculator",
+  "title": "UltimaCalculator",
+  "link": "https://ultimacalculator.base44.app/",
+  "description": "Every calculator in one place: scientific, graphing, 3D, statistics, finance, engineering and 550+ tools.",
+  "image": "https://ultimacalculator.base44.app/icons/icon-512.png",
+  "category": "productivity",
+  "also": [
+   "utilities"
+  ],
+  "tags": [
+   "calculator",
+   "math",
+   "graphing",
+   "finance",
+   "science"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 20,
+  "notes": ""
+ },
+ {
+  "store_id": "app-alleasychat",
+  "title": "AllEasyChat",
+  "link": "https://all-easy-chat-295c72b9.base44.app/",
+  "description": "Free voice and video calls, chat and meetings in your browser, plus team spaces and a call button for your website.",
+  "image": "https://all-easy-chat-295c72b9.base44.app/icons/icon-512.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "chat",
+   "video call",
+   "meetings",
+   "messaging"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 21,
+  "notes": ""
+ },
+ {
+  "store_id": "app-my-faithful-metronome",
+  "title": "My Faithful Metronome",
+  "link": "https://my-faithful-metronome.base44.app/",
+  "description": "A precise metronome with time signatures, subdivisions, tap tempo and accents for every instrument.",
+  "image": "https://media.base44.com/images/public/6b0fefc959515fed1607a948/0dcbdb455ec793d30234a5e8ecbef2fd_app-logo-1024.png",
+  "category": "music",
+  "also": [],
+  "tags": [
+   "metronome",
+   "tempo",
+   "practice",
+   "music"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 22,
+  "notes": ""
+ },
+ {
+  "store_id": "app-ultimavpn",
+  "title": "UltimaVPN",
+  "link": "https://ultimavpn.base44.app/",
+  "description": "WireGuard, OpenVPN and stealth mode on fast servers, with ad, tracker and malware blocking.",
+  "image": "https://ultimavpn.base44.app/icons/icon-512.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "vpn",
+   "privacy",
+   "security",
+   "wireguard"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 23,
+  "notes": ""
+ },
+ {
+  "store_id": "app-for-me-newspaper",
+  "title": "For Me Newspaper",
+  "link": "https://for-me-newspaper.base44.app/",
+  "description": "World news, live weather and radar, a hazard map, recalls, travel advisories and alerts, with a daily morning briefing.",
+  "image": "https://media.base44.com/images/public/6b0d1c8f6125f7bdbc7d3dbd/9238b59f8ef3a3c6ed76792755b91798_app-logo-1024.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "news",
+   "weather",
+   "alerts",
+   "briefing"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 24,
+  "notes": ""
+ },
+ {
+  "store_id": "app-mapography",
+  "title": "Mapography",
+  "link": "https://mapography.base44.app/",
+  "description": "A world atlas with GPS navigation, trip planning, live weather and earthquakes, and 5,000 years of history.",
+  "image": "https://mapography.base44.app/icons/icon-512.png",
+  "category": "productivity",
+  "also": [
+   "utilities"
+  ],
+  "tags": [
+   "map",
+   "atlas",
+   "gps",
+   "travel",
+   "history"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 25,
+  "notes": "Was planned as Ultima Map."
+ },
+ {
+  "store_id": "app-med-regimen-tracker",
+  "title": "Med Regimen Tracker",
+  "link": "https://dosekeeper-0771c37d.base44.app/",
+  "description": "Track medications for you and your family: dose schedules, a weekly pillbox, reminders, history and printable summaries.",
+  "image": "https://dosekeeper-0771c37d.base44.app/icons/icon-512.png",
+  "category": "health",
+  "also": [],
+  "tags": [
+   "medication",
+   "pills",
+   "reminders",
+   "health"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 26,
+  "notes": ""
+ },
+ {
+  "store_id": "app-ultima-camera-to-image-editor",
+  "title": "Ultima Camera to Image Editor",
+  "link": "https://ultima-camera-to-image-editor.base44.app/",
+  "description": "A camera, photo editor and photo library in one page. Everything runs in your browser and photos stay on your device.",
+  "image": "https://ultima-camera-to-image-editor.base44.app/icons/icon-512.png",
+  "category": "creative",
+  "also": [],
+  "tags": [
+   "camera",
+   "photo editor",
+   "filters",
+   "photos"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 27,
+  "notes": ""
+ },
+ {
+  "store_id": "app-myparkingfinder",
+  "title": "MyParkingFinder",
+  "link": "https://my-parking-finder.base44.app/",
+  "description": "Free parking, street-sweeping times and curb rules on every San Francisco block, so you can park without a ticket.",
+  "image": "https://my-parking-finder.base44.app/icons/icon-512.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "parking",
+   "san francisco",
+   "street sweeping",
+   "map"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 28,
+  "notes": "Replaces the earlier Curbside SF."
+ },
+ {
+  "store_id": "app-ultimacanvas",
+  "title": "UltimaCanvas",
+  "link": "https://ultimacanvas.base44.app/",
+  "description": "A full vector design studio in your browser: logos, illustrations, icons and print, in every file format.",
+  "image": "https://media.base44.com/images/public/6b0feea27828fcdb02065bf4/d7d896441865aa8b6632286f6f7f8c02_app-logo-1024.png",
+  "category": "creative",
+  "also": [],
+  "tags": [
+   "vector",
+   "design",
+   "logo",
+   "illustration"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 29,
+  "notes": "Was Nib Vector."
+ },
+ {
+  "store_id": "app-my-perfect-shopping-list",
+  "title": "My Perfect Shopping List",
+  "link": "https://my-perfect-shopping-list.base44.app/",
+  "description": "Grocery lists, pantry, loyalty cards and recipes together, so shopping is quicker and nothing goes to waste.",
+  "image": "https://media.base44.com/images/public/6b0fee9bc9e293ebfa66f1f3/1c60c41df46161c8d0be8eda33869940_app-logo-1024.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "shopping list",
+   "groceries",
+   "pantry",
+   "recipes"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 30,
+  "notes": "Was Larder; its site description still says Larder."
+ },
+ {
+  "store_id": "app-eversunny-mental-health-ai",
+  "title": "EverSunny Mental Health AI",
+  "link": "https://harbor-mental-health-c2631f6f.base44.app/",
+  "description": "Calming exercises, mood check-ins and support for hard days, with crisis help always one tap away.",
+  "image": "https://media.base44.com/images/public/6b0ff2cd5042ab32c2631f6f/75294dd88fda87aeef7197762e1c00b4_app-logo-1024.png",
+  "category": "health",
+  "also": [],
+  "tags": [
+   "mental health",
+   "mood",
+   "calm",
+   "support"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 31,
+  "notes": "Was Harbor Mental Health."
+ },
+ {
+  "store_id": "app-ultima-recorder-and-studio",
+  "title": "Ultima Recorder and Studio",
+  "link": "https://ultima-recorder-and-editor.base44.app/",
+  "description": "Record and edit voice-overs, podcasts and narration, with a teleprompter, effects and studio-quality cleanup.",
+  "image": "https://media.base44.com/images/public/6b0feee2dae274a9f316623a/ecc5551f8b455d52fc4b63889aa4bed9_app-logo-1024.png",
+  "category": "music",
+  "also": [
+   "creative"
+  ],
+  "tags": [
+   "recorder",
+   "podcast",
+   "voice",
+   "audio editor"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 32,
+  "notes": "Was Lark Voice Studio. The site's Base44 name is 'Ultima Recorder and Editor'."
+ },
+ {
+  "store_id": "app-ultima-image-editor",
+  "title": "Ultima Image Editor",
+  "link": "https://ultima-image-editor.base44.app/",
+  "description": "A full photo editor and design studio in plain words: retouch, adjust, mask, add text and effects, and undo anything.",
+  "image": "https://media.base44.com/images/public/6b0fefc3be2fa84580ff6ede/5c4cd7aa7de7f95896ba26afe6a657f0_app-logo-1024.png",
+  "category": "creative",
+  "also": [],
+  "tags": [
+   "photo editor",
+   "retouch",
+   "design",
+   "images"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 33,
+  "notes": "Was Safelight Photo Editor."
+ },
+ {
+  "store_id": "app-yours-sleep-clinic",
+  "title": "Yours Sleep Clinic",
+  "link": "https://yours-sleep-clinic.base44.app/",
+  "description": "Understand and improve your sleep with a sleep diary, wind-down routines and practical, evidence-based programs.",
+  "image": "https://media.base44.com/images/public/6b0ff050b535662260f3f361/8559fae176c9bd24faf58e7826ee16a5_app-logo-1024.png",
+  "category": "health",
+  "also": [],
+  "tags": [
+   "sleep",
+   "insomnia",
+   "diary",
+   "routine"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": true,
+  "sort": 34,
+  "notes": "Was Sleep Clinic."
+ },
+ {
+  "store_id": "app-ultimajournal",
+  "title": "UltimaJournal",
+  "link": "https://ultima-journal-7b8a4977.base44.app/",
+  "description": "A complete private journal: daily entries, moods, photos, prompts, reflections, search and beautiful exports.",
+  "image": "",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "journal",
+   "diary",
+   "mood",
+   "writing"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 35,
+  "notes": "CHECK: the live site still shows the Site Kit template, not the journal."
+ },
+ {
+  "store_id": "app-study-helper",
+  "title": "Study Helper",
+  "link": "https://my-personal-study.base44.app/",
+  "description": "A personal study desk: notes, flashcards, quizzes, cheat sheets, glossaries, daily quests and study reports.",
+  "image": "https://my-personal-study.base44.app/icons/icon-512.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "study",
+   "flashcards",
+   "quizzes",
+   "notes",
+   "school"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 36,
+  "notes": ""
+ },
+ {
+  "store_id": "app-healthy-routine",
+  "title": "Healthy Routine",
+  "link": "https://my-healthiest-habits.base44.app/",
+  "description": "Plan healthy daily routines for sleep, food, movement and mind, with reminders, recipes and progress tracking.",
+  "image": "",
+  "category": "health",
+  "also": [],
+  "tags": [
+   "routine",
+   "habits",
+   "sleep",
+   "food",
+   "fitness"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 37,
+  "notes": "CHECK: lives at the 'My Healthiest Habits' app, which has no icon yet."
+ },
+ {
+  "store_id": "app-periodic-table-encyclopedia",
+  "title": "Periodic Table Encyclopedia",
+  "link": "https://periodic-table-encyclopedia.base44.app/",
+  "description": "All 118 elements: properties, isotopes, electron configurations, trends, calculators, quizzes and reference tables.",
+  "image": "https://periodic-table-encyclopedia.base44.app/icons/icon-512.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "chemistry",
+   "elements",
+   "science",
+   "periodic table"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 38,
+  "notes": ""
+ },
+ {
+  "store_id": "app-dayform",
+  "title": "Dayform",
+  "link": "https://dayform-app.base44.app/",
+  "description": "Plan your day, build routines and habits, and see your progress, one simple day at a time.",
+  "image": "https://dayform-app.base44.app/icons/icon-512.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "planner",
+   "habits",
+   "routine",
+   "day"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": false,
+  "sort": 39,
+  "notes": ""
+ },
+ {
+  "store_id": "app-sizewise",
+  "title": "Sizewise",
+  "link": "https://sizewise-225a4d80.base44.app/",
+  "description": "Convert clothing, shoe, ring and hat sizes between countries and brands in seconds.",
+  "image": "https://sizewise-225a4d80.base44.app/icons/icon-512.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "sizes",
+   "clothing",
+   "shoes",
+   "converter"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": false,
+  "sort": 40,
+  "notes": ""
+ },
+ {
+  "store_id": "app-omniwire",
+  "title": "Omniwire",
+  "link": "https://omniwire-da20170e.base44.app/",
+  "description": "World, U.S. and regional news from trusted sources, so you can follow every story in one place.",
+  "image": "https://omniwire-da20170e.base44.app/icons/icon-512.png",
+  "category": "productivity",
+  "also": [],
+  "tags": [
+   "news",
+   "world",
+   "headlines"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": false,
+  "sort": 41,
+  "notes": ""
+ },
+ {
+  "store_id": "app-volume-mixer",
+  "title": "Volume Mixer",
+  "link": "https://volume-mixer-59046828.base44.app/",
+  "description": "A beautiful mixing desk for your sounds: separate volume levels, mute, balance and quick presets.",
+  "image": "https://volume-mixer-59046828.base44.app/icons/icon-512.png",
+  "category": "music",
+  "also": [
+   "utilities"
+  ],
+  "tags": [
+   "volume",
+   "mixer",
+   "audio",
+   "sound"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": false,
+  "sort": 42,
+  "notes": ""
+ },
+ {
+  "store_id": "app-its-all-zoom",
+  "title": "It's All Zoom",
+  "link": "https://it-s-all-zoom.base44.app/",
+  "description": "A screen magnifier and reader that makes text, pictures and anything on screen easy to see.",
+  "image": "https://it-s-all-zoom.base44.app/icons/icon-512.png",
+  "category": "utilities",
+  "also": [
+   "health"
+  ],
+  "tags": [
+   "magnifier",
+   "zoom",
+   "accessibility",
+   "reader"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": false,
+  "sort": 43,
+  "notes": "Was All Zoom."
+ },
+ {
+  "store_id": "app-bigscreen-relay",
+  "title": "Bigscreen Relay",
+  "link": "https://bigscreen-relay-4642e5d5.base44.app/",
+  "description": "Link any phones, tablets, computers and TVs: cast either way, control each other and share files.",
+  "image": "https://bigscreen-relay-4642e5d5.base44.app/icons/icon-512.png",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "cast",
+   "tv",
+   "screen share"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": false,
+  "sort": 44,
+  "notes": "Very similar to Screen Enlarger Caster."
+ },
+ {
+  "store_id": "app-evergreen-ambient-tree",
+  "title": "Evergreen Ambient Tree",
+  "link": "https://evergreen-ambient-tree-72ea9397.base44.app/",
+  "description": "Turn any screen into a glowing, decorated tree with ambient rooms, music and screensaver modes.",
+  "image": "https://evergreen-ambient-tree-72ea9397.base44.app/icons/icon-512.png",
+  "category": "creative",
+  "also": [],
+  "tags": [
+   "tree",
+   "ambient",
+   "screensaver",
+   "holiday"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": false,
+  "sort": 45,
+  "notes": "Similar to My Holiday Christmas Tree."
+ },
+ {
+  "store_id": "app-ultima-camera-and-image-editor",
+  "title": "Ultima Camera and Image Editor",
+  "link": "https://ultima-camera-and-image-editor.base44.app/",
+  "description": "Turn your device into a beautiful camera with filters and a photo editor, so every shot looks its best.",
+  "image": "https://media.base44.com/images/public/6b0ff63878d1a56b6f22d09a/d8745c41c44637a2ddf719e68694b375_app-logo-1024.png",
+  "category": "creative",
+  "also": [],
+  "tags": [
+   "camera",
+   "filters",
+   "photo editor"
+  ],
+  "wave": "Wave 2 (Dec 2)",
+  "in_icon_studio": false,
+  "sort": 46,
+  "notes": "Was Lumina. Similar to Ultima Camera to Image Editor."
+ },
+ {
+  "store_id": "app-worlds-best-walkie-talkie",
+  "title": "World's Best Walkie-Talkie",
+  "link": "",
+  "description": "Push-to-talk voice channels for family, friends and teams, right in your browser.",
+  "image": "",
+  "category": "utilities",
+  "also": [],
+  "tags": [
+   "walkie talkie",
+   "push to talk",
+   "voice",
+   "radio"
+  ],
+  "wave": "Wave 4 (Dec 9\u201311)",
+  "in_icon_studio": true,
+  "sort": 47,
+  "notes": "NOT BUILT: in the Icon Studio list, but I found no website for it yet. Shows as Coming soon."
+ }
+]

@@ -64,6 +64,15 @@ if meta.get("set"):
     BR = r'(<(?:a|div|span)\b[^>]*\bclass="(?:[^"]*\s)?(?:brand|brand-mark|brand-logo|logo|logo-mark|nav-brand|site-logo)(?:\s[^"]*)?"[^>]*>\s*)<svg\b([^>]*)>.*?</svg>'
     idx, c1 = re.subn(BR, lambda mm: mm.group(1) + _logo(mm.group(2)), idx, flags=re.S)
     c2 = 0
+    # sites built on the window.APP template: header/footer logo and the phone-install icons made at runtime
+    def _appicon(mm):
+        return mm.group(1) + _logo(mm.group(2)).replace("`", "") + mm.group(3)
+    idx, c3 = re.subn(r'(window\.APP=\{.*?\bicon:`)<svg\b([^>]*)>.*?</svg>(`)', _appicon, idx, count=1, flags=re.S)
+    c2 += c3
+    if "function pwa(" in idx:
+        idx, n1 = re.subn(r"icons:\[\{src:png\(192\).*?image/svg\+xml'\}\]", "icons:[{src:'/icon-192.png%s',sizes:'192x192',type:'image/png',purpose:'any'},{src:'/icon-512.png%s',sizes:'512x512',type:'image/png',purpose:'any maskable'}]" % (v, v), idx, count=1, flags=re.S)
+        idx, n2 = re.subn(r"ap\.href=png\(180\)", "ap.href='/apple-touch-icon.png%s'" % v, idx, count=1)
+        if n1 or n2: log.append("pwa:%d%d" % (n1, n2))
     if c1 or c2: log.append("page-logo:%d" % (c1 + c2))
     # original sites draw their brand marks from UX_CFG.appIconSvg
     m2 = re.search(r"window\.UX_CFG=(\{)", idx)

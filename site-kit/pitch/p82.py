@@ -32,8 +32,6 @@ if show["why"]:
 if show["steps"]:
     top.append('<div class="epp-steps"><h3 class="epp-h3">How it works</h3><ol>%s</ol></div>' % "".join(
         '<li><span class="epp-num">%d</span><div><b>%s</b><p>%s</p></div></li>' % (i + 1, e(t), e(d)) for i, (t, d) in enumerate(c["steps"])))
-if not show["head"]:
-    top.append('<div class="epp-cta epp-cta-solo"><button type="button" class="epp-btn" data-epp="start">%s</button></div>' % e(c.get("cta", "Start free")))
 
 more = []
 k = c.get("calc")
@@ -56,7 +54,7 @@ if show["faq"]:
 CSS = """<style id="epp-css">
 .epp{--b:#2563EB;--bl:#BFDBFE;--ink:#0F172A;--bg:#EFF6FF;--mu:#475569;font-family:inherit;color:var(--ink);box-sizing:border-box;width:100%;max-width:1160px;margin:0 auto;padding:28px 20px}
 .epp *{box-sizing:border-box}.epp h2,.epp h3,.epp p{margin:0}
-#ep-pitch{position:relative}
+#ep-pitch{position:relative}#ep-pitch:empty,#ep-pitch-more:empty{display:none}
 .epp-hero{background:var(--bg);border:1px solid var(--bl);border-radius:16px;padding:28px 26px}
 .epp-eyebrow{color:var(--b);font-weight:700;font-size:14px;letter-spacing:.02em;margin-bottom:6px!important}
 .epp-h{font-size:clamp(24px,3.4vw,34px);line-height:1.18;font-weight:800;letter-spacing:-.01em;max-width:820px}
@@ -100,9 +98,11 @@ function own(x){return /(^| )epp-/.test(x.className||'')}
 function evict(){[P,M].forEach(function(S){if(!S)return;[].slice.call(S.children).forEach(function(x){if(!own(x)){var t=M||P;t.parentNode.insertBefore(x,t.nextSibling)}})})}
 function big(){var b=null,bh=0,x=P.nextElementSibling;while(x){if(x!==M&&!own(x)&&!/^(FOOTER|SCRIPT|STYLE)$/.test(x.tagName)){var h=x.getBoundingClientRect().height;if(h>bh){bh=h;b=x}}x=x.nextElementSibling}return bh>300?b:null}
 function place(){try{
+ if(P.getAttribute('data-after')==='hero'){var g=[].filter.call(document.querySelectorAll('h1'),function(x){return !P.contains(x)&&vis(x)})[0];if(g){var a2=g;var hp=(hdr()||{}).parentElement||document.body;while(a2.parentElement&&a2.parentElement!==hp&&a2.parentElement!==document.body&&a2.parentElement.tagName!=='MAIN')a2=a2.parentElement;if(a2.nextElementSibling!==P)a2.parentNode.insertBefore(P,a2.nextSibling)}}else{
  var h=hdr();if(h){var a=h;while(a.parentElement&&a.parentElement!==document.body&&a.parentElement.children.length===1)a=a.parentElement;
   if(getComputedStyle(a.parentElement||document.body).display.indexOf('flex')>=0&&getComputedStyle(a.parentElement).flexDirection==='row'){}else if(a.nextElementSibling!==P)a.parentNode.insertBefore(P,a.nextSibling)}
  else if(P.parentNode===document.body&&document.body.firstElementChild!==P){var m=document.querySelector('main');if(m)m.parentNode.insertBefore(P,m)}
+ }
  evict();var tb=big();if(M&&tb){if(tb.nextElementSibling!==M)tb.parentNode.insertBefore(M,tb.nextSibling)}else{var f=ftr();if(M&&f&&f.previousElementSibling!==M&&!f.contains(M))f.parentNode.insertBefore(M,f)}
  var h1=[].filter.call(document.querySelectorAll('h1'),function(x){return !P.contains(x)&&vis(x)&&x.textContent.trim().length>30})[0];
  var hh=P.querySelector('.epp-h');if(hh&&h1){var d=h1.getBoundingClientRect().top-P.getBoundingClientRect().bottom;if(d>-50&&d<700){hh.style.display='none';var sb=P.querySelector('.epp-sub');if(sb)sb.style.display='none'}}
@@ -114,8 +114,8 @@ P.addEventListener('click',function(ev){var b=ev.target.closest('[data-epp]');if
  if(k==='hide'){var mn=P.classList.toggle('epp-min');b.textContent=mn?'Show more':'Hide';try{localStorage.setItem(KEY,mn?'1':'0')}catch(e){}}
 });
 if(M)M.addEventListener('click',function(ev){var b=ev.target.closest('[data-epp="start"]');if(b){var t=tool();if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
-var hb=document.createElement('button');hb.type='button';hb.className='epp-hide';hb.setAttribute('data-epp','hide');hb.textContent='Hide';P.appendChild(hb);
-try{if(localStorage.getItem(KEY)==='1'){P.classList.add('epp-min');hb.textContent='Show more'}}catch(e){}
+if(P.children.length){var hb=document.createElement('button');hb.type='button';hb.className='epp-hide';hb.setAttribute('data-epp','hide');hb.textContent='Hide';P.appendChild(hb);
+try{if(localStorage.getItem(KEY)==='1'){P.classList.add('epp-min');hb.textContent='Show more'}}catch(e){}}
 var C=M&&M.querySelector('.epp-calc');if(C){var s=+C.getAttribute('data-s'),r=+C.getAttribute('data-r');
  var calc=function(){var g=function(k){return Math.max(0,+C.querySelector('[data-k="'+k+'"]').value||0)};var hrs=g('h')*52*s;var usd=hrs*g('w')+g('l')*12*r;
   C.querySelector('[data-o="hrs"]').textContent=Math.round(hrs).toLocaleString('en-US');C.querySelector('[data-o="usd"]').textContent='$'+Math.round(usd).toLocaleString('en-US')};
@@ -124,9 +124,9 @@ place();var n=0,iv=setInterval(function(){place();if(++n>25)clearInterval(iv)},4
 window.addEventListener('load',place);
 })();</script>"""
 
-block = ('<!--EP-PITCH82-->\n<section id="ep-pitch" class="epp" aria-label="About %s">%s</section>\n'
+block = ('<!--EP-PITCH82-->\n<section id="ep-pitch" class="epp"%s aria-label="Why use %s">%s</section>\n'
          '<section id="ep-pitch-more" class="epp" aria-label="%s savings and questions">%s</section>\n%s\n<!--/EP-PITCH82-->'
-         % (e(name), "".join(top), e(name), "".join(more), JS)) if (top or more) else ""
+         % (' data-after="hero"' if show.get("after") == "hero" else "", e(name), "".join(top), e(name), "".join(more), JS)) if (top or more) else ""
 s = re.sub(r"<!--EP-PITCH82-->.*?<!--/EP-PITCH82-->\n?", "", s, flags=re.S)
 s = re.sub(r'<style id="epp-css">.*?</style>', "", s, flags=re.S)
 s = re.sub(r'<script type="application/ld\+json" id="epp-faq">.*?</script>', "", s, flags=re.S)

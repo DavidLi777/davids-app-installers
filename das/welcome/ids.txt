@@ -43,3 +43,6 @@ zoom 6b0ff088f17a52865f02b5f7
 bigscreen 6b0ff37baad0fe124642e5d5
 evergreen 6b0ff37f54024f0072ea9397
 cam 6b0ff63878d1a56b6f22d09a
+sizewise 6b0fee96f6e64511225a4d80
+volume 6b0ff0923a5c179159046828
+chillax 6b0a81c5c5f6ab8e4fe9fbfc

@@ -9,4 +9,4 @@ for f in /tmp/res/*.json; do python3 -c "
 import json,sys
 try: d=json.load(open('$f'))
 except Exception as e: print('$f','BAD',open('$f').read()[:200]); sys.exit()
-print('##',d['url'].split('//')[1][:30],'hidden',d['hidden'],'errs',d['errs'][:2]); [print('   ',x) for x in d['left']]"; done
+print('##',d['url'].split('//')[1][:30],'hidden',d['hidden'],'errs',d['errs'][:2]); [print('   ',x) for x in d['left']];[print('   H',x) for x in d.get('hl',[])]"; done

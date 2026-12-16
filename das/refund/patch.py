@@ -24,7 +24,7 @@ for g in glob.glob('src/**/*.js*',recursive=True)+glob.glob('public/**/*.html',r
     for a,b in PAT: s=re.sub(a,b,s)
     if s!=o: open(g,'w',encoding='utf-8').write(s); changed.append(g)
 CH=r"(?:[^.<>!?`'\"]|(?<=[A-Za-z])'(?=[A-Za-z]))"
-SENT=re.compile(CH+r"{0,240}?(?:can be refunded|refunded within|full refund|money-back|request a refund|get a refund|eligible for a refund|refunded if|refunded on request)"+CH+r"{0,240}\.",re.I)
+SENT=re.compile(CH+r"{0,240}?(?:can be refunded|refunded within|full refund|money-back|request a refund|get a refund|eligible for a refund|refunded if|refunded on request|ask for a refund|refund it in full|refund you|we will refund|we.ll refund)"+CH+r"{0,240}\.",re.I)
 REP='All sales are final, except where the law requires otherwise.'
 for g in glob.glob('src/**/*.js*',recursive=True)+glob.glob('public/**/*.html',recursive=True)+glob.glob('public/**/*.js',recursive=True):
     if 'node_modules' in g or 'noai' in g or g.endswith('legal.jsx'): continue
@@ -40,5 +40,5 @@ for g in glob.glob('src/**/*.js*',recursive=True)+glob.glob('public/**/*.html',r
     s=open(g,encoding='utf-8',errors='ignore').read()
     for m in re.finditer(r'(?i)refund',s):
         ctx=s[max(0,m.start()-80):m.end()+60].replace('\n',' ')
-        if re.search(r'(?i)full refund|refund within|get a refund|request a refund|money.back|refunded if|can be refunded|eligible for a refund',ctx): left.append(g+': '+ctx)
+        if re.search(r'(?i)full refund|refund within|get a refund|request a refund|money.back|refunded if|can be refunded|eligible for a refund|ask for a refund|refund it in full|we will refund',ctx): left.append(g+': '+ctx)
 for l in left[:8]: print('LEFT',l[:220])

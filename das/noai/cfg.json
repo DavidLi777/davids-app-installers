@@ -1,1 +1,10 @@
-{}
+{
+ "map": {"hide": "[data-t=\"ask\"],#p-ask,[data-act=\"ask\"],[data-go3=\"ask\"],#hsAsk"},
+ "tire": {"hide": "#expert,#inspector,a[href=\"#expert\"],a[href=\"#inspector\"]"},
+ "canvas": {"rename": [["\\bAI ideas\\b","Ideas"],["Make a logo with AI","Make a logo"],["Describe it in (your )?words and get editable designs","Pick a style and get editable designs"],["Describe what you want and AI draws it","Logos from proven layouts"]]},
+ "cam": {"rename": [[" ?\\(AI ([^)]*)\\)"," ($1)"],["\\(AI\\)",""],["\\bAI (face|background|depth|segmentation|subject|preview)","$1"],["AI subject & background","Subject & background"],["\\bAI runs privately","Processing runs privately"],["\\bAI blurs","Blurs"],["^\\s*AI tools\\s*$","Smart tools"],["^AI$","Smart"],["\\bAI unavailable","Unavailable"],["Loading AI ","Loading "],["\\blive AI preview","live preview"]], "keep": "#aiStatus"},
+ "cam2": {"rename": [[" ?\\(AI ([^)]*)\\)"," ($1)"],["\\(AI\\)",""],["\\bAI (face|background|depth|segmentation|subject|preview)","$1"],["AI subject & background","Subject & background"],["\\bAI runs privately","Processing runs privately"],["\\bAI blurs","Blurs"],["^\\s*AI tools\\s*$","Smart tools"],["^AI$","Smart"],["\\bAI unavailable","Unavailable"],["Loading AI ","Loading "]]},
+ "journal": {"keep": ".ed-body,.entry-body,[contenteditable],.prose,.ebody"},
+ "study": {"keep": ".card-face,.cardtext,.fc-front,.fc-back"},
+ "typest": {"keep": ".typing-text,#text,.words"}
+}

@@ -10,12 +10,15 @@
   var CTRL = "button,a,[role=tab],[role=menuitem],[role=option],summary,label.chip,.chip,[data-tab],[data-v],[data-go]";
   var BOX = "section,article,details,dialog,.card,.blk,.icard,.panel,.box,.tile,.ux-card,[class~=card],[class*=-card],[class*=panel],fieldset,form";
   function keep(el) { return CFG.keep && el.closest && el.closest(CFG.keep); }
-  function hide(el) { if (!el || el.hasAttribute("data-noai")) return; el.setAttribute("data-noai", ""); el.style.setProperty("display", "none", "important"); }
+  function hide(el, kind) { if (!el || el.hasAttribute("data-noai")) return; el.setAttribute("data-noai", kind || "t"); el.style.setProperty("display", "none", "important"); }
+  function unhideStale() {
+    document.querySelectorAll('[data-noai="t"]').forEach(function (el) { var t = txt(el); if (!RX.test(t) && !(NA.test(t) && RX.test(t))) { el.removeAttribute("data-noai"); el.style.removeProperty("display"); } });
+  }
   function big(el) { var b = document.body; return el === b || el === document.documentElement || el.tagName === "MAIN" || el.offsetHeight > innerHeight * 3 && el.querySelectorAll("h1,h2,h3").length > 6; }
   function box(el) { var c = el.closest(BOX); while (c && big(c)) c = null; return c; }
   function txt(el) { return (el.innerText || el.textContent || "") + " " + (el.getAttribute && ((el.getAttribute("title") || "") + " " + (el.getAttribute("aria-label") || "") + " " + (el.getAttribute("placeholder") || "")) || ""); }
   var REN = (CFG.rename || []).map(function (p) { return [new RegExp(p[0], p[2] || "g"), p[1]]; });
-  REN.push([/\s*\((no|without) AI\)/g, ""], [/,?\s*(no|without) AI( needed| required)?/g, ""]);
+  REN.push([/\s*\((no|without) AI\)/g, ""], [/,?\s*(no|without) AI( needed| required)?/g, ""], [/ (&|and) use AI\b/g, ""], [/\bSummarize with Claude\b/g, "Summarize"]);
   function renameStr(t) { for (var i = 0; i < REN.length; i++) t = t.replace(REN[i][0], REN[i][1]); return t; }
   function renameAll(root) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
@@ -40,10 +43,16 @@
   function cleanText(node) { if (RX.test(node.nodeValue)) node.nodeValue = cleanStr(node.nodeValue); }
   function pass() {
     var root = document.body; if (!root) return;
-    if (CFG.hide) document.querySelectorAll(CFG.hide).forEach(hide);
+    unhideStale();
+    if (CFG.hide) document.querySelectorAll(CFG.hide).forEach(function (e) { hide(e, "c"); });
     renameAll(root);
     // controls that open or run AI
-    root.querySelectorAll(CTRL).forEach(function (el) { if (el.hasAttribute("data-noai") || keep(el)) return; if (RX.test(txt(el))) hide(el); });
+    root.querySelectorAll(CTRL).forEach(function (el) {
+      if (el.hasAttribute("data-noai") || keep(el) || el.closest("[data-noai]")) return; var t = txt(el); if (!RX.test(t)) return;
+      var vis = (el.innerText || el.textContent || "").trim();
+      if (RX.test(vis) && vis.length < 80) { var rest = cleanStr(vis).trim(); if (rest.length > 2 && !/^(with|by|using|from|and|&|or)\b/i.test(rest)) { var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (tw.nextNode()) cleanText(tw.currentNode); ["title", "aria-label"].forEach(function (a) { var v = el.getAttribute(a); if (v && RX.test(v)) el.setAttribute(a, cleanStr(v).trim() || rest); }); return; } }
+      hide(el);
+    });
     root.querySelectorAll("option").forEach(function (o) { if (RX.test(o.textContent) && !keep(o)) o.remove(); });
     root.querySelectorAll("input,textarea").forEach(function (el) { if (!keep(el) && RX.test(el.getAttribute("placeholder") || "")) { var b = el.closest(".row,.field,label,form,div"); hide(b && b !== root ? b : el); } });
     // panels whose heading is about AI, or that only say the AI is unavailable
@@ -52,11 +61,12 @@
       var t = h.textContent || ""; if (!RX.test(t) || t.length > 140) return;
       var rest = cleanStr(t).trim();
       if (rest.length > 3) { var tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT); while (tw.nextNode()) cleanText(tw.currentNode); return; }
-      var b = box(h); if (b && !keep(b)) hide(b); else { hide(h); var n = h.nextElementSibling; for (var k = 0; n && k < 2 && /^(P|SMALL|DIV)$/.test(n.tagName) && !/H\d/.test(n.tagName); k++, n = n.nextElementSibling) if (n.children.length < 3) hide(n); }
+      var b = box(h), fh = b && b.querySelector("h1,h2,h3,h4,h5,.ttl,legend,[class*=title]");
+      if (b && !keep(b) && (fh === h || fh && fh.contains(h)) && (b.textContent || "").length < 4000) hide(b); else { hide(h); var n = h.nextElementSibling; for (var k = 0; n && k < 2 && /^(P|SMALL|DIV)$/.test(n.tagName) && !/H\d/.test(n.tagName); k++, n = n.nextElementSibling) if (n.children.length < 3) hide(n); }
     });
     root.querySelectorAll("p,div,span,small,li").forEach(function (el) {
       if (el.hasAttribute("data-noai") || keep(el) || el.closest("[data-noai]") || el.children.length > 4) return;
-      if (NA.test(el.textContent || "") && (el.textContent || "").length < 400) { var b = box(el); if (b && !keep(b) && b.textContent.length < 1500) hide(b); else hide(el); }
+      var et = el.textContent || ""; if (NA.test(et) && RX.test(et) && et.length < 400) { var b = box(el); if (b && !keep(b) && b.textContent.length < 1500) hide(b); else hide(el); }
     });
     if (CFG.skipText) return;
     // mentions in sentences and list rows

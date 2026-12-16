@@ -75,6 +75,6 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
   addEventListener("load", function () { run(); setTimeout(run, 800); setTimeout(run, 2500); });
   addEventListener("hashchange", function () { setTimeout(run, 60); });
-  new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 120); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  (function obs() { var d = document.documentElement; if (!d) return setTimeout(obs, 10); new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 120); }).observe(d, { childList: true, subtree: true, characterData: true }); })();
   window.NOAI_RUN = run;
 })();

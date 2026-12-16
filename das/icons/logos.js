@@ -1,6 +1,7 @@
 // node logos.js -> prints one JSON line per site: {id, cands:[{kind, w,h, cls, svg?, png(base64)}]}
 const { chromium } = require('playwright');
 const SITES = {
+  evergreen2:'https://evergreen-ambient-tree-72ea9397.base44.app/',
   ultimacalc:'https://ultimacalculator.base44.app/', medregimen:'https://dosekeeper-0771c37d.base44.app/',
   parking:'https://my-parking-finder.base44.app/', periodic:'https://periodic-table-encyclopedia.base44.app/',
   studyhelper:'https://my-personal-study.base44.app/', alleasychat:'https://all-easy-chat-295c72b9.base44.app/',
@@ -17,8 +18,9 @@ const SITES = {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 6 });
     const p = await ctx.newPage(); const out = { id, cands: [] };
     try {
-      await p.goto(SITES[id], { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(5000);
-      await p.evaluate(() => document.querySelectorAll('[role=dialog],.ux-ov,[aria-modal=true]').forEach(e => e.remove()));
+      await p.goto(SITES[id], { waitUntil: 'commit', timeout: 60000 }); await p.waitForTimeout(5000);
+      await p.evaluate(() => { document.querySelectorAll('[role=dialog],.ux-ov,[aria-modal=true]').forEach(e => e.remove()); [...document.querySelectorAll('body *')].forEach(e => { const cs = getComputedStyle(e); if ((cs.position === 'fixed' || cs.position === 'absolute') && e.offsetWidth >= innerWidth * .9 && e.offsetHeight >= innerHeight * .8) e.remove(); }); document.body.style.filter = 'none'; document.documentElement.style.filter='none'; });
+      await p.waitForTimeout(400);
       const found = await p.evaluate(() => {
         const res = []; const els = [...document.querySelectorAll('svg,img,[class*=logo],[class*=brand] > span,[class*=mark]')];
         els.forEach((e, i) => {
@@ -32,6 +34,7 @@ const SITES = {
         return res.sort((a, b) => (a.x + a.y) - (b.x + b.y)).slice(0, 4);
       });
       for (const c of found) { const el = await p.$(`[data-cand="${c.i}"]`); if (el) { c.png = (await el.screenshot({ omitBackground: true, timeout: 8000 }).catch(() => null))?.toString('base64') || null; } out.cands.push(c); }
+      out.head = (await p.screenshot({ clip: { x: 0, y: 0, width: 640, height: 90 }, type: 'jpeg', quality: 60, scale: 'css' })).toString('base64');
     } catch (e) { out.err = String(e).slice(0, 200); }
     console.log(JSON.stringify(out)); await ctx.close();
   }

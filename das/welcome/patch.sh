@@ -24,6 +24,31 @@ if os.path.exists(f):
     if s!=o: open(f,'w',encoding='utf-8').write(s)
     print('shell', 'patched' if s!=o else 'same', 'dont-left' if "Don't show this again" in s else 'no-dont')
 else: print('shell none')
+
+# ---- React site2 layout (pricing/account pages) ----
+L='src/site2/Layout.jsx'
+if os.path.exists(L):
+    t=open(L,encoding='utf-8').read(); o=t
+    if K!='emerg':
+        t=re.sub(r'\s*<label className="check"[^>]*><input type="checkbox" checked=\{dontShow\}[^>]*/>Don\'t show this again</label>','',t)
+        t=t.replace('const close = () => { if (dontShow) update({ welcome: false }); onClose(); };','const close = () => { onClose(); };')
+        t=re.sub(r'\s*<label className="check"><input type="checkbox" checked=\{settings\.welcome !== false\}[^>]*/>Show the welcome window when I visit</label>','',t)
+        t=t.replace('if (!loaded || settings.welcome === false) return;','if (!loaded) return;')
+        t=t.replace('try { if (sessionStorage.getItem("uv.welcomed")) return; sessionStorage.setItem("uv.welcomed", "1"); } catch { /* ignore */ }','')
+        t=t.replace('}, [loaded, settings.welcome]);','}, [loaded]);')
+    if t!=o: open(L,'w',encoding='utf-8').write(t)
+    print('site2', 'patched' if t!=o else 'same', 'dont-left' if "Don't show this again" in t else 'no-dont')
+# ---- plain HTML pages with their own checkbox ----
+if K!='emerg':
+    for g in glob.glob('public/**/*.html',recursive=True)+glob.glob('public/**/*.js',recursive=True):
+        if g.endswith('kit/shell.js') or g.endswith('noai.js'): continue
+        t=open(g,encoding='utf-8',errors='ignore').read(); o=t
+        ids=re.findall(r'<label[^>]*>\s*<input type="checkbox" id="([\w-]+)"[^>]*>\s*(?:Don.?t|Do not|Never) show (?:this|it|me this)? ?again\.?\s*</label>',t,flags=re.I)
+        t=re.sub(r'<label[^>]*>\s*<input type="checkbox" id="[\w-]+"[^>]*>\s*(?:Don.?t|Do not|Never) show (?:this|it|me this)? ?again\.?\s*</label>','',t,flags=re.I)
+        for i in ids:
+            t=re.sub(r"\$\(['\"]#?%s['\"]\)\.checked"%re.escape(i),'false',t)
+            t=re.sub(r"document\.getElementById\(['\"]%s['\"]\)\.checked"%re.escape(i),'false',t)
+        if t!=o: open(g,'w',encoding='utf-8').write(t); print('html patched',g,ids)
 hits=[]
 for g in glob.glob('public/**/*',recursive=True)+glob.glob('src/**/*.js*',recursive=True):
     if os.path.isdir(g) or g.endswith('kit/shell.js') or not re.search(r'\.(js|jsx|html|ts|tsx)$',g): continue

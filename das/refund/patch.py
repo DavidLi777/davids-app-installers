@@ -30,7 +30,7 @@ for g in glob.glob('src/**/*.js*',recursive=True)+glob.glob('public/**/*.html',r
     if 'node_modules' in g or 'noai' in g or g.endswith('legal.jsx'): continue
     try: s=open(g,encoding='utf-8').read()
     except Exception: continue
-    o=s; s=SENT.sub(REP,s)
+    o=s; s=SENT.sub(lambda m:(' ' if m.group(0)[:1].isspace() else '')+REP,s)
     while REP+' '+REP in s: s=s.replace(REP+' '+REP,REP)
     if s!=o: open(g,'w',encoding='utf-8').write(s); changed.append(g)
 print('changed',changed)

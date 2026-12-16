@@ -7,6 +7,7 @@ if os.path.exists(f):
     s=open(f,encoding='utf-8').read(); o=s
     if K!='emerg':
         s=re.sub(r',\s*h\("div", \{ class: "kit-row", style: "justify-content:flex-start" \}, \[\s*h\("label", \{[^\]]*\[dont, "Don\'t show this again"\]\)\s*\]\)','',s)
+        s=re.sub(r'h\("label", \{ class: "kit-muted", style: "[^"]*" \}, \[dont, "Don\'t show this again"\]\)','null',s)
         s=s.replace('var off = false; try { off = localStorage.getItem(WKEY) === "off" || sessionStorage.getItem(WKEY); sessionStorage.setItem(WKEY, "1"); } catch (x) { /* ignore */ }','var off = false; try { localStorage.removeItem(WKEY); } catch (x) { /* ignore */ }')
     else:
         s=s.replace('off = localStorage.getItem(WKEY) === "off" || sessionStorage.getItem(WKEY); sessionStorage.setItem(WKEY, "1");','off = localStorage.getItem(WKEY) === "off";')

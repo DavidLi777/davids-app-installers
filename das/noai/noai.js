@@ -67,7 +67,7 @@
     });
     root.querySelectorAll("p,div,span,small,li").forEach(function (el) {
       if (el.hasAttribute("data-noai") || keep(el) || el.closest("[data-noai]") || el.children.length > 4) return;
-      var et = el.textContent || ""; if (NA.test(et) && RX.test(et) && et.length < 400) { var b = box(el); if (b && !keep(b) && b.textContent.length < 1500) hide(b); else hide(el); }
+      var et = el.textContent || ""; if (NA.test(et) && RX.test(et) && et.length < 400 && ![].some.call(el.children, function (c) { return NA.test(c.textContent || ""); })) { var b = box(el); if (b && !keep(b) && b.textContent.length < 1500) hide(b); else hide(el); }
     });
     if (CFG.skipText) return;
     // mentions in sentences and list rows

@@ -50,6 +50,7 @@
     root.querySelectorAll(CTRL).forEach(function (el) {
       if (el.hasAttribute("data-noai") || keep(el) || el.closest("[data-noai]")) return; var t = txt(el); if (!RX.test(t)) return;
       var vis = (el.innerText || el.textContent || "").trim();
+      if (vis.length > 1 && !RX.test(vis)) { ["title", "aria-label"].forEach(function (a) { var v = el.getAttribute(a); if (v && RX.test(v)) { var r = cleanStr(v).trim(); if (r) el.setAttribute(a, r); else el.removeAttribute(a); } }); return; }
       if (RX.test(vis) && vis.length < 80) { var rest = cleanStr(vis).trim(); if (rest.length > 2 && !/^(with|by|using|from|and|&|or)\b/i.test(rest)) { var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (tw.nextNode()) cleanText(tw.currentNode); ["title", "aria-label"].forEach(function (a) { var v = el.getAttribute(a); if (v && RX.test(v)) el.setAttribute(a, cleanStr(v).trim() || rest); }); return; } }
       hide(el);
     });

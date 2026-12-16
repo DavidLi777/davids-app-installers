@@ -30,9 +30,9 @@ L='src/site2/Layout.jsx'
 if os.path.exists(L):
     t=open(L,encoding='utf-8').read(); o=t
     if K!='emerg':
-        t=re.sub(r'\s*<label className="check"[^>]*><input type="checkbox" checked=\{dontShow\}[^>]*/>Don\'t show this again</label>','',t)
+        t=re.sub(r'\n[ \t]*<label className="check"[^\n]*?checked=\{dontShow\}[^\n]*?Don\'t show this again</label>','',t)
         t=t.replace('const close = () => { if (dontShow) update({ welcome: false }); onClose(); };','const close = () => { onClose(); };')
-        t=re.sub(r'\s*<label className="check"><input type="checkbox" checked=\{settings\.welcome !== false\}[^>]*/>Show the welcome window when I visit</label>','',t)
+        t=re.sub(r'\n[ \t]*<label className="check"><input type="checkbox" checked=\{settings\.welcome !== false\}[^\n]*?Show the welcome window when I visit</label>','',t)
         t=t.replace('if (!loaded || settings.welcome === false) return;','if (!loaded) return;')
         t=t.replace('try { if (sessionStorage.getItem("uv.welcomed")) return; sessionStorage.setItem("uv.welcomed", "1"); } catch { /* ignore */ }','')
         t=t.replace('}, [loaded, settings.welcome]);','}, [loaded]);')

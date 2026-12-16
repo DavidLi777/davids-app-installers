@@ -24,7 +24,7 @@ for g in glob.glob('src/**/*.js*',recursive=True)+glob.glob('public/**/*.html',r
     for a,b in PAT: s=re.sub(a,b,s)
     if s!=o: open(g,'w',encoding='utf-8').write(s); changed.append(g)
 CH=r"(?:[^.<>!?`'\"]|(?<=[A-Za-z])'(?=[A-Za-z]))"
-SENT=re.compile(CH+r"*?(?:can be refunded|refunded within|full refund|money-back|request a refund|get a refund|eligible for a refund|refunded if|refunded on request)"+CH+r"*\.",re.I)
+SENT=re.compile(CH+r"{0,240}?(?:can be refunded|refunded within|full refund|money-back|request a refund|get a refund|eligible for a refund|refunded if|refunded on request)"+CH+r"*\.",re.I)
 REP='All sales are final, except where the law requires otherwise.'
 for g in glob.glob('src/**/*.js*',recursive=True)+glob.glob('public/**/*.html',recursive=True)+glob.glob('public/**/*.js',recursive=True):
     if 'node_modules' in g or 'noai' in g or g.endswith('legal.jsx'): continue

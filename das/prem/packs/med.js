@@ -2,7 +2,7 @@
 (function () {
   if (!window.PREM) return;
   var A = PREM.api, h = A.h;
-  function St() { var E = { profiles: [], meds: [], vitals: [], symptoms: [], questions: [], active: null }; try { if (!S || typeof S !== "object") return E; ["profiles", "meds", "vitals", "symptoms"].forEach(function (k) { if (!Array.isArray(S[k])) S[k] = []; }); return S; } catch (x) { return E; } }
+  function St() { var E = { profiles: [], meds: [], vitals: [], symptoms: [], questions: [], log: [], active: null }; try { if (!S || typeof S !== "object") return E; ["profiles", "meds", "vitals", "symptoms", "log"].forEach(function (k) { if (!Array.isArray(S[k])) S[k] = []; }); return S; } catch (x) { return E; } }
   function me() { var s = St(); return s ? (s.profiles.filter(function (p) { return p.id === s.active; })[0] || s.profiles[0]) : null; }
   function meds(pid) { var s = St(); return s ? s.meds.filter(function (m) { return m.pid === pid && !m.archived; }) : []; }
   function label(m) { try { return mlabel(m); } catch (x) { return m.name + (m.strength ? " " + m.strength + " " + (m.sunit || "") : ""); } }
@@ -17,6 +17,7 @@
     var t = L.filter(function (e) { return e.status === "taken"; }).length; return L.length ? Math.round(t / L.length * 100) : null;
   }
 
+  function noData(el) { var s = St(); if (s.profiles.length && s.meds.length) return false; el.append(h("div", { class: "pm-plan" }, [h("div", {}, [h("b", { text: "Add your medicines first" }), h("div", { class: "pm-muted", text: "This tool uses the people and medicines you set up in the app. Close this panel, add a person and at least one medicine, then come back." })])])); return true; }
   PREM.pack({
     tiers: ["Plus", "Pro"], accent: "#2f6fed", fabStyle: "bottom:max(84px,env(safe-area-inset-bottom))",
     locks: [
@@ -28,7 +29,7 @@
     routes: [{ test: /#(refills|health|reports)$/, tier: 1, name: "This page", back: function () { location.hash = "today"; } }, { test: /#(labs|appointments|care-team|tools)$/, tier: 2, name: "This page", back: function () { location.hash = "today"; } }],
     unlocks: [[1, "Refills & supply, health log, reports & export and family profiles"], [2, "Lab results, appointments, care team and dose tools"]],
     tools: [
-      { id: "adh", tier: 1, icon: "📈", title: "Adherence report", desc: "How often each medicine was taken on time, week by week.", open: function (el) {
+      { id: "adh", tier: 1, icon: "📈", title: "Adherence report", desc: "How often each medicine was taken on time, week by week.", open: function (el) { if (noData(el)) return;
         var out = h("div"), days = h("select", {}, [[30, "Last 30 days"], [90, "Last 90 days"], [180, "Last 6 months"]].map(function (d) { return h("option", { value: d[0], text: d[1] }); }));
         function draw() { var pid = pp.value, s = St(); out.innerHTML = ""; if (!s) return;
           var n = +days.value, total = adher(pid, n); out.append(h("div", { class: "pm-row" }, [h("div", { class: "pm-stat" }, [h("b", { text: total == null ? "—" : total + "%" }), h("span", { class: "pm-muted", text: "Overall adherence" })])]));
@@ -39,7 +40,7 @@
           out.append(tb); }
         var pp = personPick(draw); days.onchange = draw; el.append(h("div", { class: "pm-row" }, [pp, days]), out); draw();
       } },
-      { id: "ics", tier: 1, icon: "📅", title: "Reminders in your calendar", desc: "Add every dose to Apple, Google or Outlook Calendar so alerts ring even with the app closed.", open: function (el) {
+      { id: "ics", tier: 1, icon: "📅", title: "Reminders in your calendar", desc: "Add every dose to Apple, Google or Outlook Calendar so alerts ring even with the app closed.", open: function (el) { if (noData(el)) return;
         var pp = personPick(), n = h("select", {}, [[7, "Next 7 days"], [30, "Next 30 days"], [90, "Next 90 days"]].map(function (d) { return h("option", { value: d[0], text: d[1], selected: d[0] === 30 }); })), lead = h("select", {}, [[0, "At dose time"], [5, "5 min before"], [15, "15 min before"]].map(function (d) { return h("option", { value: d[0], text: d[1] }); }));
         el.append(h("div", { class: "pm-row" }, [pp, n, lead]), h("button", { class: "pm-btn pri", text: "Download calendar file", onclick: function () {
           var ev = [], d0 = new Date(); for (var i = 0; i < +n.value; i++) { var d = new Date(d0); d.setDate(d0.getDate() + i); var k = iso(d);
@@ -48,7 +49,7 @@
           A.ics(ev, "medication-schedule"); A.toast(ev.length + " doses added to the file."); } }),
           h("p", { class: "pm-muted", text: "Open the downloaded file to import it. Re-download it whenever you change a schedule." }));
       } },
-      { id: "chart", tier: 1, icon: "🗓️", title: "Printable weekly pill chart", desc: "A fridge chart with a box to tick for every dose.", open: function (el) {
+      { id: "chart", tier: 1, icon: "🗓️", title: "Printable weekly pill chart", desc: "A fridge chart with a box to tick for every dose.", open: function (el) { if (noData(el)) return;
         var pp = personPick(), wk = h("input", { type: "date", value: A.today() });
         el.append(h("div", { class: "pm-row" }, [pp, h("label", {}, ["Week starting", wk])]), h("button", { class: "pm-btn pri", text: "Print chart", onclick: function () {
           var d0 = new Date(wk.value + "T12:00"), days = []; for (var i = 0; i < 7; i++) { var d = new Date(d0); d.setDate(d0.getDate() + i); days.push(d); }
@@ -57,7 +58,7 @@
           A.print("Pill chart", "<h1>Weekly pill chart · " + A.esc(nameOf(pp.value)) + "</h1><p class=muted>Week of " + d0.toDateString() + "</p><table><tr><th>Medicine</th><th>Time</th>" + days.map(function (d) { return "<th>" + d.toLocaleDateString(undefined, { weekday: "short", month: "numeric", day: "numeric" }) + "</th>"; }).join("") + "</tr>" + (rows || "<tr><td colspan=9>No scheduled medicines.</td></tr>") + "</table>", { css: "td,th{font-size:14px}td:nth-child(n+3){font-size:20px}" });
         } }));
       } },
-      { id: "visit", tier: 2, icon: "🩺", title: "Doctor visit packet", desc: "One printout with medicines, adherence, readings, symptoms and your questions.", open: function (el) {
+      { id: "visit", tier: 2, icon: "🩺", title: "Doctor visit packet", desc: "One printout with medicines, adherence, readings, symptoms and your questions.", open: function (el) { if (noData(el)) return;
         var pp = personPick(), days = h("select", {}, [[30, "Last 30 days"], [90, "Last 90 days"]].map(function (d) { return h("option", { value: d[0], text: d[1] }); }));
         el.append(h("div", { class: "pm-row" }, [pp, days]), h("button", { class: "pm-btn pri", text: "Create packet", onclick: function () {
           var s = St(), pid = pp.value, n = +days.value, since = Date.now() - n * 864e5, p = s.profiles.filter(function (x) { return x.id === pid; })[0] || {};
@@ -70,7 +71,7 @@
             "<h2>Questions for the doctor</h2>" + (Q.length ? "<ol>" + Q.map(function (q) { return "<li>" + A.esc(q.text || q.q || q) + "</li>"; }).join("") + "</ol>" : "<p class=muted>None.</p>") + "<h2>Notes from the visit</h2><div style='height:160px;border:1px solid #ccc'></div>");
         } }));
       } },
-      { id: "vitals", tier: 2, icon: "❤️", title: "Reading trends", desc: "Charts for blood pressure, glucose, weight, heart rate and more.", open: function (el) {
+      { id: "vitals", tier: 2, icon: "❤️", title: "Reading trends", desc: "Charts for blood pressure, glucose, weight, heart rate and more.", open: function (el) { if (noData(el)) return;
         var out = h("div"); function draw() { out.innerHTML = ""; var s = St(), pid = pp.value, by = {};
           s.vitals.filter(function (v) { return v.pid === pid; }).sort(function (a, b) { return a.at < b.at ? -1 : 1; }).forEach(function (v) { (by[v.type] = by[v.type] || []).push(v); });
           if (!Object.keys(by).length) out.append(h("p", { text: "Log readings in the Health log to see trends here." }));
@@ -78,7 +79,7 @@
             var ys = pts.map(function (p) { return p.y; }); out.append(h("div", { class: "pm-sec", text: k + " · " + pts.length + " readings · min " + Math.min.apply(null, ys) + " · max " + Math.max.apply(null, ys) }), A.chart(pts, { label: k, min: Math.min.apply(null, ys) * .95 })); }); }
         var pp = personPick(draw); el.append(h("div", { class: "pm-row" }, [pp]), out); draw();
       } },
-      { id: "cost", tier: 2, icon: "💵", title: "Medication costs", desc: "Track what each medicine costs and your monthly total.", open: function (el) {
+      { id: "cost", tier: 2, icon: "💵", title: "Medication costs", desc: "Track what each medicine costs and your monthly total.", open: function (el) { if (noData(el)) return;
         var C = A.load("cost", {}), out = h("div");
         function draw() { out.innerHTML = ""; var s = St(), tot = 0, tb = h("table", {}, [h("tr", {}, [h("th", { text: "Medicine" }), h("th", { text: "Price per fill ($)" }), h("th", { text: "Units per fill" }), h("th", { text: "Units / day" }), h("th", { text: "≈ Monthly" })])]);
           s.meds.filter(function (m) { return !m.archived; }).forEach(function (m) { var c = C[m.id] = C[m.id] || { price: "", units: "" }, perDay = (m.sched && m.sched.times || []).reduce(function (a, t) { return a + (+t.qty || 1); }, 0) || 1, mon = c.price && c.units ? c.price / c.units * perDay * 30.4 : 0; tot += mon;
@@ -88,7 +89,7 @@
           out.append(tb, h("div", { class: "pm-row" }, [h("div", { class: "pm-stat" }, [h("b", { text: "$" + tot.toFixed(2) }), h("span", { class: "pm-muted", text: "Estimated per month" })]), h("div", { class: "pm-stat" }, [h("b", { text: "$" + (tot * 12).toFixed(0) }), h("span", { class: "pm-muted", text: "Per year" })])])); }
         el.append(out); draw();
       } },
-      { id: "travel", tier: 2, icon: "🧳", title: "Travel pill planner", desc: "How many of each medicine to pack for a trip, plus a packing list.", open: function (el) {
+      { id: "travel", tier: 2, icon: "🧳", title: "Travel pill planner", desc: "How many of each medicine to pack for a trip, plus a packing list.", open: function (el) { if (noData(el)) return;
         var pp = personPick(), a = h("input", { type: "date", value: A.today() }), b = h("input", { type: "date" }), extra = h("input", { type: "number", value: 3, min: 0, style: { width: "80px" } }), out = h("div");
         el.append(h("div", { class: "pm-row" }, [pp, h("label", {}, ["Leave", a]), h("label", {}, ["Return", b]), h("label", {}, ["Extra days", extra])]), h("button", { class: "pm-btn pri", text: "Plan my pills", onclick: function () {
           if (!b.value || b.value < a.value) return A.toast("Choose a return date after the leave date.");

@@ -194,7 +194,7 @@
 
   // ---------- UI ----------
   var CSS = ".pm-root{--pm-acc:" + "var(--pm-accent,#7c5cff)" + ";font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#eef0f7}" +
-    ".pm-fab{position:fixed;z-index:2147483000;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(135deg,#1d1b3a,#3a2a7a);color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;gap:6px}" +
+    ".pm-fab{position:fixed;z-index:990;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(135deg,#1d1b3a,#3a2a7a);color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;gap:6px}" +
     ".pm-fab:hover{filter:brightness(1.12)}.pm-fab:focus-visible,.pm-btn:focus-visible,.pm-card:focus-visible{outline:3px solid #ffd166;outline-offset:2px}" +
     ".pm-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(6,8,20,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px}" +
     ".pm-sheet{width:min(1000px,100%);max-height:min(92vh,100%);overflow:auto;background:#12142a;border:1px solid rgba(255,255,255,.14);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}" +
@@ -282,9 +282,10 @@
       if (KIT.whenReady) KIT.whenReady(refresh);
       window.addEventListener("kit:member", refresh);
       window.addEventListener("hashchange", guardRoutes);
-      var mo = new MutationObserver(function () { clearTimeout(mo.t); mo.t = setTimeout(badgeLocks, 250); });
+      var syncFab = function () { var f = doc.querySelector(".pm-fab"); if (!f) return; var open = [].some.call(doc.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"],[role="alertdialog"]'), function (el) { if (el.closest(".pm-root")) return false; var r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 150 && r.height > 100 && cs.visibility !== "hidden" && cs.display !== "none" && +cs.opacity > 0.05; }); f.style.display = open ? "none" : ""; };
+      var mo = new MutationObserver(function () { clearTimeout(mo.t); mo.t = setTimeout(function () { badgeLocks(); syncFab(); }, 250); });
       mo.observe(doc.body, { childList: true, subtree: true });
-      setTimeout(refresh, 600);
+      setTimeout(refresh, 600); setTimeout(syncFab, 900); setInterval(syncFab, 1500);
       scheduleAll();
       if (p.init) try { p.init(API); } catch (x) { console.error(x); }
       // Let other parts of the page open tools: <button data-prem="tool-id">

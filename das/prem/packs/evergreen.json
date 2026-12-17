@@ -1,0 +1,52 @@
+{
+ "freeNote": "The classic tree, 6 trees, 3 rooms, all ornaments, lights and music stay free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ],
+  "Ultimate": [
+   299,
+   2999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "More trees and rooms.",
+   "features": [
+    "+3 trees: Silver Birch, Winter White, Nordic Wood",
+    "+3 rooms: log cabin, loft, kitchen",
+    "4K wallpapers",
+    "All 6 greeting-card designs and PDF cards",
+    "Live Christmas countdown and printable advent calendar"
+   ]
+  },
+  {
+   "name": "Premium",
+   "blurb": "The full collection.",
+   "features": [
+    "Everything in Plus",
+    "+4 trees: Royal Gold & Velvet, Gold, Silver, Bronze",
+    "+2 rooms: Victorian manor, glass conservatory",
+    "8K wallpapers & batch ZIP export",
+    "Screensaver videos up to 1440p",
+    "Gift list & budget tracker"
+   ]
+  },
+  {
+   "name": "Royal",
+   "blurb": "Every feature, every size.",
+   "features": [
+    "Everything in Premium",
+    "4K and ultrawide screensaver videos at up to 60 fps",
+    "Priority access to new trees, rooms and designs",
+    "Holiday-card address labels (Avery 5160) from a list or CSV"
+   ]
+  }
+ ]
+}

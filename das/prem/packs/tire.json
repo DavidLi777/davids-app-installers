@@ -1,0 +1,37 @@
+{
+ "freeNote": "All 33 tools, guides and references stay free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "For drivers with a few cars.",
+   "features": [
+    "Up to 5 garage vehicles",
+    "Garage report downloads",
+    "The full tire course and animated explainers",
+    "Pressure & tread log with charts and safety warnings",
+    "Rotation, pressure-check and winter-swap calendar reminders"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "For families and enthusiasts.",
+   "features": [
+    "Everything in Plus",
+    "Unlimited garage vehicles",
+    "Ask the expert",
+    "Printable glovebox spec cards for every vehicle",
+    "Tire replacement forecaster and savings plan"
+   ]
+  }
+ ]
+}

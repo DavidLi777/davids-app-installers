@@ -1,0 +1,37 @@
+{
+ "freeNote": "The magnifier, lens and page zoom stay free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Read anything comfortably.",
+   "features": [
+    "The reader with read-aloud voices",
+    "Voice commands",
+    "Page tools: color filters and contrast",
+    "Large-print maker",
+    "Focus reader with reading ruler"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Your whole device, made easy to see.",
+   "features": [
+    "Everything in Plus",
+    "Whole-device zoom",
+    "All-volume and file mix",
+    "Photo magnifier for small print",
+    "Vision profiles for each person"
+   ]
+  }
+ ]
+}

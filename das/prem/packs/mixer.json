@@ -1,0 +1,36 @@
+{
+ "freeNote": "The mixer stays free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Your sound, organized.",
+   "features": [
+    "Presets in the desktop mixer",
+    "Schedules in the desktop mixer",
+    "Speaker & headphone test (channels, phase, sweep, bass)",
+    "Room sound-level meter"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Hands-free sound.",
+   "features": [
+    "Everything in Plus",
+    "Phone remote",
+    "Automatic call ducking",
+    "Hearing range check with history",
+    "Quiet-hours planner with calendar reminders"
+   ]
+  }
+ ]
+}

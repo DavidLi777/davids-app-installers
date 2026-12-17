@@ -1,0 +1,39 @@
+{
+ "freeNote": "The news stays free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   299,
+   2999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "A cleaner reading experience.",
+   "features": [
+    "No ads",
+    "Saved stories and followed topics",
+    "News games and the weekly quiz",
+    "Fact-check toolkit (SIFT checklist, claim and reverse-image search)",
+    "Clean print and read-aloud for any article"
+   ]
+  },
+  {
+   "name": "Premium",
+   "blurb": "The complete news desk.",
+   "features": [
+    "Everything in Plus",
+    "Every region",
+    "The daily briefing",
+    "Source comparisons and alerts",
+    "The news calendar",
+    "Printable and emailable headline digests",
+    "News habit planner with reading goals"
+   ]
+  }
+ ]
+}

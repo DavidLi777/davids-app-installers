@@ -1,0 +1,35 @@
+{
+ "freeNote": "Every size converter stays free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Your sizes, sorted.",
+   "features": [
+    "My sizes \u2014 saved on this device",
+    "Measure-at-home foot sizing in every system",
+    "Printable gift size card to share with family"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Sizes for the whole family.",
+   "features": [
+    "Everything in Plus",
+    "Family size passport",
+    "Offline charts",
+    "Kids' growth & shoe-size tracker",
+    "Body measurement tracker with US/EU sizes"
+   ]
+  }
+ ]
+}

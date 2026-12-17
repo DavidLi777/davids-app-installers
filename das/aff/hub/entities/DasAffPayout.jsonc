@@ -1,0 +1,71 @@
+{
+  "name": "DasAffPayout",
+  "type": "object",
+  "properties": {
+    "payout_id": {
+      "type": "string"
+    },
+    "affiliate_code": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "payout_email": {
+      "type": "string"
+    },
+    "legal_name": {
+      "type": "string"
+    },
+    "country_type": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "paid_at": {
+      "type": "string"
+    },
+    "commission_ids": {
+      "type": "string"
+    },
+    "amount_cents": {
+      "type": "number"
+    },
+    "year": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "payout_id",
+    "affiliate_code"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

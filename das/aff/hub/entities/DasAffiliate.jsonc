@@ -1,0 +1,179 @@
+{
+  "name": "DasAffiliate",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "account_name": {
+      "type": "string"
+    },
+    "legal_name": {
+      "type": "string"
+    },
+    "entity_name": {
+      "type": "string"
+    },
+    "country_type": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "payout_email": {
+      "type": "string"
+    },
+    "payout_method": {
+      "type": "string"
+    },
+    "contract_id": {
+      "type": "string"
+    },
+    "contract_version": {
+      "type": "string"
+    },
+    "signed_at": {
+      "type": "string"
+    },
+    "signature": {
+      "type": "string"
+    },
+    "signed_site": {
+      "type": "string"
+    },
+    "signed_ip": {
+      "type": "string"
+    },
+    "signed_ua": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "tax_status": {
+      "type": "string"
+    },
+    "tax_form_type": {
+      "type": "string"
+    },
+    "tax_legal_name": {
+      "type": "string"
+    },
+    "tax_classification": {
+      "type": "string"
+    },
+    "tax_country": {
+      "type": "string"
+    },
+    "tin_last4": {
+      "type": "string"
+    },
+    "tax_submitted_at": {
+      "type": "string"
+    },
+    "tax_verified_at": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tier": {
+      "type": "string"
+    },
+    "vip_status": {
+      "type": "string"
+    },
+    "vip_track": {
+      "type": "string"
+    },
+    "vip_token": {
+      "type": "string"
+    },
+    "vip_platform": {
+      "type": "string"
+    },
+    "vip_profile_url": {
+      "type": "string"
+    },
+    "vip_method": {
+      "type": "string"
+    },
+    "vip_proof_url": {
+      "type": "string"
+    },
+    "vip_samples": {
+      "type": "string"
+    },
+    "vip_commitment": {
+      "type": "string"
+    },
+    "vip_audience": {
+      "type": "string"
+    },
+    "vip_applied_at": {
+      "type": "string"
+    },
+    "vip_decided_at": {
+      "type": "string"
+    },
+    "vip_note": {
+      "type": "string"
+    },
+    "vip_promo_id": {
+      "type": "string"
+    },
+    "vip_promo_code": {
+      "type": "string"
+    },
+    "invite_token": {
+      "type": "string"
+    },
+    "invited_at": {
+      "type": "string"
+    },
+    "invite_used_at": {
+      "type": "string"
+    },
+    "commission_rate": {
+      "type": "number"
+    },
+    "vip_promo_pct": {
+      "type": "number"
+    },
+    "active_referrals": {
+      "type": "number"
+    },
+    "adult_confirmed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

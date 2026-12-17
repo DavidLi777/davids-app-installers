@@ -13,6 +13,6 @@ def sub_svg(cls):
 for c in ["brand", "logo", "app-logo", "brandmark"]: sub_svg(c)
 if re.search(r'class="brand"[^>]*><i></i>', s) and "/*brandicon*/" not in s:
     s = s.replace("</head>", '<style>/*brandicon*/.brand i{background:url(/icons/icon-192.png) center/cover no-repeat!important;border-radius:22%!important}.brand i::after,.brand i::before{display:none!important}</style></head>', 1); out.append("brand-i")
-s2 = re.sub(r'const APPICON=\(?([a-z]*)\)?=>', r'const APPICON=(\1)=>"/icons/icon-192.png"||', s)
+s2 = re.sub(r'(APPICON=\([^)]*\)=>\{)(?!return "/icons)', r'\1return "/icons/icon-192.png";', s, count=1)
 if s2 != s: s = s2; out.append("APPICON")
 open(p, "w").write(s); print("INNERBRAND", ",".join(out) or "none")

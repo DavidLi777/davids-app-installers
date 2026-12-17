@@ -239,6 +239,13 @@
   }
   function home() {
     if (!PACK) return;
+    if (PACK.free) {
+      var fk = [h("div", { class: "pm-plan" }, [h("div", { style: { flex: "1", minWidth: "220px" } }, [h("b", { text: "Everything here is free for everyone." }), h("div", { class: "pm-muted", text: S.freeNote || "" })]),
+        h("a", { class: "pm-btn pri", href: "/donate", style: { display: "inline-flex", alignItems: "center", textDecoration: "none" }, text: "♥ Donate" })]), h("div", { class: "pm-grid" }, PACK.tools.map(function (t) {
+        return h("button", { class: "pm-card", onclick: function () { openTool(t); } }, [h("span", { class: "pm-ic", "aria-hidden": "true", text: t.icon }), h("span", { class: "pm-ct" }, [h("b", { text: t.title }), h("small", { text: t.desc })])]);
+      }))];
+      return sheet(PACK.title || "Extra tools", fk, null, S.name || "");
+    }
     var r = (KIT.me && KIT.me.isAdmin) ? 9 : (KIT.me && KIT.me.member ? KIT.me.rank || 1 : 0);
     var planLine = r >= 9 ? "Developer: every tier is unlocked." : r ? "Your plan: " + (KIT.me.planName || tierName(r)) + ". Thank you for your support!" : "You're on the free version. Everything marked with a lock is part of a paid plan.";
     var kids = [h("div", { class: "pm-plan" }, [h("div", { style: { flex: "1", minWidth: "220px" } }, [h("b", { text: planLine }), h("div", { class: "pm-muted", text: S.freeNote || "" })]),
@@ -290,7 +297,7 @@
       var st = h("style", { text: CSS + (p.css || "") }); doc.head.appendChild(st);
       if (p.accent) doc.documentElement.style.setProperty("--pm-accent", p.accent);
       if (!p.nofab) {
-        var fab = h("button", { class: "pm-root pm-fab", "aria-label": "Open " + (p.title || p.tiers.join(" & ")) + " tools", title: p.fabText || p.tiers.join(" & "), onclick: home }, [h("span", { "aria-hidden": "true", text: "✨" }), h("span", { class: "pm-fl", text: p.fabText || p.tiers.join(" & ") }), h("span", { class: "pm-fs", "aria-hidden": "true", text: p.tiers[0] })]);
+        var fab = h("button", { class: "pm-root pm-fab", "aria-label": "Open " + (p.title || p.tiers.join(" & ")) + " tools", title: p.fabText || p.tiers.join(" & "), onclick: home }, [h("span", { "aria-hidden": "true", text: "✨" }), h("span", { class: "pm-fl", text: p.fabText || p.tiers.join(" & ") }), h("span", { class: "pm-fs", "aria-hidden": "true", text: p.free ? "Tools" : p.tiers[0] })]);
         if (p.fabStyle) fab.style.cssText += p.fabStyle;
         doc.body.appendChild(fab);
       }

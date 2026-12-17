@@ -1,15 +1,6 @@
 {
- "freeNote": "Every safety, first-aid, SOS and alert feature stays free for everyone, always.",
- "prices": {
-  "Core": [
-   99,
-   999
-  ],
-  "Plus": [
-   199,
-   1999
-  ]
- },
+ "freeNote": "Every feature of My Emergency Buddy is free for everyone. There are no plans or payments; donations are welcome and keep it running.",
+ "prices": {},
  "tiers": [
   {
    "name": "Plus",

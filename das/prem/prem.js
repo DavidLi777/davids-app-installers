@@ -148,12 +148,13 @@
   // ---------- locks on existing parts of the app ----------
   // rule: { sel: css selector, text: regex on the element's text, tier, name }
   var LOCKS = [];
+  function lockText(n) { var t = (n.textContent || "").replace(/🔒.*$/, "").trim().slice(0, 160), a = n.getAttribute("aria-label"); return a ? a + " " + t : t; }
   function matchLock(el) {
     for (var n = el; n && n !== doc.body; n = n.parentElement) {
       for (var i = 0; i < LOCKS.length; i++) {
         var L = LOCKS[i];
         if (L.sel && !n.matches(L.sel)) continue;
-        if (L.text && !L.text.test((n.getAttribute("aria-label") || "") + " " + (n.textContent || "").trim().slice(0, 160))) continue;
+        if (L.text && !L.text.test(lockText(n))) continue;
         if (L.when && !L.when(n)) continue;
         return L;
       }
@@ -173,7 +174,7 @@
     LOCKS.forEach(function (L) {
       if (!L.sel || L.nobadge) return;
       doc.querySelectorAll(L.sel).forEach(function (el) {
-        if (L.text && !L.text.test((el.getAttribute("aria-label") || "") + " " + (el.textContent || "").trim().slice(0, 160))) return;
+        if (L.text && !L.text.test(lockText(el))) return;
         if (L.when && !L.when(el)) return;
         var locked = !has(L.tier), b = el.querySelector(":scope > .pm-lockbadge");
         if (locked && !b) el.appendChild(h("span", { class: "pm-lockbadge", "aria-label": tierName(L.tier) + " feature", text: "🔒 " + tierName(L.tier) }));

@@ -1,0 +1,23 @@
+{
+  "lib": ["imglib"],
+  "freeNote": "The camera, filters, gallery, basic editing, crop, text, drawing and exporting stay free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "More ways to shoot and style.", "features": [
+      "Video, GIF/Boomerang, stop-motion, photo booth, burst and Live Photo modes",
+      "28 film simulations",
+      "Curves, color mix, frames and stickers",
+      "Batch resize & convert",
+      "Collage maker",
+      "Frames & borders"
+    ]},
+    {"name": "Pro", "blurb": "A full pro camera and studio.", "features": [
+      "Everything in Plus",
+      "Night, panorama, long exposure, focus stacking and astro modes",
+      "Time-lapse, bracketing and intervalometer",
+      "Masks, liquify, cutout, face and smart tools",
+      ".cube LUTs and gray-card white balance",
+      "Watermark studio, batch looks, privacy cleaner and contact sheets"
+    ]}
+  ]
+}

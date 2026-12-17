@@ -8,6 +8,7 @@ mkdir -p public/prem
 curl -sfL -A curl/8 $R/prem.js -o public/prem/prem.js
 curl -sfL -A curl/8 $R/packs/$P.js -o public/prem/pack.js
 curl -sfL -A curl/8 $R/packs/$P.json -o /tmp/prem-cfg.json
+for L in $(python3 -c "import json;print(' '.join(json.load(open('/tmp/prem-cfg.json')).get('lib',[])))"); do curl -sfL -A curl/8 $R/packs/$L.js -o /tmp/lib.js; cat /tmp/lib.js public/prem/pack.js > /tmp/pk.js; mv /tmp/pk.js public/prem/pack.js; done
 V=$(date +%s)
 V=$V python3 - <<'PY'
 import os,glob,re,json

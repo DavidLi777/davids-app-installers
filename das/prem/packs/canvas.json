@@ -1,0 +1,21 @@
+{
+  "freeNote": "Drawing, designing and exporting PNG, JPG, SVG and PDF stay free for everyone.",
+  "prices": {"Core": [499, 4999], "Plus": [999, 9999]},
+  "tiers": [
+    {"name": "Pro", "blurb": "Everything a working designer needs.", "features": [
+      "EPS, TIFF, PSD, GIF and video exports",
+      "Logo pack export (every size and format at once)",
+      "Version history with named snapshots",
+      "Print-ready PDF with bleed and crop marks",
+      "Mockup studio: T-shirt, mug, poster, phone, card and tote",
+      "Social & web size pack (12 sizes in one click)"
+    ]},
+    {"name": "Studio", "blurb": "For brands, sellers and client work.", "features": [
+      "Everything in Pro",
+      "Commercial-use license with printable certificate",
+      "Brand guidelines builder (logo, colors with RGB/CMYK, fonts, voice)",
+      "Seamless pattern maker for fabric and print",
+      "Priority email support"
+    ]}
+  ]
+}

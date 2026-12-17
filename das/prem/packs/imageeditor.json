@@ -1,0 +1,22 @@
+{
+  "lib": ["imglib"],
+  "freeNote": "Opening, light, color, detail, crop, retouch, drawing, text, shapes, layers and saving stay free for everyone.",
+  "prices": {"Core": [299, 2999], "Plus": [499, 4999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Creative styles and time-saving tools.", "features": [
+      "Looks, Effects and Animation panels",
+      "Batch resize & convert (JPG, PNG, WebP)",
+      "Watermark studio with text or logo, placed or tiled",
+      "Collage maker (2 to 9 photos)",
+      "Frames & borders"
+    ]},
+    {"name": "Pro", "blurb": "Professional editing and workflow.", "features": [
+      "Everything in Plus",
+      "Masks and area selection",
+      "Sky replacement, colorize, portrait retouch and 3D photo animation",
+      "Batch looks with your own saved presets",
+      "Remove hidden GPS and camera data",
+      "Contact sheet PDF"
+    ]}
+  ]
+}

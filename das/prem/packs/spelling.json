@@ -1,0 +1,21 @@
+{
+  "freeNote": "Every level, the spelling bee, word games, Learn and awards stay free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Practice the words that matter to you.", "features": [
+      "Custom word lists",
+      "Review, word notebook and mastery tracking",
+      "The spelling coach",
+      "Worksheet maker: word search, scrambles, missing letters",
+      "Spoken spelling tests with instant scoring"
+    ]},
+    {"name": "Pro", "blurb": "For families, tutors and classrooms.", "features": [
+      "Everything in Plus",
+      "Parent & teacher tools",
+      "Detailed stats",
+      "Party mode and online play",
+      "Printable certificates and award cards",
+      "Test history with printable report"
+    ]}
+  ]
+}

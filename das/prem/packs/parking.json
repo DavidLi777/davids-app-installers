@@ -1,0 +1,16 @@
+{
+  "freeNote": "The live map, free parking, sweeping times and curb rules on every block stay free for everyone.",
+  "prices": {"Core": [99, 999], "Plus": [199, 1999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Never get a sweeping ticket again.", "features": [
+      "Street-sweeping reminders in your calendar (weekly or 1st/3rd, 2nd/4th)",
+      "Meter & time-limit timer with 15- and 5-minute alerts"
+    ]},
+    {"name": "Pro", "blurb": "For daily drivers and families.", "features": [
+      "Everything in Plus",
+      "Ticket tracker with due-date reminders and yearly totals",
+      "Parking history & monthly costs",
+      "Priority email support"
+    ]}
+  ]
+}

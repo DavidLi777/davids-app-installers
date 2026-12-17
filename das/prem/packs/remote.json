@@ -1,0 +1,19 @@
+{
+  "freeNote": "The remote, watch controls, device discovery, the guide and settings stay free for everyone.",
+  "prices": {"Core": [99, 999], "Plus": [199, 1999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "One tap for everything.", "features": [
+      "Activities: one-tap scenes for movie night, music and more",
+      "Custom remote builder",
+      "Command history",
+      "Device inventory with warranty reminders",
+      "Printable family remote guide"
+    ]},
+    {"name": "Pro", "blurb": "Your home on autopilot.", "features": [
+      "Everything in Plus",
+      "Automations",
+      "Routine reminders, also in your calendar",
+      "Priority email support"
+    ]}
+  ]
+}

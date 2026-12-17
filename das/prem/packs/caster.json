@@ -1,0 +1,20 @@
+{
+  "freeNote": "Casting one screen to another stays free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Share and present like a pro.", "features": [
+      "Use a tablet as a second monitor",
+      "Send files, photos and links between devices",
+      "Picture and sound enhancement",
+      "Presenter timer with color warnings",
+      "TV & monitor test patterns"
+    ]},
+    {"name": "Pro", "blurb": "Full control of every screen.", "features": [
+      "Everything in Plus",
+      "Control a computer from your phone or tablet",
+      "Every picture and sound setting",
+      "Teleprompter with mirror mode",
+      "Digital sign & slideshow for any TV"
+    ]}
+  ]
+}

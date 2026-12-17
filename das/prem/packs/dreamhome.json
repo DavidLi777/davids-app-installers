@@ -1,0 +1,23 @@
+{
+  "freeNote": "Searching homes to buy and rent, the map, neighborhoods, mortgage and affordability calculators and home values stay free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Plan your move with confidence.", "features": [
+      "Saved homes and listing alerts",
+      "Room design studio and furniture planner",
+      "Move planner",
+      "Rent vs. buy and refinance calculators",
+      "Mortgage scenarios: compare 4 loans side by side",
+      "Amortization schedule with extra payments",
+      "Dated moving checklist in your calendar"
+    ]},
+    {"name": "Pro", "blurb": "For investors, landlords and agents.", "features": [
+      "Everything in Plus",
+      "Investor dashboard and market reports",
+      "Landlord tools and commercial property",
+      "Auctions and foreclosures",
+      "Rental property analyzer with 10-year projection",
+      "Printable true-cost-of-ownership report"
+    ]}
+  ]
+}

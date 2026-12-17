@@ -5,9 +5,9 @@
   function cars() { return A.load("cars", [{ n: "My car", size: "", front: 35, rear: 35, torque: "", miles: 0 }]); }
   PREM.pack({
     tiers: ["Plus", "Pro"], accent: "#1b1b1b",
-    locks: [{ sel: 'a[href="#course"]', tier: 1, name: "The tire course" }, { sel: 'a[href="#animated"]', tier: 1, name: "Animated explainers" }, { sel: 'a[href="#expert"]', tier: 2, name: "Ask the expert" }],
-    routes: [{ test: function (u) { return /#(course|animated)\b/.test(u); }, tier: 1, name: "This section", back: function () { location.hash = "#tools"; } }, { test: function (u) { return /#expert\b/.test(u); }, tier: 2, name: "Ask the expert", back: function () { location.hash = "#tools"; } }],
-    unlocks: [[1, "The full tire course, animated explainers and up to 5 garage vehicles"], [2, "Ask the expert and unlimited garage vehicles"]],
+    locks: [{ sel: 'a[href="#course"]', tier: 1, name: "The tire course" }, { sel: 'a[href="#animated"]', tier: 1, name: "Animated explainers" }],
+    routes: [{ test: function (u) { return /#(course|animated)\b/.test(u); }, tier: 1, name: "This section", back: function () { location.hash = "#tools"; } }],
+    unlocks: [[1, "The full tire course, animated explainers and up to 5 garage vehicles"], [2, "Unlimited garage vehicles"]],
     tools: [
       { id: "log", tier: 1, icon: "📏", title: "Pressure & tread log", desc: "Log pressures and tread depth per tire, see trends on a chart and get warned before tires get unsafe.", open: function (el) {
         var C = cars(), L = A.load("tlog", []), car = h("select", {}, C.map(function (c, i) { return h("option", { value: i, text: c.n }); })), P = ["FL", "FR", "RL", "RR"].map(function (k) { return [k, h("input", { type: "number", placeholder: k + " psi", style: { width: "80px" } }), h("input", { type: "number", step: "1", placeholder: k + " /32\"", style: { width: "80px" } })]; }), out = h("div");

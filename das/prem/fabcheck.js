@@ -1,8 +1,12 @@
 window.__FAB = async function () {
   var W = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   await W(500);
-  document.querySelectorAll('button[aria-label="Close"],button[aria-label="Dismiss"]').forEach(function (b) { if (!b.closest(".pm-root")) try { b.click(); } catch (x) {} });
-  await W(600);
+  for (var t = 0; t < 3; t++) {
+    var dlg = [].filter.call(document.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"]'), function (d) { var r = d.getBoundingClientRect(); return !d.closest(".pm-root") && r.width > 150 && r.height > 100 && getComputedStyle(d).visibility !== "hidden"; });
+    if (!dlg.length) break;
+    dlg.forEach(function (d) { var b = [].filter.call(d.querySelectorAll("button"), function (b) { return /^(✕|×|Close|Not now|Skip|Maybe later|Continue|Got it|No thanks)$/i.test((b.getAttribute("aria-label") || b.textContent || "").trim()); })[0]; if (b) b.click(); else if (d.close) try { d.close(); } catch (x) {} });
+    await W(700);
+  }
   var f = document.querySelector(".pm-fab"), out = { site: location.host, w: innerWidth, overflowX: document.documentElement.scrollWidth - innerWidth };
   if (!f) { out.fab = "none"; return out; }
   f.style.visibility = "hidden";

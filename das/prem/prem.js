@@ -282,10 +282,34 @@
       if (KIT.whenReady) KIT.whenReady(refresh);
       window.addEventListener("kit:member", refresh);
       window.addEventListener("hashchange", guardRoutes);
-      var syncFab = function () { var f = doc.querySelector(".pm-fab"); if (!f) return; var open = [].some.call(doc.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"],[role="alertdialog"]'), function (el) { if (el.closest(".pm-root")) return false; var r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 150 && r.height > 100 && cs.visibility !== "hidden" && cs.display !== "none" && +cs.opacity > 0.05; }); f.style.display = open ? "none" : ""; };
+      var placeFab = function (f) {
+        if (f.style.display === "none") return;
+        for (var it = 0; it < 4; it++) {
+          var r = f.getBoundingClientRect(), hit = null, vis = f.style.visibility; f.style.visibility = "hidden";
+          [[.15, .5], [.5, .5], [.85, .5], [.5, .15], [.5, .85]].some(function (pt) {
+            var els = doc.elementsFromPoint(r.left + r.width * pt[0], r.top + r.height * pt[1]);
+            for (var k = 0; k < els.length; k++) {
+              var el = els[k]; if (el.closest(".pm-root")) continue;
+              for (var a = el; a && a !== doc.body && a !== doc.documentElement; a = a.parentElement) {
+                var cs = getComputedStyle(a); if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+                var o = a.getBoundingClientRect(); if (o.width * o.height > innerWidth * innerHeight * 0.5 || +cs.opacity < 0.05) break;
+                hit = { el: a, r: o }; return true;
+              }
+            }
+            return false;
+          });
+          f.style.visibility = vis;
+          if (!hit) return;
+          var sideLeft = r.left < innerWidth / 2;
+          if (hit.r.width < 90 && hit.r.height < 90 && sideLeft && hit.r.left < r.left + 20) { f.style.left = Math.round(hit.r.right + 8) + "px"; f.style.right = "auto"; }
+          else if (hit.r.width < 90 && hit.r.height < 90 && !sideLeft) { f.style.right = Math.round(innerWidth - hit.r.left + 8) + "px"; f.style.left = "auto"; }
+          else { f.style.bottom = Math.round(innerHeight - hit.r.top + 8) + "px"; f.style.top = "auto"; }
+        }
+      };
+      var syncFab = function () { var f = doc.querySelector(".pm-fab"); if (!f) return; var open = [].some.call(doc.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"],[role="alertdialog"]'), function (el) { if (el.closest(".pm-root")) return false; var r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 150 && r.height > 100 && cs.visibility !== "hidden" && cs.display !== "none" && +cs.opacity > 0.05; }); f.style.display = open ? "none" : ""; placeFab(f); };
       var mo = new MutationObserver(function () { clearTimeout(mo.t); mo.t = setTimeout(function () { badgeLocks(); syncFab(); }, 250); });
       mo.observe(doc.body, { childList: true, subtree: true });
-      setTimeout(refresh, 600); setTimeout(syncFab, 900); setInterval(syncFab, 1500);
+      setTimeout(refresh, 600); setTimeout(syncFab, 900); setInterval(syncFab, 2000); window.addEventListener("resize", function () { var f = doc.querySelector(".pm-fab"); if (f) { f.style.cssText = ""; if (p.fabStyle) f.style.cssText += p.fabStyle; syncFab(); } });
       scheduleAll();
       if (p.init) try { p.init(API); } catch (x) { console.error(x); }
       // Let other parts of the page open tools: <button data-prem="tool-id">

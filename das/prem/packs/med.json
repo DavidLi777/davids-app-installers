@@ -1,0 +1,25 @@
+{
+  "freeNote": "Medicines, schedules, reminders, the pillbox, history, interaction checks, the drug guide and your Medical ID stay free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "For families and anyone managing refills.", "features": [
+      "Family profiles: track medicines for everyone you care for",
+      "Refills & supply with low-stock warnings",
+      "Health log for symptoms and readings",
+      "Reports & export",
+      "Adherence report with weekly charts",
+      "Every dose in your phone's calendar",
+      "Printable weekly pill chart"
+    ]},
+    {"name": "Pro", "blurb": "The complete care toolkit.", "features": [
+      "Everything in Plus",
+      "Lab results and appointments",
+      "Care team and caregiver tools",
+      "Dose tools",
+      "Doctor visit packet",
+      "Reading trends charts",
+      "Medication cost tracker",
+      "Travel pill planner"
+    ]}
+  ]
+}

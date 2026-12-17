@@ -1,0 +1,27 @@
+{
+  "freeNote": "Writing, moods, photos, prompts, templates, search, reminders, PIN lock and encryption stay free for everyone.",
+  "prices": {"Core": [299, 2999], "Plus": [499, 4999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Reflect deeper on everything you write.", "features": [
+      "Insights, gratitude feed and memory graph",
+      "Guided programs and future letters",
+      "Media library and places map",
+      "Year in Pixels mood calendar",
+      "Writing stats, streaks and word cloud",
+      "On this day and Memory lane",
+      "Journal to PDF for any date range",
+      "Therapist summary"
+    ]},
+    {"name": "Pro", "blurb": "Plan your life and keep your story forever.", "features": [
+      "Everything in Plus",
+      "Habits & health tracker",
+      "Bullet journal and goals & vision board",
+      "Smart views",
+      "Book maker with 10 luxury covers",
+      "Printable year review report",
+      "Life chapters",
+      "Mood patterns: what lifts or lowers your mood",
+      "Markdown archive of every entry"
+    ]}
+  ]
+}

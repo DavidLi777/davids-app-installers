@@ -1,0 +1,23 @@
+{
+  "freeNote": "Creating sets, flashcards, every study mode, notes, the reader and Explore stay free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Study smarter for every test.", "features": [
+      "Quiz builder",
+      "Study planner",
+      "Progress reports",
+      "Printable double-sided flashcards",
+      "Practice test generator with answer key",
+      "Exam countdown with spaced review in your calendar"
+    ]},
+    {"name": "Pro", "blurb": "For serious students, tutors and teachers.", "features": [
+      "Everything in Plus",
+      "Classes",
+      "Live games",
+      "Study guide PDF from any sets",
+      "Spaced study plan to your deadline",
+      "Import and export sets (CSV, Quizlet and Anki text)",
+      "Weak spots report and drill"
+    ]}
+  ]
+}

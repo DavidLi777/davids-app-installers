@@ -1,0 +1,25 @@
+{
+  "freeNote": "Forecasts, world weather, maps, calculators, scales, Learn, the cloud atlas, glossary, records and safety stay free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "For planners and weather watchers.", "features": [
+      "Live radar",
+      "Weather model comparison",
+      "Compare places side by side",
+      "Trip planner",
+      "My places dashboard (up to 12 places)",
+      "Best day finder for beach, hikes, runs, picnics and events",
+      "Printable 7-day briefing"
+    ]},
+    {"name": "Pro", "blurb": "Everything a weather enthusiast or pilot needs.", "features": [
+      "Everything in Plus",
+      "Atmospheric soundings",
+      "Aviation weather",
+      "Tropical storm tracking",
+      "Climate and space weather",
+      "Storm & lightning watch with your own alert limits",
+      "Historical weather back to 1940",
+      "Hourly forecast data export (CSV)"
+    ]}
+  ]
+}

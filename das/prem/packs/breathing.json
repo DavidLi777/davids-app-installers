@@ -1,0 +1,22 @@
+{
+  "freeNote": "Guided breathing, the breathing check, Learn and urgent help stay free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Build a daily breathing habit.", "features": [
+      "Every guided program",
+      "Progress tracking",
+      "Custom pattern builder with guided pacer and sound cues",
+      "Daily practice reminders, also in your calendar",
+      "Practice log with weekly minutes and CSV export"
+    ]},
+    {"name": "Pro", "blurb": "The full breathing coach.", "features": [
+      "Everything in Plus",
+      "All breathing tools",
+      "Problems & fixes library",
+      "Coherence (resonance) trainer",
+      "Breath-hold test with progress chart",
+      "10-minute sleep wind-down",
+      "Printable 4-week practice plan"
+    ]}
+  ]
+}

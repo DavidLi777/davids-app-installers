@@ -1,0 +1,22 @@
+{
+  "freeNote": "Every QR and barcode type, colors, eyes, scanning, the library and the guide stay free for everyone.",
+  "prices": {"Core": [299, 2999], "Plus": [599, 5999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Branded, print-ready codes.", "features": [
+      "Your logo inside QR codes",
+      "Frames with calls to action",
+      "Art QR and 3D & motion styles",
+      "Wi-Fi sign maker",
+      "Business card sheet with contact QR (vCard)",
+      "Table tents and menu stands"
+    ]},
+    {"name": "Pro", "blurb": "For businesses, events and inventory.", "features": [
+      "Everything in Plus",
+      "Bulk generation",
+      "Matrix editor",
+      "CSV to label sheets (up to 2,000 labels)",
+      "Campaign link builder with tracking links",
+      "Numbered tickets and coupons with check-off list"
+    ]}
+  ]
+}

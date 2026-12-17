@@ -261,7 +261,23 @@
     sheet(PACK.title || PACK.tiers.join(" & "), kids, null, S.name || "");
   }
 
-  var API = { h: h, esc: esc, uid: uid, today: today, load: load, save: save, download: download, csv: csv, parseCSV: parseCSV, pickFile: pickFile, print: printDoc, ics: ics, chart: chart, toast: toast, addReminder: addReminder, reminders: reminders, saveReminders: function (a) { save("reminders", a); scheduleAll(); }, askNotify: askNotify, has: has, need: need, tierName: tierName, home: home, close: close, sheet: sheet, site: S };
+  // In-page prompt and confirm (native dialogs are blocked in some browsers and app views)
+  function dialogBox(msg, withInput, def, okText) {
+    return new Promise(function (res) {
+      var inp = withInput ? h("input", { value: def || "", style: { width: "100%" } }) : null;
+      var wrap = h("div", { class: "pm-root", style: { position: "fixed", inset: "0", zIndex: "2147483003", background: "rgba(0,0,0,.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" } });
+      var done = function (v) { wrap.remove(); res(v); };
+      var box = h("div", { class: "pm-sheet", role: "alertdialog", "aria-modal": "true", "aria-label": msg, style: { width: "min(420px,100%)", height: "auto", padding: "18px", borderRadius: "16px" } }, [
+        h("p", { style: { margin: "0 0 12px", color: "#fff", fontWeight: "600" }, text: msg }), inp,
+        h("div", { class: "pm-row", style: { justifyContent: "flex-end", marginTop: "14px" } }, [h("button", { class: "pm-btn", text: "Cancel", onclick: function () { done(withInput ? null : false); } }), h("button", { class: "pm-btn pri", text: okText || "OK", onclick: function () { done(withInput ? inp.value.trim() || null : true); } })])]);
+      wrap.appendChild(box); wrap.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Escape") done(withInput ? null : false); if (e.key === "Enter" && withInput) done(inp.value.trim() || null); });
+      doc.body.appendChild(wrap); (inp || box.querySelector(".pri")).focus();
+    });
+  }
+  function ask(msg, def, okText) { return dialogBox(msg, true, def, okText || "Save"); }
+  function confirmBox(msg, okText) { return dialogBox(msg, false, "", okText); }
+
+  var API = { ask: ask, confirm: confirmBox, h: h, esc: esc, uid: uid, today: today, load: load, save: save, download: download, csv: csv, parseCSV: parseCSV, pickFile: pickFile, print: printDoc, ics: ics, chart: chart, toast: toast, addReminder: addReminder, reminders: reminders, saveReminders: function (a) { save("reminders", a); scheduleAll(); }, askNotify: askNotify, has: has, need: need, tierName: tierName, home: home, close: close, sheet: sheet, site: S };
 
   window.PREM = {
     api: API,

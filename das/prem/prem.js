@@ -195,7 +195,7 @@
   // ---------- UI ----------
   var CSS = ".pm-root{--pm-acc:" + "var(--pm-accent,#7c5cff)" + ";font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#eef0f7}" +
     ".pm-fab{position:fixed;z-index:990;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.28);background:linear-gradient(135deg,#1d1b3a,#3a2a7a);color:#fff;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;gap:6px}" +
-    ".pm-fab:hover{filter:brightness(1.12)}.pm-fab:focus-visible,.pm-btn:focus-visible,.pm-card:focus-visible{outline:3px solid #ffd166;outline-offset:2px}" +
+    ".pm-fab .pm-fs{display:none}.pm-fab:hover{filter:brightness(1.12)}.pm-fab:focus-visible,.pm-btn:focus-visible,.pm-card:focus-visible{outline:3px solid #ffd166;outline-offset:2px}" +
     ".pm-ov{position:fixed;inset:0;z-index:2147483001;background:rgba(6,8,20,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:12px}" +
     ".pm-sheet{width:min(1000px,100%);max-height:min(92vh,100%);overflow:auto;background:#12142a;border:1px solid rgba(255,255,255,.14);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}" +
     ".pm-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 18px;background:rgba(18,20,42,.96);border-bottom:1px solid rgba(255,255,255,.1)}" +
@@ -214,7 +214,7 @@
     ".pm-chart{background:rgba(255,255,255,.04);border-radius:12px;padding:6px;color:#c9cde6}.pm-stat{display:inline-flex;flex-direction:column;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);min-width:110px}.pm-stat b{font-size:22px}" +
     ".pm-lockbadge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(124,92,255,.85);color:#fff;vertical-align:middle;white-space:nowrap}" +
     ".pm-toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:2147483002;background:#222;color:#fff;padding:10px 16px;border-radius:12px}" +
-    "@media (max-width:600px){.pm-ov{padding:0;align-items:stretch}.pm-sheet{max-height:100%;height:100%;border-radius:0;border:0}.pm-head{padding:10px 12px}.pm-head h2{font-size:17px}.pm-body{padding:12px 12px 90px}.pm-grid{grid-template-columns:1fr;gap:8px}.pm-card{min-height:0;padding:12px;display:flex;gap:12px;align-items:flex-start}.pm-card b{margin-top:0}.pm-ic{font-size:26px;flex:none}.pm-row>label{flex:1 1 140px}.pm-row>label>input,.pm-row>label>select{width:100%}.pm-stat{min-width:0;flex:1 1 140px}.pm-fab{min-height:40px;padding:0 13px;font-size:13px}}" +
+    "@media (max-width:600px){.pm-ov{padding:0;align-items:stretch}.pm-sheet{max-height:100%;height:100%;border-radius:0;border:0}.pm-head{padding:10px 12px}.pm-head h2{font-size:17px}.pm-body{padding:12px 12px 90px}.pm-grid{grid-template-columns:1fr;gap:8px}.pm-card{min-height:0;padding:12px;display:flex;gap:12px;align-items:flex-start}.pm-card b{margin-top:0}.pm-ic{font-size:26px;flex:none}.pm-row>label{flex:1 1 140px}.pm-row>label>input,.pm-row>label>select{width:100%}.pm-stat{min-width:0;flex:1 1 140px}.pm-fab{min-height:40px;padding:0 12px;font-size:13px}.pm-fab .pm-fl{display:none}.pm-fab .pm-fs{display:inline}}" +
     "@media print{.pm-fab{display:none!important}}";
 
   var ov = null;
@@ -274,7 +274,7 @@
       var st = h("style", { text: CSS + (p.css || "") }); doc.head.appendChild(st);
       if (p.accent) doc.documentElement.style.setProperty("--pm-accent", p.accent);
       if (!p.nofab) {
-        var fab = h("button", { class: "pm-root pm-fab", "aria-label": "Open " + (p.title || p.tiers.join(" & ")) + " tools", text: "✨ " + (p.fabText || p.tiers.join(" & ")), onclick: home });
+        var fab = h("button", { class: "pm-root pm-fab", "aria-label": "Open " + (p.title || p.tiers.join(" & ")) + " tools", title: p.fabText || p.tiers.join(" & "), onclick: home }, [h("span", { "aria-hidden": "true", text: "✨" }), h("span", { class: "pm-fl", text: p.fabText || p.tiers.join(" & ") }), h("span", { class: "pm-fs", "aria-hidden": "true", text: p.tiers[0] })]);
         if (p.fabStyle) fab.style.cssText += p.fabStyle;
         doc.body.appendChild(fab);
       }
@@ -282,34 +282,41 @@
       if (KIT.whenReady) KIT.whenReady(refresh);
       window.addEventListener("kit:member", refresh);
       window.addEventListener("hashchange", guardRoutes);
+      var blocked = function (f) {
+        var r = f.getBoundingClientRect(), vis = f.style.visibility, scrolls = doc.documentElement.scrollHeight > innerHeight + 40, hit = null;
+        if (r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) return { r: { left: 0, right: 0, top: 0, bottom: 0, width: 999, height: 999 } };
+        f.style.visibility = "hidden";
+        [[.12, .5], [.5, .5], [.88, .5], [.5, .12], [.5, .88]].some(function (pt) {
+          var els = doc.elementsFromPoint(r.left + r.width * pt[0], r.top + r.height * pt[1]);
+          for (var k = 0; k < els.length; k++) {
+            var el = els[k]; if (el.closest(".pm-root")) continue;
+            var fixedAnc = null;
+            for (var a = el; a && a !== doc.body && a !== doc.documentElement; a = a.parentElement) { var cs = getComputedStyle(a); if (cs.position === "fixed" || cs.position === "sticky") { var o = a.getBoundingClientRect(); if (o.width * o.height <= innerWidth * innerHeight * 0.5 && +cs.opacity > 0.05) fixedAnc = a; break; } }
+            if (fixedAnc) { hit = { el: fixedAnc, r: fixedAnc.getBoundingClientRect() }; return true; }
+            var c = el.closest("a,button,input,select,textarea,[role=button],[role=tab]");
+            if (c && !scrolls) { hit = { el: c, r: c.getBoundingClientRect() }; return true; }
+          }
+          return false;
+        });
+        f.style.visibility = vis; return hit;
+      };
       var placeFab = function (f) {
-        if (f.style.display === "none") return;
-        for (var it = 0; it < 4; it++) {
-          var r = f.getBoundingClientRect(), hit = null, vis = f.style.visibility; f.style.visibility = "hidden";
-          [[.15, .5], [.5, .5], [.85, .5], [.5, .15], [.5, .85]].some(function (pt) {
-            var els = doc.elementsFromPoint(r.left + r.width * pt[0], r.top + r.height * pt[1]);
-            for (var k = 0; k < els.length; k++) {
-              var el = els[k]; if (el.closest(".pm-root")) continue;
-              for (var a = el; a && a !== doc.body && a !== doc.documentElement; a = a.parentElement) {
-                var cs = getComputedStyle(a); if (cs.position !== "fixed" && cs.position !== "sticky") continue;
-                var o = a.getBoundingClientRect(); if (o.width * o.height > innerWidth * innerHeight * 0.5 || +cs.opacity < 0.05) break;
-                hit = { el: a, r: o }; return true;
-              }
-            }
-            return false;
-          });
-          f.style.visibility = vis;
-          if (!hit) return;
-          var sideLeft = r.left < innerWidth / 2;
-          if (hit.r.width < 90 && hit.r.height < 90 && sideLeft && hit.r.left < r.left + 20) { f.style.left = Math.round(hit.r.right + 8) + "px"; f.style.right = "auto"; }
-          else if (hit.r.width < 90 && hit.r.height < 90 && !sideLeft) { f.style.right = Math.round(innerWidth - hit.r.left + 8) + "px"; f.style.left = "auto"; }
-          else { f.style.bottom = Math.round(innerHeight - hit.r.top + 8) + "px"; f.style.top = "auto"; }
-        }
+        if (f.style.display === "none" || f.dataset.placed === "1" && !blocked(f)) return;
+        var base = (PACK.fabStyle || ""), set = function (css) { f.style.cssText = base + ";" + css; };
+        set(""); var hit = blocked(f); if (!hit) { f.dataset.placed = "1"; return; }
+        // a small floating button next to us (for example the app menu bubble): sit beside it
+        var r = f.getBoundingClientRect();
+        if (hit.r.width < 90 && hit.r.height < 90) { set(r.left < innerWidth / 2 ? "left:" + Math.round(hit.r.right + 8) + "px;right:auto" : "right:" + Math.round(innerWidth - hit.r.left + 8) + "px;left:auto"); if (!blocked(f)) { f.dataset.placed = "1"; return; } }
+        // a bar along the bottom: sit just above it
+        if (hit.r.width >= 90) { set("bottom:" + Math.round(innerHeight - hit.r.top + 8) + "px;top:auto"); if (!blocked(f)) { f.dataset.placed = "1"; return; } }
+        var spots = ["left:auto;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));top:auto", "left:auto;right:max(14px,env(safe-area-inset-right));top:max(70px,env(safe-area-inset-top));bottom:auto", "left:max(14px,env(safe-area-inset-left));right:auto;top:max(70px,env(safe-area-inset-top));bottom:auto", "left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));top:auto"];
+        for (var k = 0; k < spots.length; k++) { set(spots[k]); if (!blocked(f)) { f.dataset.placed = "1"; return; } }
+        set(""); f.dataset.placed = "1";
       };
       var syncFab = function () { var f = doc.querySelector(".pm-fab"); if (!f) return; var open = [].some.call(doc.querySelectorAll('dialog[open],[aria-modal="true"],[role="dialog"],[role="alertdialog"]'), function (el) { if (el.closest(".pm-root")) return false; var r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 150 && r.height > 100 && cs.visibility !== "hidden" && cs.display !== "none" && +cs.opacity > 0.05; }); f.style.display = open ? "none" : ""; placeFab(f); };
       var mo = new MutationObserver(function () { clearTimeout(mo.t); mo.t = setTimeout(function () { badgeLocks(); syncFab(); }, 250); });
       mo.observe(doc.body, { childList: true, subtree: true });
-      setTimeout(refresh, 600); setTimeout(syncFab, 900); setInterval(syncFab, 2000); window.addEventListener("resize", function () { var f = doc.querySelector(".pm-fab"); if (f) { f.style.cssText = ""; if (p.fabStyle) f.style.cssText += p.fabStyle; syncFab(); } });
+      setTimeout(refresh, 600); setTimeout(syncFab, 900); setInterval(syncFab, 2000); window.addEventListener("resize", function () { var f = doc.querySelector(".pm-fab"); if (f) { f.dataset.placed = ""; syncFab(); } });
       scheduleAll();
       if (p.init) try { p.init(API); } catch (x) { console.error(x); }
       // Let other parts of the page open tools: <button data-prem="tool-id">

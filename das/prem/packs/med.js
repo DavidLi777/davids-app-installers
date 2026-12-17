@@ -2,7 +2,7 @@
 (function () {
   if (!window.PREM) return;
   var A = PREM.api, h = A.h;
-  function St() { try { return S; } catch (x) { return null; } }
+  function St() { var E = { profiles: [], meds: [], vitals: [], symptoms: [], questions: [], active: null }; try { if (!S || typeof S !== "object") return E; ["profiles", "meds", "vitals", "symptoms"].forEach(function (k) { if (!Array.isArray(S[k])) S[k] = []; }); return S; } catch (x) { return E; } }
   function me() { var s = St(); return s ? (s.profiles.filter(function (p) { return p.id === s.active; })[0] || s.profiles[0]) : null; }
   function meds(pid) { var s = St(); return s ? s.meds.filter(function (m) { return m.pid === pid && !m.archived; }) : []; }
   function label(m) { try { return mlabel(m); } catch (x) { return m.name + (m.strength ? " " + m.strength + " " + (m.sunit || "") : ""); } }

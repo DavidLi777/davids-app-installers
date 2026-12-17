@@ -1,0 +1,34 @@
+{
+ "freeNote": "Your water tracker, reminders and encyclopedia stay free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Hydrate smarter.",
+   "features": [
+    "Water games and quizzes",
+    "Personal hydration goal with a sip schedule and reminders",
+    "Printable bottle time-marker labels"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Athlete level.",
+   "features": [
+    "Everything in Plus",
+    "The water lab and full courses",
+    "Sweat-rate test with history",
+    "Homemade electrolyte and rehydration drink calculator"
+   ]
+  }
+ ]
+}

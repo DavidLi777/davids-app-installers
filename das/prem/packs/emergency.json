@@ -1,0 +1,32 @@
+{
+ "freeNote": "Every safety, first-aid, SOS and alert feature stays free for everyone, always.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Be ready.",
+   "features": [
+    "Wallet medical ID cards for the whole family",
+    "Go-bag tracker with expiry dates and reminders"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Household plan.",
+   "features": [
+    "Everything in Plus",
+    "Complete family emergency plan to print and share",
+    "Preparedness calendar: alarm tests, drills and kit refreshes"
+   ]
+  }
+ ]
+}

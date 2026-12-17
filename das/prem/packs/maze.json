@@ -1,0 +1,36 @@
+{
+ "freeNote": "Every maze level stays free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "More mazes, everywhere.",
+   "features": [
+    "The Daily Challenge",
+    "Photo mode",
+    "Unlimited printable mazes in five sizes, with answers"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "For maze masters.",
+   "features": [
+    "Everything in Plus",
+    "Maze book maker \u2014 up to 40 graded mazes, cover and answer key",
+    "Speedrun split timer with personal bests and charts"
+   ]
+  }
+ ],
+ "lib": [
+  "gamelib"
+ ]
+}

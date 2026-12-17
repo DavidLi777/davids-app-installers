@@ -1,0 +1,37 @@
+{
+ "freeNote": "The full campaign stays free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Sharpen up.",
+   "features": [
+    "Mission select \u2014 replay any mission you've reached",
+    "Aim trainer: flick, tracking and precision drills",
+    "Photo mode"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Competitive edge.",
+   "features": [
+    "Everything in Plus",
+    "The Codex of creatures, weapons and lore",
+    "Training stats with charts and CSV export",
+    "Sensitivity converter between popular shooters"
+   ]
+  }
+ ],
+ "lib": [
+  "gamelib"
+ ]
+}

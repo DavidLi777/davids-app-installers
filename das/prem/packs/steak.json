@@ -1,0 +1,35 @@
+{
+ "freeNote": "Cuts, doneness, recipes, guides and timers stay free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Cook like a pro.",
+   "features": [
+    "Cook simulator and cook tracker",
+    "Wine & side pairings and the poster maker",
+    "Cook-day planner that works back from dinner time, with calendar reminders",
+    "Printable doneness card"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Pitmaster.",
+   "features": [
+    "Everything in Plus",
+    "Grill Master, value map, carcass explorer and cut compare",
+    "Party portion & cost planner",
+    "Cook journal with ratings and CSV export"
+   ]
+  }
+ ]
+}

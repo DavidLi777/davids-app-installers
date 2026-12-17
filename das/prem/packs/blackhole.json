@@ -1,0 +1,38 @@
+{
+ "freeNote": "The full simulator and campaign stay free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "For explorers.",
+   "features": [
+    "Infinite Survey \u2014 endless procedurally generated black holes",
+    "Daily Survey \u2014 the same new challenge for everyone each day",
+    "Photo mode with filters, frames and captions",
+    "Black hole physics calculator (horizon, Hawking temperature, tides, time dilation)"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "For astronomers.",
+   "features": [
+    "Everything in Plus",
+    "Free flight sandbox",
+    "Expedition log with screenshots, print and export",
+    "Printable science posters of your best shots"
+   ]
+  }
+ ],
+ "lib": [
+  "gamelib"
+ ]
+}

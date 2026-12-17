@@ -1,0 +1,34 @@
+{
+ "freeNote": "The full periodic table, element pages and calculators stay free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Study tools.",
+   "features": [
+    "Periodic trends, discovery timeline and element compare",
+    "Printable double-sided flashcards",
+    "Worksheet generator with answer keys"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Classroom & lab.",
+   "features": [
+    "Everything in Plus",
+    "Chart of nuclides and the data explorer",
+    "Printable element info cards",
+    "Custom periodic table posters colored by any property"
+   ]
+  }
+ ]
+}

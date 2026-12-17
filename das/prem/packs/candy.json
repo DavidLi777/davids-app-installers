@@ -1,0 +1,37 @@
+{
+ "freeNote": "The whole adventure stays free for everyone.",
+ "prices": {
+  "Core": [
+   99,
+   999
+  ],
+  "Plus": [
+   199,
+   1999
+  ]
+ },
+ "tiers": [
+  {
+   "name": "Plus",
+   "blurb": "Extra sweet.",
+   "features": [
+    "Teleport anywhere on the world map",
+    "Photo mode with filters, frames and captions",
+    "Real candy recipe book \u2014 six treats to cook and print"
+   ]
+  },
+  {
+   "name": "Pro",
+   "blurb": "Party ready.",
+   "features": [
+    "Everything in Plus",
+    "Perfect-run challenge mode",
+    "Candy bingo party pack \u2014 unlimited unique cards",
+    "Printable coloring pages with your child's name"
+   ]
+  }
+ ],
+ "lib": [
+  "gamelib"
+ ]
+}

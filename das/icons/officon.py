@@ -3,6 +3,8 @@
 # not a generated logo variant.
 import os, re
 out = []
+if not (os.path.exists("public/icons/icon-192.png") and os.path.exists("public/icons/favicon-32.png")):
+    print("OFFICON skip (no icons)"); raise SystemExit
 for p in ["src/site2/Layout.jsx", "src/components/auth/AuthLayout.jsx"]:
     if not os.path.exists(p): continue
     s = open(p).read(); n = s.count("src={logoSrc(logo)}")

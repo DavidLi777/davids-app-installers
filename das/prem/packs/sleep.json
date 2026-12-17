@@ -1,0 +1,20 @@
+{
+  "freeNote": "Tonight's plan, the sleep diary, Learn, facts & quizzes and help for can't-sleep nights stay free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Better nights, every night.", "features": [
+      "Improve: every sleep program",
+      "Family & partner sleep",
+      "Sleep sound mixer with fade-out timer",
+      "Bedtime calculator with nightly calendar reminder",
+      "Nap planner with gentle alarm"
+    ]},
+    {"name": "Pro", "blurb": "The full sleep clinic toolkit.", "features": [
+      "Everything in Plus",
+      "Plan: shift-work, travel and caffeine planners",
+      "Sleep window planner (CBT-I sleep restriction)",
+      "Printable two-week sleep report for your doctor",
+      "Bedroom check-up with fixes"
+    ]}
+  ]
+}

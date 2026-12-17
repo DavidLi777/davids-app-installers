@@ -1,0 +1,24 @@
+{
+  "freeNote": "The metronome with time signatures, subdivisions, accents, tap tempo, sounds and visuals stays free for everyone.",
+  "prices": {"Core": [199, 1999], "Plus": [399, 3999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Practice with purpose.", "features": [
+      "Speed and gap trainers",
+      "Timing coach",
+      "Reading & ear games",
+      "Song mode, presets & setlists",
+      "Practice log",
+      "Tempo & delay calculator",
+      "Printable practice chart"
+    ]},
+    {"name": "Pro", "blurb": "The complete musician's toolkit.", "features": [
+      "Everything in Plus",
+      "Step grid & drum patterns",
+      "Play-along & sheet music",
+      "Chromatic tuner & mic tools",
+      "Band sync across devices",
+      "Drone, audio export & MIDI",
+      "Practice goals & streaks"
+    ]}
+  ]
+}

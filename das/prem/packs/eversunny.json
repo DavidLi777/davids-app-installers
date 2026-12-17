@@ -1,0 +1,21 @@
+{
+  "freeNote": "Crisis support, your safety plan, helplines, the encyclopedia, self-checks, mood tracking, the AI companion and finding care stay free for everyone, always.",
+  "prices": {"Core": [299, 2999], "Plus": [499, 4999]},
+  "tiers": [
+    {"name": "Plus", "blurb": "Guided programs and courses.", "features": [
+      "All 20 coaching programs",
+      "Structured counseling sessions with notes",
+      "Courses with certificates",
+      "Printable worksheets and the full CBT-I sleep program",
+      "Downloadable personal toolkit",
+      "Weekly review of your mood, sleep and habits"
+    ]},
+    {"name": "Premium", "blurb": "Everything, for you and the people who support you.", "features": [
+      "Everything in Plus",
+      "My care plan with goals, supports and warning signs",
+      "Early-warning radar",
+      "Clinician-ready progress reports",
+      "Counselor and coach portal"
+    ]}
+  ]
+}

@@ -9,7 +9,7 @@ os.makedirs("public", exist_ok=True)
 open("public/das-safety.js", "w").write("window.DAS_SAFETY=" + json.dumps(cfg, ensure_ascii=False) + ";\n" + get("lib.js"))
 TAG = '<script src="/das-safety.js?v=%s" defer></script>' % C
 done = []
-for p in ["index.html", "public/index.html"] + [os.path.join("public", f) for f in os.listdir("public") if f.endswith(".html") and f not in ("index.html", "offline.html")]:
+for p in ["index.html", "public/index.html", "src/site/index.html"] + [os.path.join("public", f) for f in os.listdir("public") if f.endswith(".html") and f not in ("index.html", "offline.html")]:
     if not os.path.exists(p): continue
     s = open(p).read()
     if "<html" not in s.lower(): continue

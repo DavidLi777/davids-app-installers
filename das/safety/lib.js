@@ -14,6 +14,7 @@
     ".dss-box{background:#fff;color:#111;max-width:520px;width:100%;max-height:90vh;overflow:auto;border-radius:12px;padding:22px;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}" +
     ".dss-box h2{font-size:20px;margin:0 0 10px}.dss-box ul{padding-left:20px;margin:8px 0}.dss-box li{margin:4px 0}.dss-box label{display:flex;gap:8px;align-items:flex-start;margin:12px 0;font-weight:600}" +
     ".dss-box .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.dss-box button{font:600 15px system-ui,sans-serif;padding:10px 16px;border-radius:8px;border:1px solid #111;background:#111;color:#fff;cursor:pointer}" +
+    ".dss-box input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto;width:18px!important;height:18px!important;min-width:18px;min-height:0!important;margin:2px 0 0!important;padding:0!important;flex:none;border:0;box-shadow:none;accent-color:#111}.dss-box label span{flex:1}" +
     ".dss-box button.alt{background:#fff;color:#111}.dss-box button[disabled]{opacity:.4;cursor:not-allowed}.dss-box small{color:#555}";
   function style() { var s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s); }
   function modal(html, onReady) { var o = document.createElement("div"); o.className = "dss-ov"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.innerHTML = '<div class="dss-box">' + html + "</div>"; document.body.appendChild(o); onReady && onReady(o); return o; }
@@ -46,7 +47,7 @@
   function ack(next) {
     var A = C.ack; if (!A || get("ack") === String(A.v || 1)) return next();
     modal("<h2>" + esc(A.title || "Before you start") + "</h2>" + (A.intro ? "<p>" + esc(A.intro) + "</p>" : "") + "<ul>" + (A.items || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" + (C.crisis ? crisisLinks() : "") +
-      '<label><input type="checkbox" id="dssC"> ' + esc(A.check || "I understand") + '</label><div class="row"><button type="button" id="dssOk" disabled>Continue</button></div>' + (A.foot ? "<small>" + esc(A.foot) + "</small>" : ""), function (o) {
+      '<label><input type="checkbox" id="dssC"> <span>' + esc(A.check || "I understand") + '</span></label><div class="row"><button type="button" id="dssOk" disabled>Continue</button></div>' + (A.foot ? "<small>" + esc(A.foot) + "</small>" : ""), function (o) {
       var c = o.querySelector("#dssC"), b = o.querySelector("#dssOk"); c.onchange = function () { b.disabled = !c.checked; };
       b.onclick = function () { set("ack", String(A.v || 1)); o.remove(); next(); };
     });

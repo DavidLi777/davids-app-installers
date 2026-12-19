@@ -880,5 +880,12 @@
     "url": "https://ever-prosperous-business-c406e091.base44.app/",
     "icon": "https://ever-prosperous-business-c406e091.base44.app/share/icon.png",
     "color": "#2563EB"
+  },
+  {
+    "id": "happy-birthday",
+    "name": "Happy Birthday",
+    "url": "https://happy-birthday-46ee160e.base44.app/",
+    "icon": "https://happy-birthday-46ee160e.base44.app/icons/icon-512.png",
+    "color": "#ff2e7e"
   }
 ]

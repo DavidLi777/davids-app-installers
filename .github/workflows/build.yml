@@ -65,7 +65,13 @@ jobs:
             node scripts/prepare.mjs "$id"
             rm -rf desktop/snapshot && mkdir -p desktop/snapshot
             if [ -d "snapshots/$id" ]; then cp -R "snapshots/$id/." desktop/snapshot/; fi
-            (cd desktop && npx electron-builder ${{ matrix.flag }} -c builder.json --publish never)
+            # One retry (Windows sometimes locks a file mid-build); a second failure skips this app instead of stopping the run.
+            if ! (cd desktop && npx electron-builder ${{ matrix.flag }} -c builder.json --publish never); then
+              rm -rf "dist/$id"; sleep 20
+              if ! (cd desktop && npx electron-builder ${{ matrix.flag }} -c builder.json --publish never); then
+                echo "::warning::build failed twice for $id; skipped"; rm -rf "dist/$id"; continue
+              fi
+            fi
             for f in dist/$id/$id-windows.exe dist/$id/$id-mac.dmg dist/$id/$id-linux.AppImage dist/$id/$id-linux.deb; do
               if [ -f "$f" ]; then gh release upload "$TAG" "$f" --clobber; fi
             done
@@ -104,7 +110,7 @@ jobs:
             node scripts/prepare.mjs "$id"
             rm -rf android/app/src/main/assets/snapshot && mkdir -p android/app/src/main/assets/snapshot
             if [ -d "snapshots/$id" ]; then cp -R "snapshots/$id/." android/app/src/main/assets/snapshot/; fi
-            (cd android && gradle --no-daemon -q assembleRelease)
+            if ! (cd android && gradle --no-daemon -q assembleRelease); then echo "::warning::Android build failed for $id; skipped"; rm -rf android/app/build; continue; fi
             cp android/app/build/outputs/apk/release/app-release.apk "$id-android.apk"
             gh release upload "$TAG" "$id-android.apk" --clobber
             rm -f "$id-android.apk"; rm -rf android/app/build
@@ -112,6 +118,7 @@ jobs:
 
   publish:
     needs: [desktop, android]
+    if: ${{ !cancelled() && needs.desktop.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

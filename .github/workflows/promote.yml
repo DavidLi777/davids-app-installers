@@ -1,0 +1,33 @@
+name: Promote app files
+# Copies one app's finished installers from a build in progress (draft release) into the current
+# public release, so that app's downloads work before the whole build finishes.
+on:
+  workflow_dispatch:
+    inputs:
+      app: { description: "App id from apps.json (e.g. happy-birthday)", required: true }
+      from: { description: "Draft release tag to copy from (e.g. v1.0.22)", required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Copy files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP: ${{ inputs.app }}
+          FROM: ${{ inputs.from }}
+        run: |
+          set -e
+          case "$APP" in *[!a-z0-9-]*|"") echo "bad app id"; exit 1;; esac
+          TO=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+          mkdir -p files && cd files
+          for ext in android.apk windows.exe mac.dmg linux.AppImage linux.deb; do
+            gh release download "$FROM" -R "$GITHUB_REPOSITORY" -p "$APP-$ext" --clobber || true
+          done
+          ls -l
+          if [ -z "$(ls)" ]; then echo "::warning::no files for $APP in $FROM yet"; exit 0; fi
+          gh release upload "$TO" -R "$GITHUB_REPOSITORY" --clobber *
+          echo "Copied to $TO: $(ls | tr '\n' ' ')"
